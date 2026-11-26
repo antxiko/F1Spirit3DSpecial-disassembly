@@ -1,0 +1,832 @@
+L 0x0200 carrera  el programa de la carrera (disco 3): el cargador lo llama cada cuadro; nueve pasos (0xC00F) de la tabla 0x0206
+C 0x0200 el paso
+C 0x0203 a su rutina
+D 0x0206 0x0218 tabla_pasos  0 = prepara, 1 = modo_carretera, 2 = salida, 3 = la carrera, 4 = 0x6ACF, 5 = resultados, 6 = vuelve a leer la carrera, 7 = sigue tras la pausa, 8 = la pausa
+L 0x0218 paso_prepara  la segunda pieza (0x4227) y, cuando el cargador ya esta en su paso 1, prepara todo lo de la carrera
+C 0x0218 en 0x4000
+C 0x021B 0xC001 = 0: aun no
+C 0x0238 0xC09A = 0 (la musica)...
+C 0x023C ...y 0xC09B = 0
+L 0x0241 paso_carretera  la interrupcion de la carretera (modo_carretera del cargador)
+C 0x0241 modo_carretera
+L 0x0246 paso_salida  pone a 0 0xC02B, 0xC02C y 0xC043, 0xC042 = 1; en BATTLE (0xC047 = 3), 0x4385
+C 0x024D 0xC043 = 0
+C 0x0250 0xC042 = 1
+C 0x0255 el modo de juego
+C 0x0258 BATTLE?
+L 0x025D paso_sig  0xC00F + 1
+L 0x0262 paso_carrera  un cuadro de carrera: lo comun, la pausa (F1), la musica (F2), el final y la logica de la carrera
+C 0x0262 la pantalla, si toca encenderla
+C 0x0265 lo de cada cuadro
+C 0x026B F1: la pausa
+C 0x026E en pausa: nada mas
+C 0x026F F2: musica si o no
+C 0x0272 0xC420 = 2...
+C 0x0275 ...se acabo la carrera
+C 0x027A 0xC09C no es 0...
+C 0x027E ...tambien
+C 0x0281 0xC020 = 2...
+C 0x0286 ...a 0x0445
+L 0x02AE paso_4  0x6ACF de la segunda pieza
+L 0x02B2 paso_resultados  el modulo de resultados (0x0800) cada cuadro; cuando pone 0xC057 a 0, segun 0xC058 vuelve a leer la carrera o acaba
+C 0x02B2 los resultados
+C 0x02B5 aun en marcha
+C 0x02BA 0xC058...
+C 0x02BE ...0: se acabo
+C 0x02C0 otra vez la carrera: paso 0...
+C 0x02C4 ...y 0xC018 = 0 (el cargador pasa al paso siguiente)
+L 0x02C8 fin_carrera  0xC010, 0xC00F, 0xC001, 0xC042 y el circuito (0xC039) a 0: el cargador vuelve al principio
+L 0x02D9 paso_relee  vuelve a leer la carrera del disco y su musica (bloque 5 + 0xC090) y pasa al paso siguiente
+C 0x02D9 0xC042 = 0
+C 0x02E9 lee_carrera
+C 0x02EC el bloque de musica...
+C 0x02EF ...5 + 0xC090
+C 0x02F4 0xC09E = 2: la pantalla se enciende dentro de 2 cuadros
+L 0x02FC paso_sigue  tras la pausa: modo_carretera, vuelta al paso 3 y la musica; si 0xCB90 no es 0, se acaba
+C 0x02FC modo_carretera
+C 0x02FF al paso 3
+C 0x0304 0xC020 = 0
+C 0x0308 0xCB90...
+C 0x030B ...a 0x0398
+C 0x030F la musica de la carrera
+C 0x0312 0xC042 = 1
+L 0x0318 paso_pausa  la pausa (0xC00D: 1 = musica 2, 2 = espera F1, 3 = sigue)
+C 0x0318 lo de cada cuadro
+C 0x031B el subpaso
+C 0x0320 1
+C 0x0323 2
+C 0x0326 3
+C 0x0328 0: al 1...
+C 0x0329 ...0xC042 = 0
+L 0x0332 pausa_musica  subpaso 1: orden 2 a la musica
+C 0x0333 orden 2
+L 0x0339 pausa_espera  subpaso 2: espera F1 y vuelve a poner la musica
+C 0x0339 las teclas de funcion recien pulsadas
+C 0x033C F1?
+C 0x033F la musica de la carrera
+L 0x0343 pausa_sale  subpaso 3: 0xC042 = 1 y otra vez el paso 3
+C 0x0348 al paso 3
+D 0x034E 0x035D resto_retira  codigo que nadie llama: 0xC182 = 0xC103 = 0xFF, 0xC061 = 0 y jp 0x03A1
+L 0x035D cuenta_retira  si 0xC454 no es 0 la baja; al llegar a 0: 0xC09C = 1, 0xC19A = 14, 0xC182 = 0xC103 = 0xFF y 0xC061 = 0; si es 0, la pone a 60 cuando 0xC182 >= 32 o 0xC41B y 0xC115 son 0
+C 0x035D la cuenta
+C 0x0362 parada
+C 0x0364 - 1
+C 0x0366 se acabo: 0xC09C = 1
+C 0x036B 0xC19A = 14
+C 0x0370 0xC182 = 0xC103 = 0xFF
+C 0x0378 0xC061 = 0
+L 0x037D mira_retira  pone la cuenta (60) si 0xC182 >= 32, o si 0xC41B y 0xC115 son 0
+C 0x037D 0xC182...
+C 0x0380 ...>= 32: la cuenta
+C 0x0384 0xC41B...
+C 0x0389 ...y 0xC115
+L 0x038E pon_cuenta  0xC454 = 60
+D 0x0394 0x0398 resto  ld a,1 / jr +1: nadie salta aqui
+L 0x0398 acaba  0xC061 = 0, 0xC19A = 15 y a acaba2
+L 0x03A1 acaba2  0xC402 = 0xE0; en BATTLE, 0x5EC2 decide; para la musica y lee los resultados (disco 3, 960 x 19 en 0x0800): paso 5
+C 0x03A1 0xC402 = 0xE0
+C 0x03A6 BATTLE?
+C 0x03AD sin acarreo, aun no
+C 0x03B1 pantalla negra
+C 0x03B4 orden 1 a la musica...
+C 0x03B9 ...y la puesta en marcha
+C 0x03BC 0xC056 = 0 (paso de los resultados)
+C 0x03C3 0xC057 = 1: resultados en marcha
+C 0x03C8 lee_resultados
+C 0x03CB al paso 5
+L 0x03D1 enciende_luego  si 0xC09E no es 0 la baja; al llegar a 0 enciende la pantalla
+C 0x03D1 la cuenta
+C 0x03D9 enciende_pantalla
+L 0x03DC cada_cuadro  lo de cada cuadro de la carrera, tambien en la pausa
+C 0x03E5 en la pausa no...
+C 0x03EA ...0x0457
+L 0x0403 tecla_f2  F2 cambia 0xC09A: impar = orden 0x20 a la musica (callar), par = la musica de la carrera
+C 0x0403 las teclas de funcion recien pulsadas
+C 0x0406 F2?
+C 0x0409 0xC09A + 1
+C 0x040E par: la musica
+C 0x0413 impar: orden 0x20
+L 0x0418 tecla_f1  F1 (no en BATTLE): para la musica, 0xC00D = 0 y al paso 8 (la pausa); acarreo
+C 0x0418 BATTLE: no hay pausa
+C 0x041E las teclas de funcion recien pulsadas
+C 0x0421 F1?
+C 0x0423 orden 1 a la musica
+C 0x0428 subpaso 0
+C 0x042C paso 8
+C 0x0431 acarreo: en pausa
+L 0x0433 pon_musica  si 0xC0A5 no es 0 y la musica no esta callada (0xC09A par): la cancion 8 + 0xC090
+C 0x0433 0xC0A5
+C 0x0438 callada?
+C 0x043D la cancion...
+C 0x0440 ...8 + 0xC090
+L 0x0445 paso_2b  para la musica, 0xC026 = 0xC042 = 0xC412 = 0 y al paso siguiente
+C 0x0445 orden 1 a la musica
+L 0x0457 mira_c043  con 0xC043 = 0, 0x368C
+L 0x045F lee_fuente  el sector 1 en 0xD000
+C 0x045F 1 sector...
+C 0x0462 ...el 1
+L 0x0469 lee_todo  los dibujos del modo (0x0473), los de los ajustes (0x0494) y otra vez la carrera
+C 0x046F lee_carrera
+L 0x0473 lee_fondo  16 sectores desde el 704 (circuito par) o el 720 (impar) a la pagina 0 y 4 desde el 736
+C 0x0473 el circuito
+C 0x0476 704...
+C 0x0479 ...impar?
+C 0x047D ...720
+L 0x0480 lee_fondo2  16 sectores en 0x4000 y a la pagina 0
+C 0x0480 16 sectores
+C 0x0483 lee_4000
+C 0x0486 a la pagina 0
+C 0x0489 desde el 736...
+C 0x048C ...4 sectores
+C 0x048F lee_4000
+L 0x0494 lee_ajustes  7 sectores desde 0x400 + tabla 0x0519[0xC060] y tres piezas de 48 x 48 a la pagina 1
+C 0x0494 la tabla
+C 0x0497 el ajuste
+C 0x049A el sector
+C 0x049E 7 sectores
+C 0x04A1 lee_4000
+L 0x04A6 manda_ajustes  tres rectangulos de 48 x 48 (0x4000, 0x4480, 0x4900) a (0, 64), (48, 64) y (128, 64) de la pagina 1
+C 0x04A6 desde 0x4000...
+C 0x04A9 ...a (0, 64)...
+C 0x04AC ...48 x 48...
+C 0x04AF ...pagina 1
+C 0x04B4 desde 0x4480 a (48, 64)
+C 0x04C2 desde 0x4900 a (128, 64)
+L 0x04D1 manda_fondo  cuatro rectangulos de 64 x 64 (0x4000, 0x4800, 0x5000, 0x5800) a (0, 0), (64, 0), (128, 0) y (192, 0) de la pagina 0
+C 0x04D1 desde 0x4000...
+C 0x04D4 ...a (0, 0)...
+C 0x04D7 ...64 x 64...
+C 0x04DA ...pagina 0
+C 0x04DF desde 0x4800 a (64, 0)
+C 0x04ED desde 0x5000 a (128, 0)
+C 0x04FB desde 0x5800 a (192, 0)
+L 0x050A manda_fondo2  un rectangulo de 64 x 64 desde 0x4000 a (0, 64) de la pagina 0
+D 0x0519 0x0539 sectores_ajustes  16 palabras por 0xC060 (ajustes): sectores 1024 x 4, 1031, 1038, 1045, 1052, 1059 x 4, 1066, 1073, 1080, 1087
+L 0x0539 lee_cabecera  el sector 740 + circuito (0xC039) en 0xD000 y sus 512 bytes a 0xC800
+C 0x0539 el circuito
+C 0x053C 740...
+C 0x0542 ...+ circuito
+C 0x0543 1 sector
+C 0x0546 lee_d000
+C 0x0549 a 0xC800
+C 0x0558 A = 0: hacia arriba
+C 0x055B C = 0: un paso
+C 0x055F esperando: nada
+C 0x0567 la marca de 0xC53D a 0
+C 0x056A y 0x1F6C
+C 0x056D espera?
+C 0x057B y 0x1F6C
+L 0x057E espera_menos  0xC102 - 1
+C 0x0580 C = 0: un paso
+C 0x0589 la marca de 0xC53D a 1
+C 0x058C y 0x1F6C
+C 0x0590 30 o mas...
+C 0x0595 menos de 5: nada
+L 0x05A0 espera_mas  0xC102 + 1
+L 0x05A3 marca_1  si (IX+0x35) no es 0, pone a 1 el segundo byte de su entrada de 0xC53D
+C 0x05A3 la entrada (desde 1)
+L 0x05B0 marca_0  si (IX+0x35) no es 0, pone a 0 el segundo byte de su entrada de 0xC53D
+C 0x05B0 la entrada (desde 1)
+L 0x05BC entrada_c53d  HL = 0xC53D + (A - 1) x 4
+C 0x05BC la tabla de 4 bytes por entrada
+L 0x05C7 sortea_c144  0xC144 = una de las 32 palabras de 0x05D5, elegida con R
+C 0x05C7 R: al azar
+C 0x05C9 de 0 a 31
+C 0x05CB la tabla
+D 0x05D5 0x0615 tabla_c144  32 palabras: la que sortea_c144 deja en 0xC144
+L 0x0615 prepara_c5  pone a 0 0xC514 y 0xC515, a 1 0xC518, 0xC51A y 0xC084, ordena las cuatro entradas de 0xC53D, 0xC103 = 0x15 y 0x1F6C, 0xC52B = 4
+C 0x0615 0xC514 = 0xC515 = 0
+C 0x061C 0xC518 = 0xC51A = 0xC084 = 1
+C 0x0626 el orden de 0xC53D
+C 0x0629 y su copia en 0xC140
+C 0x0634 0xC52B = 4
+L 0x063A borra_c5  0xC519, 0xC512, 0xC550, 0xC590, 0xC501, 0xC527, 0xC515 y 0xC514 a 0
+L 0x0654 sortea_orden  pone en 0xC53D, de 4 en 4 bytes, los numeros 1 a 4 en un orden sacado de R (1-2 y 3-4 en parejas, cada pareja al derecho o al reves y la que va primero tambien) y un 1 detras de cada uno
+C 0x0657 R: al azar
+C 0x065B 0: el 3-4 delante
+C 0x065F la pareja 1-2...
+C 0x0662 ...al derecho...
+C 0x0667 ...o al reves
+C 0x0671 la pareja 3-4
+L 0x0682 orden_34  la pareja 3-4 delante y luego la 1-2
+L 0x06A3 pon_entrada  (HL) = C, (HL+1) = 1 y HL al siguiente de 4 bytes
+L 0x06AB copia_orden  los primeros bytes de las cuatro entradas de 0xC53D en 0xC140-0xC143
+C 0x06AB desde
+C 0x06AE a
+C 0x06B1 4
+L 0x06BD rivales  en FREE RUN B (0xC047 = 2), o en el GRAND PRIX con 0xC04E (RACE), y con 0xC02C, mientras no se acabe: lo de 0x0DF6, 0x06EB, 0x0AA4 y 0x1757; acabada, borra_c5
+C 0x06BD el modo de juego
+C 0x06C0 FREE RUN B
+C 0x06C4 otro distinto del GRAND PRIX: nada
+C 0x06C6 GRAND PRIX: PRACTICE o RACE
+C 0x06CB 0xC02C
+C 0x06D0 se acabo (0xC420)?
+C 0x06D7 0xC020?
+L 0x06EB rivales2  0x0A70, 0x06F6 y, sin acarreo, 0x07CC
+L 0x06F6 rivales3  0x0700, 0x071C y 0x075B
+C 0x0700 el circuito
+C 0x0705 x 8
+C 0x0708 la tabla
+C 0x070C las vueltas que quedan (0xC101)
+L 0x071C cada_16  cada 16 cuadros baja 0xC518; a 0, la siguiente terna de 0x0733 a 0xC517-0xC519
+C 0x071C cada 16 cuadros
+L 0x0733 terna_c516  la terna siguiente (0xC515) de la lista 0x450D[0xC516]: C, B, E; con 0xFF detras, 0xC515 = 0xC514 = 0
+C 0x0733 la tabla
+C 0x073C la terna que toca...
+C 0x0740 ...y la siguiente
+C 0x0744 3 bytes por terna
+C 0x074F 0xFF: la lista acaba
+L 0x075B baja_c51a  baja 0xC51A; a 0, la terna siguiente de 0x077C a 0xC51A-0xC51C y, con 0x07B0 sin acarreo, 0xC512 + 1; acarreo si no ha llegado a 0
+L 0x077A aun_no  acarreo
+L 0x077C terna_c514  la terna siguiente (0xC514) de 0x4716 (con 0xC103 < 6) o de 0x44FB[0xC517]
+C 0x077C 0xC103
+C 0x0783 la lista fija
+C 0x0788 la de 0xC517
+L 0x0791 terna_sig  C, B, E de la terna; con 0xFF detras, 0xC514 = 0
+L 0x07AA terna_fin  0xC514 = 0
+L 0x07B0 mira_c512  acarreo si 0xC512 >= 0xC519; si no, A = 0 si 0xC550 es 0, A = 1 si 0xC590 es 0
+L 0x07CA invierte  da la vuelta al acarreo
+L 0x07CC rivales4  0x0927, 0x0946 y luego segun 0xC51C y 0xC51B
+L 0x07E1 rivales5  0x096D, 0x09AE, 0x09BF, 0x09FC, 0x09D8, 0x0A21 y 0x0A5B (para si alguna da acarreo)
+L 0x07FD rivales6  con 0xC51C distinto de 0
+L 0x0800 rivales6b  sigue
+L 0x0826 rivales7  0xC51B = 0x80: segun 0xC103 (1, 2 o mas)
+L 0x0838 c103_1  0xC103 = 1
+L 0x0844 c103_2  0xC103 = 2
+L 0x084E c103_2b  0x088D
+L 0x0854 c103_otro  0x086B y, salvo con 0xC103 = 5, 0x088D
+L 0x0864 anula  (HL) = 0 y 0xC512 - 1
+L 0x086B prueba_a  0x08B0 y las comprobaciones; sin acarreo si todo va bien
+L 0x088D prueba_b  0x08BF y las comprobaciones; sin acarreo si todo va bien
+L 0x08B0 elige_a  la entrada anterior de 0xC53D (0x08CE) y, si su marca es 0, 0x096D y 0x09AE
+L 0x08BF elige_b  la entrada de 0xC53D (0x08D6) y, si su marca no es 0, 0x096D y 0x09AE
+L 0x08CE entrada_ant  la entrada (0xC53B - 1) mod 4
+L 0x08D6 entrada_act  la entrada 0xC53B mod 4
+L 0x08DB entrada_lee  0xC529 = el numero; de la entrada de 0xC53D: su primer byte a (HL) y a 0xC51B, el segundo a 0xC528
+L 0x08F5 c53b_menos  0xC53B - 1
+C 0x0555 0xC102: espera; 0xC103: el puesto
+C 0x0563 ya por delante de C?
+C 0x0566 el puesto = C
+L 0x056D baja_uno  un puesto mejor: con 0xC102 = 0 y el puesto >= 6, puesto - 1 en BCD y 0x1F6C; si no, 0xC102 - 1
+C 0x0572 puesto < 6: nada
+C 0x0576 puesto - 1 en BCD
+L 0x0580 sube  hacia atras: con C, el puesto hasta C (y la marca de su entrada de 0xC53D a 1); sin C, un puesto
+C 0x0585 ya por detras de C?
+C 0x0588 puesto + 1
+L 0x058F sube_uno  un puesto peor: con el puesto entre 5 y 29, + 1 en BCD y 0x1F6C; con 30 o mas, 0xC102 + 1
+C 0x0599 puesto + 1 en BCD
+C 0x062C el puesto de salida: 15 (en BCD)
+L 0x0700 lee_tramo  0xC516 = byte de la tabla 0x4521 + circuito x 8 + (0xCA28 - vueltas que quedan (0xC101))
+L 0x08FD c53b_mas  0xC53B + 1
+L 0x0905 sin_acarreo  scf / ccf: sin acarreo
+L 0x0906 da_vuelta  ccf
+L 0x0908 marca_c527  0xC527 = 1
+L 0x090E mira_c527  A = 0xC527 (Z si es 0)
+L 0x0913 pon_35  en el rival HL: +0x35 = 0xC529 + 1, +0x36 = 0xC528, +0x37 = 0xC523
+C 0x0913 +0x35
+C 0x0917 el numero de la entrada + 1
+C 0x091D su marca
+C 0x0922 0xC523
+L 0x0927 nuevo_rival  borra los 64 bytes del rival HL, pone en +0 el tipo (0xC51B) y 0xFF en +0x23 y +0x2D
+C 0x0928 64 bytes a 0
+C 0x0933 +0 = 0xC51B
+C 0x0938 +0x23...
+C 0x093C ...= 0xFF
+C 0x093F +0x2D = 0xFF
+L 0x0946 calcula_c521  0xC521 = 0 si 0xC51D y 0xC51E (5 bits) son 0; 1 si solo 0xC51E; 2 si 0xC51D; 0xC520 = 0
+C 0x0949 0xC51D...
+C 0x094F ...y 0xC51E
+C 0x0957 los dos 0: 0
+C 0x0959 2...
+C 0x095E ...si 0xC51D no es 0
+C 0x0961 ...1 si no
+C 0x0963 0xC521
+C 0x0969 0xC520 = 0
+C 0x096E +0x13
+C 0x0973 la tabla del circuito
+C 0x0976 [0xC521]
+C 0x097C [tipo - 1]
+C 0x0983 [0xC520]
+C 0x098A - 0x300
+L 0x0996 tabla_circuito  HL = 0x47A7, 0x47AD o 0x47B3 segun el byte de 0x4797 + circuito (0, 1 u otro)
+C 0x0996 el circuito
+C 0x099B la tabla de 16
+C 0x09AF 0xC114
+L 0x09BA pon_c523  0xC523
+L 0x09BF pon_15  en el rival HL, +0x15..+0x18 = 4 bytes de 0xC535 (con 0xC523) o de 0xC110
+C 0x09C0 +0x15
+C 0x09C5 0xC523?
+C 0x09D1 4 bytes
+L 0x09D8 pon_1a  en el rival HL, +0x1A/+0x1B = 0x60 (con los bits 4-7 de 0xC502) o -0x60 (y 0xC524 = 1), +0x1D = vueltas que quedan
+C 0x09D9 +0x1A
+C 0x09DD 0xC502
+C 0x09E2 + 0x60...
+C 0x09E7 ...si hay bits altos
+C 0x09EA - 0x60
+C 0x09F1 las vueltas que quedan
+C 0x09F8 0xC524 = 1 con - 0x60
+L 0x09FC prueba_c502  con 0xC523 = 0 y 0xC115 < 16: acarreo si 0xC51D (sin el bit 5) tiene el bit 7 y 0xC502 los bits 6-7, o no lo tiene y 0xC502 los bits 0-1
+C 0x09FC 0xC523 distinto de 0: sin acarreo
+C 0x0A01 0xC115 >= 16: sin acarreo
+C 0x0A08 0xC51D
+C 0x0A0E bit 7?
+C 0x0A11 0xC502 bits 0-1
+L 0x0A19 prueba_c502b  0xC502 bits 6-7
+L 0x0A21 hay_rival  con 0xC523 = 0: acarreo si el otro rival (0xC550 o 0xC590 segun 0xC511) esta activo, con +0x23 >= 0x70 y su +7 con los bits (0x0F o 0xF0 segun 0xC524)
+C 0x0A29 el primero...
+C 0x0A2C ...o el segundo, segun 0xC511
+C 0x0A35 activo?
+C 0x0A39 +0x23
+C 0x0A3E >= 0x70?
+C 0x0A42 +7
+C 0x0A47 0xC524
+L 0x0A51 mira_bits  los bits de +7
+L 0x0A55 da_b  acarreo si B = 0
+L 0x0A5B pon_0a  en el rival HL, 8 bytes desde +0x0A con la entrada (tipo - 1) de la tabla 0x4747
+C 0x0A5B el tipo
+C 0x0A5D +0x0A
+C 0x0A62 la tabla
+C 0x0A69 8 bytes
+L 0x0A70 mira_pista  0xC535/0xC537 = 0xC110/0xC112; 0xC51D y 0xC51E con 0x0DA0 (A = 0 y 3); 0xC533 = 1 si 0xC112 + 7 pasa de 0xCC00
+C 0x0A70 copia de 0xC110...
+C 0x0A76 ...y 0xC112
+C 0x0A7C A = 0...
+C 0x0A81 ...0xC51D
+C 0x0A84 A = 3...
+C 0x0A89 ...0xC51E
+C 0x0A8C + 7
+D 0x0AA0 0x0AA4 resto  4 bytes que nadie lee
+L 0x0AA4 mueve_rivales  los dos rivales: 0xC550 (0xC50C = 0) y 0xC590 (0xC50C = 1)
+C 0x0AA4 0xC50C = 0
+C 0x0AA8 el primero
+C 0x0AAF 0xC50C = 1
+C 0x0AB4 el segundo
+L 0x0ABC mueve_rival  un rival (IX): +0x28 cuenta los cuadros; si esta activo (+0 = tipo), su maniobra y todo lo demas
+C 0x0ABC + 1 cada cuadro
+C 0x0ABF activo?
+C 0x0ACA +0x0D
+C 0x0ACD aun no
+C 0x0ACF elige maniobra
+C 0x0AD2 y la hace
+L 0x0AD5 rival_resto  lo de cada cuadro del rival
+L 0x0AEB elige_maniobra  si no esta en la 3: la 3 (0x0B61), la 1 (0x0B4B) o la 2 (0x0B56)
+C 0x0AEB la maniobra (+2)
+C 0x0AF1 la 3?
+C 0x0AFB la 1?
+C 0x0B05 la 2?
+L 0x0B09 haz_maniobra  la maniobra +2: 1 = tabla +0x0A, 2 = tabla +0x0B, 3 = tabla +0x0E
+C 0x0B09 la maniobra
+C 0x0B0F 1
+C 0x0B13 2
+C 0x0B17 3
+L 0x0B1A mira_lados  +8 = 0x0D8E con A = 6, +0x2C = con A = 0; 0xC51D/0xC51E igual, y +0x30/+0x31 = 0xC521/0xC520
+C 0x0B1A A = 6
+C 0x0B1F +8
+C 0x0B23 A = 0
+C 0x0B28 +0x2C
+C 0x0B32 calcula_c521
+C 0x0B38 +0x30
+C 0x0B3E +0x31
+L 0x0B42 baja_0d  +0x0D - 1 sin bajar de 1 (Z cuando ya era 1)
+L 0x0B4B prueba_1  con los bits 6-7 de +8: la maniobra 1
+L 0x0B56 prueba_2  con el bit 5 de +8: la maniobra 2
+L 0x0B61 prueba_3  si el otro rival esta a menos de 3 de distancia (+0x17) por detras y su +7 coincide con el nuestro, la maniobra 3 (+0x0E = 1, o 2 con +0x23 >= 0x60)
+C 0x0B61 el otro rival
+C 0x0B6D activo?
+C 0x0B70 su +0x17
+C 0x0B77 el nuestro
+C 0x0B7D delante?
+C 0x0B82 la distancia
+C 0x0B86 menos de 3?
+C 0x0B95 los bits de +7 en comun?
+C 0x0B9A maniobra 3, variante 1
+C 0x0B9D +0x23 >= 0x60...
+C 0x0BA4 ...variante 2
+L 0x0BA6 pon_maniobra  +0x0E = B, +2 = C (la maniobra), +1 = 0 (su paso); acarreo
+L 0x0BB2 maniobra_1  por la tabla de +0x0A
+L 0x0BBE maniobra_2  por la tabla de +0x0B
+D 0x0BB8 0x0BBE tabla_m1  tres variantes de la maniobra 1: 0x0BD7, 0x0BEB, 0x0BFB
+D 0x0BC4 0x0BCA tabla_m2  tres variantes de la maniobra 2: 0x0C07, 0x0C08, 0x0C18
+L 0x0BCA maniobra_3  por la variante +0x0E
+D 0x0BD1 0x0BD7 tabla_m3  tres variantes de la maniobra 3: 0x0C24, 0x0C2E, 0x0C36
+L 0x0BD7 m1_a  pasos (+1) de 0x0BDD
+D 0x0BDD 0x0BEB pasos_m1_a  0x0C40, 0x0C46, 0x0C4D, 0x0C5D, 0x0C63, 0x0C68, 0x0C75
+L 0x0BEB m1_b  pasos de 0x0BF1
+D 0x0BF1 0x0BFB pasos_m1_b  0x0C40, 0x0C46, 0x0C4D, 0x0C5D, 0x0C75
+L 0x0BFB m1_c  pasos de 0x0C01
+D 0x0C01 0x0C07 pasos_m1_c  0x0C40, 0x0C46, 0x0C75
+L 0x0C07 m2_a  nada
+L 0x0C08 m2_b  la mitad de las veces (R), pasos de 0x0C12
+D 0x0C12 0x0C18 pasos_m2_b  tres pasos
+L 0x0C18 m2_c  pasos de 0x0C1E
+D 0x0C1E 0x0C24 pasos_m2_c  tres pasos
+L 0x0C24 m3_a  pasos de 0x0C2A
+D 0x0C2A 0x0C2E pasos_m3_a  dos pasos
+L 0x0C2E m3_b  pasos de 0x0C34
+D 0x0C34 0x0C36 pasos_m3_b  un paso
+L 0x0C36 m3_c  pasos de 0x0C3C
+D 0x0C3C 0x0C40 pasos_m3_c  dos pasos
+L 0x0C40 paso_lado  +6 hacia un lado (0x0CD8) y paso siguiente
+L 0x0C46 paso_mueve  mueve (0x0D20); al llegar, paso siguiente
+L 0x0C4D paso_vuelve  0x0D62 y, si 0x0D8E (A = 3) no tiene los bits 6-7, el otro lado y paso siguiente
+L 0x0C5D paso_mueve2  como paso_mueve
+L 0x0C63 paso_lado2  como paso_lado
+L 0x0C68 paso_c68  0x0D6C y, sin el bit 5 de 0x0D8E (A = 2), paso siguiente
+L 0x0C75 paso_fin  0x0D62 y, con el bit 5 de 0x0D8E (A = 0), se acaba la maniobra
+L 0x0C82 paso_c82  con +0x23 >= 0x58 se acaba; si no, paso siguiente
+L 0x0C8D paso_c8d  +6 = un bit al azar (0x0D76) y paso siguiente
+L 0x0C96 paso_c96  mueve; al llegar, se acaba
+L 0x0C9D paso_c9d  +6 = 0xC502 y paso siguiente
+L 0x0CA6 paso_ca6  mueve; al llegar, se acaba
+L 0x0CAD paso_cad  +6 segun el otro rival (0x0E43) y paso siguiente
+L 0x0CB3 paso_cb3  mueve; al llegar, se acaba
+L 0x0CBA paso_cba  0x0E5C y se acaba
+L 0x0CC0 paso_cc0  paso siguiente
+L 0x0CC3 paso_cc3  se acaba
+L 0x0CC6 fin_maniobra  +1, +2, +6 y +0x0E a 0
+L 0x0CD4 paso_mas  +1 + 1
+L 0x0CD8 lado_a  +6 = 0x03 o 0x0C (segun el bit 7 de +8: con el, 0x03/0x0C; sin el, 0xC0/0x30); con +0x23 >= 0x58 y 0xC502 con los bits D, el segundo
+C 0x0CD8 B = 0x03, C = 0x0C
+C 0x0CDD +8
+C 0x0CE3 B = 0xC0, C = 0x30
+C 0x0CE8 +0x23
+C 0x0CEF 0xC502
+L 0x0CF7 pon_06  +6 = B
+L 0x0CFC lado_b  lo mismo con los dos lados al reves
+L 0x0D1B pon_06b  +6 = B
+L 0x0D20 mueve  si +6 y +7 no tienen bits en comun, +9 += +0x0C (o -, segun cual es mayor) y sin acarreo; si los tienen, frena +9 (0x0D3C)
+C 0x0D20 el objetivo
+C 0x0D24 ya alli?
+L 0x0D29 acelera_9  +9 += +0x0C (o -= si +6 < +7)
+C 0x0D2A +6 < +7?
+C 0x0D2D el paso
+C 0x0D34 + +9
+L 0x0D3C frena_9  +9 hacia 0 en +0x0C; a 0, acarreo
+C 0x0D3C +9
+C 0x0D41 ya 0
+C 0x0D45 el signo
+C 0x0D4C menos el paso
+C 0x0D4F pasa de 0
+C 0x0D51 el signo otra vez
+L 0x0D5C para_9  +9 = 0 y acarreo
+L 0x0D62 mueve2  si +7 y +6 no tienen bits en comun, acelera_9
+L 0x0D6C frena_y_mueve  frena_9 y acelera_9 hacia +6
+L 0x0D76 bit_azar  A = 1 << (R and 7) (0 = +7)
+L 0x0D80 bit_rota  un bit mas
+L 0x0D84 bit_7  A = +7
+L 0x0D88 moneda  A = R and 1 (Z la mitad de las veces)
+L 0x0D8E mira_pista_rival  A = byte de la pista en la posicion del rival (+0x29) + la columna A
+C 0x0D8F la columna
+C 0x0D92 +0x29
+L 0x0DA0 mira_pista_hl  A = byte de la pista en la posicion HL + la columna A
+L 0x0DAE columna  A = byte A de la tabla 0x0DC5
+D 0x0DC5 0x0DCC columnas  7 bytes de columnas para mira_pista
+L 0x0DB6 pista_bits  los 6 bits de abajo del byte de la pista, con el signo de 0x0DCC
+L 0x0DCC pista_signo  B = 0x20, 0x40 o 0x80 segun A
+L 0x0DDA pista_byte  A = 0xCC02 + (HL + A, dentro de la pista de 0xCC00 bytes)
+L 0x0DF6 mira_c502  0xC507 y 0xC502 (0x0E00)
+L 0x0E00 lado_c404  A = un bit segun 0xC404 - 0x80: de 16 en 16 hacia un lado u otro; desde 64, 0x80 o 0x01
+C 0x0E02 0xC404 - 0x80
+C 0x0E08 negativo?
+C 0x0E0E 64 o mas?
+L 0x0E12 cuenta16  cuantas veces 16
+L 0x0E1F rota_d  hacia la derecha
+L 0x0E23 rota_i  hacia la izquierda
+L 0x0E29 extremo  0x80 o 0x01
+L 0x0E34 mira_c112  0xC507 = byte de la pista en 0xC112
+L 0x0E40 azar  A = R
+L 0x0E43 lado_otro  +6 = 0x01 si el +7 del otro rival tiene bits altos, 0x80 si no
+L 0x0E5C pon_33  +0x33 = 15 (o 16 con tipo < 5 y distinto de 2), +0x34 = 8
+L 0x0E73 tope_9  +9 entre -16 y 16
+L 0x0EB6 pon_10  +0x10/+0x11
+L 0x0DE7 dentro  si HL >= la palabra de 0xCC00 (el largo de la pista), HL - ese largo
+L 0x09AE mira_c114  0xC523 = 0 si 0xC114 < DE (la posicion que dejo pon_13), 1 si no
+L 0x17E3 compara  compara HL con DE: acarreo si HL < DE, Z si son iguales
+C 0x17E3 la parte alta
+C 0x17E5 distinta: ya esta
+C 0x17E6 la baja
+L 0x096D pon_velocidad  en el rival HL, la velocidad de salida (+0x13/+0x14) = palabra de las tablas del circuito (0x0996) [0xC521][tipo - 1][0xC520] - 0x300
+L 0x0E8E rival_aceleracion  con +0x33 = 16, copia del otro rival aceleracion, velocidad y lo de alrededor (6 bytes); si no, compara velocidad y objetivo (0x0EBD) y elige la aceleracion (0x0E9C)
+L 0x0E9C elige_aceleracion  +0x10/+0x11 = palabra (tipo - 1) de 0x54C4 si hay que acelerar (+0x0F = 1) o de 0x54D4 si no
+L 0x0EBD mira_objetivo  calcula la velocidad objetivo (0x0F02) y +0x0F = 1 si la velocidad (+0x13) no la pasa, 0 si la pasa
+L 0x0ED4 pon_acelerar  +0x0F
+L 0x0ED8 copia_otro  +0x0F..+0x14 (acelerar, aceleracion, velocidad) = los del otro rival
+L 0x0F02 velocidad_objetivo  +0x2E/+0x2F = palabra de las tablas del circuito [+0x30][tipo - 1] + (+0x31) x 256, - 0x1000 con el bit 0 de +0x3A, y un 1/256 menos con 0xC449 = 3
+C 0x0F02 la tabla del circuito
+C 0x0F05 el tipo
+C 0x0F08 [+0x30]
+C 0x0F0E [tipo - 1]
+C 0x0F13 + (+0x31) x 256
+C 0x0F1A - 0x1000 con el bit 0 de +0x3A
+C 0x0F21 la velocidad objetivo
+L 0x0F28 de_31  DE = (+0x31) x 256
+L 0x0F2F menos_1000  HL = 0xF000 (- 0x1000) si el bit 0 de +0x3A, 0 si no
+L 0x0F3A con_c449  con 0xC449 = 3, HL = HL - HL / 256
+C 0x0F3A 0xC449
+C 0x0F41 HL / 256...
+C 0x0F45 ...en negativo
+L 0x0F4A rival_mueve  velocidad, avance, lado, distancia al jugador, franja, linea de pantalla, x de pantalla y lo demas
+C 0x0F4A velocidad += aceleracion
+C 0x0F4D x 2 en +0x26
+C 0x0F50 avance por la pista
+C 0x0F53 movimiento de lado
+C 0x0F56 distancia al jugador
+C 0x0F59 la franja
+C 0x0F5C la linea de pantalla
+C 0x0F5F la x de pantalla
+L 0x0F66 acelera  velocidad (+0x13/+0x14) += aceleracion (+0x10/+0x11); si pasa de 0xF000 (por debajo de 0), 0
+C 0x0F69 la velocidad
+C 0x0F6F la aceleracion
+C 0x0F76 0xF000 o mas...
+C 0x0F7E ...es negativa: 0
+L 0x0F81 pon_velocidad2  +0x13/+0x14
+L 0x0F88 velocidad_x2  +0x26/+0x27 = velocidad x 2
+L 0x0F96 avanza  la posicion en la pista (+0x15..+0x18) += velocidad x 2 x tabla 0x5335[0x5A - |+9|] (lo que avanza segun lo torcido); al dar la vuelta a la pista, +0x1D (vueltas que le quedan) - 1
+C 0x0F96 lo torcido (+9)...
+C 0x0F99 ...sin signo
+C 0x0F9D 0x5A - |+9|
+C 0x0FA0 el factor de la tabla 0x5335
+C 0x0FA3 la velocidad x 2
+C 0x0FA6 x el factor: A:H
+C 0x0FAC el avance en 4 bytes (0, H, A, 0)...
+C 0x0FB1 ...en 0xC5D0
+C 0x0FB8 y la posicion del rival en 0xC5D4
+C 0x0FC7 sumados
+C 0x0FCA el resultado
+C 0x0FD1 da la vuelta a la pista?
+C 0x0FD6 una vuelta menos
+L 0x0FD9 pon_posicion  la posicion nueva en +0x15..+0x18
+L 0x0FE6 de_lado  la posicion lateral (+0x19..+0x1B) += velocidad x 2 x tabla 0x5335[|+9|] con el signo de +9; luego, entre -0xA0 y 0xA0
+C 0x0FE6 lo torcido
+C 0x0FEC el signo
+C 0x0FF3 el factor
+C 0x0FFC x la velocidad x 2
+C 0x1001 negativo?
+C 0x1007 (no hace nada)
+C 0x100D si no es 0...
+C 0x1012 ...en negativo
+L 0x1017 suma_lado  + la posicion lateral
+C 0x1023 la posicion lateral nueva
+C 0x102C y entre -0xA0 y 0xA0
+L 0x1030 tope_lado  la posicion lateral (+0x1A/+0x1B) entre -0xA0 y 0xA0
+C 0x1030 0xA0
+C 0x103A negativa?
+C 0x103E -0xA0
+L 0x1048 tope_dcha  por la derecha
+L 0x104D pon_tope  el tope
+L 0x104E pon_lado  +0x1A/+0x1B
+L 0x1055 anulada  ret: lo de detras (22 bytes en 0x1056) nadie lo ejecuta
+D 0x1056 0x106C resto_anulado  codigo detras de un ret, que nadie llama: sumaba a HL un valor sacado de +8 y C
+L 0x106C factor  C = byte A de la tabla 0x5335
+L 0x1074 distancia  +0x1F/+0x20 = lo que el rival va por delante del jugador (posicion del rival - 0xC110..0xC113, con las vueltas); en BATTLE, respecto a 0xC111/0xC112 y si va 8 o mas por delante se quita (tipo = 0)
+C 0x1074 BATTLE?
+C 0x107B la posicion del otro (0xC111..)
+C 0x1083 la del rival
+C 0x108C la diferencia
+C 0x1093 menos de 256
+C 0x1095 negativa?
+C 0x1098 + el largo de la pista
+L 0x10A4 lejos  B = 0xFF
+L 0x10A6 pon_distancia  +0x1F/+0x20; con 8 o mas, el rival se quita: tipo = 0, +0x23 = 0xFF, +5 = 0xFF
+C 0x10AD 8 o mas?
+L 0x10BD distancia2  fuera de BATTLE: la posicion del rival (con una vuelta mas si no va en la misma que el jugador) - la del jugador (0xC110..0xC113)
+C 0x10BD la posicion del rival
+C 0x10C9 las vueltas que le quedan al jugador
+C 0x10CC las mismas?
+C 0x10D1 si no, + el largo de la pista
+L 0x10D6 resta_jugador  la diferencia
+C 0x10DC la posicion del jugador
+C 0x10E7 rival - jugador
+C 0x10EA +0x1F/+0x20: los dos bytes del medio
+L 0x10F1 pon_franja  +0x21/+0x22 = la posicion lateral y +7 = su franja
+L 0x1104 franja  C = un bit por franja de 0x30 de la posicion lateral HL: hacia un lado 0x08, 0x04, 0x02, 0x01; hacia el otro 0x10, 0x20, 0x40, 0x80
+C 0x1104 negativa?
+C 0x1109 sin signo
+C 0x110B cuantas franjas de 0x30...
+C 0x110D ...hasta 3
+L 0x110F cuenta_franjas  una
+L 0x1116 elige_bit  el bit
+C 0x111B positiva: desde 0x08 hacia abajo
+L 0x1120 bit_abajo  uno
+L 0x1125 bit_arriba  negativa: desde 0x10 hacia arriba
+L 0x112A bit_arriba2  uno
+L 0x112F linea_pantalla  +0x2D = la linea de antes; +0x23 = 0x38 + 20000 / (distancia + 0x113): la linea de pantalla del rival (perspectiva)
+C 0x112F la de antes
+C 0x1135 la distancia
+C 0x113B + 0x113
+C 0x1141 20000...
+C 0x1144 ...entre eso
+C 0x1147 + 0x38
+C 0x114A tambien en D de reserva
+L 0x1151 x_pantalla  +0x24/+0x25 = 0x82 + lado x escala de su linea (0x11AB) x 0x75 / 65536 + la curva de la carretera en esa linea (tabla 0xD820); fuera de 16-239, +0x25 = 1 (no se ve)
+C 0x1151 la escala de la linea
+C 0x1154 la posicion lateral
+C 0x115E sin signo
+C 0x1163 x la escala
+C 0x1168 x 0x75
+C 0x1171 con su signo
+C 0x1175 la tabla de la carretera (una palabra por linea)
+C 0x117B la linea - 0x40
+C 0x1180 su desplazamiento x 2...
+C 0x1187 ...con signo
+C 0x118D + 0x82
+C 0x1191 la x de pantalla
+C 0x1197 por la izquierda?
+C 0x119C por la derecha?
+C 0x11A0 se ve: 0xC506 = 0
+L 0x11A5 no_se_ve  +0x25 = 1
+L 0x11AB escala  E = la escala de la linea (D de reserva - 0x40): de 0x5390, o con 0xC190 entre 1 y 14, de la tabla de 0x11D8 hasta la linea 0x11EF[0xC190 - 1]
+C 0x11AB la linea
+C 0x11B1 0xC190
+C 0x11B7 14 o menos?
+C 0x11BD hasta que linea
+C 0x11C5 la tabla
+L 0x11CF escala_normal  la tabla 0x5390
+L 0x11D2 lee_escala  E = byte B de la tabla HL
+L 0x11D8 tabla_c190  HL = 0x53D8 (0xC190 < 3), 0x53E4 (< 5), 0x53F9 (< 8) o 0x541C
+D 0x11EF 0x11FD lineas_c190  14 bytes: hasta que linea vale la tabla de 0x11D8 para cada 0xC190
+L 0x17E9 guarda4  (HL..HL+3) = C, B, E, D
+L 0x17F1 lee4  C, B, E, D = (HL..HL+3)
+L 0x17F9 multiplica  A:HL = C x DE (24 bits)
+C 0x17F9 0
+L 0x17FE mult_bit  un bit de C
+C 0x17FE C = 0: acabado
+C 0x1802 el bit de abajo
+C 0x1806 + DE (y B arriba)
+L 0x1808 mult_dobla  DE x 2
+L 0x1811 negativo  HL = -HL
+L 0x1819 suma4  0xC5D0..0xC5D3 += 0xC5D4..0xC5D7 (32 bits)
+C 0x181F 4 bytes
+L 0x1822 suma4_byte  uno con el acarreo
+L 0x182A divide  DE = DE / BC; HL = el resto
+C 0x182E 16 bits
+L 0x1830 div_bit  un bit
+C 0x1837 cabe?
+C 0x183B si: 1
+L 0x183E no_cabe  se devuelve
+L 0x183F div_sig  el siguiente
+L 0x1844 suma24  B:H:L += C:D:E
+L 0x184E resta4  C, B, E, D = (HL..HL+3) - C, B, E, D (32 bits)
+L 0x185E valor_abs  A = |A|; acarreo si era negativo
+L 0x0555 cambia_puesto  cambia el puesto de la carrera (0xC103, en BCD; 0xC102 es una espera): con A = 0 el numero sube (A distinto de 0: baja); con C distinto de 0 va derecho hasta C; al cambiar, 0x1F6C
+L 0x11FD pon_29  +0x29/+0x2A = la posicion en la pista (+0x17/+0x18), la que mira mira_pista_rival
+L 0x120A empujon  si hay empujon en marcha (+0x33) lo hace; si no y hay uno pedido (+0x32), lo empieza: 8 cuadros, sin maniobra ni giro
+C 0x120A en marcha?
+C 0x1210 pedido?
+C 0x1215 en marcha
+C 0x1218 8 cuadros
+C 0x121D sin maniobra...
+C 0x1224 ...ni giro
+L 0x1228 empujon_haz  el empujon +0x33 - 1 de la tabla 0x122C
+D 0x122C 0x124C tabla_empujon  16 empujones: combinaciones de adelante (0x1291), atras (0x1296), a un lado (0x12A7) y al otro (0x12AE)
+L 0x124C emp_adelante  adelante
+L 0x1251 emp_adelante_lado  adelante y a un lado
+L 0x1259 emp_lado  a un lado
+L 0x125E emp_atras_lado  atras y a un lado
+L 0x1266 emp_atras  atras
+L 0x126B emp_atras_otro  atras y al otro lado
+L 0x1273 emp_otro  al otro lado
+L 0x1278 emp_adelante_otro  adelante y al otro lado
+L 0x1280 emp_nada  nada
+L 0x1282 emp_cuenta  +0x34 - 1; a 0, el empujon se acaba (+0x32 = +0x33 = 0)
+L 0x1291 adelanta  la posicion en la pista (+0x16/+0x17) + 0x20
+L 0x1296 atrasa  - 0x30
+L 0x1299 suma_16  +0x16/+0x17 += DE
+L 0x12A7 a_un_lado  la posicion lateral + 0x10 y el bit 5 en +4 (la figura)
+L 0x12AE al_otro  - 0x10 y el bit 6 en +4
+L 0x12B3 empuja_lado  +0x1A/+0x1B += DE, +4 or C y el tope
+L 0x12CB figura  +4 = el tamano segun la linea (0x12DC) + el giro (0x1313)
+C 0x12CE el tamano
+C 0x12D1 el giro
+L 0x12DC tamano  B = 0 (linea >= 0x70), 1 (>= 0x60), 2 (>= 0x54), 3 (>= 0x48) o 4: mas pequeno cuanto mas lejos; con 0xC190 entre 4 y 14, solo hasta 2
+C 0x12DC 0xC190
+C 0x12E7 la linea de pantalla
+L 0x1301 tamano3  solo 0, 1 o 2
+L 0x1313 giro  C = 0x10 o 0x20 (hacia un lado u otro) segun la curva de la pista bajo el rival (+0x2C) o bajo el jugador (0xC507), o segun lo lejos que esta de la x del jugador (0xC408); 0 de frente
+C 0x1315 con empujon (menos el 15), sin giro
+C 0x131E la pista bajo el rival
+C 0x1322 curva?
+C 0x1327 poca?
+C 0x132D la del jugador
+L 0x1335 giro_x  si la x del rival esta a 24 o mas de la del jugador (0xC408): 0x10 o 0x20 segun el lado de la pantalla
+C 0x1335 la x del jugador
+C 0x1338 la del rival
+C 0x1343 menos de 24: de frente
+C 0x1347 a la izquierda o la derecha de la pantalla
+L 0x1350 giro_curva  0x10 o 0x20 segun el bit 7 de A
+L 0x1357 giro_fuerte  con mucha curva (5 bits >= 7), 0x20 mas
+L 0x1367 por_tipo  lo de cada tipo de rival (1-4) de la tabla 0x1371
+D 0x1371 0x1379 tabla_tipos  1 = 0x1379, 2 = 0x13B2, 3 y 4 = nada
+L 0x1379 tipo_1  si esta a menos de 32 lineas del jugador (0xC407) 48 cuadros seguidos, +0x3A = 3 (va mas despacio); lejos 16 cuadros, vuelve a 0
+C 0x1379 la linea del jugador
+C 0x137C menos la del rival
+C 0x1385 cerca?
+C 0x1389 lejos: un cuadro mas
+C 0x1391 16: se olvida
+L 0x1398 pon_38  +0x38
+L 0x139C cerca  un cuadro mas cerca; a 48, +0x3A = 3
+L 0x13AA pon_39  +0x39 y +0x38 = 0
+L 0x13B2 tipo_2  +0x3A = 1 (va mas despacio) si hay dos rivales y el otro esta mas arriba en la pantalla
+C 0x13B4 un solo rival?
+C 0x13BB el otro
+C 0x13CC su linea
+L 0x13D3 pon_3a  +0x3A
+L 0x13D7 tipo_3  nada
+L 0x13D8 tipo_4  nada
+L 0x13D9 battle_otro  en BATTLE, el coche del otro MSX en 0xC550 con lo que llega por el cable (0xC1E0-0xC1E5): tipo, posicion, lado y figura; luego los dibujos
+C 0x13D9 BATTLE?
+C 0x13E0 0xC1E0 = 15...
+C 0x13E7 ...si no, 0xC09D
+C 0x13EA el tipo
+C 0x13ED la posicion...
+C 0x13F3 ...+ 0x40
+C 0x13F8 en +0x16..+0x18
+C 0x13FE el lado: (0xC1E4 - 0x80) x 3
+C 0x140D en +0x21/+0x22
+C 0x1410 el coche del otro
+C 0x1414 la distancia
+C 0x141C la linea
+C 0x141F la x
+C 0x1422 el tamano
+C 0x1425 la figura de 0xC1E5...
+C 0x142E ...con el tamano
+C 0x1433 se ve?
+C 0x1436 los dibujos
+D 0x143A 0x144A figuras_battle  la parte de la figura para cada valor de 0xC1E5
+L 0x144A dibuja_rivales  los dibujos de los dos rivales (0xC505 = 0 y 1)
+L 0x1459 dibuja_rival  la figura, su dibujo si ha cambiado y sus sprites
+C 0x1459 0xC505 = cual
+L 0x1467 num_figura  +5 = la figura de antes; +0x2B = (+4 and 15) x 5 + (+4 / 16): la de ahora
+L 0x1484 cambia_dibujo  si la figura ha cambiado, pinta sus dos partes (tiras de 64 x 1 y de 32 x 1 de las tablas de su tipo) donde van los dibujos de este rival
+C 0x148B la de antes
+C 0x148E la misma: nada
+C 0x1492 donde (0x48C9[0xC505])
+C 0x1497 la lista de la parte grande
+C 0x149B tiras de 64 x 1
+C 0x14A3 donde la otra (0x48CD[0xC505])
+C 0x14A8 la lista de la parte pequena
+C 0x14AC tiras de 32 x 1
+L 0x14B0 lista_grande  HL = 0x48D5[tipo - 1][figura]
+L 0x14BB lista_pequena  HL = 0x48E5[tipo - 1][figura]
+L 0x14C6 donde_grande  HL = 0x48C9[0xC505]
+L 0x14CE donde_pequena  HL = 0x48CD[0xC505]
+L 0x14D6 lista_sprites  HL = 0x48F5[tipo - 1][figura]
+L 0x14E5 donde_sprites  HL = 0x48D1[0xC505]
+L 0x14ED palabra_a  HL = palabra A de la tabla HL
+L 0x14F6 pon_sprites  si se ve (+3), sus sprites: (dy, dx) de la lista + (linea, x) del rival en la tabla de atributos de 4 en 4
+C 0x1503 cuantos
+L 0x150A sprite_sig  uno: Y = dy + linea, X = dx + x
+L 0x151D tiras_64  copia las n tiras de 64 x 1 de la lista HL: el byte de cabecera da la pagina (bits 4-5) y la base de origen (bits 6-7, tabla 0x1570); cada byte, la fila de origen y la de destino
+C 0x1527 0xC081 = 4 + pagina
+C 0x1530 la base de origen
+C 0x153B n tiras
+L 0x153F tira_64  una tira
+C 0x1545 la fila de origen
+C 0x154F la de destino
+C 0x1558 64 x 1
+L 0x1564 fila_64  HL = posicion de la fila A en 64 de ancho
+D 0x1570 0x1578 bases_64  x de origen 0, 64, 192 y 128
+L 0x1578 tiras_32  lo mismo con tiras de 32 x 1 (tabla 0x15CE)
+C 0x1582 0xC081 = 4 + pagina
+C 0x158B la base de origen
+C 0x1596 n tiras
+L 0x159A tira_32  una tira
+C 0x15B3 32 x 1
+L 0x15BF fila_32  HL = posicion de la fila A en 32 de ancho
+D 0x15CE 0x15D6 bases_32  x de origen 128, 160, 224 y 160
+L 0x15D6 se_ve  si el rival se ve (+3) segun 0xC190 (las cuestas o lo que tape) y su linea; con 0xC190 = 0, 15 o 28 en adelante, solo la linea (0x167A)
+C 0x15D6 0xC190
+C 0x15E3 15?
+C 0x15EA 23 o mas?
+L 0x15F0 tapa_a  0xC190 de 16 a 22: tapado por debajo de la linea de 0x1705
+L 0x1601 tapa_b  0xC190 de 23 a 27: la pareja de 0x170C (0xFF = nada) y la linea sube
+L 0x162B tapa_c  0xC190 de 1 a 14: la pareja de 0x16E9
+D 0x164B 0x1671 resto  codigo que nadie ejecuta (empieza con un ret)
+L 0x1671 mira_linea  acarreo si A < la linea del rival
+L 0x1675 oculto  +3 = 0
+L 0x1676 pon_3  +3 = A
+L 0x167A por_linea  por la linea: por encima de 0x41 se ha ido por delante; desde 0x80 ha pasado por detras (efecto 0x19); en los dos casos el rival se quita; si no, se ve si su x esta en pantalla
+C 0x167A C = 1 si la x esta en pantalla
+C 0x1683 la linea
+C 0x1688 por encima de 0x42?
+C 0x168C por debajo de 0x80?
+C 0x1690 efecto 0x19 de la musica
+L 0x1697 en_vista  se ve
+L 0x1699 lejos_o_no  0x41: no se ve; por encima, se quita
+L 0x169F quita  D = 0 (por delante) o 1 (por detras); si tenia entrada (+0x35), 0xC527 = 0 y 0x16C0; tipo = 0 y 0xC512 - 1
+L 0x16B1 quita2  tipo = 0 y un rival menos
+L 0x16B9 pon_visible  +3 = B and C; acarreo si se ve
+L 0x16C0 cuenta_entradas  por delante: si +0x37 no es 0, 0xC53B + 1
+D 0x16D1 0x16DC resto2  codigo que nadie ejecuta
+L 0x16DC cuenta_entradas2  si +0x37 es 0, 0xC53B - 1 (nadie salta aqui: el jr nz de 0x16C2 si)
+D 0x16E9 0x171C tablas_tapa  parejas por 0xC190 de 1 a 14 (0x16E9), lineas de 16 a 22 (0x1705) y parejas de 23 a 27 (0x170C)
+L 0x171C adelantamiento  si el rival pasa de la linea 0xC407 o mas abajo a quedar por encima de la 0xC402, puesto + 1 (le adelantan); si pasa de encima de la 0xC407 a la 0xC402 o mas abajo, puesto - 1 (adelanta)
+C 0x171C sin linea de antes, nada
+C 0x1720 la linea de arriba
+C 0x1724 la de abajo
+C 0x1728 ahora...
+C 0x172E ...y antes
+C 0x1733 el jugador adelanta: puesto - 1
+L 0x1738 le_adelantan  antes abajo y ahora arriba: puesto + 1
+L 0x1741 sin_linea  acarreo si no hay linea de antes (+0x2D = 0xFF) o el tipo es 5 o mas; C = +0x35
+L 0x1755 da_vuelta2  ccf
