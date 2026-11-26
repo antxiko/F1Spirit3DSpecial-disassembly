@@ -90,8 +90,22 @@ densidad:
 test:
 	@python3 -m unittest discover -s tests -v
 
+# La web: las paginas son .md (docs/ y docs/es/) que GitHub Pages pasa por Jekyll; aqui se escriben
+# la configuracion y las plantillas (tools/jekyll.py), la portada (tools/make_web.py) y se prueba
+# la conversion en local con los enlaces comprobados. Las imagenes de docs/imagenes salen de
+# tools/gif.py, foto.py, yjk.py, circuitos.py y boxes_gif.py sobre partidas de tools/f1run.py.
+JEKYLL ?= C:/msys64/mingw64/bin/ruby C:/msys64/mingw64/bin/jekyll
+
+web:
+	python3 tools/jekyll.py docs
+	python3 tools/make_web.py docs/imagenes docs/index.html en
+	python3 tools/make_web.py docs/imagenes docs/es/index.html es
+	rm -rf $(WORK)/_site
+	$(JEKYLL) build -s docs -d $(WORK)/_site
+	python3 tools/check_enlaces.py $(WORK)/_site
+
 clean:
 	rm -f $(WORK)/.trazado $(WORK)/*.trace.json $(WORK)/*.blocks $(WORK)/*.out.bin $(WORK)/verify_*.log \
 	      $(WORK)/reensamblado*.dsk $(WORK)/pasmo.err
 
-.PHONY: all comprueba trace huecos listado verify sanity densidad test clean
+.PHONY: all comprueba trace huecos listado verify sanity densidad test clean web

@@ -600,10 +600,10 @@ C 0x6378 su byte
 C 0x637D la curva
 C 0x6388 el de antes
 L 0x639A pon_curva_antes  0xC41C y el lado a 0xC430
-L 0x63A4 empuje_curva  comprueba el cargador: si el byte 0x8C3B (el call de mira_disco) no es 0xCD, la tabla del empuje en curva se cambia por otra (0x6437); la curva empuja el coche hacia fuera; 0xC42E/0xC42D = lo que se ha movido de lado y hacia donde
+L 0x63A4 empuje_curva  comprueba el cargador: si el byte 0x8C3B (el call de mira_disco) no es 0xCD, la tabla del empuje en curva se corre (0x6437) en CADA llamada; la curva empuja el coche hacia fuera; 0xC42E/0xC42D = lo que se ha movido de lado y hacia donde
 C 0x63A4 el primer byte de mira_disco
 C 0x63A7 call?
-C 0x63A9 si no, la otra tabla
+C 0x63A9 si no, la tabla se corre
 C 0x63AC el empuje
 C 0x63AF el lado de antes
 C 0x63B7 lo movido
@@ -622,8 +622,8 @@ C 0x63F8 la tabla
 C 0x63FF la velocidad
 L 0x6425 empuje_sale  DE = la cantidad, HL = el lado
 L 0x642A gira_dentro  Z si no se gira hacia dentro de la curva (bit 3 o 2 de 0xC008)
-L 0x6437 tabla_otra  64 bytes de 0x6463 encima de 0x6443
-D 0x6443 0x6483 tablas_empuje  el empuje en curva (0x6443) y la otra tabla (0x6463)
+L 0x6437 corre_tabla  64 bytes de 0x6463 encima de 0x6443: la tabla (32 palabras) avanza 16 entradas y su mitad alta se llena con los bytes de freno (0x6483-0x64A2); a la segunda vez la tabla entera son bytes del freno
+D 0x6443 0x6483 tabla_empuje  el empuje en curva: 32 palabras (0x04C0, 0x04D0 ... 0x08B0), una por curva; no hay otra tabla: 0x6437 copia su mitad alta encima
 L 0x6483 freno  el freno (disparo 2): 0xC42C sube hasta 15; la frenada = tabla 0x652F[0xC42C / 8 + 4 - frenos x 2 - averia 0xC13B] menos el desgaste de los neumaticos; la velocidad baja eso
 C 0x6483 en trompo, nada
 C 0x6488 el disparo 2

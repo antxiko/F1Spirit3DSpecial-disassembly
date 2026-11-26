@@ -11,11 +11,11 @@ from PIL import Image
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
-def rle_caja(src, ancho=0x40):
+def rle_caja(src, ancho=0x40, dire=0):
+    """carg2 0x8E0B: la direccion de VRAM llega en HL (lee_plano: 0), no en los datos;
+    0x80 trae una direccion nueva de dos bytes"""
     vram = {}
     i = 0
-    dire = src[0] | src[1] << 8
-    i = 2
     fila = dire
     col = 0
     while True:

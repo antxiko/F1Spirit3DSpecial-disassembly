@@ -57,9 +57,17 @@ class V9938:
         self.ocupado_hasta = 0
 
     # --------------------------------------------------------------- puertos
+    def fisica(self, a):
+        """La direccion en los chips: en G6 y G7 (SCREEN 7, 8, 10-12: R#0 con M5) la VRAM va
+        entrelazada entre los dos bancos de 64 KB (R#0 con M5 y M3), el bit 0 elige banco (como la vuelca openMSX)."""
+        a &= 0x1FFFF
+        if self.r[0] & 0x0A == 0x0A:      # M5 y M3 (G6, G7); G5 lleva M5 solo y no entrelaza
+            return (a >> 1) | ((a & 1) << 16)
+        return a
+
     def puerto(self, p, v):
         if p == 0x98:
-            self.vram[self.dir & 0x1FFFF] = v
+            self.vram[self.fisica(self.dir)] = v
             self.dir = (self.dir + 1) & 0x1FFFF
         elif p == 0x99:
             if self.medio is None:
@@ -87,7 +95,7 @@ class V9938:
 
     def lee(self, p):
         if p == 0x98:
-            v = self.vram[self.dir & 0x1FFFF]
+            v = self.vram[self.fisica(self.dir)]
             self.dir = (self.dir + 1) & 0x1FFFF
             return v
         if p == 0x99:
@@ -469,7 +477,13 @@ class Msx(Z80):
             self.enaslt(self.a, (self.h >> 6) & 3)
         elif pc == 0x013B:                                # WSLREG: los slots del arranque
             self.enaslt(None, 2)
-        elif pc in (0x0062, 0x0090, 0x0041, 0x0044):      # CHGCLR, GICINI, DISSCR, ENASCR
+        elif pc == 0x0062:                                # CHGCLR: R#7 = borde (0xF3EB) en los modos
+            # graficos; en los de texto (R#1 M1 o M2), FORCLR (0xF3E9) arriba y BAKCLR (0xF3EA) abajo
+            if v.r[1] & 0x18:
+                self.pon_registro(7, ((self.mem[0xF3E9] & 15) << 4) | (self.mem[0xF3EA] & 15))
+            else:
+                self.pon_registro(7, self.mem[0xF3EB])
+        elif pc in (0x0090, 0x0041, 0x0044):              # GICINI, DISSCR, ENASCR
             pass
         elif self.tolera_bios:
             # el juego salta a la BIOS por un sitio que no es una de sus entradas (el

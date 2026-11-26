@@ -1,0 +1,98 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F-1 Spirit 3D Special - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="F-1 Spirit 3D Special">
+  <p class="claim">F&oacute;rmula 1 en tres dimensiones para MSX2+: los 16 circuitos del campeonato de 1988, un coche que se ajusta pieza a pieza y una carrera para dos con dos MSX unidos por un cable. La carretera se curva cambiando el desplazamiento horizontal del V9958 en cada l&iacute;nea de la pantalla, y el disco de apertura trae un dibujo del coche en SCREEN 12. Tres discos sin sistema de ficheros, le&iacute;dos por sectores con un cargador propio de Konami.</p>
+  <p class="ficha">Konami - <b>(c) 1988</b> - <b>3 discos</b> de 720 KB - <b>MSX2+</b> (V9958) - Volcados <b>155702d3 / 9877150e / 9ab94b44</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas.</b> Cada imagen sale de <b>ejecutar el juego</b> desde los discos en un Z80 y un V9958 escritos para esto (tools/f1run.py), y <b>c&oacute;digo nuestro la pinta</b> desde la VRAM y los registros de cada l&iacute;nea (tools/foto.py); los planos y el dibujo del coche, directamente desde los sectores.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="LOS-CIRCUITOS.html">Los circuitos</a><span style="opacity:.35">|</span><a href="CURIOSIDADES.html">Curiosidades</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>Los tres discos en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>4.320</b><span>sectores en tres discos, sin sistema de ficheros</span></div><div class="cifra"><b>19</b><span>m&oacute;dulos de c&oacute;digo, reensamblados byte a byte</span></div><div class="cifra"><b>75.748</b><span>bytes de c&oacute;digo</span></div><div class="cifra"><b>69.148</b><span>bytes de datos</span></div><div class="cifra"><b>16</b><span>circuitos, con su plano sacado del disco</span></div><div class="cifra"><b>17,3 %</b><span>del listado comentado</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: el disco de apertura, los modos, el coche y sus ajustes, la carrera y los boxes.</li><li><a href="LOS-CIRCUITOS.html">Los circuitos</a>: los 16 circuitos de 1988, cada uno con su plano, su parrilla, su longitud, su r&eacute;cord y sus vueltas.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="CURIOSIDADES.html">Curiosidades</a>: una comprobaci&oacute;n del disco que siempre pasa, otra escondida que cambia el coche, un freno que mira el desgaste equivocado y lo que a&uacute;n no se sabe.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer los tres discos, los cargadores, los 19 m&oacute;dulos, la pantalla partida y las herramientas.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Konami, y la imagen de los discos no se distribuye.</p></footer>

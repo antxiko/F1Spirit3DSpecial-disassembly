@@ -2489,10 +2489,10 @@ pon_curva_antes:		; 0xC41C y el lado a 0xC430
 	ld hl,(0c403h)		;639d
 	ld (0c430h),hl		;63a0
 	ret			;63a3
-empuje_curva:		; comprueba el cargador: si el byte 0x8C3B (el call de mira_disco) no es 0xCD, la tabla del empuje en curva se cambia por otra (0x6437); la curva empuja el coche hacia fuera; 0xC42E/0xC42D = lo que se ha movido de lado y hacia donde
+empuje_curva:		; comprueba el cargador: si el byte 0x8C3B (el call de mira_disco) no es 0xCD, la tabla del empuje en curva se corre (0x6437) en CADA llamada; la curva empuja el coche hacia fuera; 0xC42E/0xC42D = lo que se ha movido de lado y hacia donde
 	ld a,(08c3bh)		;63a4   ; el primer byte de mira_disco
 	cp 0cdh		;63a7   ; call?
-	call nz,tabla_otra		;63a9   ; si no, la otra tabla
+	call nz,corre_tabla		;63a9   ; si no, la tabla se corre
 	call empuje		;63ac   ; el empuje
 	ld hl,(0c430h)		;63af   ; el lado de antes
 	ld de,(0c403h)		;63b2
@@ -2575,7 +2575,7 @@ L_6432:
 	ld a,(0c008h)		;6432
 	and c			;6435
 	ret			;6436
-tabla_otra:		; 64 bytes de 0x6463 encima de 0x6443
+corre_tabla:		; 64 bytes de 0x6463 encima de 0x6443: la tabla (32 palabras) avanza 16 entradas y su mitad alta se llena con los bytes de freno (0x6483-0x64A2); a la segunda vez la tabla entera son bytes del freno
 	ld hl,06463h		;6437   ; desde 0x6463
 	ld de,06443h		;643a   ; a 0x6443
 	ld bc,00040h		;643d   ; 64 bytes
@@ -2583,9 +2583,11 @@ tabla_otra:		; 64 bytes de 0x6463 encima de 0x6443
 	ret			;6442
 
 ; ----------------------------------------------------------------------
-; DATOS tablas_empuje: el empuje en curva (0x6443) y la otra tabla (0x6463)
+; DATOS tabla_empuje: el empuje en curva: 32 palabras (0x04C0, 0x04D0 ...
+;   0x08B0), una por curva; no hay otra tabla: 0x6437 copia su mitad alta
+;   encima
 ;   0x6443..0x6483  (64 bytes)
-DATA_tablas_empuje:
+DATA_tabla_empuje:
 	defb 004h,0c0h,004h,0d0h,004h,0e0h,004h,0f0h,005h,080h,005h,090h,005h,0a0h,005h,0b0h	; 6443  ................
 	defb 005h,0c0h,005h,0d0h,005h,0e0h,005h,0f0h,006h,080h,006h,090h,006h,0a0h,006h,0b0h	; 6453  ................
 	defb 006h,0c0h,006h,0d0h,006h,0e0h,006h,0f0h,007h,080h,007h,090h,007h,0a0h,007h,0b0h	; 6463  ................
