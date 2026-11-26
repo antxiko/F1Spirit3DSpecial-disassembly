@@ -935,3 +935,273 @@ L 0x6ABD iguala_h1  uno
 L 0x6AC2 iguala_d  D corrido (8 o mas: 0)
 L 0x6AC9 iguala_d0  sigue
 L 0x6ACA iguala_d1  uno
+L 0x6ACF boxes_pantalla  el paso 4 de la carrera: la parada en boxes. Cada cuadro, las tablas de sprites, los marcadores (si 0xC026 no es 0) y el subpaso 0xC026 de la tabla 0x6AE4
+C 0x6ACF la tabla de sprites de arriba
+C 0x6AD2 y la de abajo
+C 0x6AD5 el subpaso
+C 0x6ADB los marcadores
+L 0x6ADE boxes_paso  a su rutina
+D 0x6AE4 0x6AF8 tabla_boxes  0 = prepara, 1 = espera, 2 = el GP, 3-4 = el menu, 5 = los testigos, 6 = arreglos, 7 = espera, 8 = sale, 9 = otra vez la carrera
+L 0x6AF8 boxes_prepara  pantalla negra, modo_carrera, los dibujos de boxes y de los ajustes, la pantalla, la musica (bloque 10 y cancion 5) y la pantalla visible
+C 0x6AF8 pantalla negra
+C 0x6AFB modo_carrera
+C 0x6AFE los dibujos de los ajustes
+C 0x6B13 el bloque 10 de musica
+C 0x6B18 los sprites...
+C 0x6B1B ...y la pantalla
+C 0x6B1E la cancion 5
+C 0x6B23 0xC042 = 1
+L 0x6B2A boxes_espera  espera (0x6E60); luego 0xCB54 = 0, la espera de 0x40, sprites limpios y 0x7270
+L 0x6B3D boxes_gp  fuera del GRAND PRIX con RACE, sigue; en el, los subpasos de 0xCB62
+L 0x6B4C boxes_menu  prepara el menu
+L 0x6B57 boxes_elige  el menu (0x6CFB) hasta que se acepta
+L 0x6B69 boxes_testigos  los testigos de la cabina
+L 0x6B71 boxes_arregla  lo que se ha pedido se arregla (0x72AE) y se vuelve a pintar
+L 0x6B86 boxes_espera2  espera (0x6EED)
+L 0x6B8C boxes_sale  el coche al centro, la musica parada y pantalla negra
+C 0x6B8C el coche al centro
+C 0x6B8F orden 1 a la musica
+C 0x6B94 pantalla negra
+L 0x6B99 boxes_fin  la carrera al paso 6 (se vuelve a leer)
+L 0x6BA0 boxes_sig  0xCB59 = 0 y subpaso + 1
+L 0x6BA5 boxes_sig2  0xC026 + 1
+L 0x6BAA espera_40  0xCB59 = 0x40
+D 0x6BB1 0x6BB6 resto  5 bytes que nadie lee
+L 0x6BB6 es_gp_race2  acarreo si es el GRAND PRIX con RACE
+L 0x6BC3 gp_vuelta  vuelve a boxes_gp
+L 0x6BC5 gp_paso  el subpaso 0xCB62 de la tabla 0x6BCB
+D 0x6BCB 0x6BD5 tabla_gp  0x6BD5, 0x6BDA, 0x6BE7, 0x6BF1, 0x6BF9
+L 0x6BD5 gp_0  0x7270
+L 0x6BDA gp_1  0x6E1F, 0x6F4F y el cursor en 10
+L 0x6BE7 gp_2  la eleccion de dos (0x6DC9); al acabar, cursor 0
+L 0x6BF1 gp_3  sprites limpios y 0x6E3E
+L 0x6BF9 gp_4  con 0xCB90, al subpaso 8 de boxes (sale); sin el, fin con acarreo
+L 0x6C01 gp_sig  0xCB62 + 1
+L 0x6C06 gp_fin  0xCB62 = 0 y acarreo
+L 0x6C0C gp_sale  0xCB62 = 0 y 0xC026 = 8
+L 0x6C16 boxes_dibujos  los colores de los ajustes, sprites limpios, opciones a 0, 0x757D, variables, cuenta, el orden de los rivales y 0xCB7F = el tipo de neumatico
+C 0x6C2B el neumatico (0xC352)
+L 0x6C32 boxes_colores  6 colores de la paleta de la tabla 0x7643[ajustes]: (color, rojo-azul, verde)
+C 0x6C32 los ajustes
+C 0x6C3B 6 colores
+L 0x6C3D color_sig  uno
+C 0x6C42 pon_color
+L 0x6C4A lee_color  A, E, D de la lista
+L 0x6C51 limpia_sprites_b  32 sprites con Y = 0xD5 y el cursor (0xCB57) a 0
+C 0x6C54 Y = 0xD5
+C 0x6C56 32 sprites
+L 0x6C58 limpia_uno  uno
+L 0x6C64 opciones_a_0  las 7 opciones (0xCB70-0xCB76) a 0
+L 0x6C6A opcion0  una
+L 0x6C6F boxes_vars  0xCB59, 0xCB54 a 0, el desplazamiento (0xC022) y 0xCB63 a 0, 0xCB55 = 0x800, 0xCB67 = 0xA000
+L 0x6C8F nada_6c8f  ret
+L 0x6C90 cuenta_a_0  0xCB69 y 0xCB80-0xCB83 a 0
+L 0x6CA0 coche_centro  el coche al centro (0xC404 = 0x80), 0xC410 = 0, 0xCA0B = 0 y su dibujo
+L 0x6CB0 orden_rivales  segun el puesto: del 1 al 4, 0xC53B = puesto - 5 y las marcas de 0xC53E a 1 hasta el puesto y a 0 despues; del 5 en adelante, 0xC53B = 0 y todas a 1
+C 0x6CB0 el puesto
+C 0x6CB3 5 o mas?
+C 0x6CBF las marcas
+L 0x6CD0 orden_5  del 5 en adelante
+L 0x6CDB marcas  B marcas = A, de 4 en 4 bytes
+D 0x6CE3 0x6CFB cursor_pos  12 palabras: Y y X del sprite del cursor por opcion
+L 0x6CFB boxes_menu_cuadro  el cursor, sus dibujos y la tecla pulsada; Z si nada
+C 0x6CFB el cursor
+L 0x6D0E pon_cursor  el sprite del cursor (0xC780) en la opcion 0xCB57
+L 0x6D1B tecla  HL = 0xCB57, C = lo recien pulsado (0xC007), Z si nada
+L 0x6D25 menu_tecla  arriba o abajo mueven el cursor (efecto 0x10); un disparo cambia la opcion (efecto 0x12) o, en la 7, acepta (efecto 0x11); en el submenu del neumatico (0xCB5A), otra cosa
+C 0x6D25 en el submenu?
+C 0x6D2B arriba o abajo?
+C 0x6D30 un disparo?
+C 0x6D34 la 7?
+C 0x6D39 el efecto 0x12
+C 0x6D3F la opcion
+C 0x6D41 su estado
+C 0x6D48 el bit 1 cambia
+L 0x6D4D menu_mueve  el cursor arriba o abajo, de 0 a 7 dando la vuelta (efecto 0x10)
+C 0x6D4E el efecto 0x10
+L 0x6D5C menu_pon  0xCB57
+L 0x6D62 vuelta8  A entre 0 y 7
+L 0x6D6E menu_acepta  en la 7: el efecto 0x11, cursor 0 y sin acarreo
+L 0x6D7E menu_cf  ccf
+L 0x6D80 menu_neum  en la opcion 6 marcada, el submenu del neumatico (0xCB5A, cursor 8)
+L 0x6D92 neum_tecla  en el submenu: izquierda o derecha entre 8 y 9 (efecto 0x10); un disparo elige: 0xCB7F = 0 (seco) o 1 (lluvia), cursor 6 y fuera del submenu
+C 0x6D92 izquierda o derecha?
+C 0x6D97 un disparo?
+C 0x6D9C el efecto 0x12
+C 0x6DA4 8 o 9
+C 0x6DAB 0xCB7F
+L 0x6DAA neum_elige  0xCB7F = B
+L 0x6DB8 neum_mueve  el cursor a 8 o 9 (efecto 0x10)
+L 0x6DC9 elige_dos  dos opciones con el cursor: izquierda o derecha cambian (efecto 0x10); un disparo acepta (efecto 0x11) y 0xCB90 = la elegida
+C 0x6DCF el cursor
+C 0x6DD2 lo recien pulsado
+C 0x6DE4 el efecto 0x11
+C 0x6DED 0xCB90
+L 0x6DF2 dos_mueve  la otra (efecto 0x10)
+L 0x6DFB dos_nada  sin acarreo
+L 0x6DFD dibujo_0  el dibujo de boxes 0
+L 0x6E03 dibujos_1_2  los 1 y 2
+L 0x6E0E dibujos_7_8  los 7 y 8
+L 0x6E19 dibujo_11  el 11
+L 0x6E1F dibujo_13  el 13
+L 0x6E25 dibujos_9_10  sprites limpios, los 9 y 10 y 0xCB54 = 0
+L 0x6E38 dibujo_12  el 12
+L 0x6E3E dibujo_14  el 14
+L 0x6E44 copia_ajustes  tres copias de 64 x 64 de la pagina 0: (0, 64), (64, 64) y (128, 64) a la fila 64, (64, 0)...
+C 0x6E44 3
+C 0x6E4F 64 x 64
+C 0x6E52 pagina 0
+C 0x6E59 64 a la derecha
+L 0x6E49 copia_aj1  una
+L 0x6E60 entra_boxes  el coche entra en boxes: el fondo se desplaza (0xCB63) y frena al llegar (paso 5 de 0xCB54); acarreo al pararse
+C 0x6E60 los sprites
+C 0x6E63 0xCB67
+C 0x6E66 el paso
+C 0x6E6A 5: frenando
+C 0x6E6E avanza
+L 0x6E75 cb67  0xCB67 (si no es 0) + 0x80 y a 0xCB65
+L 0x6E86 avanza_boxes  0xCB63 += 0xCB55; al pasar de 256, el paso (0xCB54) + 1; B = el paso
+L 0x6E9A paso_mas  + 1
+L 0x6E9B paso_b  B = el paso
+L 0x6E9D desplaza_boxes  el desplazamiento horizontal de arriba (0xC023) = - 0xCB63 / 256
+L 0x6EA8 frena_boxes  frena (las revoluciones bajan de marcha), el paso 0xCB55 baja 16 hasta 0x100; al pararse, revoluciones 0 y acarreo
+C 0x6EA8 freno
+C 0x6EAB - 16
+C 0x6EB6 0x100 como poco
+C 0x6ECB revoluciones a 0
+L 0x6EB9 pon_paso  0xCB55 y avanza
+L 0x6ED4 freno_boxes  frena y, por debajo de 0x1388 revoluciones, baja una marcha
+C 0x6ED4 el freno
+C 0x6EDA 0x1388
+C 0x6EE1 baja una marcha
+L 0x6EED sale_boxes  el coche acelera para salir: desplaza; acarreo al llegar al paso 3
+C 0x6EF9 el paso
+L 0x6F00 sale_motor  una espera y el motor como en carrera (curva, cambio, acelerar, frenar, revoluciones, velocidad, aguja)
+L 0x6F22 espera_898  un bucle de 0x898 vueltas
+L 0x6F25 espera1  una
+L 0x6F2B sale_avanza  0xCB63 += velocidad / 2; al pasar de 65535, el paso + 1
+C 0x6F2F tres nop
+L 0x6F44 pon_cb63  0xCB63
+L 0x6F48 textos_menu  los 10 textos del menu (lista 0)
+L 0x6F4F textos_2  4 textos de la lista 2
+L 0x6F56 textos_1  3 de la lista 1
+L 0x6F5D textos  B textos de la lista C, uno debajo de otro
+L 0x6F61 texto_sig  uno: en blanco y con 0xCA10 = 2
+L 0x6F7C texto_de  HL = el texto 0x7357[0x7351[C][n]]
+L 0x6F91 texto_pos  DE = la posicion 0x734B[C] + n x 8 en vertical
+L 0x6FA2 menu_pinta  el tipo de neumatico y las 10 opciones con su color segun su estado (0x80 nada, 0xA0, 0xC0)
+L 0x6FA9 menu_opcion  una
+D 0x6FBD 0x6FD0 resto  19 bytes que nadie lee
+L 0x6FD0 color_opcion  C = 0x80, 0xA0 o 0xC0 segun el estado de la opcion (0, 1, 2)
+L 0x6FE6 sale_color  vuelve
+L 0x6FE7 neum_tipo  0xCB78/0xCB79 = (0, 2) o (2, 0) segun el neumatico elegido (0xCB7F)
+L 0x6FFA texto_opcion  HL = el texto 0x73E9[n]
+L 0x6FFD texto_n  HL = palabra n de la tabla HL
+L 0x7004 textos_dos  los dos textos de 0x744F
+L 0x7008 texto_dos  uno
+L 0x701E codigo_texto  un codigo de 0x80 en adelante en un texto: su rutina de la tabla 0x7033 y 0x7119
+L 0x7032 salta_hl  jp (hl)
+D 0x7033 0x704D codigos_texto  13 palabras: las rutinas de los codigos de los textos
+L 0x704D dibujo_boxes  el dibujo n de boxes: una copia de la tabla 0x75CB (8 bytes por dibujo)
+L 0x7057 dibujo_entrada  HL = 0x75CB + n x 8
+L 0x7063 dibujo_lee  A = paginas, C, B, E, D, H, L de la entrada
+L 0x7075 pinta_tiempo  las 6 cifras de 0xCB80-0xCB85 (de la ultima a la primera) en (0x10, 0x10), separadas de 8 en 8 y 16 cada dos
+L 0x707D tiempo_cifra  una
+L 0x7091 tiempo_sig  la siguiente posicion
+L 0x7098 suma_parada  el tiempo de la parada (0xCB82-0xCB85) se suma al de la vuelta (0xC184, 0xC185) en BCD
+L 0x70C4 dos_cifras_bin  A = las dos cifras de DE en binario (x 10)
+L 0x70CE bcd_bin2  A en BCD a binario
+L 0x70E2 bin_bcd  A en binario a BCD (C = las veces que pasa de 60)
+L 0x70EC bin_bcd1  decenas
+L 0x70F5 bin_bcd2  junta
+L 0x70FF anima_mecanicos  la animacion de los mecanicos: cuando se acaba la espera (0xCB5B), los sprites a 0 y el paso siguiente del guion; al final del guion, acarreo
+C 0x70FF la espera
+C 0x7103 los sprites
+C 0x7106 el paso siguiente
+L 0x710C espera_cb5b  0xCB5B - 1; NZ si aun no habia llegado a 0
+L 0x7113 guion_sig  el paso 0xCB5C (+ 1) del guion 0x7783[0xCB69]: su espera y su lista de dibujos (0x7838[n]); 0xFF fin (acarreo); 0x80 o mas, un codigo
+C 0x7113 el paso
+L 0x7119 guion_paso  el paso B del guion
+C 0x7119 el guion
+C 0x711C 2 bytes por paso
+C 0x7123 0xFF: fin
+C 0x7127 la espera
+C 0x712B el dibujo
+C 0x712C un codigo?
+C 0x7131 la lista del dibujo
+L 0x7139 guion_fin  acarreo
+L 0x713B guion_de  DE = el guion 0x7783[0xCB69]
+L 0x7146 lista_dibujos  la lista: (figura, x, y)... hasta 0xFF: cada figura en su sitio
+C 0x7146 0xFF: fin
+C 0x714C x
+C 0x714E y
+C 0x714F la figura
+C 0x7152 la posicion
+C 0x7158 la figura
+L 0x715E lista_fin  0xCB61 = 0
+L 0x7163 figura  sus sprites y sus dos partes de dibujo
+L 0x716D sprites_cero  los 32 sprites con Y = 0xE0 y el patron n x 4
+C 0x716D la tabla
+C 0x7171 32
+C 0x7173 Y = 0xE0
+L 0x7175 sprite_cero  uno
+L 0x7180 figura_sprites  sus sprites
+L 0x7187 figura_lista  la lista de sprites de la figura (0x78F2): cuantos y donde empiezan en la tabla (0xCB60, 0xCB61)
+L 0x71A7 figura_pon  los sprites: (dy, dx, patron) + la posicion
+L 0x71AB figura_sprite  uno
+C 0x71AD + y
+C 0x71B6 + x
+C 0x71BD el patron
+L 0x71C4 figura_grande  la parte grande: tiras de 64 x 1 de 0x7912 a la fila 0xF0
+L 0x71CB figura_grande_de  la lista y la fila de destino
+L 0x71EE figura_pequena  la parte pequena: tiras de 32 x 1 de 0x7932 a la fila 0xE8
+L 0x71F5 figura_pequena_de  la lista y la fila de destino
+C 0x71FB nop
+L 0x721B figuras_fijas  las tiras de 0x79E7 (64 x 1, fila 0xF0) y de 0x79EE (32 x 1, fila 0xE8)
+L 0x722E coche_boxes  los sprites del coche en boxes: dos dibujos alternos (como en carrera) de 0x79F7 o 0x7A17 (segun los ajustes) a la tabla, con la Y menos 0xCB68
+C 0x722E los sprites a su sitio
+C 0x7231 la velocidad
+C 0x7236 el contador de cuadros
+C 0x723D o el desplazamiento
+L 0x7242 coche_boxes2  cual de los dos
+L 0x724F coche_boxes3  los 8 sprites
+C 0x7257 0xCB68
+C 0x725B 8
+L 0x7260 coche_boxes_y  Y - 0xCB68
+L 0x726A ajustes_12  acarreo si los ajustes (0xC060) son menos de 12
+L 0x7270 prepara_boxes  los dibujos de sprites de 0x72A3 (comprimidos, a la VRAM 0xF800), sus colores (16 x 0x0B en 0xF400) y un sprite de 0x729F
+L 0x727A boxes_dibujos_s  rle_vram0
+L 0x7288 boxes_colores_s  rellena_vram
+L 0x7293 boxes_sprite0  4 bytes de 0x729F a 0xC780
+D 0x729F 0x72AE datos_boxes  un sprite (4 bytes) y los datos comprimidos de los dibujos
+L 0x72AE arreglos  cada opcion marcada (bit 1 de su estado) de las 8 se arregla por turno (0xCB69): el tiempo, su arreglo (0x75A7) y los pasos de 0xCB62; mientras, el puesto puede empeorar (0x731A)
+C 0x72AE el puesto
+C 0x72B1 las opciones
+C 0x72B4 la que toca
+C 0x72B7 las 8 hechas?
+C 0x72C0 su estado
+C 0x72C1 marcada?
+C 0x72C5 el tiempo
+C 0x72C8 el arreglo
+C 0x72CB el paso
+D 0x72D2 0x72E0 tabla_arreglo  los pasos de cada arreglo
+L 0x72E0 arreglo_fin  la siguiente opcion y acarreo
+L 0x72EA arr_cf  ccf
+L 0x72EC arr_0  borra el guion y paso siguiente
+L 0x72F1 arr_1  paso siguiente
+L 0x72F3 arr_2  la animacion; al acabar, paso siguiente
+L 0x72F9 arr_3  paso siguiente
+L 0x72FB arr_4  la opcion siguiente
+L 0x72FD arr_sig  0xCB62 + 1
+L 0x7303 arr_opcion  0xCB69 + 1 y paso 0
+L 0x730C guion_borra  0xCB5B-0xCB61 a 0
+L 0x731A pierde_puesto  cada 128 cuadros, la mitad de las veces (R), el puesto (0xC103) + 1 hasta 20: los rivales pasan mientras se esta en boxes
+C 0x731A cada 128 cuadros
+C 0x7320 la mitad de las veces
+C 0x7325 el puesto
+C 0x7328 en binario
+C 0x732B 20 o mas: no
+C 0x7332 + 1 en BCD
+C 0x7336 se pinta
+L 0x7339 bcd_bin3  A en BCD a binario
+D 0x734B 0x7466 tablas_textos  posiciones y listas de los textos de boxes y los textos (codigos de caracteres)

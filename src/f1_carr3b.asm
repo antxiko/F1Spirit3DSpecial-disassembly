@@ -1291,7 +1291,7 @@ media_velocidad:		; la velocidad / 2 (en BATTLE, al menos 8)
 ; ----------------------------------------------------------------------
 ; DATOS resto: codigo que nadie llama: otra version del trompo con 0xC404
 ;   0x5ab4..0x5acd  (25 bytes)
-DATA_resto:
+DATA_5AB4:
 	defb 03ah,004h,0c4h,0feh,080h,030h,006h,03eh,001h,006h,000h,018h,003h,0afh,006h,0ffh	; 5ab4  :....0.>........
 	defb 032h,018h,0c4h,0cdh,05bh,05ah,0c3h,00ah,05ah	; 5ac4  2...[Z..Z
 
@@ -3560,20 +3560,22 @@ iguala_d1:		; uno
 	srl d		;6aca
 	djnz iguala_d1		;6acc
 	ret			;6ace
-L_6ACF:
-	call 01ab3h		;6acf   ; -> carr3a L_1AB3
-	call 01ac9h		;6ad2   ; -> carr3a L_1AC9
-	ld a,(0c026h)		;6ad5
+boxes_pantalla:		; el paso 4 de la carrera: la parada en boxes. Cada cuadro, las tablas de sprites, los marcadores (si 0xC026 no es 0) y el subpaso 0xC026 de la tabla 0x6AE4
+	call 01ab3h		;6acf   ; -> carr3a L_1AB3 | la tabla de sprites de arriba
+	call 01ac9h		;6ad2   ; -> carr3a L_1AC9 | y la de abajo
+	ld a,(0c026h)		;6ad5   ; el subpaso
 	and a			;6ad8
-	jr z,L_6ADE		;6ad9
-	call 01cfdh		;6adb   ; -> carr3a L_1CFD
-L_6ADE:
+	jr z,boxes_paso		;6ad9
+	call 01cfdh		;6adb   ; -> carr3a L_1CFD | los marcadores
+boxes_paso:		; a su rutina
 	ld a,(0c026h)		;6ade
 	call 08075h		;6ae1   ; -> carg2 despacha
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6ae4..0x6af8  (20 bytes)
-DATA_6AE4:
+; DATOS tabla_boxes: 0 = prepara, 1 = espera, 2 = el GP, 3-4 = el menu, 5 =
+;   los testigos, 6 = arreglos, 7 = espera, 8 = sale, 9 = otra vez la carrera
+;   0x6ae4..0x6af8  (20 bytes)
+DATA_tabla_boxes:
 	defb 0f8h,06ah,02ah,06bh,03dh,06bh,04ch,06bh,057h,06bh,069h,06bh,071h,06bh,086h,06bh	; 6ae4  .j*k=kLkWkikqk.k
 	defb 08ch,06bh,099h,06bh	; 6af4
 
@@ -3582,98 +3584,99 @@ DATA_6AE4:
 ; ======================================================================
 
 
-L_6AF8:
-	call 08116h		;6af8   ; -> carg2 apaga_pantalla
-	call 08e83h		;6afb   ; -> carg2 modo_carrera
-	call 00469h		;6afe   ; -> carr3a L_0469
-	call L_6E44		;6b01
-	call L_6DFD		;6b04
-	call L_6E03		;6b07
+boxes_prepara:		; pantalla negra, modo_carrera, los dibujos de boxes y de los ajustes, la pantalla, la musica (bloque 10 y cancion 5) y la pantalla visible
+	call 08116h		;6af8   ; -> carg2 apaga_pantalla | pantalla negra
+	call 08e83h		;6afb   ; -> carg2 modo_carrera | modo_carrera
+	call 00469h		;6afe   ; -> carr3a L_0469 | los dibujos de los ajustes
+	call copia_ajustes		;6b01
+	call dibujo_0		;6b04
+	call dibujos_1_2		;6b07
 	call L_74B6		;6b0a
-	call L_6C16		;6b0d
-	call L_721B		;6b10
-	ld a,00ah		;6b13
+	call boxes_dibujos		;6b0d
+	call figuras_fijas		;6b10
+	ld a,00ah		;6b13   ; el bloque 10 de musica
 	call 0897dh		;6b15   ; -> carg2 lee_extra
-	call 08136h		;6b18   ; -> carg2 enciende_sprites
-	call 08109h		;6b1b   ; -> carg2 enciende_pantalla
-	ld a,005h		;6b1e
+	call 08136h		;6b18   ; -> carg2 enciende_sprites | los sprites...
+	call 08109h		;6b1b   ; -> carg2 enciende_pantalla | ...y la pantalla
+	ld a,005h		;6b1e   ; la cancion 5
 	call 09003h		;6b20   ; -> son2fm L_9003 o son2 L_9003
-	ld a,001h		;6b23
+	ld a,001h		;6b23   ; 0xC042 = 1
 	ld (0c042h),a		;6b25
-	jr L_6BA0		;6b28
-L_6B2A:
-	call L_6E60		;6b2a
+	jr boxes_sig		;6b28
+boxes_espera:		; espera (0x6E60); luego 0xCB54 = 0, la espera de 0x40, sprites limpios y 0x7270
+	call entra_boxes		;6b2a
 	ret nc			;6b2d
 	xor a			;6b2e
 	ld (0cb54h),a		;6b2f
-	call L_6BAA		;6b32
-	call L_6C51		;6b35
-	call L_7270		;6b38
-	jr L_6BA5		;6b3b
-L_6B3D:
-	call L_6BB6		;6b3d
-	jr c,L_6BA5		;6b40
-	call L_6BC5		;6b42
+	call espera_40		;6b32
+	call limpia_sprites_b		;6b35
+	call prepara_boxes		;6b38
+	jr boxes_sig2		;6b3b
+boxes_gp:		; fuera del GRAND PRIX con RACE, sigue; en el, los subpasos de 0xCB62
+	call es_gp_race2		;6b3d
+	jr c,boxes_sig2		;6b40
+	call gp_paso		;6b42
 	ret nc			;6b45
-	call L_6BAA		;6b46
-	jp L_6BC3		;6b49
-L_6B4C:
-	call L_6E0E		;6b4c
-	call L_6F48		;6b4f
-	call L_6FA2		;6b52
-	jr L_6BA0		;6b55
-L_6B57:
-	call L_6CFB		;6b57
+	call espera_40		;6b46
+	jp gp_vuelta		;6b49
+boxes_menu:		; prepara el menu
+	call dibujos_7_8		;6b4c
+	call textos_menu		;6b4f
+	call menu_pinta		;6b52
+	jr boxes_sig		;6b55
+boxes_elige:		; el menu (0x6CFB) hasta que se acepta
+	call boxes_menu_cuadro		;6b57
 	ret nc			;6b5a
-	call L_6E25		;6b5b
-	call L_6E19		;6b5e
-	call L_6F56		;6b61
-	call L_7075		;6b64
-	jr L_6BA0		;6b67
-L_6B69:
+	call dibujos_9_10		;6b5b
+	call dibujo_11		;6b5e
+	call textos_1		;6b61
+	call pinta_tiempo		;6b64
+	jr boxes_sig		;6b67
+boxes_testigos:		; los testigos de la cabina
 	call L_74E3		;6b69
 	call 01e3eh		;6b6c   ; -> carr3a L_1E3E
-	jr L_6BA0		;6b6f
-L_6B71:
-	call L_72AE		;6b71
+	jr boxes_sig		;6b6f
+boxes_arregla:		; lo que se ha pedido se arregla (0x72AE) y se vuelve a pintar
+	call arreglos		;6b71
 	ret nc			;6b74
-	call L_7098		;6b75
-	call L_6CB0		;6b78
-	call L_6C51		;6b7b
-	call L_721B		;6b7e
-	call L_6E38		;6b81
-	jr L_6BA0		;6b84
-L_6B86:
-	call L_6EED		;6b86
+	call suma_parada		;6b75
+	call orden_rivales		;6b78
+	call limpia_sprites_b		;6b7b
+	call figuras_fijas		;6b7e
+	call dibujo_12		;6b81
+	jr boxes_sig		;6b84
+boxes_espera2:		; espera (0x6EED)
+	call sale_boxes		;6b86
 	ret nc			;6b89
-	jr L_6BA0		;6b8a
-L_6B8C:
-	call L_6CA0		;6b8c
-	ld a,001h		;6b8f
+	jr boxes_sig		;6b8a
+boxes_sale:		; el coche al centro, la musica parada y pantalla negra
+	call coche_centro		;6b8c   ; el coche al centro
+	ld a,001h		;6b8f   ; orden 1 a la musica
 	call 09003h		;6b91   ; -> son2fm L_9003 o son2 L_9003
-	call 08116h		;6b94   ; -> carg2 apaga_pantalla
-	jr L_6BA0		;6b97
-L_6B99:
+	call 08116h		;6b94   ; -> carg2 apaga_pantalla | pantalla negra
+	jr boxes_sig		;6b97
+boxes_fin:		; la carrera al paso 6 (se vuelve a leer)
 	ld a,006h		;6b99
 	ld hl,0c00fh		;6b9b
 	ld (hl),a			;6b9e
 	ret			;6b9f
-L_6BA0:
+boxes_sig:		; 0xCB59 = 0 y subpaso + 1
 	ld hl,0cb59h		;6ba0
 	xor a			;6ba3
 	ld (hl),a			;6ba4
-L_6BA5:
+boxes_sig2:		; 0xC026 + 1
 	ld hl,0c026h		;6ba5
 	inc (hl)			;6ba8
 	ret			;6ba9
-L_6BAA:
+espera_40:		; 0xCB59 = 0x40
 	ld a,040h		;6baa
 	ld hl,0cb59h		;6bac
 	ld (hl),a			;6baf
 	ret			;6bb0
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6bb1..0x6bb6  (5 bytes)
+; DATOS resto: 5 bytes que nadie lee
+;   0x6bb1..0x6bb6  (5 bytes)
 DATA_6BB1:
 	defb 021h,059h,0cbh,035h,0c9h	; 6bb1
 
@@ -3682,7 +3685,7 @@ DATA_6BB1:
 ; ======================================================================
 
 
-L_6BB6:
+es_gp_race2:		; acarreo si es el GRAND PRIX con RACE
 	ld a,(0c047h)		;6bb6
 	sub 001h		;6bb9
 	ret nc			;6bbb
@@ -3690,15 +3693,16 @@ L_6BB6:
 	sub 001h		;6bbf
 	ccf			;6bc1
 	ret			;6bc2
-L_6BC3:
+gp_vuelta:		; vuelve a boxes_gp
 	jr $-35		;6bc3
-L_6BC5:
+gp_paso:		; el subpaso 0xCB62 de la tabla 0x6BCB
 	ld a,(0cb62h)		;6bc5
 	call 08075h		;6bc8   ; -> carg2 despacha
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6bcb..0x6bd5  (10 bytes)
-DATA_6BCB:
+; DATOS tabla_gp: 0x6BD5, 0x6BDA, 0x6BE7, 0x6BF1, 0x6BF9
+;   0x6bcb..0x6bd5  (10 bytes)
+DATA_tabla_gp:
 	defb 0d5h,06bh,0dah,06bh,0e7h,06bh,0f1h,06bh,0f9h,06bh	; 6bcb  .k.k.k.k.k
 
 ; ======================================================================
@@ -3706,71 +3710,71 @@ DATA_6BCB:
 ; ======================================================================
 
 
-L_6BD5:
-	call L_7270		;6bd5
-	jr L_6C01		;6bd8
-L_6BDA:
-	call L_6E1F		;6bda
-	call L_6F4F		;6bdd
+gp_0:		; 0x7270
+	call prepara_boxes		;6bd5
+	jr gp_sig		;6bd8
+gp_1:		; 0x6E1F, 0x6F4F y el cursor en 10
+	call dibujo_13		;6bda
+	call textos_2		;6bdd
 	ld a,00ah		;6be0
 	ld (0cb57h),a		;6be2
-	jr L_6C01		;6be5
-L_6BE7:
-	call L_6DC9		;6be7
+	jr gp_sig		;6be5
+gp_2:		; la eleccion de dos (0x6DC9); al acabar, cursor 0
+	call elige_dos		;6be7
 	ret nc			;6bea
 	xor a			;6beb
 	ld (0cb57h),a		;6bec
-	jr L_6C01		;6bef
-L_6BF1:
-	call L_6C51		;6bf1
-	call L_6E3E		;6bf4
-	jr L_6C01		;6bf7
-L_6BF9:
+	jr gp_sig		;6bef
+gp_3:		; sprites limpios y 0x6E3E
+	call limpia_sprites_b		;6bf1
+	call dibujo_14		;6bf4
+	jr gp_sig		;6bf7
+gp_4:		; con 0xCB90, al subpaso 8 de boxes (sale); sin el, fin con acarreo
 	ld a,(0cb90h)		;6bf9
 	and a			;6bfc
-	jr z,L_6C06		;6bfd
-	jr L_6C0C		;6bff
-L_6C01:
+	jr z,gp_fin		;6bfd
+	jr gp_sale		;6bff
+gp_sig:		; 0xCB62 + 1
 	ld hl,0cb62h		;6c01
 	inc (hl)			;6c04
 	ret			;6c05
-L_6C06:
+gp_fin:		; 0xCB62 = 0 y acarreo
 	xor a			;6c06
 	ld (0cb62h),a		;6c07
 	scf			;6c0a
 	ret			;6c0b
-L_6C0C:
+gp_sale:		; 0xCB62 = 0 y 0xC026 = 8
 	xor a			;6c0c
 	ld (0cb62h),a		;6c0d
 	ld a,008h		;6c10
 	ld (0c026h),a		;6c12
 	ret			;6c15
-L_6C16:
-	call L_6C32		;6c16
-	call L_6C51		;6c19
-	call L_6C64		;6c1c
+boxes_dibujos:		; los colores de los ajustes, sprites limpios, opciones a 0, 0x757D, variables, cuenta, el orden de los rivales y 0xCB7F = el tipo de neumatico
+	call boxes_colores		;6c16
+	call limpia_sprites_b		;6c19
+	call opciones_a_0		;6c1c
 	call L_757D		;6c1f
-	call L_6C6F		;6c22
-	call L_6C90		;6c25
-	call L_6CB0		;6c28
-	ld a,(0c352h)		;6c2b
+	call boxes_vars		;6c22
+	call cuenta_a_0		;6c25
+	call orden_rivales		;6c28
+	ld a,(0c352h)		;6c2b   ; el neumatico (0xC352)
 	ld (0cb7fh),a		;6c2e
 	ret			;6c31
-L_6C32:
-	ld a,(0c060h)		;6c32
+boxes_colores:		; 6 colores de la paleta de la tabla 0x7643[ajustes]: (color, rojo-azul, verde)
+	ld a,(0c060h)		;6c32   ; los ajustes
 	ld hl,07643h		;6c35
 	call 08062h		;6c38   ; -> carg2 palabra_tabla
-	ld b,006h		;6c3b
-L_6C3D:
-	call L_6C4A		;6c3d
+	ld b,006h		;6c3b   ; 6 colores
+color_sig:		; uno
+	call lee_color		;6c3d
 	push bc			;6c40
 	push hl			;6c41
-	call 08141h		;6c42   ; -> carg2 pon_color
+	call 08141h		;6c42   ; -> carg2 pon_color | pon_color
 	pop hl			;6c45
 	pop bc			;6c46
-	djnz L_6C3D		;6c47
+	djnz color_sig		;6c47
 	ret			;6c49
-L_6C4A:
+lee_color:		; A, E, D de la lista
 	ld a,(hl)			;6c4a
 	inc hl			;6c4b
 	ld e,(hl)			;6c4c
@@ -3778,45 +3782,45 @@ L_6C4A:
 	ld d,(hl)			;6c4e
 	inc hl			;6c4f
 	ret			;6c50
-L_6C51:
+limpia_sprites_b:		; 32 sprites con Y = 0xD5 y el cursor (0xCB57) a 0
 	ld hl,0c780h		;6c51
-	ld a,0d5h		;6c54
-	ld b,020h		;6c56
-L_6C58:
+	ld a,0d5h		;6c54   ; Y = 0xD5
+	ld b,020h		;6c56   ; 32 sprites
+limpia_uno:		; uno
 	ld (hl),a			;6c58
 	inc hl			;6c59
 	inc hl			;6c5a
 	inc hl			;6c5b
 	inc hl			;6c5c
-	djnz L_6C58		;6c5d
+	djnz limpia_uno		;6c5d
 	xor a			;6c5f
 	ld (0cb57h),a		;6c60
 	ret			;6c63
-L_6C64:
+opciones_a_0:		; las 7 opciones (0xCB70-0xCB76) a 0
 	ld hl,0cb70h		;6c64
 	ld b,007h		;6c67
 	xor a			;6c69
-L_6C6A:
+opcion0:		; una
 	ld (hl),a			;6c6a
 	inc hl			;6c6b
-	djnz L_6C6A		;6c6c
+	djnz opcion0		;6c6c
 	ret			;6c6e
-L_6C6F:
+boxes_vars:		; 0xCB59, 0xCB54 a 0, el desplazamiento (0xC022) y 0xCB63 a 0, 0xCB55 = 0x800, 0xCB67 = 0xA000
 	xor a			;6c6f
 	ld (0cb59h),a		;6c70
 	ld (0cb54h),a		;6c73
 	ld hl,00000h		;6c76
 	ld (0c022h),hl		;6c79
 	ld (0cb63h),hl		;6c7c
-	call L_6C8F		;6c7f
+	call nada_6c8f		;6c7f
 	ld hl,00800h		;6c82
 	ld (0cb55h),hl		;6c85
 	ld hl,0a000h		;6c88
 	ld (0cb67h),hl		;6c8b
 	ret			;6c8e
-L_6C8F:
+nada_6c8f:		; ret
 	ret			;6c8f
-L_6C90:
+cuenta_a_0:		; 0xCB69 y 0xCB80-0xCB83 a 0
 	xor a			;6c90
 	ld (0cb69h),a		;6c91
 	ld hl,0cb80h		;6c94
@@ -3829,7 +3833,7 @@ L_6C90:
 	ld (hl),a			;6c9d
 	inc l			;6c9e
 	ret			;6c9f
-L_6CA0:
+coche_centro:		; el coche al centro (0xC404 = 0x80), 0xC410 = 0, 0xCA0B = 0 y su dibujo
 	ld a,080h		;6ca0
 	ld (0c404h),a		;6ca2
 	xor a			;6ca5
@@ -3837,42 +3841,43 @@ L_6CA0:
 	ld (0ca0bh),a		;6ca9
 	call 03577h		;6cac   ; -> carr3a L_3577
 	ret			;6caf
-L_6CB0:
-	ld a,(0c103h)		;6cb0
-	cp 005h		;6cb3
-	jr nc,L_6CD0		;6cb5
+orden_rivales:		; segun el puesto: del 1 al 4, 0xC53B = puesto - 5 y las marcas de 0xC53E a 1 hasta el puesto y a 0 despues; del 5 en adelante, 0xC53B = 0 y todas a 1
+	ld a,(0c103h)		;6cb0   ; el puesto
+	cp 005h		;6cb3   ; 5 o mas?
+	jr nc,orden_5		;6cb5
 	dec a			;6cb7
 	ld b,a			;6cb8
 	ld c,a			;6cb9
 	sub 004h		;6cba
 	ld (0c53bh),a		;6cbc
-	ld hl,0c53eh		;6cbf
+	ld hl,0c53eh		;6cbf   ; las marcas
 	ld a,001h		;6cc2
-	call L_6CDB		;6cc4
+	call marcas		;6cc4
 	ld a,004h		;6cc7
 	sub c			;6cc9
 	ld b,a			;6cca
 	xor a			;6ccb
-	call L_6CDB		;6ccc
+	call marcas		;6ccc
 	ret			;6ccf
-L_6CD0:
+orden_5:		; del 5 en adelante
 	xor a			;6cd0
 	ld (0c53bh),a		;6cd1
 	ld b,004h		;6cd4
 	ld a,001h		;6cd6
 	ld hl,0c53eh		;6cd8
-L_6CDB:
+marcas:		; B marcas = A, de 4 en 4 bytes
 	ld (hl),a			;6cdb
 	inc l			;6cdc
 	inc l			;6cdd
 	inc l			;6cde
 	inc l			;6cdf
-	djnz L_6CDB		;6ce0
+	djnz marcas		;6ce0
 	ret			;6ce2
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6ce3..0x6cfb  (24 bytes)
-DATA_6CE3:
+; DATOS cursor_pos: 12 palabras: Y y X del sprite del cursor por opcion
+;   0x6ce3..0x6cfb  (24 bytes)
+DATA_cursor_pos:
 	defb 008h,0a0h,010h,0a0h,018h,0a0h,020h,0a0h,028h,0a0h,030h,0a0h,038h,0a0h,040h,0a0h	; 6ce3  ...... .(.0.8.@.
 	defb 038h,0d0h,038h,0e8h,008h,0a0h,010h,0a0h	; 6cf3  8.8.....
 
@@ -3881,70 +3886,70 @@ DATA_6CE3:
 ; ======================================================================
 
 
-L_6CFB:
-	call L_6D0E		;6cfb
-	call L_6FA2		;6cfe
-	call L_6D1B		;6d01
+boxes_menu_cuadro:		; el cursor, sus dibujos y la tecla pulsada; Z si nada
+	call pon_cursor		;6cfb   ; el cursor
+	call menu_pinta		;6cfe
+	call tecla		;6d01
 	ret z			;6d04
-	call L_6D25		;6d05
+	call menu_tecla		;6d05
 	ex af,af'			;6d08
-	call L_6D80		;6d09
+	call menu_neum		;6d09
 	ex af,af'			;6d0c
 	ret			;6d0d
-L_6D0E:
+pon_cursor:		; el sprite del cursor (0xC780) en la opcion 0xCB57
 	ld a,(0cb57h)		;6d0e
 	ld hl,06ce3h		;6d11
 	call 08062h		;6d14   ; -> carg2 palabra_tabla
 	ld (0c780h),hl		;6d17
 	ret			;6d1a
-L_6D1B:
+tecla:		; HL = 0xCB57, C = lo recien pulsado (0xC007), Z si nada
 	ld hl,0cb57h		;6d1b
 	ld a,(0c007h)		;6d1e
 	ld c,a			;6d21
 	and 01fh		;6d22
 	ret			;6d24
-L_6D25:
-	ld a,(0cb5ah)		;6d25
+menu_tecla:		; arriba o abajo mueven el cursor (efecto 0x10); un disparo cambia la opcion (efecto 0x12) o, en la 7, acepta (efecto 0x11); en el submenu del neumatico (0xCB5A), otra cosa
+	ld a,(0cb5ah)		;6d25   ; en el submenu?
 	and a			;6d28
-	jr nz,L_6D92		;6d29
-	ld a,c			;6d2b
+	jr nz,neum_tecla		;6d29
+	ld a,c			;6d2b   ; arriba o abajo?
 	and 003h		;6d2c
-	jr nz,L_6D4D		;6d2e
-	ld a,c			;6d30
+	jr nz,menu_mueve		;6d2e
+	ld a,c			;6d30   ; un disparo?
 	and 030h		;6d31
 	ret z			;6d33
-	call L_6D6E		;6d34
+	call menu_acepta		;6d34   ; la 7?
 	ret c			;6d37
 	push af			;6d38
-	ld a,012h		;6d39
+	ld a,012h		;6d39   ; el efecto 0x12
 	call 09003h		;6d3b   ; -> son2fm L_9003 o son2 L_9003
 	pop af			;6d3e
-	ld a,(hl)			;6d3f
+	ld a,(hl)			;6d3f   ; la opcion
 	ld b,a			;6d40
-	ld hl,0cb70h		;6d41
+	ld hl,0cb70h		;6d41   ; su estado
 	call 0806bh		;6d44   ; -> carg2 suma_hl
 	ld a,(hl)			;6d47
-	xor 002h		;6d48
+	xor 002h		;6d48   ; el bit 1 cambia
 	ld (hl),a			;6d4a
 	ld c,a			;6d4b
 	ret			;6d4c
-L_6D4D:
+menu_mueve:		; el cursor arriba o abajo, de 0 a 7 dando la vuelta (efecto 0x10)
 	push af			;6d4d
-	ld a,010h		;6d4e
+	ld a,010h		;6d4e   ; el efecto 0x10
 	call 09003h		;6d50   ; -> son2fm L_9003 o son2 L_9003
 	pop af			;6d53
 	ld b,(hl)			;6d54
 	dec b			;6d55
 	and 001h		;6d56
-	jr nz,L_6D5C		;6d58
+	jr nz,menu_pon		;6d58
 	inc b			;6d5a
 	inc b			;6d5b
-L_6D5C:
-	call L_6D62		;6d5c
+menu_pon:		; 0xCB57
+	call vuelta8		;6d5c
 	ld (hl),a			;6d5f
 	or a			;6d60
 	ret			;6d61
-L_6D62:
+vuelta8:		; A entre 0 y 7
 	ld a,b			;6d62
 	ld b,008h		;6d63
 	bit 7,a		;6d65
@@ -3955,20 +3960,20 @@ L_6D6A:
 	ret c			;6d6b
 	sub b			;6d6c
 	ret			;6d6d
-L_6D6E:
+menu_acepta:		; en la 7: el efecto 0x11, cursor 0 y sin acarreo
 	ld a,(hl)			;6d6e
 	cp 007h		;6d6f
-	jr nz,L_6D7E		;6d71
+	jr nz,menu_cf		;6d71
 	push af			;6d73
 	ld a,011h		;6d74
 	call 09003h		;6d76   ; -> son2fm L_9003 o son2 L_9003
 	pop af			;6d79
 	xor a			;6d7a
 	ld (0cb57h),a		;6d7b
-L_6D7E:
+menu_cf:		; ccf
 	ccf			;6d7e
 	ret			;6d7f
-L_6D80:
+menu_neum:		; en la opcion 6 marcada, el submenu del neumatico (0xCB5A, cursor 8)
 	ld a,b			;6d80
 	cp 006h		;6d81
 	ret nz			;6d83
@@ -3980,31 +3985,31 @@ L_6D80:
 	ld (0cb57h),a		;6d8d
 	or a			;6d90
 	ret			;6d91
-L_6D92:
-	ld a,c			;6d92
+neum_tecla:		; en el submenu: izquierda o derecha entre 8 y 9 (efecto 0x10); un disparo elige: 0xCB7F = 0 (seco) o 1 (lluvia), cursor 6 y fuera del submenu
+	ld a,c			;6d92   ; izquierda o derecha?
 	and 00ch		;6d93
-	jr nz,L_6DB8		;6d95
-	ld a,c			;6d97
+	jr nz,neum_mueve		;6d95
+	ld a,c			;6d97   ; un disparo?
 	and 030h		;6d98
 	ret z			;6d9a
 	push af			;6d9b
-	ld a,012h		;6d9c
+	ld a,012h		;6d9c   ; el efecto 0x12
 	call 09003h		;6d9e   ; -> son2fm L_9003 o son2 L_9003
 	pop af			;6da1
 	ld b,000h		;6da2
-	ld a,(hl)			;6da4
+	ld a,(hl)			;6da4   ; 8 o 9
 	cp 008h		;6da5
-	jr z,L_6DAA		;6da7
+	jr z,neum_elige		;6da7
 	inc b			;6da9
-L_6DAA:
+neum_elige:		; 0xCB7F = B
 	ld a,b			;6daa
-	ld (0cb7fh),a		;6dab
+	ld (0cb7fh),a		;6dab   ; 0xCB7F
 	ld a,006h		;6dae
 	ld (0cb57h),a		;6db0
 	xor a			;6db3
 	ld (0cb5ah),a		;6db4
 	ret			;6db7
-L_6DB8:
+neum_mueve:		; el cursor a 8 o 9 (efecto 0x10)
 	push af			;6db8
 	ld a,010h		;6db9
 	call 09003h		;6dbb   ; -> son2fm L_9003 o son2 L_9003
@@ -4016,109 +4021,109 @@ L_6DB8:
 L_6DC7:
 	ld (hl),b			;6dc7
 	ret			;6dc8
-L_6DC9:
-	call L_6D0E		;6dc9
-	call L_7004		;6dcc
-	ld hl,0cb57h		;6dcf
-	ld a,(0c007h)		;6dd2
+elige_dos:		; dos opciones con el cursor: izquierda o derecha cambian (efecto 0x10); un disparo acepta (efecto 0x11) y 0xCB90 = la elegida
+	call pon_cursor		;6dc9
+	call textos_dos		;6dcc
+	ld hl,0cb57h		;6dcf   ; el cursor
+	ld a,(0c007h)		;6dd2   ; lo recien pulsado
 	ld c,a			;6dd5
 	and 01fh		;6dd6
-	jr z,L_6DFB		;6dd8
+	jr z,dos_nada		;6dd8
 	ld a,c			;6dda
 	and 003h		;6ddb
-	jr nz,L_6DF2		;6ddd
+	jr nz,dos_mueve		;6ddd
 	ld a,c			;6ddf
 	and 030h		;6de0
 	ret z			;6de2
 	push af			;6de3
-	ld a,011h		;6de4
+	ld a,011h		;6de4   ; el efecto 0x11
 	call 09003h		;6de6   ; -> son2fm L_9003 o son2 L_9003
 	pop af			;6de9
 	ld a,(hl)			;6dea
 	and 001h		;6deb
-	ld (0cb90h),a		;6ded
+	ld (0cb90h),a		;6ded   ; 0xCB90
 	scf			;6df0
 	ret			;6df1
-L_6DF2:
+dos_mueve:		; la otra (efecto 0x10)
 	ld a,010h		;6df2
 	call 09003h		;6df4   ; -> son2fm L_9003 o son2 L_9003
 	ld a,(hl)			;6df7
 	xor 001h		;6df8
 	ld (hl),a			;6dfa
-L_6DFB:
+dos_nada:		; sin acarreo
 	xor a			;6dfb
 	ret			;6dfc
-L_6DFD:
+dibujo_0:		; el dibujo de boxes 0
 	ld a,000h		;6dfd
-	call L_704D		;6dff
+	call dibujo_boxes		;6dff
 	ret			;6e02
-L_6E03:
+dibujos_1_2:		; los 1 y 2
 	ld a,001h		;6e03
-	call L_704D		;6e05
+	call dibujo_boxes		;6e05
 	ld a,002h		;6e08
-	call L_704D		;6e0a
+	call dibujo_boxes		;6e0a
 	ret			;6e0d
-L_6E0E:
+dibujos_7_8:		; los 7 y 8
 	ld a,007h		;6e0e
-	call L_704D		;6e10
+	call dibujo_boxes		;6e10
 	ld a,008h		;6e13
-	call L_704D		;6e15
+	call dibujo_boxes		;6e15
 	ret			;6e18
-L_6E19:
+dibujo_11:		; el 11
 	ld a,00bh		;6e19
-	call L_704D		;6e1b
+	call dibujo_boxes		;6e1b
 	ret			;6e1e
-L_6E1F:
+dibujo_13:		; el 13
 	ld a,00dh		;6e1f
-	call L_704D		;6e21
+	call dibujo_boxes		;6e21
 	ret			;6e24
-L_6E25:
-	call L_6C51		;6e25
+dibujos_9_10:		; sprites limpios, los 9 y 10 y 0xCB54 = 0
+	call limpia_sprites_b		;6e25
 	ld a,009h		;6e28
-	call L_704D		;6e2a
+	call dibujo_boxes		;6e2a
 	ld a,00ah		;6e2d
-	call L_704D		;6e2f
+	call dibujo_boxes		;6e2f
 	ld hl,0cb54h		;6e32
 	xor a			;6e35
 	ld (hl),a			;6e36
 	ret			;6e37
-L_6E38:
+dibujo_12:		; el 12
 	ld a,00ch		;6e38
-	call L_704D		;6e3a
+	call dibujo_boxes		;6e3a
 	ret			;6e3d
-L_6E3E:
+dibujo_14:		; el 14
 	ld a,00eh		;6e3e
-	call L_704D		;6e40
+	call dibujo_boxes		;6e40
 	ret			;6e43
-L_6E44:
-	ld b,003h		;6e44
+copia_ajustes:		; tres copias de 64 x 64 de la pagina 0: (0, 64), (64, 64) y (128, 64) a la fila 64, (64, 0)...
+	ld b,003h		;6e44   ; 3
 	ld hl,04040h		;6e46
-L_6E49:
+copia_aj1:		; una
 	push bc			;6e49
 	push hl			;6e4a
 	ld de,00040h		;6e4b
 	ex de,hl			;6e4e
-	ld bc,04040h		;6e4f
-	ld a,000h		;6e52
+	ld bc,04040h		;6e4f   ; 64 x 64
+	ld a,000h		;6e52   ; pagina 0
 	call 082afh		;6e54   ; -> carg2 copia
 	pop hl			;6e57
 	pop bc			;6e58
-	ld de,04000h		;6e59
+	ld de,04000h		;6e59   ; 64 a la derecha
 	add hl,de			;6e5c
-	djnz L_6E49		;6e5d
+	djnz copia_aj1		;6e5d
 	ret			;6e5f
-L_6E60:
-	call L_722E		;6e60
-	call L_6E75		;6e63
-	ld a,(0cb54h)		;6e66
+entra_boxes:		; el coche entra en boxes: el fondo se desplaza (0xCB63) y frena al llegar (paso 5 de 0xCB54); acarreo al pararse
+	call coche_boxes		;6e60   ; los sprites
+	call cb67		;6e63   ; 0xCB67
+	ld a,(0cb54h)		;6e66   ; el paso
 	ld b,a			;6e69
-	cp 005h		;6e6a
-	jr z,L_6EA8		;6e6c
-	call L_6E86		;6e6e
-	jr nz,L_6E9D		;6e71
+	cp 005h		;6e6a   ; 5: frenando
+	jr z,frena_boxes		;6e6c
+	call avanza_boxes		;6e6e   ; avanza
+	jr nz,desplaza_boxes		;6e71
 	or a			;6e73
 	ret			;6e74
-L_6E75:
+cb67:		; 0xCB67 (si no es 0) + 0x80 y a 0xCB65
 	ld de,00080h		;6e75
 	ld hl,(0cb67h)		;6e78
 	ld a,h			;6e7b
@@ -4128,76 +4133,76 @@ L_6E75:
 	ld (0cb67h),hl		;6e7f
 	ld (0cb65h),hl		;6e82
 	ret			;6e85
-L_6E86:
+avanza_boxes:		; 0xCB63 += 0xCB55; al pasar de 256, el paso (0xCB54) + 1; B = el paso
 	ld de,(0cb55h)		;6e86
 	ld hl,(0cb63h)		;6e8a
 	add hl,de			;6e8d
 	ld (0cb63h),hl		;6e8e
 	ld a,h			;6e91
 	ld hl,0cb54h		;6e92
-	jr c,L_6E9A		;6e95
+	jr c,paso_mas		;6e95
 	and a			;6e97
-	jr nz,L_6E9B		;6e98
-L_6E9A:
+	jr nz,paso_b		;6e98
+paso_mas:		; + 1
 	inc (hl)			;6e9a
-L_6E9B:
+paso_b:		; B = el paso
 	ld b,(hl)			;6e9b
 	ret			;6e9c
-L_6E9D:
+desplaza_boxes:		; el desplazamiento horizontal de arriba (0xC023) = - 0xCB63 / 256
 	ld hl,(0cb63h)		;6e9d
 	ld a,h			;6ea0
 	neg		;6ea1
 	ld (0c023h),a		;6ea3
 	or a			;6ea6
 	ret			;6ea7
-L_6EA8:
-	call L_6ED4		;6ea8
-	ld de,0fff0h		;6eab
+frena_boxes:		; frena (las revoluciones bajan de marcha), el paso 0xCB55 baja 16 hasta 0x100; al pararse, revoluciones 0 y acarreo
+	call freno_boxes		;6ea8   ; freno
+	ld de,0fff0h		;6eab   ; - 16
 	ld hl,(0cb55h)		;6eae
 	add hl,de			;6eb1
 	ld a,h			;6eb2
 	and a			;6eb3
-	jr nz,L_6EB9		;6eb4
-	ld hl,00100h		;6eb6
-L_6EB9:
+	jr nz,pon_paso		;6eb4
+	ld hl,00100h		;6eb6   ; 0x100 como poco
+pon_paso:		; 0xCB55 y avanza
 	ld (0cb55h),hl		;6eb9
 	ld de,(0cb63h)		;6ebc
 	add hl,de			;6ec0
 	ld (0cb63h),hl		;6ec1
 	ld b,h			;6ec4
-	call L_6E9D		;6ec5
+	call desplaza_boxes		;6ec5
 	ld a,b			;6ec8
 	and a			;6ec9
 	ret nz			;6eca
-	ld hl,0c11ah		;6ecb
+	ld hl,0c11ah		;6ecb   ; revoluciones a 0
 	xor a			;6ece
 	ld (hl),a			;6ecf
 	inc hl			;6ed0
 	ld (hl),a			;6ed1
 	scf			;6ed2
 	ret			;6ed3
-L_6ED4:
-	call frena_ya		;6ed4
+freno_boxes:		; frena y, por debajo de 0x1388 revoluciones, baja una marcha
+	call frena_ya		;6ed4   ; el freno
 	ld hl,(0c11ah)		;6ed7
-	ld de,01388h		;6eda
+	ld de,01388h		;6eda   ; 0x1388
 	call 017e3h		;6edd   ; -> carr3a L_17E3
 	ret nc			;6ee0
-	ld a,002h		;6ee1
+	ld a,002h		;6ee1   ; baja una marcha
 	ld hl,0c11eh		;6ee3
 	call cambio_cual		;6ee6
 	call aguja_suave		;6ee9
 	ret			;6eec
-L_6EED:
-	call L_722E		;6eed
-	call L_6F00		;6ef0
-	call L_6F2B		;6ef3
-	call L_6E9D		;6ef6
-	ld a,(0cb54h)		;6ef9
+sale_boxes:		; el coche acelera para salir: desplaza; acarreo al llegar al paso 3
+	call coche_boxes		;6eed
+	call sale_motor		;6ef0
+	call sale_avanza		;6ef3
+	call desplaza_boxes		;6ef6
+	ld a,(0cb54h)		;6ef9   ; el paso
 	cp 003h		;6efc
 	ccf			;6efe
 	ret			;6eff
-L_6F00:
-	call L_6F22		;6f00
+sale_motor:		; una espera y el motor como en carrera (curva, cambio, acelerar, frenar, revoluciones, velocidad, aguja)
+	call espera_898		;6f00
 	ld hl,(0c11ah)		;6f03
 	ld (0c037h),hl		;6f06
 	call curva_tramo		;6f09
@@ -4209,17 +4214,17 @@ L_6F00:
 	call velocidad_j		;6f1b
 	call aguja_suave		;6f1e
 	ret			;6f21
-L_6F22:
+espera_898:		; un bucle de 0x898 vueltas
 	ld hl,00898h		;6f22
-L_6F25:
+espera1:		; una
 	dec hl			;6f25
 	ld a,l			;6f26
 	or h			;6f27
-	jr nz,L_6F25		;6f28
+	jr nz,espera1		;6f28
 	ret			;6f2a
-L_6F2B:
+sale_avanza:		; 0xCB63 += velocidad / 2; al pasar de 65535, el paso + 1
 	ld de,(0c114h)		;6f2b
-	nop			;6f2f
+	nop			;6f2f   ; tres nop
 	nop			;6f30
 	nop			;6f31
 	srl d		;6f32
@@ -4227,33 +4232,33 @@ L_6F2B:
 	xor a			;6f36
 	ld hl,(0cb63h)		;6f37
 	add hl,de			;6f3a
-	jr nc,L_6F44		;6f3b
+	jr nc,pon_cb63		;6f3b
 	ld a,(0cb54h)		;6f3d
 	inc a			;6f40
 	ld (0cb54h),a		;6f41
-L_6F44:
+pon_cb63:		; 0xCB63
 	ld (0cb63h),hl		;6f44
 	ret			;6f47
-L_6F48:
+textos_menu:		; los 10 textos del menu (lista 0)
 	ld bc,00a00h		;6f48
-	call L_6F5D		;6f4b
+	call textos		;6f4b
 	ret			;6f4e
-L_6F4F:
+textos_2:		; 4 textos de la lista 2
 	ld bc,00402h		;6f4f
-	call L_6F5D		;6f52
+	call textos		;6f52
 	ret			;6f55
-L_6F56:
+textos_1:		; 3 de la lista 1
 	ld bc,00301h		;6f56
-	call L_6F5D		;6f59
+	call textos		;6f59
 	ret			;6f5c
-L_6F5D:
+textos:		; B textos de la lista C, uno debajo de otro
 	xor a			;6f5d
 	ld (0cb52h),a		;6f5e
-L_6F61:
+texto_sig:		; uno: en blanco y con 0xCA10 = 2
 	push bc			;6f61
-	call L_6F7C		;6f62
+	call texto_de		;6f62
 	push hl			;6f65
-	call L_6F91		;6f66
+	call texto_pos		;6f66
 	pop hl			;6f69
 	ld c,000h		;6f6a
 	ld a,002h		;6f6c
@@ -4262,9 +4267,9 @@ L_6F61:
 	ld hl,0cb52h		;6f74
 	inc (hl)			;6f77
 	pop bc			;6f78
-	djnz L_6F61		;6f79
+	djnz texto_sig		;6f79
 	ret			;6f7b
-L_6F7C:
+texto_de:		; HL = el texto 0x7357[0x7351[C][n]]
 	ld a,c			;6f7c
 	ld hl,07351h		;6f7d
 	call 08062h		;6f80   ; -> carg2 palabra_tabla
@@ -4274,7 +4279,7 @@ L_6F7C:
 	ld hl,07357h		;6f8a
 	call 08062h		;6f8d   ; -> carg2 palabra_tabla
 	ret			;6f90
-L_6F91:
+texto_pos:		; DE = la posicion 0x734B[C] + n x 8 en vertical
 	ld a,c			;6f91
 	ld hl,0734bh		;6f92
 	call 08062h		;6f95   ; -> carg2 palabra_tabla
@@ -4286,23 +4291,24 @@ L_6F91:
 	add a,e			;6f9f
 	ld e,a			;6fa0
 	ret			;6fa1
-L_6FA2:
-	call L_6FE7		;6fa2
+menu_pinta:		; el tipo de neumatico y las 10 opciones con su color segun su estado (0x80 nada, 0xA0, 0xC0)
+	call neum_tipo		;6fa2
 	xor a			;6fa5
 	ld (0cb53h),a		;6fa6
-L_6FA9:
-	call L_6FD0		;6fa9
-	call L_6FFA		;6fac
+menu_opcion:		; una
+	call color_opcion		;6fa9
+	call texto_opcion		;6fac
 	call L_7466		;6faf
 	ld hl,0cb53h		;6fb2
 	inc (hl)			;6fb5
 	ld a,(hl)			;6fb6
 	cp 00ah		;6fb7
-	call nz,L_6FA9		;6fb9
+	call nz,menu_opcion		;6fb9
 	ret			;6fbc
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6fbd..0x6fd0  (19 bytes)
+; DATOS resto: 19 bytes que nadie lee
+;   0x6fbd..0x6fd0  (19 bytes)
 DATA_6FBD:
 	defb 03ah,078h,0cbh,021h,047h,074h,0cdh,066h,074h,03ah,079h,0cbh,021h,04bh,074h,0cdh	; 6fbd  :x.!Gt.ft:y.!Kt.
 	defb 066h,074h,0c9h	; 6fcd
@@ -4312,21 +4318,21 @@ DATA_6FBD:
 ; ======================================================================
 
 
-L_6FD0:
+color_opcion:		; C = 0x80, 0xA0 o 0xC0 segun el estado de la opcion (0, 1, 2)
 	ld a,(0cb53h)		;6fd0
 	ld hl,0cb70h		;6fd3
 	call 0806bh		;6fd6   ; -> carg2 suma_hl
 	ld a,(hl)			;6fd9
 	ld c,080h		;6fda
 	and a			;6fdc
-	jr z,L_6FE6		;6fdd
+	jr z,sale_color		;6fdd
 	ld c,0a0h		;6fdf
 	dec a			;6fe1
-	jr z,L_6FE6		;6fe2
+	jr z,sale_color		;6fe2
 	ld c,0c0h		;6fe4
-L_6FE6:
+sale_color:		; vuelve
 	ret			;6fe6
-L_6FE7:
+neum_tipo:		; 0xCB78/0xCB79 = (0, 2) o (2, 0) segun el neumatico elegido (0xCB7F)
 	ld a,(0cb7fh)		;6fe7
 	ld bc,00002h		;6fea
 	and a			;6fed
@@ -4338,42 +4344,43 @@ L_6FF3:
 	inc hl			;6ff7
 	ld (hl),c			;6ff8
 	ret			;6ff9
-L_6FFA:
+texto_opcion:		; HL = el texto 0x73E9[n]
 	ld hl,073e9h		;6ffa
-L_6FFD:
+texto_n:		; HL = palabra n de la tabla HL
 	ld a,(0cb53h)		;6ffd
 	call 08062h		;7000   ; -> carg2 palabra_tabla
 	ret			;7003
-L_7004:
+textos_dos:		; los dos textos de 0x744F
 	xor a			;7004
 	ld (0cb53h),a		;7005
-L_7008:
+texto_dos:		; uno
 	ld c,080h		;7008
 	ld hl,0744fh		;700a
-	call L_6FFD		;700d
+	call texto_n		;700d
 	call L_7466		;7010
 	ld hl,0cb53h		;7013
 	inc (hl)			;7016
 	ld a,(hl)			;7017
 	cp 002h		;7018
-	call nz,L_7008		;701a
+	call nz,texto_dos		;701a
 	ret			;701d
-L_701E:
+codigo_texto:		; un codigo de 0x80 en adelante en un texto: su rutina de la tabla 0x7033 y 0x7119
 	sub 080h		;701e
 	ld hl,07033h		;7020
 	call 08062h		;7023   ; -> carg2 palabra_tabla
-	call L_7032		;7026
+	call salta_hl		;7026
 	ld hl,0cb5ch		;7029
 	ld a,(hl)			;702c
 	inc (hl)			;702d
 	ld b,a			;702e
-	jp L_7119		;702f
-L_7032:
+	jp guion_paso		;702f
+salta_hl:		; jp (hl)
 	jp (hl)			;7032
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7033..0x704d  (26 bytes)
-DATA_7033:
+; DATOS codigos_texto: 13 palabras: las rutinas de los codigos de los textos
+;   0x7033..0x704d  (26 bytes)
+DATA_codigos_texto:
 	defb 037h,070h,042h,070h,03eh,005h,0cdh,04dh,070h,03eh,006h,0cdh,04dh,070h,0c9h,03eh	; 7033  7pBp>..Mp>..Mp.>
 	defb 003h,0cdh,04dh,070h,03eh,004h,0cdh,04dh,070h,0c9h	; 7043  ..Mp>..Mp.
 
@@ -4382,12 +4389,12 @@ DATA_7033:
 ; ======================================================================
 
 
-L_704D:
-	call L_7057		;704d
-	call L_7063		;7050
+dibujo_boxes:		; el dibujo n de boxes: una copia de la tabla 0x75CB (8 bytes por dibujo)
+	call dibujo_entrada		;704d
+	call dibujo_lee		;7050
 	call 082afh		;7053   ; -> carg2 copia
 	ret			;7056
-L_7057:
+dibujo_entrada:		; HL = 0x75CB + n x 8
 	ld l,a			;7057
 	ld h,000h		;7058
 	add hl,hl			;705a
@@ -4397,7 +4404,7 @@ L_7057:
 	ld hl,075cbh		;705e
 	add hl,de			;7061
 	ret			;7062
-L_7063:
+dibujo_lee:		; A = paginas, C, B, E, D, H, L de la entrada
 	ld a,(hl)			;7063
 	inc hl			;7064
 	inc hl			;7065
@@ -4416,11 +4423,11 @@ L_7063:
 	ld l,a			;7072
 	ex af,af'			;7073
 	ret			;7074
-L_7075:
+pinta_tiempo:		; las 6 cifras de 0xCB80-0xCB85 (de la ultima a la primera) en (0x10, 0x10), separadas de 8 en 8 y 16 cada dos
 	ld hl,0cb85h		;7075
 	ld de,01010h		;7078
 	ld b,006h		;707b
-L_707D:
+tiempo_cifra:		; una
 	ld a,002h		;707d
 	ld (0ca10h),a		;707f
 	ld a,(hl)			;7082
@@ -4429,28 +4436,28 @@ L_707D:
 	ld c,008h		;7088
 	ld a,b			;708a
 	bit 0,a		;708b
-	jr z,L_7091		;708d
+	jr z,tiempo_sig		;708d
 	ld c,010h		;708f
-L_7091:
+tiempo_sig:		; la siguiente posicion
 	ld a,d			;7091
 	add a,c			;7092
 	ld d,a			;7093
 	dec hl			;7094
-	djnz L_707D		;7095
+	djnz tiempo_cifra		;7095
 	ret			;7097
-L_7098:
+suma_parada:		; el tiempo de la parada (0xCB82-0xCB85) se suma al de la vuelta (0xC184, 0xC185) en BCD
 	ld de,0cb82h		;7098
 	ld a,(de)			;709b
 	ld b,a			;709c
 	inc de			;709d
 	ld a,(de)			;709e
-	call L_70C4		;709f
+	call dos_cifras_bin		;709f
 	ld b,a			;70a2
 	ld hl,0c184h		;70a3
 	ld a,(hl)			;70a6
-	call L_70CE		;70a7
+	call bcd_bin2		;70a7
 	add a,b			;70aa
-	call L_70E2		;70ab
+	call bin_bcd		;70ab
 	ld (hl),a			;70ae
 	inc de			;70af
 	inc hl			;70b0
@@ -4458,16 +4465,16 @@ L_7098:
 	ld b,a			;70b2
 	inc de			;70b3
 	ld a,(de)			;70b4
-	call L_70C4		;70b5
+	call dos_cifras_bin		;70b5
 	add a,c			;70b8
 	ld b,a			;70b9
 	ld a,(hl)			;70ba
-	call L_70CE		;70bb
+	call bcd_bin2		;70bb
 	add a,b			;70be
-	call L_70E2		;70bf
+	call bin_bcd		;70bf
 	ld (hl),a			;70c2
 	ret			;70c3
-L_70C4:
+dos_cifras_bin:		; A = las dos cifras de DE en binario (x 10)
 	exx			;70c4
 	add a,a			;70c5
 	ld c,a			;70c6
@@ -4478,7 +4485,7 @@ L_70C4:
 	add a,b			;70cb
 	inc de			;70cc
 	ret			;70cd
-L_70CE:
+bcd_bin2:		; A en BCD a binario
 	exx			;70ce
 	ld b,a			;70cf
 	and 00fh		;70d0
@@ -4497,103 +4504,103 @@ L_70CE:
 	add a,c			;70df
 	exx			;70e0
 	ret			;70e1
-L_70E2:
+bin_bcd:		; A en binario a BCD (C = las veces que pasa de 60)
 	ld bc,00000h		;70e2
 	cp 03ch		;70e5
-	jr c,L_70EC		;70e7
+	jr c,bin_bcd1		;70e7
 	sub 03ch		;70e9
 	inc c			;70eb
-L_70EC:
+bin_bcd1:		; decenas
 	cp 00ah		;70ec
-	jr c,L_70F5		;70ee
+	jr c,bin_bcd2		;70ee
 	sub 00ah		;70f0
 	inc b			;70f2
-	jr L_70EC		;70f3
-L_70F5:
+	jr bin_bcd1		;70f3
+bin_bcd2:		; junta
 	sla b		;70f5
 	sla b		;70f7
 	sla b		;70f9
 	sla b		;70fb
 	add a,b			;70fd
 	ret			;70fe
-L_70FF:
-	call L_710C		;70ff
+anima_mecanicos:		; la animacion de los mecanicos: cuando se acaba la espera (0xCB5B), los sprites a 0 y el paso siguiente del guion; al final del guion, acarreo
+	call espera_cb5b		;70ff   ; la espera
 	ret nz			;7102
-	call L_716D		;7103
-	call L_7113		;7106
+	call sprites_cero		;7103   ; los sprites
+	call guion_sig		;7106   ; el paso siguiente
 	ret c			;7109
-	jr L_7146		;710a
-L_710C:
+	jr lista_dibujos		;710a
+espera_cb5b:		; 0xCB5B - 1; NZ si aun no habia llegado a 0
 	ld hl,0cb5bh		;710c
 	ld a,(hl)			;710f
 	dec (hl)			;7110
 	and a			;7111
 	ret			;7112
-L_7113:
-	ld hl,0cb5ch		;7113
+guion_sig:		; el paso 0xCB5C (+ 1) del guion 0x7783[0xCB69]: su espera y su lista de dibujos (0x7838[n]); 0xFF fin (acarreo); 0x80 o mas, un codigo
+	ld hl,0cb5ch		;7113   ; el paso
 	ld a,(hl)			;7116
 	ld b,a			;7117
 	inc (hl)			;7118
-L_7119:
-	call L_713B		;7119
-	ld a,b			;711c
+guion_paso:		; el paso B del guion
+	call guion_de		;7119   ; el guion
+	ld a,b			;711c   ; 2 bytes por paso
 	ld l,a			;711d
 	ld h,000h		;711e
 	add hl,hl			;7120
 	add hl,de			;7121
 	ld a,(hl)			;7122
-	inc a			;7123
-	jr z,L_7139		;7124
+	inc a			;7123   ; 0xFF: fin
+	jr z,guion_fin		;7124
 	dec a			;7126
-	ld (0cb5bh),a		;7127
+	ld (0cb5bh),a		;7127   ; la espera
 	inc hl			;712a
-	ld a,(hl)			;712b
-	cp 080h		;712c
-	jp nc,L_701E		;712e
-	ld hl,07838h		;7131
+	ld a,(hl)			;712b   ; el dibujo
+	cp 080h		;712c   ; un codigo?
+	jp nc,codigo_texto		;712e
+	ld hl,07838h		;7131   ; la lista del dibujo
 	call 08062h		;7134   ; -> carg2 palabra_tabla
 	or a			;7137
 	ret			;7138
-L_7139:
+guion_fin:		; acarreo
 	scf			;7139
 	ret			;713a
-L_713B:
+guion_de:		; DE = el guion 0x7783[0xCB69]
 	ld a,(0cb69h)		;713b
 	ld hl,07783h		;713e
 	call 08062h		;7141   ; -> carg2 palabra_tabla
 	ex de,hl			;7144
 	ret			;7145
-L_7146:
-	ld a,(hl)			;7146
+lista_dibujos:		; la lista: (figura, x, y)... hasta 0xFF: cada figura en su sitio
+	ld a,(hl)			;7146   ; 0xFF: fin
 	inc a			;7147
-	jr z,L_715E		;7148
+	jr z,lista_fin		;7148
 	dec a			;714a
 	inc hl			;714b
-	ld c,(hl)			;714c
+	ld c,(hl)			;714c   ; x
 	inc hl			;714d
-	ld b,(hl)			;714e
-	ld (0cb5dh),a		;714f
-	ld (0cb5eh),bc		;7152
+	ld b,(hl)			;714e   ; y
+	ld (0cb5dh),a		;714f   ; la figura
+	ld (0cb5eh),bc		;7152   ; la posicion
 	inc hl			;7156
 	push hl			;7157
-	call L_7163		;7158
+	call figura		;7158   ; la figura
 	pop hl			;715b
-	jr L_7146		;715c
-L_715E:
+	jr lista_dibujos		;715c
+lista_fin:		; 0xCB61 = 0
 	xor a			;715e
 	ld (0cb61h),a		;715f
 	ret			;7162
-L_7163:
-	call L_7180		;7163
-	call L_71C4		;7166
-	call L_71EE		;7169
+figura:		; sus sprites y sus dos partes de dibujo
+	call figura_sprites		;7163
+	call figura_grande		;7166
+	call figura_pequena		;7169
 	ret			;716c
-L_716D:
-	ld hl,0c780h		;716d
+sprites_cero:		; los 32 sprites con Y = 0xE0 y el patron n x 4
+	ld hl,0c780h		;716d   ; la tabla
 	xor a			;7170
-	ld b,020h		;7171
-	ld c,0e0h		;7173
-L_7175:
+	ld b,020h		;7171   ; 32
+	ld c,0e0h		;7173   ; Y = 0xE0
+sprite_cero:		; uno
 	ld (hl),c			;7175
 	inc hl			;7176
 	inc hl			;7177
@@ -4601,13 +4608,13 @@ L_7175:
 	inc hl			;7179
 	inc hl			;717a
 	add a,004h		;717b
-	djnz L_7175		;717d
+	djnz sprite_cero		;717d
 	ret			;717f
-L_7180:
-	call L_7187		;7180
-	call L_71A7		;7183
+figura_sprites:		; sus sprites
+	call figura_lista		;7180
+	call figura_pon		;7183
 	ret			;7186
-L_7187:
+figura_lista:		; la lista de sprites de la figura (0x78F2): cuantos y donde empiezan en la tabla (0xCB60, 0xCB61)
 	ld hl,078f2h		;7187
 	ld a,(0cb5dh)		;718a
 	call 08062h		;718d   ; -> carg2 palabra_tabla
@@ -4629,35 +4636,35 @@ L_7187:
 	add hl,de			;71a4
 	pop de			;71a5
 	ret			;71a6
-L_71A7:
+figura_pon:		; los sprites: (dy, dx, patron) + la posicion
 	ld a,(0cb60h)		;71a7
 	ld b,a			;71aa
-L_71AB:
+figura_sprite:		; uno
 	ld a,(de)			;71ab
 	ld c,a			;71ac
-	ld a,(0cb5eh)		;71ad
+	ld a,(0cb5eh)		;71ad   ; + y
 	add a,c			;71b0
 	ld (hl),a			;71b1
 	inc hl			;71b2
 	inc de			;71b3
 	ld a,(de)			;71b4
 	ld c,a			;71b5
-	ld a,(0cb5fh)		;71b6
+	ld a,(0cb5fh)		;71b6   ; + x
 	add a,c			;71b9
 	ld (hl),a			;71ba
 	inc hl			;71bb
 	inc hl			;71bc
-	ld a,(de)			;71bd
+	ld a,(de)			;71bd   ; el patron
 	ld (hl),a			;71be
 	inc hl			;71bf
 	inc de			;71c0
-	djnz L_71AB		;71c1
+	djnz figura_sprite		;71c1
 	ret			;71c3
-L_71C4:
-	call L_71CB		;71c4
+figura_grande:		; la parte grande: tiras de 64 x 1 de 0x7912 a la fila 0xF0
+	call figura_grande_de		;71c4
 	call 0151dh		;71c7   ; -> carr3a L_151D
 	ret			;71ca
-L_71CB:
+figura_grande_de:		; la lista y la fila de destino
 	ld hl,07912h		;71cb
 	ld a,(0cb5dh)		;71ce
 	call 08062h		;71d1   ; -> carg2 palabra_tabla
@@ -4681,14 +4688,14 @@ L_71CB:
 	ex de,hl			;71eb
 	pop hl			;71ec
 	ret			;71ed
-L_71EE:
-	call L_71F5		;71ee
+figura_pequena:		; la parte pequena: tiras de 32 x 1 de 0x7932 a la fila 0xE8
+	call figura_pequena_de		;71ee
 	call 01578h		;71f1   ; -> carr3a L_1578
 	ret			;71f4
-L_71F5:
+figura_pequena_de:		; la lista y la fila de destino
 	ld hl,07932h		;71f5
 	ld a,(0cb5dh)		;71f8
-	nop			;71fb
+	nop			;71fb   ; nop
 	call 08062h		;71fc   ; -> carg2 palabra_tabla
 	push hl			;71ff
 	ld hl,0cb61h		;7200
@@ -4712,7 +4719,7 @@ L_71F5:
 	ex de,hl			;7218
 	pop hl			;7219
 	ret			;721a
-L_721B:
+figuras_fijas:		; las tiras de 0x79E7 (64 x 1, fila 0xF0) y de 0x79EE (32 x 1, fila 0xE8)
 	ld hl,079e7h		;721b
 	ld de,000f0h		;721e
 	call 0151dh		;7221   ; -> carr3a L_151D
@@ -4720,59 +4727,59 @@ L_721B:
 	ld de,000e8h		;7227
 	call 01578h		;722a   ; -> carr3a L_1578
 	ret			;722d
-L_722E:
-	call 01af1h		;722e   ; -> carr3a L_1AF1
-	ld a,(0c115h)		;7231
+coche_boxes:		; los sprites del coche en boxes: dos dibujos alternos (como en carrera) de 0x79F7 o 0x7A17 (segun los ajustes) a la tabla, con la Y menos 0xCB68
+	call 01af1h		;722e   ; -> carr3a L_1AF1 | los sprites a su sitio
+	ld a,(0c115h)		;7231   ; la velocidad
 	cp 00ah		;7234
-	ld a,(0c003h)		;7236
+	ld a,(0c003h)		;7236   ; el contador de cuadros
 	ld c,001h		;7239
-	jr nc,L_7242		;723b
-	ld a,(0c023h)		;723d
+	jr nc,coche_boxes2		;723b
+	ld a,(0c023h)		;723d   ; o el desplazamiento
 	ld c,010h		;7240
-L_7242:
+coche_boxes2:		; cual de los dos
 	and c			;7242
 	ret z			;7243
 	ld hl,079f7h		;7244
-	call L_726A		;7247
-	jr c,L_724F		;724a
+	call ajustes_12		;7247
+	jr c,coche_boxes3		;724a
 	ld hl,07a17h		;724c
-L_724F:
+coche_boxes3:		; los 8 sprites
 	ld de,0c780h		;724f
 	ld bc,00020h		;7252
 	ldir		;7255
-	ld a,(0cb68h)		;7257
+	ld a,(0cb68h)		;7257   ; 0xCB68
 	ld c,a			;725a
-	ld b,008h		;725b
+	ld b,008h		;725b   ; 8
 	ld hl,0c781h		;725d
-L_7260:
+coche_boxes_y:		; Y - 0xCB68
 	ld a,(hl)			;7260
 	sub c			;7261
 	ld (hl),a			;7262
 	ld de,00004h		;7263
 	add hl,de			;7266
-	djnz L_7260		;7267
+	djnz coche_boxes_y		;7267
 	ret			;7269
-L_726A:
+ajustes_12:		; acarreo si los ajustes (0xC060) son menos de 12
 	ld a,(0c060h)		;726a
 	cp 00ch		;726d
 	ret			;726f
-L_7270:
-	call L_727A		;7270
-	call L_7288		;7273
-	call L_7293		;7276
+prepara_boxes:		; los dibujos de sprites de 0x72A3 (comprimidos, a la VRAM 0xF800), sus colores (16 x 0x0B en 0xF400) y un sprite de 0x729F
+	call boxes_dibujos_s		;7270
+	call boxes_colores_s		;7273
+	call boxes_sprite0		;7276
 	ret			;7279
-L_727A:
+boxes_dibujos_s:		; rle_vram0
 	ld a,001h		;727a
 	ld (0faf6h),a		;727c
 	ld de,072a3h		;727f
 	ld hl,0f800h		;7282
 	jp 08de9h		;7285   ; -> carg2 rle_vram0
-L_7288:
+boxes_colores_s:		; rellena_vram
 	ld a,00bh		;7288
 	ld bc,00010h		;728a
 	ld hl,0f400h		;728d
 	jp 08d1bh		;7290   ; -> carg2 rellena_vram
-L_7293:
+boxes_sprite0:		; 4 bytes de 0x729F a 0xC780
 	ld hl,0729fh		;7293
 	ld de,0c780h		;7296
 	ld bc,00004h		;7299
@@ -4780,8 +4787,10 @@ L_7293:
 	ret			;729e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x729f..0x72ae  (15 bytes)
-DATA_729F:
+; DATOS datos_boxes: un sprite (4 bytes) y los datos comprimidos de los
+;   dibujos
+;   0x729f..0x72ae  (15 bytes)
+DATA_datos_boxes:
 	defb 0e0h,000h,000h,000h,087h,080h,0c0h,0e0h,0f0h,0e0h,0c0h,080h,019h,000h,000h	; 729f  ...............
 
 ; ======================================================================
@@ -4789,28 +4798,29 @@ DATA_729F:
 ; ======================================================================
 
 
-L_72AE:
-	call L_731A		;72ae
-	ld hl,0cb70h		;72b1
-	ld a,(0cb69h)		;72b4
-	cp 008h		;72b7
+arreglos:		; cada opcion marcada (bit 1 de su estado) de las 8 se arregla por turno (0xCB69): el tiempo, su arreglo (0x75A7) y los pasos de 0xCB62; mientras, el puesto puede empeorar (0x731A)
+	call pierde_puesto		;72ae   ; el puesto
+	ld hl,0cb70h		;72b1   ; las opciones
+	ld a,(0cb69h)		;72b4   ; la que toca
+	cp 008h		;72b7   ; las 8 hechas?
 	jr nc,$+49		;72b9
 	ld b,a			;72bb
 	ld e,a			;72bc
 	ld d,000h		;72bd
 	add hl,de			;72bf
-	ld a,(hl)			;72c0
-	bit 1,a		;72c1
+	ld a,(hl)			;72c0   ; su estado
+	bit 1,a		;72c1   ; marcada?
 	jr z,$+29		;72c3
-	call L_7075		;72c5
-	call L_75A7		;72c8
-	ld a,(0cb62h)		;72cb
+	call pinta_tiempo		;72c5   ; el tiempo
+	call L_75A7		;72c8   ; el arreglo
+	ld a,(0cb62h)		;72cb   ; el paso
 	ld c,a			;72ce
 	call 08075h		;72cf   ; -> carg2 despacha
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x72d2..0x72e0  (14 bytes)
-DATA_72D2:
+; DATOS tabla_arreglo: los pasos de cada arreglo
+;   0x72d2..0x72e0  (14 bytes)
+DATA_tabla_arreglo:
 	defb 0ech,072h,0f1h,072h,0f3h,072h,0f9h,072h,0fbh,072h,0fdh,072h,0fdh,072h	; 72d2  .r.r.r.r.r.r.r
 
 ; ======================================================================
@@ -4818,41 +4828,41 @@ DATA_72D2:
 ; ======================================================================
 
 
-L_72E0:
+arreglo_fin:		; la siguiente opcion y acarreo
 	ld a,b			;72e0
 	inc a			;72e1
 	ld (0cb69h),a		;72e2
 	xor a			;72e5
 	ld (0cb62h),a		;72e6
 	scf			;72e9
-L_72EA:
+arr_cf:		; ccf
 	ccf			;72ea
 	ret			;72eb
-L_72EC:
-	call L_730C		;72ec
-	jr L_72FD		;72ef
-L_72F1:
-	jr L_72FD		;72f1
-L_72F3:
-	call L_70FF		;72f3
+arr_0:		; borra el guion y paso siguiente
+	call guion_borra		;72ec
+	jr arr_sig		;72ef
+arr_1:		; paso siguiente
+	jr arr_sig		;72f1
+arr_2:		; la animacion; al acabar, paso siguiente
+	call anima_mecanicos		;72f3
 	ret nc			;72f6
-	jr L_72FD		;72f7
-L_72F9:
-	jr L_72FD		;72f9
-L_72FB:
-	jr L_7303		;72fb
-L_72FD:
+	jr arr_sig		;72f7
+arr_3:		; paso siguiente
+	jr arr_sig		;72f9
+arr_4:		; la opcion siguiente
+	jr arr_opcion		;72fb
+arr_sig:		; 0xCB62 + 1
 	ld hl,0cb62h		;72fd
 	inc (hl)			;7300
 	or a			;7301
 	ret			;7302
-L_7303:
+arr_opcion:		; 0xCB69 + 1 y paso 0
 	ld hl,0cb69h		;7303
 	inc (hl)			;7306
 	xor a			;7307
 	ld (0cb62h),a		;7308
 	ret			;730b
-L_730C:
+guion_borra:		; 0xCB5B-0xCB61 a 0
 	ld hl,0cb5bh		;730c
 	ld de,0cb5ch		;730f
 	ld bc,00006h		;7312
@@ -4860,24 +4870,24 @@ L_730C:
 	ld (hl),a			;7316
 	ldir		;7317
 	ret			;7319
-L_731A:
-	ld a,(0c003h)		;731a
+pierde_puesto:		; cada 128 cuadros, la mitad de las veces (R), el puesto (0xC103) + 1 hasta 20: los rivales pasan mientras se esta en boxes
+	ld a,(0c003h)		;731a   ; cada 128 cuadros
 	and 07fh		;731d
 	ret nz			;731f
-	ld a,r		;7320
+	ld a,r		;7320   ; la mitad de las veces
 	and 001h		;7322
 	ret nz			;7324
-	ld a,(0c103h)		;7325
-	call L_7339		;7328
-	cp 014h		;732b
+	ld a,(0c103h)		;7325   ; el puesto
+	call bcd_bin3		;7328   ; en binario
+	cp 014h		;732b   ; 20 o mas: no
 	ret nc			;732d
 	ld hl,0c103h		;732e
 	ld a,(hl)			;7331
-	add a,001h		;7332
+	add a,001h		;7332   ; + 1 en BCD
 	daa			;7334
 	ld (hl),a			;7335
-	jp 01f6ch		;7336   ; -> carr3a L_1F6C
-L_7339:
+	jp 01f6ch		;7336   ; -> carr3a L_1F6C | se pinta
+bcd_bin3:		; A en BCD a binario
 	ld b,a			;7339
 	and 00fh		;733a
 	ld c,a			;733c
@@ -4896,8 +4906,10 @@ L_7339:
 	ret			;734a
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x734b..0x7466  (283 bytes)
-DATA_734B:
+; DATOS tablas_textos: posiciones y listas de los textos de boxes y los textos
+;   (codigos de caracteres)
+;   0x734b..0x7466  (283 bytes)
+DATA_tablas_textos:
 	defb 000h,098h,008h,008h,000h,098h,069h,073h,073h,073h,076h,073h,07ah,073h,088h,073h	; 734b  ......isssvszs.s
 	defb 096h,073h,0a4h,073h,0afh,073h,0bah,073h,0c5h,073h,0d1h,073h,0ddh,073h,000h,001h	; 735b  .s.s.s.s.s.s.s..
 	defb 001h,001h,001h,001h,001h,001h,001h,002h,003h,004h,005h,006h,007h,007h,008h,060h	; 736b  ...............`
