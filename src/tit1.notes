@@ -1,0 +1,122 @@
+L 0x0200 titulo  la pantalla de titulo del Opening Disk: el cargador la llama cada cuadro; cinco pasos (0xC00F) de la tabla 0x0206
+C 0x0200 el paso
+C 0x0203 a su rutina
+D 0x0206 0x0210 tabla_pasos  0 = carga los dibujos, 1 = la musica, 2 = pantalla del texto, 3 = espera y pasa al dibujo, 4 = espera y vuelve al texto
+L 0x0210 paso_carga  pantalla negra, borra la VRAM, carga el dibujo en SCREEN 12 y la pantalla del texto, y lee el bloque de musica 2
+C 0x0210 pantalla negra
+C 0x0213 los 128 KB de VRAM a 0
+C 0x0216 los dibujos y el texto
+L 0x0219 carga_musica  el bloque 2 (sector 928) de lee_extra, 0xC3 en 0x9003 y la pantalla visible
+C 0x0219 bloque 2
+C 0x021E 0xC3 (jp) en 0x9003, una de las entradas de la musica
+C 0x0223 R#1 con la pantalla visible
+C 0x0229 C = 1
+C 0x022B escribe_reg
+L 0x022E paso_sig  0xC00F + 1
+L 0x0233 paso_musica  la cancion 3 y al paso siguiente
+C 0x0233 orden 3 a la musica
+L 0x023A paso_texto  pasa a la pantalla del texto y pone la cuenta (0xC004 = 0: 256 x 2 cuadros)
+C 0x023A la pantalla del texto
+C 0x023D la cuenta
+L 0x0243 paso_espera1  un cuadro si y otro no baja 0xC004; a 0 pasa a la pantalla del dibujo
+C 0x0243 el contador de cuadros...
+C 0x0246 ...par o impar
+C 0x0247 impar: nada
+C 0x0248 la cuenta
+C 0x024D a la pantalla del dibujo
+C 0x0250 otra cuenta de 512 cuadros
+L 0x0256 paso_espera2  lo mismo, y a 0 vuelve al paso 2 (la pantalla del texto)
+C 0x0256 el contador de cuadros...
+C 0x0259 ...par o impar
+C 0x025A impar: nada
+C 0x025B la cuenta
+C 0x0260 al paso 2
+L 0x0266 borra_vram  sin sprites, los 128 KB de VRAM a 0 y el borde a 0
+C 0x0266 sin sprites
+C 0x0269 los 64 KB de arriba (bit 16 de la VRAM)...
+C 0x026E ...desde 0...
+C 0x0271 ...65536 bytes...
+C 0x0274 ...a 0
+C 0x0278 y los 64 KB de abajo
+C 0x0285 borde...
+C 0x0286 ...color 0...
+C 0x0289 ...CHGCLR
+L 0x028D pon_texto  la pantalla del texto: la paleta de 0x02B8, SCREEN 5 (R#0 con M3 y M4), R#25 = 2 y la pagina 3
+C 0x028D la paleta
+C 0x0290 paleta_lista
+C 0x0293 R#0: modo SCREEN 5...
+C 0x0298 ...M3 y M4
+C 0x029B R#0
+C 0x02A0 R#1 sin M1 ni M2
+C 0x02A6 R#1
+C 0x02AB R#25 = 2: sin YJK, los 8 puntos de la izquierda tapados
+C 0x02B1 R#2 = 0x7F: se ve la pagina 3
+D 0x02B8 0x02E9 paleta_texto  los 16 colores de la pantalla del texto (color, rojo-azul, verde) y 0xFF
+L 0x02E9 pon_dibujo  la pantalla del dibujo: SCREEN 12 (R#0 con M3, M4 y M5; R#25 = 0x0A: YJK) en la pagina 0, sin sprites
+C 0x02E9 R#0: modo de 256 colores...
+C 0x02EE ...M3, M4 y M5
+C 0x02F1 R#0
+C 0x02F6 R#1 sin M1 ni M2
+C 0x02FC R#1
+C 0x0301 R#25 = 0x0A: YJK (SCREEN 12 del MSX2+) y los 8 puntos de la izquierda tapados
+C 0x0307 R#2 = 0x1F: la pagina 0
+C 0x030D sin sprites
+L 0x0311 carga_pantallas  carga el dibujo, prepara la pantalla del texto, la fuente en color 11 y escribe el texto
+C 0x0311 el dibujo en SCREEN 12
+C 0x0314 la pantalla del texto
+C 0x0317 la fuente en color 11
+C 0x031A los textos de 0x0321...
+C 0x031D ...en la pantalla del texto
+D 0x0321 0x0341 textos  (80, 96) ":1988" y "KONAMI" (los dos puntos son el caracter de copyright de la fuente); (72, 160) "PUSH SPACE KEY"; 0xFF fin
+L 0x0341 carga_dibujo  pasa a SCREEN 12 y lee el dibujo de 256 x 212 (53 KB) en cuatro tandas: los sectores 784, 816, 848 (32 cada uno) y 880 (11) por 0x4000 a la VRAM 0x0000-0xD3FF
+C 0x0341 bit 16 de la VRAM a 0
+C 0x0345 R#0: modo de 256 colores
+C 0x034D R#0
+C 0x0352 R#1 sin M1 ni M2
+C 0x0358 R#1
+C 0x035D R#25 = 0x0A: YJK
+C 0x0363 32 sectores...
+C 0x0366 ...desde el 784...
+C 0x0369 ...en 0x4000
+C 0x036C y a la VRAM 0x0000...
+C 0x0372 ...16 KB
+C 0x0378 32 sectores...
+C 0x037B ...desde el 816
+C 0x0381 a la VRAM 0x4000
+C 0x038D 32 sectores...
+C 0x0390 ...desde el 848
+C 0x0396 a la VRAM 0x8000
+C 0x03A2 11 sectores...
+C 0x03A5 ...desde el 880
+C 0x03AB a la VRAM 0xC000...
+C 0x03B1 ...5 KB: hasta la linea 212
+L 0x03B8 prepara_texto  SCREEN 5 en la pagina 2 y los 256 bloques de 8 x 8 del fondo del texto (sectores 1296-1311) en la VRAM 0x18800 (la pagina 3 desde la linea 16)
+C 0x03B8 R#25 = 2
+C 0x03BE R#0: SCREEN 5
+C 0x03C8 R#0
+C 0x03CB R#1 sin M1 ni M2
+C 0x03D3 R#1
+C 0x03D6 R#2 = 0x5F: la pagina 2
+C 0x03DC 16 sectores...
+C 0x03DF ...desde el 1296...
+C 0x03E2 ...en 0x4000
+C 0x03E5 bit 16 de la VRAM a 1 (0xFAF6 = 3)
+C 0x03EA desde 0x4000...
+C 0x03ED ...a la VRAM 0x18800...
+C 0x03F0 ...256 bloques
+L 0x03F6 escribe3  escribe la lista de textos HL (x, y, letras..., 0xFE otra posicion, 0xFF fin) en la pagina 3
+C 0x03F6 C = 0xFF: las letras se pintan
+D 0x03FA 0x03FC resto_borra  ld c,0: la entrada que borraria; nadie salta aqui
+L 0x03FC escribe3_xy  D = x, E = y
+L 0x0400 escribe3_sig  una letra y la siguiente
+C 0x0403 0xFF: fin
+C 0x0405 0xFE: otra posicion
+C 0x0408 las letras desde el 0 (0x30) van 0x20 mas abajo
+C 0x040E en blanco si C = 0
+C 0x040F a la pagina 3
+C 0x0412 8 puntos a la derecha
+L 0x0418 letra_p3  pinta el caracter A de la fuente (pagina 1) en (D, E) de la pagina 3
+C 0x041B donde esta en la fuente
+C 0x041E 8 x 8
+C 0x0421 de la pagina 1 a la 3
+D 0x042A 0x0800 resto_intro  nadie lo lee: los mismos 982 bytes que la introduccion en estas direcciones (lo que habia en la memoria al grabarlo)

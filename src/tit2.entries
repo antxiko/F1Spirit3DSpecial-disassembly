@@ -1,1 +1,2 @@
 0x0200   # el cargador llama a 0x0200 cada cuadro
+0x0629   # (C016) = 0x0629 lo pone 0x069B

@@ -1,0 +1,254 @@
+L 0x0200 titulo  la pantalla de titulo del Game Disk A: el cargador la llama cada cuadro; ocho pasos (0xC00F) de la tabla 0x0210 y, desde el paso 1, el mando al volver
+C 0x0200 el mando, para luego
+C 0x0203 en el paso 0...
+C 0x0207 ...no se mira
+C 0x0209 a la vuelta del paso
+L 0x020A por_paso  el paso
+C 0x020D a su rutina
+D 0x0210 0x0220 tabla_pasos  0 = carga, 1 = la musica, 2 = el texto, 3 = espera y al dibujo, 4 = espera, 5 = el texto, 6 = espera y a la escena, 7 = la escena
+L 0x0220 mira_mando  una pulsacion nueva: con un disparo (o el espacio) en el paso 3 (el texto PUSH SPACE KEY) arranca el juego; cualquier otra, vuelta al texto
+C 0x0220 el mando
+C 0x0223 0xC00C actual, 0xC00B recien pulsado
+C 0x0226 flancos
+C 0x0229 nada nuevo
+C 0x022B 0xC004 = 0
+C 0x0230 un disparo...
+C 0x0234 ...en el paso 3?
+L 0x023B vuelta_texto  pantalla negra, todo quieto y al paso 2
+C 0x023B pantalla negra
+C 0x023E sin desplazamiento, modo_normal
+C 0x0241 al paso 2
+L 0x0247 arranca  pantalla negra y el cargador al estado 3 (luego, el programa de los menus)
+C 0x0247 pantalla negra
+C 0x024A sin desplazamiento, modo_normal
+C 0x024D 0xC002 = 0x40
+C 0x0252 0xC000 = 3 y 0xC001 = 0
+L 0x0259 paso_carga  pantalla negra, comprueba el disco, borra la VRAM, carga las tres pantallas y lee el bloque de musica 2
+C 0x0259 pantalla negra
+C 0x025C mira_disco (da siempre bien)...
+C 0x025F ...con acarreo saltaria a 0xF380
+C 0x0262 los 128 KB de VRAM a 0
+C 0x0265 los dibujos
+C 0x0268 bloque 2
+C 0x026D 0xC3 (jp) en 0x9003, una de las entradas de la musica
+L 0x0272 paso_sig  0xC00F + 1
+L 0x0277 paso_musica  la cancion 3 y al paso siguiente
+C 0x0277 orden 3 a la musica
+L 0x027E paso_texto  la pantalla del texto, visible, y la cuenta (0xC004 = 0)
+C 0x027E pantalla negra
+C 0x0281 la pantalla del texto
+C 0x0284 se ve
+C 0x0287 la cuenta
+L 0x028D paso_espera_dibujo  un cuadro si y otro no baja 0xC004; a 0 (512 cuadros) pasa a la pantalla del dibujo
+C 0x028D el contador de cuadros...
+C 0x0290 ...par o impar
+C 0x0291 impar: nada
+C 0x0292 la cuenta
+C 0x0297 el dibujo
+C 0x029A otra cuenta
+L 0x02A0 paso_espera  otros 512 cuadros con el dibujo
+C 0x02A0 el contador de cuadros...
+C 0x02A3 ...par o impar
+C 0x02A4 impar: nada
+C 0x02A5 la cuenta
+L 0x02AC paso_texto2  otra vez la pantalla del texto
+C 0x02AC la pantalla del texto
+C 0x02AF se ve
+C 0x02B2 la cuenta
+L 0x02B8 paso_espera_escena  512 cuadros y pasa a la escena
+C 0x02B8 el contador de cuadros...
+C 0x02BB ...par o impar
+C 0x02BC impar: nada
+C 0x02BD la cuenta
+C 0x02C2 la escena
+C 0x02C5 otra cuenta
+L 0x02CB paso_escena  la escena: se mueve cada cuadro; a los 1024 cuadros (cada 4 baja 0xC004) vuelve al paso 2
+C 0x02CB la animacion
+C 0x02CE el contador de cuadros...
+C 0x02D1 ...cada 4
+C 0x02D4 la cuenta
+C 0x02D9 sin desplazamiento, modo_normal
+C 0x02DC al paso 2
+L 0x02E2 borra_vram  sin sprites, los 128 KB de VRAM a 0 y el borde a 0
+C 0x02E2 sin sprites
+C 0x02E5 los 64 KB de arriba (bit 16 de la VRAM)...
+C 0x02EA ...desde 0...
+C 0x02ED ...65536 bytes...
+C 0x02F0 ...a 0
+C 0x02F4 y los 64 KB de abajo
+C 0x0301 borde...
+C 0x0302 ...color 0...
+C 0x0305 ...CHGCLR
+L 0x0309 pon_texto  la pantalla del texto: la paleta de 0x0334, SCREEN 5, R#1 con la pantalla negra, R#25 = 2 y la pagina 3
+C 0x0309 la paleta
+C 0x030C paleta_lista
+C 0x030F R#0: SCREEN 5 (M3 y M4)
+C 0x0319 R#0
+C 0x031C R#1 sin M1, M2 ni la pantalla visible
+C 0x0324 R#1
+C 0x0327 R#25 = 2
+C 0x032D R#2 = 0x7F: la pagina 3
+D 0x0334 0x0365 paleta_texto  los 16 colores de la pantalla del texto (color, rojo-azul, verde) y 0xFF: los mismos del Opening Disk
+L 0x0365 pon_dibujo  la pantalla del dibujo: SCREEN 12 (R#0 con M3, M4 y M5; R#25 = 0x0A: YJK) en la pagina 0, sin sprites
+C 0x0365 R#0: modo de 256 colores...
+C 0x036A ...M3, M4 y M5
+C 0x036F R#0
+C 0x0372 R#1 sin M1 ni M2
+C 0x037A R#1
+C 0x037D R#25 = 0x0A: YJK (SCREEN 12 del MSX2+)
+C 0x0383 R#2 = 0x1F: la pagina 0
+C 0x0389 sin sprites
+L 0x038D pon_escena  la escena: la paleta de 0x03A3 y modo_escena
+C 0x038D la paleta
+C 0x0390 paleta_lista
+C 0x0393 y el modo
+L 0x0396 quieto  sin desplazamiento horizontal (0xC022 = 0) y modo_normal
+C 0x0396 0xC022 = 0
+C 0x039C R#26 y R#27 a 0
+C 0x039F sin interrupcion de linea
+D 0x03A3 0x03D4 paleta_escena  los 16 colores de la escena (color, rojo-azul, verde) y 0xFF
+L 0x03D4 carga_pantallas  la escena, el dibujo en SCREEN 12, la pantalla del texto, la fuente en color 11 y los textos
+C 0x03D4 la escena
+C 0x03D7 el dibujo
+C 0x03DA el texto
+C 0x03DD la fuente en color 11
+C 0x03E0 los textos de 0x03E7...
+C 0x03E3 ...en la pagina 3
+D 0x03E7 0x0407 textos  (80, 96) ":1988" y "KONAMI" (los dos puntos son el caracter de copyright); (72, 160) "PUSH SPACE KEY"; 0xFF fin: los mismos del Opening Disk
+L 0x0407 carga_dibujo  pasa a SCREEN 12 y lee el dibujo de 256 x 212 en cuatro tandas: los sectores 899, 931, 963 (32 cada uno) y 995 (11) por 0x4000 a la VRAM 0x0000-0xD3FF
+C 0x0407 bit 16 de la VRAM a 0
+C 0x040B R#0: modo de 256 colores
+C 0x0415 R#0
+C 0x0418 R#1 sin M1 ni M2
+C 0x0420 R#1
+C 0x0423 R#25 = 0x0A: YJK
+C 0x0429 32 sectores...
+C 0x042C ...desde el 899...
+C 0x042F ...en 0x4000
+C 0x0432 y a la VRAM 0x0000...
+C 0x0438 ...16 KB
+C 0x043E 32 sectores...
+C 0x0441 ...desde el 931
+C 0x0447 a la VRAM 0x4000
+C 0x0453 32 sectores...
+C 0x0456 ...desde el 963
+C 0x045C a la VRAM 0x8000
+C 0x0468 11 sectores...
+C 0x046B ...desde el 995
+C 0x0471 a la VRAM 0xC000...
+C 0x0477 ...5 KB: hasta la linea 212
+L 0x047E prepara_texto  SCREEN 5 en la pagina 2 y los 256 bloques de 8 x 8 del fondo del texto (sectores 1027-1042) en la VRAM 0x18800 (la pagina 3 desde la linea 16)
+C 0x047E R#25 = 2
+C 0x0484 R#0: SCREEN 5
+C 0x048E R#0
+C 0x0491 R#1 sin M1 ni M2
+C 0x0499 R#1
+C 0x049C R#2 = 0x5F: la pagina 2
+C 0x04A2 16 sectores...
+C 0x04A5 ...desde el 1027...
+C 0x04A8 ...en 0x4000
+C 0x04AB bit 16 de la VRAM a 1 (0xFAF6 = 3)
+C 0x04B0 desde 0x4000...
+C 0x04B3 ...a la VRAM 0x18800...
+C 0x04B6 ...256 bloques
+L 0x04BC escribe3  escribe la lista de textos HL (x, y, letras..., 0xFE otra posicion, 0xFF fin) en la pagina 3
+C 0x04BC C = 0xFF: las letras se pintan
+D 0x04C0 0x04C2 resto_borra  ld c,0: la entrada que borraria; nadie salta aqui
+L 0x04C2 escribe3_xy  D = x, E = y
+L 0x04C6 escribe3_sig  una letra y la siguiente
+C 0x04C9 0xFF: fin
+C 0x04CB 0xFE: otra posicion
+C 0x04CE las letras desde el 0 (0x30) van 0x20 mas abajo
+C 0x04D4 en blanco si C = 0
+C 0x04D5 a la pagina 3
+C 0x04D8 8 puntos a la derecha
+L 0x04DE letra_p3  pinta el caracter A de la fuente (pagina 1) en (D, E) de la pagina 3
+C 0x04E1 donde esta en la fuente
+C 0x04E4 8 x 8
+C 0x04E7 de la pagina 1 a la 3
+L 0x04F0 anima_escena  la escena de cada cuadro: la franja se desplaza y cada 4 cuadros cambia la figura
+C 0x04F0 desplaza
+C 0x04F3 la figura
+L 0x04F7 desplaza  0xC023 + 10: el desplazamiento horizontal de la franja, 10 puntos por cuadro
+L 0x0500 figura  cada 4 cuadros, la figura (0xC003 / 4) mod 4 de la tabla 0x0519
+C 0x0500 el contador de cuadros
+C 0x0504 cada 4
+C 0x0507 la figura...
+C 0x050A ...de 0 a 3
+C 0x050C la tabla
+C 0x050F su lista
+C 0x0512 en IX
+C 0x0515 sus copias
+D 0x0519 0x0579 figuras  4 palabras (las listas de 0x0521, 0x0537, 0x054D, 0x0563) y las listas: n = 3 copias de (SY, SX, DY, DX, alto, ancho, paginas) de la pagina 3 a la 1, de 32 x 24
+L 0x0579 carga_escena  la escena: 19 sectores desde el 1043 y 21 desde el 1061; los manda a la pagina 1 (rectangulos de 64 x 80 con HMMC) y las figuras (96 bloques de 8 x 8) a la VRAM 0x1F000 (la pagina 3 desde la linea 224)
+C 0x0579 19 sectores...
+C 0x057C ...desde el 1043...
+C 0x057F ...en 0x4000
+C 0x0582 desde 0x4000...
+C 0x0585 ...a (52, 116)...
+C 0x0588 ...64 x 80...
+C 0x058B ...en la pagina 1
+C 0x0590 desde 0x4A00 a (116, 116)
+C 0x059E desde 0x5400 a (180, 116), 32 x 80
+C 0x05AC bit 16 de la VRAM a 1
+C 0x05B1 desde 0x5900...
+C 0x05B4 ...a la VRAM 0x1F000...
+C 0x05B7 ...96 bloques
+C 0x05BC 21 sectores...
+C 0x05BF ...desde el 1061
+C 0x05C5 desde 0x4100 a (0, 16), 64 x 80
+C 0x05D3 desde 0x4B00 a (64, 16)
+C 0x05E1 desde 0x5500 a (128, 16)
+C 0x05EF desde 0x5F00 a (192, 16)
+L 0x05FE copias  hace las n copias de la lista IX: (SY, SX, DY, DX, alto, ancho, paginas) cada una
+C 0x05FE n
+L 0x0603 copia_sig  una copia
+C 0x0606 L = SY, H = SX
+C 0x060C E = DY, D = DX
+C 0x0612 C = alto, B = ancho
+C 0x0618 las paginas
+C 0x061B copia
+C 0x0621 7 bytes por copia
+C 0x0626 las n
+L 0x0629 cuadro_escena  el gestor de la escena: en el cuadro, interrupcion en la linea 12 y sin desplazamiento; en la 12, el desplazamiento de 0xC023 e interrupcion en la 44; en la 44, otra vez sin desplazamiento
+C 0x062A S#0
+C 0x062D de linea?
+C 0x0631 los puertos del VDP
+C 0x0637 el de registros
+C 0x0638 R#19 = 12
+C 0x0640 calla S#1
+C 0x0643 sin desplazamiento
+C 0x0646 0xC025 = 0: la proxima es la de la linea 12
+C 0x064A y cada_cuadro
+L 0x064D escena_linea  la interrupcion de linea
+C 0x064D los puertos del VDP
+C 0x0653 la de la linea 12?
+C 0x0659 calla S#1
+C 0x065C el desplazamiento de la franja
+C 0x0660 R#19 = 44
+C 0x0668 R#15 = 0
+C 0x066C 0xC025 = 1
+L 0x0672 escena_linea2  la de la linea 44: sin desplazamiento
+C 0x0672 calla S#1
+C 0x0675 sin desplazamiento
+C 0x0678 R#15 = 0
+L 0x067D scroll_franja  R#26 = -(0xC023 / 8) and 0x1F y R#27 = 0xC023 and 7
+C 0x067E el desplazamiento
+C 0x0681 / 8
+C 0x0687 hacia la izquierda
+C 0x068A los finos
+C 0x068E R#26
+C 0x0695 R#27
+L 0x069B modo_escena  interrupcion de linea, pagina 1, R#25 = 6 e interrupcion en la linea 12; gestor = cuadro_escena
+C 0x069B sin interrupciones mientras
+C 0x069C el puerto de lectura del VDP + 1: el mismo numero que el de registros
+C 0x06A1 R#0 con IE1...
+C 0x06A6 R#0...
+C 0x06A8 ...y su copia
+C 0x06AF R#2 = 0x3F: la pagina 1
+C 0x06B7 R#25 = 6: los 8 puntos de la izquierda tapados y WTE
+C 0x06BF R#19 = 12
+C 0x06C7 el gestor
+C 0x06CD con interrupciones
+C 0x06CE 0xC025 = 0
+D 0x06D3 0x0A00 resto  nadie lo lee: 302 de sus 813 bytes coinciden con el programa de los menus en las mismas direcciones (lo que habia en la memoria al grabarlo)

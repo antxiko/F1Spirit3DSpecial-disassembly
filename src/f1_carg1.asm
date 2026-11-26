@@ -1802,7 +1802,7 @@ pre_lee:		; lee la primera pantalla (sectores 2-3 en 0x4000) y pasa a correrla
 	inc (hl)			;8b41
 	ret			;8b42
 pre_corre:		; la primera pantalla cada cuadro
-	jp 04000h		;8b43   ; -> pre1 L_4000 | la pantalla, cada cuadro
+	jp 04000h		;8b43   ; -> pre1 pre | la pantalla, cada cuadro
 limpia:		; borra_pantallas
 	call borra_pantallas		;8b46
 	ret			;8b49
@@ -2324,7 +2324,7 @@ titulo_lee:		; lee el titulo y pasa a correrlo
 	inc (hl)			;8e5e
 	ret			;8e5f
 titulo_corre:		; el titulo cada cuadro
-	call 00200h		;8e60   ; -> tit1 L_0200
+	call 00200h		;8e60   ; -> tit1 titulo
 	ret			;8e63
 
 ; ----------------------------------------------------------------------

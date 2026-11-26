@@ -1,0 +1,72 @@
+L 0x4000 pre  la primera pantalla del Game Disk A, el logotipo de Konami (el mismo codigo que en el Opening Disk): el cargador la llama cada cuadro; tres pasos (0xC00F) de la tabla 0x4006
+C 0x4000 el paso
+C 0x4003 a su rutina
+D 0x4006 0x400C tabla_pasos  0 = prepara, 1 = descubre el logotipo, 2 = espera y acaba
+L 0x400C paso_prepara  dibuja el logotipo en la pagina 1 y pasa al paso 1
+L 0x400F paso_sig  0xC00F + 1
+L 0x4014 paso_descubre  descubre el logotipo linea a linea; al acabar, 0xC004 = 0 y al paso 2
+C 0x4014 una linea mas
+C 0x4017 acabado?
+C 0x401C la espera: 0xC004 = 0
+L 0x4022 paso_espera  256 cuadros (0xC004 baja desde 0) y 0xC010 = 0: el cargador pasa al titulo
+C 0x4022 0xC004 - 1
+C 0x4027 0xC010 = 0: se acabo
+L 0x402C prepara  pantalla negra, paleta, las dos paginas a 0, dibuja las letras del logotipo en la fuente de la pagina 1, las coloca en (64, 64) de la pagina 1 y enciende la pantalla
+C 0x402C 0xCF02 = 0: no acabado
+C 0x4030 pantalla negra
+C 0x4033 la paleta de siempre
+C 0x4036 y los colores 0, 1, 2, 3 y 15 de 0x4098
+C 0x403C R#7 = 15: el color del borde
+L 0x4040 borra_vram  los 64 KB de las paginas 0 y 1 a 0
+C 0x4043 desde 0...
+C 0x4046 ...65536 bytes (BC = 0)
+C 0x404A bit 16 de la VRAM a 0
+C 0x404D rellena_vram
+C 0x4050 desde (40, 64)...
+C 0x4053 ...168 x 72...
+C 0x4056 ...color 0...
+C 0x4057 ...en la pagina 1
+C 0x405C 13 caracteres de 1 bit por punto (0x412C)...
+C 0x405F ...desde (8, 212)...
+C 0x4062 ...en color 1
+C 0x4068 13 mas (0x4194)...
+C 0x406B ...desde (112, 212)...
+C 0x406E ...en color 2
+C 0x4074 26 mas (0x41FC)...
+C 0x4077 ...desde (216, 212)...
+C 0x407A ...en color 3
+C 0x4080 el logotipo en (64, 64)...
+C 0x4083 ...segun la lista de 0x40EB
+C 0x4089 y se ve
+C 0x408C 0xCF00 = 60: la cuenta de cuadros
+C 0x408F 0xCF01 = 49: las lineas por descubrir + 1
+C 0x4095 0xCF02 = 0
+D 0x4098 0x40A8 colores  para paleta_lista: el 0 negro, el 1, 2 y 3 los del logotipo y el 15 blanco; 0xFF fin
+L 0x40A8 descubre  un cuadro si y otro no copia una linea mas del logotipo de la pagina 1 a la 0 (de arriba abajo); al llegar a 48, 0xCF02 = 1
+C 0x40A8 la cuenta de cuadros
+C 0x40AD solo en los cuadros pares
+C 0x40B0 una linea menos por descubrir
+C 0x40B4 ya: 0xCF02 = 1
+L 0x40BA copia_lineas  copia (49 - 0xCF01) lineas de (40, 64) de la pagina 1 a la 0, 168 de ancho
+C 0x40BA lineas ya descubiertas
+C 0x40BD C = alto
+C 0x40BE B = 168 de ancho
+C 0x40C0 desde (40, 64)...
+C 0x40C3 ...a (40, 64)...
+C 0x40C6 ...de la pagina 1 a la 0
+C 0x40C8 copia
+L 0x40CB coloca  pinta en la pagina 1, desde (D, E), los caracteres de la lista HL; 0xFE n = fila siguiente (8 abajo) desde la x de antes + n; 0xFF = fin
+C 0x40CB la x de la fila
+L 0x40CC coloca_sig  el siguiente
+C 0x40CF 0xFF: fin
+C 0x40D2 0xFE: fila nueva
+C 0x40D5 la x de la fila...
+C 0x40D6 ...+ n
+C 0x40DA y 8 abajo
+L 0x40E0 coloca_uno  un caracter de la fuente de la pagina 1 y 8 a la derecha
+C 0x40E1 pinta_caracter_p1
+C 0x40E4 avanza_letra
+L 0x40E9 coloca_fin  se acabo
+D 0x40EB 0x412C lista_logo  la lista de coloca: los caracteres del logotipo fila a fila
+D 0x412C 0x42CC letras_logo  13 + 13 + 26 caracteres de 8 x 8 a 1 bit por punto, en tres colores: las piezas del logotipo
+D 0x42CC 0x4400 ceros  nadie lo lee: a 0 hasta el final

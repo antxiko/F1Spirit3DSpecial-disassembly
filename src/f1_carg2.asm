@@ -1167,7 +1167,7 @@ cada_cuadro:		; lo de cada cuadro: la musica, el mando y el estado del cargador 
 	ld (0c005h),a		;872d
 sale_cuadro:		; vuelve
 	ret			;8730
-en_cuadro:		; la interrupcion de cuadro: desplazamiento horizontal de arriba (0xC023), desplazamiento vertical, linea de la siguiente interrupcion, pagina 0 y sin sprites; luego cada_cuadro
+en_cuadro:		; la interrupcion de cuadro: desplazamiento horizontal de arriba (0xC023), desplazamiento vertical, linea de la siguiente interrupcion, pagina 0 y sin sprites; con 0xC09B = 0, la tabla de sprites de arriba; y en el paso 3 del juego, una cuenta que a los 24 cuadros abandona lo que estaba en marcha (pila de 0xC09F)
 	ld de,(0c02eh)		;8731   ; los puertos del VDP
 	inc d			;8735   ; +1: registros...
 	inc e			;8736   ; ...y estado
@@ -1432,7 +1432,7 @@ estado_titulo:		; el titulo; con 0xC059 = 0 (este disco) no hay cuenta: se sale 
 	dec (hl)			;88d5
 	ret nz			;88d6   ; aun no
 	call modo_normal		;88d7   ; antes, modo_normal
-	ld a,003h		;88da   ; a la introduccion
+	ld a,003h		;88da   ; al estado 3
 	ld (0c000h),a		;88dc   ; al estado 3
 	ret			;88df
 estado_2:		; vuelve al estado 0
@@ -1954,7 +1954,7 @@ pre_lee:		; lee la primera pantalla (sectores 2-3 en 0x4000) y pasa a correrla
 	inc (hl)			;8c36
 	ret			;8c37
 pre_corre:		; la primera pantalla cada cuadro
-	jp 04000h		;8c38   ; -> pre2 L_4000 | la pantalla, cada cuadro
+	jp 04000h		;8c38   ; -> pre2 pre | la pantalla, cada cuadro
 mira_disco:		; sin acarreo si la comprobacion del disco da 4: la de 0x8C46 da 4 siempre (la lectura del sector 14 con PHYDIO esta detras, en 0x8C49, y nadie la llama)
 	call da_4		;8c3b   ; la comprobacion
 	cp 004h		;8c3e   ; 4?
