@@ -1,0 +1,1 @@
+!tabla 0x8075   # carg2: pop hl / tabla de palabras indexada por A / jp (hl)

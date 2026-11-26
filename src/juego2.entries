@@ -1,0 +1,2 @@
+0x0200   # el cargador llama a 0x0200 cada cuadro
+!tabla_n 0x0209 10   # estados C00F 0-9 (0=022F ... 9=04D5, leidos y medidos); detras van los bytes de 0x0220 (3a 0f c0 = ld a,(C00F)), no la entrada 10
