@@ -15,12 +15,13 @@ SRC      = src
 WORK     = work
 TITULO   = F-1 Spirit 3D Special - Konami (1988) - MSX2+ - tres discos de 720 KB
 
-MODULOS  = arr1 carg1 son1 tit1 intro1 demo1a demo1b arr2 arr3 carg2 son2fm son2 tit2 juego2 carr3a carr3b res3
+MODULOS  = arr1 carg1 pre1 son1 tit1 intro1 demo1a demo1b arr2 arr3 carg2 pre2 son2fm son2 tit2 juego2 carr3a carr3b res3
 
 # Donde se ejecuta cada modulo: la misma tabla que `python3 tools/modulos.py lista`
-# (un test lo comprueba); copiada aqui para no lanzar python 17 veces.
+# (un test lo comprueba); copiada aqui para no lanzar python 19 veces.
 ORG_arr1   = 0xC000
 ORG_carg1  = 0x8000
+ORG_pre1   = 0x4000
 ORG_son1   = 0x9000
 ORG_tit1   = 0x0200
 ORG_intro1 = 0x0200
@@ -29,6 +30,7 @@ ORG_demo1b = 0x4000
 ORG_arr2   = 0xC000
 ORG_arr3   = 0xC000
 ORG_carg2  = 0x8000
+ORG_pre2   = 0x4000
 ORG_son2fm = 0x9000
 ORG_son2   = 0x9000
 ORG_tit2   = 0x0200

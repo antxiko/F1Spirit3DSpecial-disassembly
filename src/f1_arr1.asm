@@ -10,8 +10,10 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xc000..0xc01e  (30 bytes)
-DATA_C000:
+; DATOS cabecera: la cabecera del sector 0, sin BPB de MSX-DOS: en 0xC00D la
+;   etiqueta "NO.1" (el sector 0 del Game Disk B mira esa cifra)
+;   0xc000..0xc01e  (30 bytes)
+DATA_cabecera:
 	defb 0ebh,005h,000h,000h,001h,000h,001h,000h,000h,00bh,000h,001h,00eh,04eh,04fh,02eh	; c000  .............NO.
 	defb 031h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; c010  1.............
 
@@ -20,32 +22,35 @@ DATA_C000:
 ; ======================================================================
 
 
-L_C01E:
-	nop			;c01e
+arranque:		; la BIOS del disco lee el sector 0 en 0xC000 y llama aqui
+	nop			;c01e   ; tres bytes a 0 delante del ret nc
 	nop			;c01f
 	nop			;c020
-	ret nc			;c021
-	di			;c022
-	call L_C03F		;c023
-	call L_C02C		;c026
-	jp 08000h		;c029   ; -> carg1 L_8000
-L_C02C:
-	ld de,08000h		;c02c
-	ld c,01ah		;c02f
+	ret nc			;c021   ; con el acarreo a 0 vuelve sin hacer nada
+	di			;c022   ; sin interrupciones mientras se cambia el slot y se lee
+	call ram_en_pagina1		;c023   ; la RAM en la pagina 1
+	call lee_cargador		;c026   ; los sectores 4 a 11 en 0x8000
+	jp 08000h		;c029   ; -> carg1 L_8000 | al cargador
+lee_cargador:		; lee los 8 sectores del cargador (4 a 11) en 0x8000 por la BDOS
+	ld de,08000h		;c02c   ; donde dejara los sectores la BDOS
+	ld c,01ah		;c02f   ; BDOS 0x1A: fija esa direccion
 	call 0f37dh		;c031
-	ld hl,00800h		;c034
-	ld de,00004h		;c037
-	ld c,02fh		;c03a
+	ld hl,00800h		;c034   ; H = 8 sectores, L = unidad 0 (la de arranque)
+	ld de,00004h		;c037   ; desde el sector 4
+	ld c,02fh		;c03a   ; BDOS 0x2F: leer sectores; vuelve a quien llamo
 	jp 0f37dh		;c03c
-L_C03F:
-	ld a,(0f342h)		;c03f
-	ld h,040h		;c042
+ram_en_pagina1:		; pone en la pagina 1 (0x4000-0x7FFF) el slot de la RAM que apunto la BIOS en 0xF342
+	ld a,(0f342h)		;c03f   ; slot de la RAM de la pagina 1
+	ld h,040h		;c042   ; H = 0x40: pagina 1
 	call 00024h		;c044   ; BIOS ENASLT - Switches to specified slot and page definitively
 	ret			;c047
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xc048..0xc200  (440 bytes)
-DATA_C048:
+; DATOS resto_msxdos: nadie lo ejecuta: restos del sector de arranque de
+;   MSX-DOS (los textos "Boot error / Press any key for retry" y "MSXDOS
+;   SYS") y bytes de relleno
+;   0xc048..0xc200  (440 bytes)
+DATA_resto_msxdos:
 	defb 021h,000h,03fh,011h,09fh,0c0h,00eh,027h,0cdh,07dh,0f3h,0c3h,000h,001h,058h,0c0h	; c048  !.?....'.}....X.
 	defb 0cdh,000h,000h,079h,0e6h,0feh,0feh,002h,0c2h,06ah,0c0h,03ah,0c4h,0c0h,0a7h,0cah	; c058  ...y.....j.:....
 	defb 022h,040h,011h,079h,0c0h,00eh,009h,0cdh,07dh,0f3h,00eh,007h,0cdh,07dh,0f3h,018h	; c068  "@.y....}....}..

@@ -1474,18 +1474,30 @@ L_9B13:
 	ret			;9b18
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9b19..0x9b2d  (20 bytes)
+; DATOS sin identificar  0x9b19..0x9b1a  (1 bytes)
 DATA_9B19:
-	defb 0e1h,023h,07eh,0e6h,0f0h,028h,00dh,00fh,00fh,00fh,00fh,0ddh,077h,02dh,0ddh,0cbh	; 9b19  .#~..(......w-..
-	defb 02bh,0c6h,018h,004h	; 9b29
+	defb 0e1h	; 9b19
 
 ; ======================================================================
-; CODIGO 0x9b2d..0x9b38  (11 bytes)
+; CODIGO 0x9b1a..0x9b38  (30 bytes)
 ; ======================================================================
 
 
+L_9B1A:
+	inc hl			;9b1a
+	ld a,(hl)			;9b1b
+	and 0f0h		;9b1c
+	jr z,L_9B2D		;9b1e
+	rrca			;9b20
+	rrca			;9b21
+	rrca			;9b22
+	rrca			;9b23
+	ld (ix+02dh),a		;9b24
+	set 0,(ix+02bh)		;9b27
+	jr L_9B31		;9b2b
 L_9B2D:
 	res 0,(ix+02bh)		;9b2d
+L_9B31:
 	ld a,(hl)			;9b31
 	and 00fh		;9b32
 	ld (ix+015h),a		;9b34
@@ -1660,9 +1672,23 @@ L_9BFE:
 	ret			;9c02
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9c03..0x9c0f  (12 bytes)
+; DATOS sin identificar  0x9c03..0x9c04  (1 bytes)
 DATA_9C03:
-	defb 0e1h,0ddh,0cbh,00eh,0f6h,0c9h,0e1h,0ddh,0cbh,00eh,0eeh,0c9h	; 9c03  ............
+	defb 0e1h	; 9c03
+
+; ======================================================================
+; CODIGO 0x9c04..0x9c09  (5 bytes)
+; ======================================================================
+
+
+L_9C04:
+	set 6,(ix+00eh)		;9c04
+	ret			;9c08
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0x9c09..0x9c0f  (6 bytes)
+DATA_9C09:
+	defb 0e1h,0ddh,0cbh,00eh,0eeh,0c9h	; 9c09
 
 ; ======================================================================
 ; CODIGO 0x9c0f..0x9c19  (10 bytes)

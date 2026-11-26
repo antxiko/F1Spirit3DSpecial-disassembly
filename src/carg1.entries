@@ -1,1 +1,6 @@
 0x8000   # arr1 jp 8000
+0x8673   # (C016) = 8673: el gestor de cuadro al que salta 861F con jp (hl)
+0x86B1   # (C016) = 86B1 lo pone 8685
+0x88AD   # 8847 lo deja en la pila como vuelta del estado de turno
+0x8B7E   # (C016) = 8B7E lo pone 8B4A
+0x8DC0   # (C016) = 8DC0 lo pone 8D81

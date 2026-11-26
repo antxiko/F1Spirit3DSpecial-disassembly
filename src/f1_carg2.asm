@@ -1950,7 +1950,7 @@ L_8C2B:
 	inc (hl)			;8c36
 	ret			;8c37
 L_8C38:
-	jp 04000h		;8c38
+	jp 04000h		;8c38   ; -> pre2 L_4000
 L_8C3B:
 	call L_8C46		;8c3b
 	cp 004h		;8c3e

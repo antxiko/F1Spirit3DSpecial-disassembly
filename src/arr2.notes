@@ -1,0 +1,18 @@
+L 0xC01E arranque  la BIOS del disco lee el sector 0 en 0xC000 y llama aqui
+C 0xC01E tres bytes a 0 delante del ret nc
+C 0xC021 con el acarreo a 0 vuelve sin hacer nada
+C 0xC022 sin interrupciones mientras se cambia el slot y se lee
+C 0xC023 la RAM en la pagina 1
+C 0xC026 los sectores 4 a 11 en 0x8000
+C 0xC029 al cargador
+L 0xC02C lee_cargador  lee los 8 sectores del cargador (4 a 11) en 0x8000 por la BDOS
+C 0xC02C donde dejara los sectores la BDOS
+C 0xC02F BDOS 0x1A: fija esa direccion
+C 0xC034 H = 8 sectores, L = unidad 0 (la de arranque)
+C 0xC037 desde el sector 4
+C 0xC03A BDOS 0x2F: leer sectores; vuelve a quien llamo
+L 0xC03F ram_en_pagina1  pone en la pagina 1 (0x4000-0x7FFF) el slot de la RAM que apunto la BIOS en 0xF342
+C 0xC03F slot de la RAM de la pagina 1
+C 0xC042 H = 0x40: pagina 1
+D 0xC000 0xC01E cabecera  la cabecera del sector 0, sin BPB de MSX-DOS: en 0xC00D la etiqueta "NO.1", la misma que el Opening Disk
+D 0xC048 0xC200 relleno  nadie lo ejecuta ni lo lee: ceros hasta 0xC100 y detras bytes sueltos, 180 de 255 iguales a los del Opening Disk (lo que habia en la memoria al grabarlo)

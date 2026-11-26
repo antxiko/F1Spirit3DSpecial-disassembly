@@ -1,0 +1,43 @@
+L 0xC01E arranque  el sector 0 del Game Disk B: pide el Game Disk A y arranca con el cargador de este
+C 0xC01E tres bytes a 0 delante del ret nc
+C 0xC021 con el acarreo a 0 vuelve sin hacer nada
+C 0xC022 en VRAM 0x18C4...
+C 0xC025 ..."PLEASE SET DISK A"...
+C 0xC028 ...17 letras
+C 0xC02B LDIRVM de la BIOS principal (0xFCC0 = su slot)
+C 0xC036 en VRAM 0x1906, la linea de abajo...
+C 0xC039 ..."AND PUSH SPACE KEY"...
+C 0xC03C ...18 letras
+L 0xC04A espera_espacio  espera el espacio y comprueba que el disco puesto es el A; si no, vuelve a esperar
+C 0xC04A fila 8 del teclado
+C 0xC04C SNSMAT de la BIOS principal
+C 0xC057 bit 0 de la fila 8 = el espacio (a 0 si esta pulsado)
+C 0xC058 sin pulsar, vuelta a mirar
+C 0xC05A lee el sector 0 del disco que haya puesto
+C 0xC05D si no es el disco 1 (el A), otra vez
+C 0xC05F la RAM en la pagina 1
+C 0xC067 los sectores 4 a 11 DEL DISCO A en 0x8000: su cargador
+C 0xC06A al cargador del disco A
+L 0xC090 lee_cargador  lee los 8 sectores del cargador (4 a 11) en 0x8000 por la BDOS
+C 0xC090 donde dejara los sectores la BDOS
+C 0xC093 BDOS 0x1A: fija esa direccion
+C 0xC098 H = 8 sectores, L = unidad 0
+C 0xC09B desde el sector 4
+C 0xC09E BDOS 0x2F: leer sectores; vuelve a quien llamo
+L 0xC0A3 que_disco  lee el sector 0 del disco puesto en 0xD000; Z si su byte 0x10 es "1" (el disco A lleva "NO.1", este "NO.2")
+C 0xC0A3 antes, que un error de disco no pare la lectura
+C 0xC0A6 el sector en 0xD000...
+C 0xC0A9 ...BDOS 0x1A
+C 0xC0AE desde el sector 0...
+C 0xC0B1 ...H = 1 sector, unidad 0
+C 0xC0B4 BDOS 0x2F: leer sectores
+C 0xC0B9 la cifra de la etiqueta "NO.x" del sector 0
+C 0xC0BC Z si es el disco A
+L 0xC0BF sin_errores  pone su propio gestor de errores de disco: DISKVE (0xF323) apunta a una palabra con 0xC0D0, que responde C = 1
+C 0xC0BF la palabra va en 0xC08C, encima de " KEY" del texto, que ya esta en pantalla
+C 0xC0C2 DISKVE: donde mira la BDOS al haber un error de disco
+C 0xC0C5 el gestor: 0xC0D0 = ld c,1 / ret
+C 0xC0CB y un 0 en el byte siguiente
+D 0xC000 0xC01E cabecera  la cabecera del sector 0, sin BPB de MSX-DOS: en 0xC00D la etiqueta "NO.2"
+D 0xC06D 0xC090 textos  "PLEASE SET DISK A" (17) y "AND PUSH SPACE KEY" (18); al pulsar el espacio, 0xC08C-0xC08E se reutilizan para el gestor de errores
+D 0xC0D0 0xC200 gestor_errores  0xC0D0: ld c,1 / ret, el gestor de errores de disco que pone sin_errores; detras, ceros

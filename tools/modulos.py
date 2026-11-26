@@ -25,6 +25,7 @@ SECTOR = 512
 MODULOS = {
     "arr1":   (1, 0, 1, 0xC000, 1, "arranque", "sector 0 del disco 1: el MSX lo lee en 0xC000 y llama 0xC01E; lee el cargador"),
     "carg1":  (1, 4, 8, 0x8000, 1, None, "EL CARGADOR del disco 1: arr1 lee los sectores 4-11 en 0x8000"),
+    "pre1":   (1, 2, 2, 0x4000, 1, "pre1", "primera pantalla del disco 1: carg1 0x8B36 (C000=0) lee los sectores 2-3 en 0x4000 y 0x8B43 salta alli"),
     "son1":   (1, 912, 16, 0x9000, 1, None, "musica FM del disco 1: carg1 0x8925 lo lee en 0x9000"),
     "tit1":   (1, 1424, 3, 0x0200, 1, "tit1", "titulo del disco 1: carg1 0x8E4E lo lee en 0x0200 (C000=1)"),
     "intro1": (1, 16, 32, 0x0200, 1, "intro1", "introduccion: carg1 lo lee en 0x0200 (C000=4)"),
@@ -33,6 +34,7 @@ MODULOS = {
     "arr2":   (2, 0, 1, 0xC000, 2, "arranque", "sector 0 del disco 2: el MSX lo lee en 0xC000 y llama 0xC01E"),
     "arr3":   (3, 0, 1, 0xC000, 2, "arranque", "sector 0 del disco 3: pide el disco A y lee SUS sectores 4-11"),
     "carg2":  (2, 4, 8, 0x8000, 2, None, "EL CARGADOR del disco 2: arr2 (o arr3, del disco A) lo lee en 0x8000"),
+    "pre2":   (2, 2, 2, 0x4000, 2, "pre2", "primera pantalla del disco 2: carg2 0x8C2B (C000=0) lee los sectores 2-3 en 0x4000 y 0x8C38 salta alli"),
     "son2fm": (2, 768, 16, 0x9000, 2, None, "musica con FM: carg2 0x894F lo lee en 0x9000 si hay MSX-MUSIC"),
     "son2":   (2, 800, 13, 0x9000, 2, None, "musica sin FM: carg2 0x894F lo lee en 0x9000 si no hay MSX-MUSIC"),
     "tit2":   (2, 880, 4, 0x0200, 2, "tit2", "titulo del disco 2: carg2 lo lee en 0x0200"),

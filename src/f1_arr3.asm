@@ -10,8 +10,10 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xc000..0xc01e  (30 bytes)
-DATA_C000:
+; DATOS cabecera: la cabecera del sector 0, sin BPB de MSX-DOS: en 0xC00D la
+;   etiqueta "NO.2"
+;   0xc000..0xc01e  (30 bytes)
+DATA_cabecera:
 	defb 0ebh,005h,000h,000h,001h,000h,001h,000h,000h,000h,000h,000h,000h,04eh,04fh,02eh	; c000  .............NO.
 	defb 032h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; c010  2.............
 
@@ -20,41 +22,43 @@ DATA_C000:
 ; ======================================================================
 
 
-L_C01E:
-	nop			;c01e
+arranque:		; el sector 0 del Game Disk B: pide el Game Disk A y arranca con el cargador de este
+	nop			;c01e   ; tres bytes a 0 delante del ret nc
 	nop			;c01f
 	nop			;c020
-	ret nc			;c021
-	ld de,018c4h		;c022
-	ld hl,0c06dh		;c025
-	ld bc,00011h		;c028
-	ld ix,0005ch		;c02b
+	ret nc			;c021   ; con el acarreo a 0 vuelve sin hacer nada
+	ld de,018c4h		;c022   ; en VRAM 0x18C4...
+	ld hl,0c06dh		;c025   ; ..."PLEASE SET DISK A"...
+	ld bc,00011h		;c028   ; ...17 letras
+	ld ix,0005ch		;c02b   ; LDIRVM de la BIOS principal (0xFCC0 = su slot)
 	ld iy,(0fcc0h)		;c02f
 	call 0001ch		;c033   ; BIOS CALSLT - Executes inter-slot call
-	ld de,01906h		;c036
-	ld hl,0c07eh		;c039
-	ld bc,00012h		;c03c
+	ld de,01906h		;c036   ; en VRAM 0x1906, la linea de abajo...
+	ld hl,0c07eh		;c039   ; ..."AND PUSH SPACE KEY"...
+	ld bc,00012h		;c03c   ; ...18 letras
 	ld ix,0005ch		;c03f
 	ld iy,(0fcc0h)		;c043
 	call 0001ch		;c047   ; BIOS CALSLT - Executes inter-slot call
-L_C04A:
-	ld a,008h		;c04a
-	ld ix,00141h		;c04c
+espera_espacio:		; espera el espacio y comprueba que el disco puesto es el A; si no, vuelve a esperar
+	ld a,008h		;c04a   ; fila 8 del teclado
+	ld ix,00141h		;c04c   ; SNSMAT de la BIOS principal
 	ld iy,(0fcc0h)		;c050
 	call 0001ch		;c054   ; BIOS CALSLT - Executes inter-slot call
-	rra			;c057
-	jr c,L_C04A		;c058
-	call L_C0A3		;c05a
-	jr nz,L_C04A		;c05d
-	ld a,(0f342h)		;c05f
+	rra			;c057   ; bit 0 de la fila 8 = el espacio (a 0 si esta pulsado)
+	jr c,espera_espacio		;c058   ; sin pulsar, vuelta a mirar
+	call que_disco		;c05a   ; lee el sector 0 del disco que haya puesto
+	jr nz,espera_espacio		;c05d   ; si no es el disco 1 (el A), otra vez
+	ld a,(0f342h)		;c05f   ; la RAM en la pagina 1
 	ld h,040h		;c062
 	call 00024h		;c064   ; BIOS ENASLT - Switches to specified slot and page definitively
-	call L_C090		;c067
-	jp 08000h		;c06a   ; -> carg2 L_8000
+	call lee_cargador		;c067   ; los sectores 4 a 11 DEL DISCO A en 0x8000: su cargador
+	jp 08000h		;c06a   ; -> carg2 L_8000 | al cargador del disco A
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xc06d..0xc090  (35 bytes)
-DATA_C06D:
+; DATOS textos: "PLEASE SET DISK A" (17) y "AND PUSH SPACE KEY" (18); al
+;   pulsar el espacio, 0xC08C-0xC08E se reutilizan para el gestor de errores
+;   0xc06d..0xc090  (35 bytes)
+DATA_textos:
 	defb 050h,04ch,045h,041h,053h,045h,020h,053h,045h,054h,020h,044h,049h,053h,04bh,020h	; c06d  PLEASE SET DISK
 	defb 041h,041h,04eh,044h,020h,050h,055h,053h,048h,020h,053h,050h,041h,043h,045h,020h	; c07d  AAND PUSH SPACE
 	defb 04bh,045h,059h	; c08d
@@ -64,38 +68,40 @@ DATA_C06D:
 ; ======================================================================
 
 
-L_C090:
-	ld de,08000h		;c090
-	ld c,01ah		;c093
+lee_cargador:		; lee los 8 sectores del cargador (4 a 11) en 0x8000 por la BDOS
+	ld de,08000h		;c090   ; donde dejara los sectores la BDOS
+	ld c,01ah		;c093   ; BDOS 0x1A: fija esa direccion
 	call 0f37dh		;c095
-	ld hl,00800h		;c098
-	ld de,00004h		;c09b
-	ld c,02fh		;c09e
+	ld hl,00800h		;c098   ; H = 8 sectores, L = unidad 0
+	ld de,00004h		;c09b   ; desde el sector 4
+	ld c,02fh		;c09e   ; BDOS 0x2F: leer sectores; vuelve a quien llamo
 	jp 0f37dh		;c0a0
-L_C0A3:
-	call L_C0BF		;c0a3
-	ld de,0d000h		;c0a6
-	ld c,01ah		;c0a9
+que_disco:		; lee el sector 0 del disco puesto en 0xD000; Z si su byte 0x10 es "1" (el disco A lleva "NO.1", este "NO.2")
+	call sin_errores		;c0a3   ; antes, que un error de disco no pare la lectura
+	ld de,0d000h		;c0a6   ; el sector en 0xD000...
+	ld c,01ah		;c0a9   ; ...BDOS 0x1A
 	call 0f37dh		;c0ab
-	ld de,00000h		;c0ae
-	ld hl,00100h		;c0b1
-	ld c,02fh		;c0b4
+	ld de,00000h		;c0ae   ; desde el sector 0...
+	ld hl,00100h		;c0b1   ; ...H = 1 sector, unidad 0
+	ld c,02fh		;c0b4   ; BDOS 0x2F: leer sectores
 	call 0f37dh		;c0b6
-	ld a,(0d010h)		;c0b9
-	cp 031h		;c0bc
+	ld a,(0d010h)		;c0b9   ; la cifra de la etiqueta "NO.x" del sector 0
+	cp 031h		;c0bc   ; Z si es el disco A
 	ret			;c0be
-L_C0BF:
-	ld hl,0c08ch		;c0bf
-	ld (0f323h),hl		;c0c2
-	ld hl,0c0d0h		;c0c5
+sin_errores:		; pone su propio gestor de errores de disco: DISKVE (0xF323) apunta a una palabra con 0xC0D0, que responde C = 1
+	ld hl,0c08ch		;c0bf   ; la palabra va en 0xC08C, encima de " KEY" del texto, que ya esta en pantalla
+	ld (0f323h),hl		;c0c2   ; DISKVE: donde mira la BDOS al haber un error de disco
+	ld hl,0c0d0h		;c0c5   ; el gestor: 0xC0D0 = ld c,1 / ret
 	ld (0c08ch),hl		;c0c8
-	xor a			;c0cb
+	xor a			;c0cb   ; y un 0 en el byte siguiente
 	ld (0c08eh),a		;c0cc
 	ret			;c0cf
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xc0d0..0xc200  (304 bytes)
-DATA_C0D0:
+; DATOS gestor_errores: 0xC0D0: ld c,1 / ret, el gestor de errores de disco
+;   que pone sin_errores; detras, ceros
+;   0xc0d0..0xc200  (304 bytes)
+DATA_gestor_errores:
 	defb 00eh,001h,0c9h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; c0d0  ................
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; c0e0  ................
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; c0f0  ................

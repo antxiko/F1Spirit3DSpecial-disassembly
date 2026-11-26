@@ -26,6 +26,10 @@ os.chdir(RAIZ)
 
 # modulo destino -> {(modulo que llama, direccion de la llamada)}: comprobado en el codigo
 ASIGNADAS = {
+    # la primera pantalla: C000=0, subtabla 0x8B32 / 0x8C27 (0 lee los sectores 2-3, 1 jp 0x4000 cada cuadro);
+    # medido en work/vivo (bytes 1024-2047 del disco 1 y del 2 ejecutados)
+    "pre1": {("carg1", 0x8B43)},
+    "pre2": {("carg2", 0x8C38)},
     # carg1: titulo = subtabla 0x8E54 (C000=1: 0 lee 1424x3, 1 call 0x0200 cada cuadro)
     "tit1": {("carg1", 0x8E60)},
     # carg1 tabla 0x8AC0 (C001 con C000=4): 1 = 0x8AED corre la introduccion hasta C018=0,
