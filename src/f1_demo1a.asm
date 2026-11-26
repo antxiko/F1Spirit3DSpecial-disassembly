@@ -100,8 +100,8 @@ L_0249:
 	call 04fbah		;0293   ; -> demo1b L_4FBA
 	call marcadores		;0296
 	call L_0524		;0299
-	call 04f73h		;029c   ; -> demo1b L_4F73
-	call 04dd0h		;029f   ; -> demo1b L_4DD0
+	call 04f73h		;029c   ; -> demo1b rival_cerca
+	call 04dd0h		;029f   ; -> demo1b linea_salida
 	call 0680dh		;02a2   ; -> demo1b L_680D
 	call 04355h		;02a5   ; -> demo1b L_4355
 	ret			;02a8
@@ -3942,7 +3942,7 @@ L_1D3A:
 	ex de,hl			;1d4d
 	ld c,l			;1d4e
 	ld b,e			;1d4f
-	call 05a7dh		;1d50   ; -> demo1b L_5A7D
+	call 05a7dh		;1d50   ; -> demo1b resta_f
 	ex de,hl			;1d53
 	ld a,(0c357h)		;1d54
 	ld hl,01d8ch		;1d57
@@ -5052,8 +5052,8 @@ L_2752:
 	call 05a18h		;275d   ; -> demo1b L_5A18
 	pop de			;2760
 	ld b,e			;2761
-	call 05a27h		;2762   ; -> demo1b L_5A27
-	call 059efh		;2765   ; -> demo1b L_59EF
+	call 05a27h		;2762   ; -> demo1b multiplica_f
+	call 059efh		;2765   ; -> demo1b a_entero
 	ld de,(0c022h)		;2768
 	ex de,hl			;276c
 	ret			;276d

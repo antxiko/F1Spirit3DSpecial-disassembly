@@ -36,7 +36,26 @@ def cambia(p, pares):
     open(p, "w", encoding="utf-8", newline="").write(s)
 
 
+def codigo_datos():
+    import json
+    from modulos import bytes_de
+    c = d = 0
+    for m in MODULOS:
+        n = sum(b - a for k, a, b in json.load(open(os.path.join(RAIZ, "work", m + ".trace.json")))["blocks"]
+                if k == "c")
+        c, d = c + n, d + len(bytes_de(m)) - n
+    return c, d
+
+
 def main():
+    co, da = codigo_datos()
+    cambia("tools/contenido_web.py", [(r"(?m)^CODIGO = \d+", "CODIGO = %d" % co),
+                                      (r"(?m)^DATOS = \d+", "DATOS = %d" % da)])
+    cambia("docs/UNDER-THE-HOOD.md", [(r"[\d,]+ bytes of code and [\d,]+ of data",
+                                       "{:,} bytes of code and {:,} of data".format(co, da))])
+    cambia("docs/es/POR-DENTRO.md", [(r"[\d.]+ bytes de código y [\d.]+ de datos",
+                                      "{} bytes de código y {} de datos".format(
+                                          *("{:,}".format(x).replace(",", ".") for x in (co, da))))])
     r, i, c = mide()
     d = 100.0 * c / i
     en, es = "%.1f" % d, ("%.1f" % d).replace(".", ",")

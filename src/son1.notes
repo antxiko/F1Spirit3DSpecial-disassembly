@@ -1,0 +1,1219 @@
+L 0x9056 opll_ritmo  OPLL R#0x0E = 0x20 (modo ritmo, nada sonando) y R#0x0F = 0
+C 0x9058 modo ritmo, sin golpe
+C 0x905A R#0x0E
+C 0x905D R#0x0F (pruebas) = 0
+L 0x9064 opll_apaga  OPLL R#0x20-0x28 = 0 (todas las notas sueltas), con una espera entre una y otra
+C 0x906B espera
+L 0x90B3 opll_silencio  OPLL R#0x30-0x38 = 0xBF (instrumento 11, volumen al minimo) en los 9 canales
+C 0x90B5 instrumento 11, volumen 15
+C 0x90B7 R#0x30
+C 0x90BA R#0x31
+C 0x90BF R#0x32
+C 0x90C4 R#0x33
+C 0x90C9 R#0x34
+C 0x90CE R#0x35
+C 0x90D3 R#0x36
+C 0x90D8 R#0x37
+C 0x90DD R#0x38
+L 0x90DF borra_vars  0xBD00-0xBFFF a 0 (los 10 canales y el resto)
+C 0x90DF el registro del canal 1 (PSG)
+C 0x90E2 canal 1: su prioridad
+L 0x92F8 toma_canal  si la prioridad A no es menor que la del canal (HL): +1 prioridad, +0 el sonido, +2/+3 su puntero (de IX) y 40 bytes de la plantilla 0x9318 desde +4
+C 0x92FA menor: no
+C 0x92FE el sonido que se arranca
+C 0x9305 el puntero
+C 0x930A su prioridad
+C 0x930F la plantilla
+L 0x937C canal_limpio  borra vibrato y desplazamientos del canal IX (+0x1A-+0x1E, +0x26)
+C 0x937C el retraso del vibrato
+C 0x9380 cada cuantos cuadros el vibrato
+C 0x9384 cuanto vibra
+C 0x9388 el sentido del vibrato
+C 0x938C la cuenta del vibrato
+C 0x9390 el desafinado
+L 0x9397 toca  cada cuadro: R#7 del PSG, el fundido y los 10 canales (0xBECC = su numero; registros de 0x2C bytes desde 0xBD00): 1-3 PSG, 4-9 FM, 10 el ritmo; el 4 sin sonido deja sonar otra cosa (0xA2DA)
+C 0x9397 R#7
+C 0x939D fundido?
+C 0x93A5 canal 1
+C 0x93A7 el canal que se toca
+C 0x93AA el registro del canal 1 (PSG)
+C 0x93B1 canal 2
+C 0x93B3 el canal que se toca
+C 0x93B6 el registro del canal 2 (PSG)
+C 0x93BD canal 3
+C 0x93BF el canal que se toca
+C 0x93C2 el registro del canal 3 (PSG)
+C 0x93C9 canal 4
+C 0x93CB el canal que se toca
+C 0x93CE el registro del canal 4 (FM)
+C 0x93D2 el sonido que toca (0 = libre)
+C 0x93D5 sonando?
+C 0x93E1 canal 5
+C 0x93E3 el canal que se toca
+C 0x93E6 el registro del canal 5 (FM)
+C 0x93ED canal 6
+C 0x93EF el canal que se toca
+C 0x93F2 el registro del canal 6 (FM)
+C 0x93F9 canal 7
+C 0x93FB el canal que se toca
+C 0x93FE el registro del canal 7 (FM)
+C 0x9405 canal 8
+C 0x9407 el canal que se toca
+C 0x940A el registro del canal 8 (FM)
+C 0x9411 canal 9
+C 0x9413 el canal que se toca
+C 0x9416 el registro del canal 9 (FM)
+C 0x941D canal 10: el ritmo
+C 0x941F el canal que se toca
+C 0x9422 el registro del canal 10 (ritmo)
+C 0x9429 el PSG
+L 0x9447 ritmo_paso  cuando se acaba la espera (+4): lee codigos (0xD0 o mas, 0x990E) hasta un golpe (0x966C) o 0xFF (fin, 0x98CE)
+C 0x9447 la espera
+C 0x944B el puntero
+C 0x944E el puntero de la partitura (alto)
+C 0x9452 fin?
+C 0x9457 golpe?
+L 0x9463 canal_paso  cuando se acaba la espera (+4) lee el canal: codigos de 0xD0 o mas (0x990E), 0xFF fin, y una nota; si no, el vibrato y el resto (0x9779)
+C 0x9463 la espera
+C 0x9469 el puntero
+C 0x946C el puntero de la partitura (alto)
+C 0x946F nota nueva
+C 0x9474 fin?
+C 0x9479 un codigo?
+L 0x9484 nota  segun +0x1F: nota normal (0x949A), ligada (0x9541) o una lista (0x95E1)
+C 0x9484 el modo de nota (normal, ligada, lista)
+C 0x948B el modo de nota (normal, ligada, lista)
+C 0x9492 el modo de nota (normal, ligada, lista)
+L 0x949A nota_normal  la nota (byte alto) y su largo (byte bajo x +0x14); de 12 en adelante es silencio (0x9513); PSG: periodo de la tabla 0x9534 por octava (+9); FM: F-number de 0x951C y el bit de nota sonando; el volumen (+0x15, con fundido 0x989A) y a sonar (0x971D)
+C 0x949A el largo
+C 0x949E la unidad
+C 0x94A7 la espera
+C 0x94AA la nota
+C 0x94B1 el puntero avanza
+C 0x94B4 el modo de nota (normal, ligada, lista)
+C 0x94B9 silencio?
+C 0x94BE el canal que se toca
+C 0x94C1 PSG?
+C 0x94C9 FM: canal 7 o mas?
+C 0x94CB la octava (PSG) o el bloque (FM)
+C 0x94D6 la octava (PSG) o el bloque (FM)
+C 0x94D9 la tabla FM
+C 0x94E7 PSG: el periodo...
+C 0x94EE ...por la octava
+C 0x94F8 la frecuencia
+C 0x94FB la frecuencia de la nota (alto)
+C 0x94FE el volumen
+C 0x9501 las banderas del fundido
+C 0x9509 el volumen de la nota
+C 0x950C suena
+L 0x9541 nota_ligada  una frecuencia dada en el dato (2 bytes) en lugar de una nota, o solo el volumen; PSG y FM por separado
+C 0x9541 el canal que se toca
+C 0x9544 PSG?
+C 0x9548 el modo PSG (tono/ruido) y la envolvente
+C 0x9555 banderas: vibrato, ligado, lista, desafinado
+C 0x955B banderas: vibrato, ligado, lista, desafinado
+C 0x9561 la frecuencia del dato
+C 0x9568 la frecuencia de la nota
+C 0x956B la frecuencia de la nota (alto)
+L 0x9576 ligada_fm  FM: la frecuencia y el bloque (+9) del dato; el volumen al reves
+C 0x9576 el byte: frecuencia alta y bloque...
+C 0x9577 ...en los 4 bits altos
+C 0x957A los bajos
+C 0x957C la frecuencia baja
+C 0x957E la frecuencia de la nota
+C 0x9582 el bit 0 a 1
+C 0x9588 la octava (PSG) o el bloque (FM)
+C 0x958B el volumen...
+C 0x958C ...al reves
+C 0x9591 - 1
+L 0x959A solo_vol  el volumen del byte alto
+C 0x95A4 la frecuencia de la nota (alto)
+L 0x95AD pon_vol  PSG: +2 (o 0x12 con envolvente); a +0x12
+C 0x95AD el canal que se toca
+C 0x95B4 el modo PSG (tono/ruido) y la envolvente
+C 0x95BE el volumen de la nota
+L 0x95C1 vol_fundido  con fundido, el volumen baja (0x989A)
+C 0x95C1 el volumen de la nota
+C 0x95C4 las banderas del fundido
+C 0x95CC el volumen de la nota
+L 0x95D2 sigue  el puntero y la espera (+0x13)
+C 0x95D2 el modo de nota (normal, ligada, lista)
+C 0x95DA la espera de la nota de la lista
+C 0x95DD la espera hasta la nota siguiente
+L 0x95E1 nota_lista  una lista de notas (tabla 0x9618, todas apuntan a 0xA4B1) que se toca dentro de la nota
+C 0x95E1 el modo de nota (normal, ligada, lista)
+C 0x95E5 la nota de la lista
+C 0x95E8 su indice
+C 0x95E9 la tabla
+C 0x95ED x 2
+C 0x95F1 su lista
+C 0x95F5 HL = la lista
+C 0x95F6 la primera nota
+L 0x95F7 lista_toca  toca una nota de la lista y guarda donde sigue (+0x17/+0x18) y la espera (+0x19)
+C 0x95F7 el modo de nota (normal, ligada, lista)
+C 0x95FE el modo de nota (normal, ligada, lista)
+C 0x9602 el modo de nota (normal, ligada, lista)
+C 0x9606 la espera de la nota de la lista
+C 0x9609 la espera de la lista
+C 0x960D donde sigue la lista
+C 0x9610 donde sigue la lista (alto)
+C 0x9613 banderas: vibrato, ligado, lista, desafinado
+L 0x9618 tabla_listas  HL = 0xA4B1 (las seis ramas dan lo mismo)
+C 0x9618 el modo de nota (normal, ligada, lista)
+C 0x961F el modo de nota (normal, ligada, lista)
+C 0x9626 el modo de nota (normal, ligada, lista)
+C 0x963A las listas de notas
+C 0x963E las listas de notas
+L 0x978F lista_sigue  la nota siguiente de la lista cuando acaba su espera; 0xFF fin de la lista
+C 0x978F la espera de la lista
+C 0x9793 donde sigue la lista
+C 0x9796 donde sigue la lista (alto)
+L 0x97AB pon_frec  +0xA/+0xB = la frecuencia (+0x10/+0x11) + el desplazamiento (+0x26) si lo hay
+C 0x97AB la frecuencia de la nota
+C 0x97AE la frecuencia de la nota (alto)
+C 0x97B1 banderas: vibrato, ligado, lista, desafinado
+C 0x97B7 el desafinado
+C 0x97BF la frecuencia que se escribe
+C 0x97C2 la frecuencia que se escribe (alto)
+L 0x97C6 vibrato  cada +0x1B cuadros (tras +0x1A de retraso) la frecuencia sube o baja +0x1C, alternando
+C 0x97C6 la cuenta
+C 0x97C9 la cuenta del vibrato
+C 0x97CC banderas: vibrato, ligado, lista, desafinado
+C 0x97D7 el retraso del vibrato
+C 0x97DB la cuenta del vibrato
+C 0x97DF banderas: vibrato, ligado, lista, desafinado
+C 0x97E5 cada cuantos cuadros el vibrato
+C 0x97E9 la frecuencia
+C 0x97EC la frecuencia que se escribe (alto)
+C 0x97EF cuanto vibra
+C 0x97F2 el sentido del vibrato
+C 0x97F5 arriba o abajo
+C 0x97F6 el sentido del vibrato
+C 0x9809 la frecuencia que se escribe
+C 0x980C la frecuencia que se escribe (alto)
+C 0x980F la cuenta del vibrato
+L 0x9814 suelta  al llegar la cuenta (+0x29), la nota se suelta (+0xF bit 1)
+C 0x9814 la cuenta para soltarla
+C 0x9817 la cuenta para soltarla
+C 0x981A la cuenta de la nota
+C 0x981E banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9822 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9827 la cuenta para soltarla
+C 0x982A la cuenta de la nota (bajo)
+C 0x982D la cuenta de la nota
+L 0x989A vol_fundido2  E = el volumen - lo que va de fundido (0xBEC9), sin bajar de 0; los canales PSG 2-4 solo si el canal 1 toca lo mismo que el 2
+C 0x989A el sonido del canal 1
+C 0x989E el del canal 2
+C 0x98A4 el canal que se toca
+C 0x98B0 el modo PSG (tono/ruido) y la envolvente
+C 0x98B6 lo que va de fundido
+C 0x98BA menos
+L 0x98CE calla  fin del canal IX (0xFF o fundido): su registro a 0 y la nota suelta; en el PSG, el ruido y la envolvente (0xBECF) del canal 3 se apagan
+C 0x98CE el registro a 0
+C 0x98CF el sonido que toca (0 = libre)
+C 0x98D2 su prioridad
+C 0x98D5 la cuenta de la repeticion (0xFB)
+C 0x98D8 la cuenta de la otra repeticion (0xFC)
+C 0x98DB la octava (PSG) o el bloque (FM)
+C 0x98DE la frecuencia que se escribe
+C 0x98E1 la frecuencia que se escribe (alto)
+C 0x98E4 el volumen que se escribe
+C 0x98E7 el modo PSG (tono/ruido) y la envolvente
+C 0x98EA banderas: vibrato, ligado, lista, desafinado
+C 0x98ED banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x98F0 la nota suelta
+C 0x98F4 FM: ya
+C 0x98FA el canal 3?
+C 0x98FC banderas del ruido y de la envolvente del PSG
+L 0x990E codigo  un codigo de la partitura: 0xD0-0xDF por la tabla 0x9BCF, 0xE0-0xFE por la tabla 0x9923 (cada rutina empieza con pop hl)
+C 0x990E 0xD0-0xDF?
+C 0x9913 0xE0-0xFE: el indice
+C 0x9916 la tabla
+C 0x9922 a su rutina
+L 0x9962 modo_psg  el modo y la espera
+C 0x9962 banderas: vibrato, ligado, lista, desafinado
+C 0x9967 el modo
+C 0x9969 el modo PSG (tono/ruido) y la envolvente
+C 0x996E la espera
+C 0x996F la espera de la nota de la lista
+L 0x9977 cod_e1  0xE1 y 0xE3: igual, y ademas el ruido en marcha (0xBECF: bit 0 en el canal 3, bit 2 en los demas)
+C 0x9978 el canal que se toca
+C 0x997B el canal 3?
+C 0x997D banderas del ruido y de la envolvente del PSG
+C 0x9986 banderas del ruido y de la envolvente del PSG
+L 0x9994 cod_e4  0xE4: el periodo del ruido (5 bits): 0xBECD en el canal 3, 0xBECE en los demas
+C 0x9995 el dato
+C 0x9997 5 bits
+C 0x999A el canal que se toca
+C 0x999D el canal 3?
+C 0x99A2 el periodo del ruido del canal 3
+C 0x99A5 banderas del ruido y de la envolvente del PSG
+C 0x99A8 ruido del canal 3 por escribir
+C 0x99AC banderas del ruido y de la envolvente del PSG
+L 0x99B0 ruido_otro2  0xBECE
+C 0x99B0 el periodo del ruido de los otros
+C 0x99B3 banderas del ruido y de la envolvente del PSG
+C 0x99B6 ruido de otro por escribir
+C 0x99BA banderas del ruido y de la envolvente del PSG
+L 0x99BE cod_e5  0xE5: la envolvente del PSG: forma (0xBED0, R#13), periodo alto (0xBED2, R#12) y bajo (0xBED1, R#11), marcados en 0xBECF para escribirse
+C 0x99BF el dato
+C 0x99C0 el modo PSG (tono/ruido) y la envolvente
+C 0x99C4 la forma
+C 0x99C5 la forma de la envolvente (R#13)
+C 0x99C8 banderas del ruido y de la envolvente del PSG
+C 0x99CC la forma por escribir
+C 0x99D0 periodo alto
+C 0x99D1 el periodo de la envolvente, alto (R#12)
+C 0x99D4 banderas del ruido y de la envolvente del PSG
+C 0x99D8 el alto por escribir
+C 0x99DC periodo bajo
+C 0x99DD el periodo de la envolvente, bajo (R#11)
+C 0x99E0 banderas del ruido y de la envolvente del PSG
+C 0x99E4 el bajo por escribir
+C 0x99E7 con envolvente
+L 0x99EC cod_e6  0xE6: sin envolvente
+C 0x99ED banderas del ruido y de la envolvente del PSG
+C 0x99F2 el modo PSG (tono/ruido) y la envolvente
+C 0x99F7 el modo PSG (tono/ruido) y la envolvente
+L 0x99FB cod_e7  0xE7: las frecuencias de los tambores (tabla 0xA43D[n] a +0x22/+0x23, se escriben en el golpe siguiente)
+C 0x99FE las frecuencias de los tambores
+L 0x9A07 tambor_pon  +0x22/+0x23
+C 0x9A08 las frecuencias de los tambores (puntero)
+C 0x9A0D las frecuencias de los tambores (alto)
+C 0x9A10 banderas: nota nueva, suelta, instrumento, sustain, tambores
+L 0x9A23 cod_ea  0xEA: el volumen (+0x15; en FM al reves, 4 bits) y marca escribirlo
+C 0x9A25 el canal que se toca
+L 0x9A4B cod_ee  0xEE: desafinado: +0x26 se suma a la frecuencia
+C 0x9A4E el desafinado
+C 0x9A51 banderas: vibrato, ligado, lista, desafinado
+L 0x9A66 cod_f1  0xF1: vibrato: cuanto (+0x1C, 4 bits bajos) y cada cuantos cuadros (+0x1B, altos)
+C 0x9A68 banderas: vibrato, ligado, lista, desafinado
+C 0x9A6D banderas: vibrato, ligado, lista, desafinado
+C 0x9A73 cuanto vibra
+C 0x9A7D cada cuantos cuadros el vibrato
+L 0x9A81 cod_f2  0xF2: el retraso del vibrato (+0x1A)
+C 0x9A84 el retraso del vibrato
+C 0x9A87 banderas: vibrato, ligado, lista, desafinado
+C 0x9A8C banderas: vibrato, ligado, lista, desafinado
+L 0x9AAE cod_f8  0xF8: el instrumento FM: los 4 bits altos (+0x27) uno del OPLL; 0, uno propio de la tabla 0xA3ED (+0x20/+0x21)
+C 0x9AB3 el instrumento del OPLL
+L 0x9ABA instr_propio  el puntero del instrumento propio
+C 0x9ABA los instrumentos propios
+C 0x9AC4 el instrumento propio (puntero)
+C 0x9AC9 el instrumento propio (alto)
+L 0x9AE4 cod_fb  0xFB: repite: n veces (con la cuenta +5) salta a la direccion; luego sigue
+C 0x9AE6 la cuenta + 1
+C 0x9AEA hechas?
+C 0x9AED la cuenta de la repeticion (0xFB)
+L 0x9AF0 salta_a  HL = la direccion del dato - 1
+C 0x9AF0 la direccion
+C 0x9AF4 a HL
+C 0x9AF5 - 1: el bucle suma 1
+L 0x9AFE cod_fc  0xFC: otra repeticion (cuenta +6), para anidar
+C 0x9B00 la cuenta de la otra repeticion (0xFC)
+C 0x9B07 la cuenta de la otra repeticion (0xFC)
+L 0x9B16 cod_fe  0xFE: el modo de nota (+0x1F: normal, ligada, lista); 0x40 prepara el ritmo (0x9B51); 1 guarda +0xE/+0xF en +0x2A/+0x2B y los pone a 0; al salir de 1, los recupera
+C 0x9B17 el dato
+C 0x9B18 el modo de nota (normal, ligada, lista)
+C 0x9B1B el modo nuevo
+C 0x9B1C 0x40?
+C 0x9B21 el modo de nota (normal, ligada, lista)
+C 0x9B24 1?
+C 0x9B26 el de antes
+C 0x9B2A el de antes era 1?
+C 0x9B2D banderas: vibrato, ligado, lista, desafinado
+C 0x9B30 las banderas guardadas (+0xE)
+C 0x9B33 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9B36 las banderas guardadas (+0xF)
+C 0x9B39 a 0
+C 0x9B3A banderas: vibrato, ligado, lista, desafinado
+C 0x9B3D banderas: nota nueva, suelta, instrumento, sustain, tambores
+L 0x9B41 modo_vuelve  al salir del modo 1, +0xE y +0xF como estaban
+C 0x9B44 las banderas guardadas (+0xE)
+C 0x9B47 banderas: vibrato, ligado, lista, desafinado
+C 0x9B4A las banderas guardadas (+0xF)
+C 0x9B4D banderas: nota nueva, suelta, instrumento, sustain, tambores
+L 0x9BBF codigo_d  0xD0-0xDF: tabla 0x9BCF
+C 0x9BBF el indice
+C 0x9BC2 la tabla
+C 0x9BC5 x 2
+C 0x9BCD HL = la rutina
+C 0x9BCE a ella
+L 0x9BEF cod_d0  0xD0-0xD7: la octava; en FM el bloque (+9 = 0x0F, 0x0D ... 0x01: bloque 7 a 0 con el bit 0); en el PSG, los 4 bits bajos del codigo
+C 0x9BF0 el canal que se toca
+L 0x9BFB cod_d1  0xD1: bloque 6
+C 0x9BFC el canal que se toca
+L 0x9C07 cod_d2  0xD2: bloque 5
+C 0x9C08 el canal que se toca
+L 0x9C13 cod_d3  0xD3: bloque 4
+C 0x9C14 el canal que se toca
+L 0x9C1F cod_d4  0xD4: bloque 3
+C 0x9C20 el canal que se toca
+L 0x9C2B cod_d5  0xD5: bloque 2
+C 0x9C2C el canal que se toca
+L 0x9C37 cod_d6  0xD6: bloque 1
+C 0x9C38 el canal que se toca
+L 0x9C43 cod_d7  0xD7: bloque 0
+C 0x9C44 el canal que se toca
+L 0x9CA0 psg_canales  los 3 canales PSG: periodo (R#0-5) y volumen (R#8-10), de +0xA, +0xB y +0xC de cada registro
+C 0x9CA0 R#0 en adelante
+C 0x9CA2 R#8 en adelante
+C 0x9CA4 canal 1: la frecuencia que se escribe
+C 0x9CAA canal 2: la frecuencia que se escribe
+C 0x9CB0 canal 3: la frecuencia que se escribe
+L 0x9D25 psg_mezcla  R#7: tono y ruido de cada canal segun su modo (+0xD), de las tablas 0x9D58/0x9D5C/0x9D60
+C 0x9D25 canal 1: el modo PSG (tono/ruido) y la envolvente
+C 0x9D28 su modo
+C 0x9D29 sus bits de R#7
+C 0x9D2F B
+C 0x9D30 canal 2: el modo PSG (tono/ruido) y la envolvente
+C 0x9D33 su modo
+C 0x9D34 sus bits
+C 0x9D3A C
+C 0x9D3B canal 3: el modo PSG (tono/ruido) y la envolvente
+C 0x9D3E su modo
+C 0x9D3F sus bits
+C 0x9D45 los tres juntos
+L 0x9D6A fm_calcula  copia de los registros del OPLL de los 6 canales FM (4-9): F-number bajo (R#0x10-0x15, 0xBED6-0xBEDB), bloque y nota (R#0x20-0x25, 0xBEDC-0xBEE1) e instrumento/volumen (R#0x30-0x35, 0xBEE2-0xBEE7); en 0xBED3-0xBED5 un bit por registro cambiado
+C 0x9D6A los bits de cambiados
+C 0x9D6E el valor que se calcula
+C 0x9D71 copia de R#0x10-0x15 (frecuencias)
+C 0x9D74 F-number del canal 4
+C 0x9D77 la copia
+C 0x9D78 sin cambio...
+C 0x9D7C cambiado?
+C 0x9D7F ...cambiado
+C 0x9D83 la nueva
+C 0x9D84 a la copia
+L 0x9D85 fm_f5  canal 5
+C 0x9D85 canal 5: la frecuencia que se escribe
+L 0x9D97 fm_f6  canal 6
+C 0x9D97 canal 6: la frecuencia que se escribe
+L 0x9DA9 fm_f7  canal 7
+C 0x9DA9 canal 7: la frecuencia que se escribe
+L 0x9DBB fm_f8  canal 8
+C 0x9DBB canal 8: la frecuencia que se escribe
+L 0x9DCD fm_f9  canal 9
+C 0x9DCD canal 9: la frecuencia que se escribe
+L 0x9DDF fm_bloque4  canal 4: R#0x20 = la copia (bits altos) con el bloque y el bit 8 de la frecuencia (+9); con +9 bit 7 (canales 7-9) y bloque menor que 7, un bloque mas (+2); con +0xF bit 0, el sustain (bit 5)
+C 0x9DDF canal 4: la octava (PSG) o el bloque (FM)
+C 0x9DE2 la copia siguiente
+C 0x9DE3 el bloque
+C 0x9DE4 en silencio?
+C 0x9DE8 el bloque 7 ya es el ultimo
+C 0x9DEE la copia...
+C 0x9DEF ...sin el bloque
+C 0x9DF1 con el nuevo
+C 0x9DF2 + 2: un bloque mas
+C 0x9DF4 el valor
+L 0x9DFC fm_sus4  el sustain
+C 0x9DFC canal 4: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9DFF sustain?
+C 0x9E04 bit 5
+L 0x9E07 fm_cambio4  cambiado?
+C 0x9E07 el valor
+C 0x9E09 sin cambio...
+C 0x9E0D igual que la copia?
+C 0x9E10 ...cambiado
+C 0x9E14 a la copia
+L 0x9E15 fm_bloque5  canal 5
+C 0x9E16 canal 5: la octava (PSG) o el bloque (FM)
+C 0x9E19 la copia siguiente
+C 0x9E1A el bloque
+C 0x9E1B en silencio?
+C 0x9E25 la copia...
+C 0x9E26 ...sin el bloque
+C 0x9E28 con el nuevo
+C 0x9E2B el valor
+L 0x9E33 fm_sus5  el sustain
+C 0x9E33 canal 5: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9E36 sustain?
+L 0x9E3E fm_cambio5  cambiado?
+C 0x9E3E el valor
+C 0x9E40 sin cambio...
+C 0x9E44 igual que la copia?
+C 0x9E47 ...cambiado
+C 0x9E4B a la copia
+L 0x9E4C fm_bloque6  canal 6
+C 0x9E4D canal 6: la octava (PSG) o el bloque (FM)
+C 0x9E50 la copia siguiente
+C 0x9E51 el bloque
+C 0x9E52 en silencio?
+C 0x9E5C la copia...
+C 0x9E5D ...sin el bloque
+C 0x9E5F con el nuevo
+C 0x9E62 el valor
+L 0x9E6A fm_sus6  el sustain
+C 0x9E6A canal 6: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9E6D sustain?
+L 0x9E75 fm_cambio6  cambiado?
+C 0x9E75 el valor
+C 0x9E77 sin cambio...
+C 0x9E7B igual que la copia?
+C 0x9E7E ...cambiado
+C 0x9E82 a la copia
+L 0x9E83 fm_bloque7  canal 7
+C 0x9E84 canal 7: la octava (PSG) o el bloque (FM)
+C 0x9E87 la copia siguiente
+C 0x9E88 el bloque
+C 0x9E89 en silencio?
+C 0x9E93 la copia...
+C 0x9E94 ...sin el bloque
+C 0x9E96 con el nuevo
+C 0x9E99 el valor
+L 0x9EA1 fm_sus7  el sustain
+C 0x9EA1 canal 7: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9EA4 sustain?
+L 0x9EAC fm_cambio7  cambiado?
+C 0x9EAC el valor
+C 0x9EAE sin cambio...
+C 0x9EB2 igual que la copia?
+C 0x9EB5 ...cambiado
+C 0x9EB9 a la copia
+L 0x9EBA fm_bloque8  canal 8
+C 0x9EBB canal 8: la octava (PSG) o el bloque (FM)
+C 0x9EBE la copia siguiente
+C 0x9EBF el bloque
+C 0x9EC0 en silencio?
+C 0x9ECA la copia...
+C 0x9ECB ...sin el bloque
+C 0x9ECD con el nuevo
+C 0x9ED0 el valor
+L 0x9ED8 fm_sus8  el sustain
+C 0x9ED8 canal 8: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9EDB sustain?
+L 0x9EE3 fm_cambio8  cambiado?
+C 0x9EE3 el valor
+C 0x9EE5 sin cambio...
+C 0x9EE9 igual que la copia?
+C 0x9EEC ...cambiado
+C 0x9EF0 a la copia
+L 0x9EF1 fm_bloque9  canal 9
+C 0x9EF2 canal 9: la octava (PSG) o el bloque (FM)
+C 0x9EF5 la copia siguiente
+C 0x9EF6 el bloque
+C 0x9EF7 en silencio?
+C 0x9F01 la copia...
+C 0x9F02 ...sin el bloque
+C 0x9F04 con el nuevo
+C 0x9F07 el valor
+L 0x9F0F fm_sus9  el sustain
+C 0x9F0F canal 9: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9F12 sustain?
+L 0x9F1A fm_cambio9  cambiado?
+C 0x9F1A el valor
+C 0x9F1C sin cambio...
+C 0x9F20 igual que la copia?
+C 0x9F23 ...cambiado
+C 0x9F27 a la copia
+L 0x9F28 fm_vol4  canal 4: el volumen (+0xC, 4 bits bajos) y, con +0xF bit 7, el instrumento (+0x27, 4 bits altos)
+C 0x9F29 canal 4: el volumen que se escribe
+C 0x9F2C la copia siguiente
+C 0x9F2D la copia
+C 0x9F2E el volumen
+C 0x9F30 sin cambio...
+C 0x9F34 igual?
+C 0x9F37 ...cambiado
+C 0x9F3B la copia...
+C 0x9F3C ...sin el volumen
+C 0x9F3E con el nuevo
+C 0x9F3F a la copia
+L 0x9F40 fm_ins4  el instrumento
+C 0x9F40 canal 4: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9F43 instrumento nuevo?
+C 0x9F47 ya atendido
+C 0x9F49 cambiado
+C 0x9F4D canal 4: el instrumento del OPLL
+C 0x9F50 la copia...
+C 0x9F51 ...sin el instrumento
+C 0x9F53 con el nuevo
+C 0x9F54 a la copia
+L 0x9F55 fm_vol5  canal 5
+C 0x9F55 canal 5: el volumen que se escribe
+C 0x9F58 la copia siguiente
+C 0x9F59 la copia
+C 0x9F5A el volumen
+C 0x9F5C sin cambio...
+C 0x9F60 igual?
+C 0x9F63 ...cambiado
+C 0x9F67 la copia...
+C 0x9F68 ...sin el volumen
+C 0x9F6A con el nuevo
+C 0x9F6B a la copia
+L 0x9F6C fm_ins5  el instrumento
+C 0x9F6C canal 5: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9F6F instrumento nuevo?
+C 0x9F73 ya atendido
+C 0x9F75 cambiado
+C 0x9F79 canal 5: el instrumento del OPLL
+C 0x9F7C la copia...
+C 0x9F7D ...sin el instrumento
+C 0x9F7F con el nuevo
+C 0x9F80 a la copia
+L 0x9F81 fm_vol6  canal 6
+C 0x9F81 canal 6: el volumen que se escribe
+C 0x9F84 la copia siguiente
+C 0x9F85 la copia
+C 0x9F86 el volumen
+C 0x9F88 sin cambio...
+C 0x9F8C igual?
+C 0x9F8F ...cambiado
+C 0x9F93 la copia...
+C 0x9F94 ...sin el volumen
+C 0x9F96 con el nuevo
+C 0x9F97 a la copia
+L 0x9F98 fm_ins6  el instrumento
+C 0x9F98 canal 6: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9F9B instrumento nuevo?
+C 0x9F9F ya atendido
+C 0x9FA1 cambiado
+C 0x9FA5 canal 6: el instrumento del OPLL
+C 0x9FA8 la copia...
+C 0x9FA9 ...sin el instrumento
+C 0x9FAB con el nuevo
+C 0x9FAC a la copia
+L 0x9FAD fm_vol7  canal 7
+C 0x9FAD canal 7: el volumen que se escribe
+C 0x9FB0 la copia siguiente
+C 0x9FB1 la copia
+C 0x9FB2 el volumen
+C 0x9FB4 sin cambio...
+C 0x9FB8 igual?
+C 0x9FBB ...cambiado
+C 0x9FBF la copia...
+C 0x9FC0 ...sin el volumen
+C 0x9FC2 con el nuevo
+C 0x9FC3 a la copia
+L 0x9FC4 fm_ins7  el instrumento
+C 0x9FC4 canal 7: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9FC7 instrumento nuevo?
+C 0x9FCB ya atendido
+C 0x9FCD cambiado
+C 0x9FD1 canal 7: el instrumento del OPLL
+C 0x9FD4 la copia...
+C 0x9FD5 ...sin el instrumento
+C 0x9FD7 con el nuevo
+C 0x9FD8 a la copia
+L 0x9FD9 fm_vol8  canal 8
+C 0x9FD9 canal 8: el volumen que se escribe
+C 0x9FDC la copia siguiente
+C 0x9FDD la copia
+C 0x9FDE el volumen
+C 0x9FE0 sin cambio...
+C 0x9FE4 igual?
+C 0x9FE7 ...cambiado
+C 0x9FEB la copia...
+C 0x9FEC ...sin el volumen
+C 0x9FEE con el nuevo
+C 0x9FEF a la copia
+L 0x9FF0 fm_ins8  el instrumento
+C 0x9FF0 canal 8: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9FF3 instrumento nuevo?
+C 0x9FF7 ya atendido
+C 0x9FF9 cambiado
+C 0x9FFD canal 8: el instrumento del OPLL
+C 0xA000 la copia...
+C 0xA001 ...sin el instrumento
+C 0xA003 con el nuevo
+C 0xA004 a la copia
+L 0xA005 fm_vol9  canal 9
+C 0xA005 canal 9: el volumen que se escribe
+C 0xA008 la copia siguiente
+C 0xA009 la copia
+C 0xA00A el volumen
+C 0xA00C sin cambio...
+C 0xA010 igual?
+C 0xA013 ...cambiado
+C 0xA017 la copia...
+C 0xA018 ...sin el volumen
+C 0xA01A con el nuevo
+C 0xA01B a la copia
+L 0xA01C fm_ins9  el instrumento
+C 0xA01C canal 9: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA028 canal 9: el instrumento del OPLL
+L 0xA031 fm_escribe  escribe en el OPLL los registros marcados: R#0x10-0x15; R#0x20-0x25 con la nota suelta (para volver a pulsarla); R#0x30-0x35 y, con el instrumento 0, los 8 bytes del instrumento propio (R#0-7, 0xA288); una espera (no en BATTLE) y la nota pulsada (bit 4) o suelta
+C 0xA031 los registros FM cambiados (1)
+C 0xA035 copia de R#0x10-0x15 (frecuencias)
+C 0xA038 R#0x10
+C 0xA03A F-number canal 4
+C 0xA03E sin cambio
+C 0xA040 se escribe
+L 0xA0CF fm_ins_esc4  R#0x30; con instrumento 0, el propio (+0x20/+0x21) en R#0-7
+C 0xA0CF copia de R#0x30 (canal 4: instrumento y volumen)
+C 0xA0D2 R#0x30
+C 0xA0D4 cambiado?
+C 0xA0DA se escribe
+C 0xA0DD instrumento 0?
+C 0xA0E3 canal 4: el instrumento propio (puntero)
+C 0xA0EA sus 8 bytes en R#0-7
+L 0xA0ED fm_ins_esc5  R#0x31
+C 0xA0ED copia de R#0x31
+C 0xA101 canal 5: el instrumento propio (puntero)
+L 0xA10B fm_ins_esc6  R#0x32
+C 0xA10B copia de R#0x32
+C 0xA11F canal 6: el instrumento propio (puntero)
+L 0xA129 fm_ins_esc7  R#0x33
+C 0xA129 copia de R#0x33
+C 0xA13D canal 7: el instrumento propio (puntero)
+L 0xA147 fm_ins_esc8  R#0x34
+C 0xA147 copia de R#0x34
+C 0xA15B canal 8: el instrumento propio (puntero)
+L 0xA165 fm_ins_esc9  R#0x35
+C 0xA165 copia de R#0x35
+C 0xA179 canal 9: el instrumento propio (puntero)
+L 0xA183 fm_pulsa4  canal 4: nota nueva (+0xF bit 2): bit 4 a 1; suelta (bit 1): a 0; R#0x20
+C 0xA183 canal 4: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA186 nota nueva?
+C 0xA18A atendida
+C 0xA18C copia de R#0x20 (canal 4: bloque y nota)
+C 0xA190 pulsada (bit 4)
+L 0xA1A6 fm_pulsa5  canal 5
+C 0xA1A6 canal 5: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA1A9 nota nueva?
+C 0xA1AD atendida
+C 0xA1AF copia de R#0x21
+L 0xA1C9 fm_pulsa6  canal 6
+C 0xA1C9 canal 6: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA1CC nota nueva?
+C 0xA1D0 atendida
+C 0xA1D2 copia de R#0x22
+L 0xA1EC fm_pulsa7  canal 7
+C 0xA1EC canal 7: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA1EF nota nueva?
+C 0xA1F3 atendida
+C 0xA1F5 copia de R#0x23
+L 0xA20F fm_pulsa8  canal 8
+C 0xA20F canal 8: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA212 nota nueva?
+C 0xA216 atendida
+C 0xA218 copia de R#0x24
+L 0xA232 fm_pulsa9  canal 9
+C 0xA232 canal 9: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA235 nota nueva?
+C 0xA239 atendida
+C 0xA23B copia de R#0x25
+L 0xA2DA motor  EL RUIDO DEL MOTOR en el canal 4 cuando no toca musica: sin carrera (0xC042 = 0) callado; al cambiar de marcha (0xC11E) un golpe con el instrumento 1; la frecuencia sale de las revoluciones (0xC11A, 0xC031) y se pone cada 2 cuadros (cada cuadro de 0x400 revoluciones arriba)
+C 0xA2DA en carrera?
+C 0xA2E1 la marcha
+C 0xA2E4 la marcha de antes
+C 0xA2E8 ha cambiado
+C 0xA2EB las revoluciones
+C 0xA2EF altas?
+C 0xA2F4 bajas: cada 2 cuadros
+L 0xA309 motor_alto  altas: cada cuadro
+C 0xA309 la cuenta de cuadros del motor
+L 0xA31E motor_marcha  la marcha cambiada: 16 cuadros (0xBF01) con el instrumento 1; luego el 0 y la marcha nueva en 0xBF07
+C 0xA32D la cuenta del golpe de marcha
+L 0xA332 motor_marcha2  la cuenta; a 0, el instrumento 0
+C 0xA332 la cuenta del golpe de marcha
+C 0xA33C la marcha
+C 0xA33F la marcha de antes
+L 0xA344 motor_frec  0xBF0A = la frecuencia desde 0xC031 (por tramos: bajas / 32 x 1,5, medias / 32, altas / 32 con tope 0x1A0) y 0xBF0C = + 0x190
+C 0xA344 las revoluciones (copia)
+L 0xA358 motor_bajas  / 32 x 1,5
+C 0xA358 / 32
+C 0xA35B DE = la mitad...
+C 0xA35D / 2
+C 0xA362 x 1,5
+L 0xA366 motor_medias  / 32
+C 0xA366 0x32C8 o mas: altas
+C 0xA372 / 32
+L 0xA378 motor_altas  con tope
+C 0xA378 / 32
+C 0xA37B menos de 0x100: tal cual
+C 0xA381 0x200 o mas: tope
+C 0xA386 0x1A0 o mas: tope
+L 0xA39A div32  HL = HL / 32
+C 0xA39A los 5 bits bajos fuera
+C 0xA3A4 y los de H entran por arriba
+L 0xA3D1 motor_nota  el canal 4: nota nueva, bloque y frecuencia de 0xBF0C, volumen 0xBF10
+C 0xA3D1 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA3D5 el motor: frecuencia + 0x190
+C 0xA3DF la octava (PSG) o el bloque (FM)
+C 0xA3E3 la frecuencia que se escribe
+C 0xA3E6 el motor: volumen
+C 0xA3E9 el volumen que se escribe
+L 0x9000 entrada_inicia  0x9000: prepara el sonido (0x900F)
+L 0x9003 entrada_pide  0x9003: arranca el sonido A en el acto (0x9169), sin cola
+L 0x9006 entrada_cuadro  0x9006, una vez por cuadro: toca los 10 canales
+L 0x9009 a_inicia  salta a 0x900F
+L 0x900C a_toca  salta a toca
+L 0x900F inicia  PSG R#7 = 0xBF; busca el FM en las ranuras (0x90ED): 1 = el del ordenador, 2 = un cartucho (se activan sus puertos con 0x11 en 0x7FF6), 3 = los dos (0x10); borra las variables, prepara el OPLL y vuelve la RAM a la pagina 1
+C 0x900F los tonos del PSG apagados...
+C 0x9015 ...R#7
+C 0x901A el FM que haya
+C 0x901D solo el del ordenador?
+C 0x9021 un cartucho?
+C 0x9025 los dos?
+C 0x902C el cartucho en la pagina 1
+C 0x902F 0x10
+C 0x9039 el cartucho en la pagina 1
+C 0x903C 0x11
+C 0x9041 las variables a 0
+C 0x9044 ritmo
+C 0x9047 notas sueltas
+C 0x904A instrumentos y volumenes
+C 0x904D la RAM otra vez en la pagina 1
+L 0x90ED busca_fm  mira las 4 ranuras (y sus subranuras si estan expandidas, 0xFCC1): 0xD000 bit 0 = hay MSX-MUSIC en el ordenador ("APRLOPLL" en 0x4018), bit 1 = hay un cartucho FM ("OPLL" en 0x401C sin "APRL"; su ranura en 0xBEFA); A = 0xD000
+C 0x90ED nada encontrado
+C 0x90F1 4 ranuras
+C 0x90F4 EXPTBL: si cada ranura esta expandida
+C 0x90F9 la ranura
+C 0x90FA expandida?
+C 0x90FE sin expandir: tal cual
+C 0x9104 la siguiente
+C 0x9108 la RAM otra vez en la pagina 1
+C 0x9110 lo encontrado
+L 0x9114 busca_sub  una ranura expandida: sus 4 subranuras
+L 0x9119 busca_sub2  A = 0x80 + la ranura + 4 x la subranura
+C 0x911C 4 subranuras
+C 0x9125 la siguiente
+L 0x912A mira_ranura  la ranura A en la pagina 1: sin "OPLL" en 0x401C nada; con "APRL" en 0x4018 es el del ordenador (bit 0), si no un cartucho (bit 1, y su ranura)
+C 0x912A la ranura que se mira
+C 0x912F en la pagina 1
+C 0x9132 "OPLL"?
+C 0x913B no: nada
+C 0x913C "APRL"?
+C 0x914A el del ordenador
+L 0x914D es_cartucho  un cartucho FM: bit 1 y su ranura
+C 0x914D cartucho
+C 0x914F su ranura
+L 0x9156 compara4  Z si los 4 bytes de HL y DE son iguales
+C 0x9158 el texto
+C 0x915A distinto
+C 0x915F iguales: Z
+D 0x9161 0x9169 textos_fm  "OPLL" y "APRL": lo que dice la ROM de MSX-MUSIC
+L 0x9169 pide  arranca el sonido A en el acto (0x918B), guardando todos los registros; 0xBEFF = 1 mientras
+C 0x9172 el sonido que se atiende
+C 0x9175 arrancando
+C 0x917B arranca
+C 0x917E ya
+L 0xA254 opll_hl2  OPLL: el registro E = (HL), con 10 nop de espera (sin di)
+C 0xA255 el registro
+C 0xA257 espera del OPLL
+C 0xA261 el valor
+C 0xA262 al OPLL
+L 0xA265 opll_suelta  OPLL: el registro E = (HL) con el bit 4 a 0 (la nota suelta)
+L 0xA266 opll_suelta_a  lo mismo con el registro en A
+C 0xA266 el registro
+C 0xA268 espera del OPLL
+C 0xA272 el valor...
+C 0xA273 ...con la nota suelta
+C 0xA275 al OPLL
+L 0xA278 opll_a_e  OPLL: el registro A = E
+C 0xA278 el registro
+C 0xA27A espera del OPLL
+C 0xA284 el valor
+C 0xA285 al OPLL
+L 0xA288 opll_ins1  los 8 registros del instrumento propio (R#0-7) desde HL
+L 0xA28C opll_b1  B registros seguidos desde E
+C 0xA28D el registro
+C 0xA28F espera
+C 0xA299 el valor
+C 0xA29A al OPLL
+C 0xA29C espera
+C 0xA2A6 el siguiente
+L 0xA2AB opll_b2  B registros seguidos desde E (otra copia)
+L 0xA2AC opll_b2a  lo mismo, con el registro en A
+C 0xA2AC el registro
+C 0xA2AE espera
+C 0xA2B8 el valor
+C 0xA2B9 al OPLL
+C 0xA2BB espera
+C 0xA2C5 el siguiente
+D 0xA2CA 0xA2CF resto_a2ca  5 bytes entre dos rutinas, sin referencia en el codigo
+C 0x9011 el mezclador del PSG (R#7)
+C 0x9029 la ranura del cartucho FM
+C 0x9031 el registro del cartucho FM
+C 0x9036 la ranura del cartucho FM
+C 0x903E el registro del cartucho FM
+C 0x9152 la ranura del cartucho FM
+C 0x91AF el sonido que se arranca
+C 0x91C0 su cabecera: los canales 1-8
+C 0x91C8 su cabecera: los punteros de los canales
+C 0x91CC su cabecera: los canales 1-8
+C 0x91D5 el registro del canal 1 (PSG)
+C 0x91E1 canal 1: su prioridad
+C 0x91EB su cabecera: los canales 1-8
+C 0x91F4 el registro del canal 2 (PSG)
+C 0x9200 canal 2: su prioridad
+C 0x920A su cabecera: los canales 1-8
+C 0x9213 el registro del canal 3 (PSG)
+C 0x921F canal 3: su prioridad
+C 0x9229 su cabecera: los canales 1-8
+C 0x9232 el registro del canal 4 (FM)
+C 0x923E canal 4: su prioridad
+C 0x9248 su cabecera: los canales 1-8
+C 0x9251 el registro del canal 5 (FM)
+C 0x925D canal 5: su prioridad
+C 0x9267 su cabecera: los canales 1-8
+C 0x9270 el registro del canal 6 (FM)
+C 0x927C canal 6: su prioridad
+C 0x9286 su cabecera: los canales 1-8
+C 0x928F el registro del canal 7 (FM)
+C 0x929B canal 7: su prioridad
+C 0x92A5 su cabecera: los canales 1-8
+C 0x92AE el registro del canal 8 (FM)
+C 0x92BA canal 8: su prioridad
+C 0x92C4 su cabecera: los canales 9-10
+C 0x92CD el registro del canal 9 (FM)
+C 0x92D8 canal 9: su prioridad
+C 0x92E2 su cabecera: los canales 9-10
+C 0x92EA el registro del canal 10 (ritmo)
+C 0x92F5 canal 10: su prioridad
+C 0x9351 las banderas del fundido
+C 0x9358 el fundido: paso
+C 0x9363 el fundido: paso
+C 0x936B las banderas del fundido
+C 0x9372 la cuenta del fundido
+C 0x942D el sonido que toca (0 = libre)
+C 0x9437 el sonido que toca (0 = libre)
+C 0x943E las banderas del fundido
+C 0x9513 el volumen que se escribe
+C 0x9517 el modo PSG (tono/ruido) y la envolvente
+C 0x9595 la frecuencia de la nota
+C 0x966C banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9673 las frecuencias de los tambores (puntero)
+C 0x9676 las frecuencias de los tambores (alto)
+C 0x9687 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x968C banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9692 el volumen del canal
+C 0x9699 volumen de tambor (R#0x36)
+C 0x96A2 el volumen del canal
+C 0x96A9 volumen de tambor (R#0x37)
+C 0x96B5 volumen de tambor (R#0x37)
+C 0x96B9 volumen de tambor (R#0x37)
+C 0x96C2 el volumen del canal
+C 0x96CB volumen de tambor (R#0x38)
+C 0x96CE el volumen del canal
+C 0x96D5 volumen de tambor (R#0x38)
+C 0x96D9 volumen de tambor (R#0x38)
+C 0x96E2 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x96E6 el modo de nota (normal, ligada, lista)
+C 0x96ED los tambores que se golpean
+C 0x96F0 el bit 4 del golpe siguiente (0xED)
+C 0x96F4 los tambores que se golpean
+C 0x96FB los tambores que se golpean
+C 0x96FF el bit 4 del golpe siguiente (0xED)
+C 0x970D los tambores que se golpean
+C 0x9718 el modo de nota (normal, ligada, lista)
+C 0x9720 banderas: vibrato, ligado, lista, desafinado
+C 0x9725 el sentido del vibrato
+C 0x9728 la cuenta del vibrato
+C 0x972B el volumen de la nota
+C 0x972E banderas: vibrato, ligado, lista, desafinado
+C 0x9734 el volumen del canal
+C 0x973B el volumen que se escribe
+C 0x973E el canal que se toca
+C 0x9746 el modo PSG (tono/ruido) y la envolvente
+C 0x974D cuanto suena la nota antes de soltarla
+C 0x9755 la espera hasta la nota siguiente
+C 0x975C la cuenta de la nota
+C 0x9761 la cuenta de la nota (bajo)
+C 0x9768 la cuenta de la nota
+C 0x976C la cuenta para soltarla
+C 0x976F banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9774 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9779 banderas: vibrato, ligado, lista, desafinado
+C 0x9780 banderas: vibrato, ligado, lista, desafinado
+C 0x9787 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x97A2 banderas: vibrato, ligado, lista, desafinado
+C 0x97A6 el modo PSG (tono/ruido) y la envolvente
+C 0x9832 el puntero de la partitura
+C 0x9835 el puntero de la partitura (alto)
+C 0x9839 la cuenta de cuadros del fundido
+C 0x9849 las banderas del fundido
+C 0x984F la cuenta de cuadros del fundido
+C 0x9855 el registro del canal 1 (PSG)
+C 0x9859 el registro del canal 2 (PSG)
+C 0x985F el registro del canal 2 (PSG)
+C 0x9866 el registro del canal 3 (PSG)
+C 0x986D el registro del canal 4 (FM)
+C 0x9877 el registro del canal 1 (PSG)
+C 0x987E el registro del canal 5 (FM)
+C 0x998F banderas del ruido y de la envolvente del PSG
+C 0x9A18 cuanto suena la nota antes de soltarla
+C 0x9A1F la unidad de tiempo
+C 0x9A30 el volumen del canal
+C 0x9A33 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9A39 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9A3F banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9A47 el bit 4 del golpe siguiente (0xED)
+C 0x9A57 banderas: vibrato, ligado, lista, desafinado
+C 0x9A5D banderas: vibrato, ligado, lista, desafinado
+C 0x9A62 banderas: vibrato, ligado, lista, desafinado
+C 0x9A91 banderas: vibrato, ligado, lista, desafinado
+C 0x9A97 banderas: vibrato, ligado, lista, desafinado
+C 0x9A9D banderas: vibrato, ligado, lista, desafinado
+C 0x9AA3 banderas: vibrato, ligado, lista, desafinado
+C 0x9AA8 banderas: vibrato, ligado, lista, desafinado
+C 0x9ACC banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9AD5 la vuelta de la llamada (0xF9)
+C 0x9AD8 la vuelta de la llamada (alto)
+C 0x9ADD la vuelta de la llamada (0xF9)
+C 0x9AE0 la vuelta de la llamada (alto)
+C 0x9AF9 la cuenta de la repeticion (0xFB)
+C 0x9B0E la cuenta de la otra repeticion (0xFC)
+C 0x9C52 la octava (PSG) o el bloque (FM)
+C 0x9C59 el dato del codigo 0xD8
+C 0x9C60 el dato del codigo 0xD9
+C 0x9C67 el dato del codigo 0xDA
+C 0x9C6E el dato del codigo 0xDB
+C 0x9C75 el dato del codigo 0xDC
+C 0x9C7C el dato del codigo 0xDD
+C 0x9C83 el dato del codigo 0xDE
+C 0x9C8A el dato del codigo 0xDF
+C 0x9CD1 banderas del ruido y de la envolvente del PSG
+C 0x9CDC el periodo del ruido del canal 3
+C 0x9CEF el periodo del ruido de los otros
+C 0x9CF8 banderas del ruido y de la envolvente del PSG
+C 0x9D00 el periodo de la envolvente, bajo (R#11)
+C 0x9D0E el periodo de la envolvente, alto (R#12)
+C 0x9D1C la forma de la envolvente (R#13)
+C 0x9D49 el mezclador del PSG (R#7)
+C 0xA07C canal 4: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA083 copia de R#0x20 (canal 4: bloque y nota)
+C 0xA08A canal 5: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA091 copia de R#0x21
+C 0xA098 canal 6: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA09F copia de R#0x22
+C 0xA0A6 canal 7: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA0AD copia de R#0x23
+C 0xA0B4 canal 8: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA0BB copia de R#0x24
+C 0xA0C2 canal 9: banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0xA0C9 copia de R#0x25
+C 0xA19A copia de R#0x20 (canal 4: bloque y nota)
+C 0xA1BD copia de R#0x21
+C 0xA1E0 copia de R#0x22
+C 0xA203 copia de R#0x23
+C 0xA226 copia de R#0x24
+C 0xA248 copia de R#0x25
+C 0xA2D6 el volumen que se escribe
+C 0xA38F el motor: frecuencia
+C 0xA396 el motor: frecuencia + 0x190
+C 0xA3C8 el motor: valor
+C 0xA3CD el motor: volumen
+C 0x918C 0x82?
+C 0x9191 0x83?
+C 0x9196 0x84?
+C 0x919B 0x80?
+C 0x91AA 0x81?
+C 0x91B3 la tabla de cabeceras
+C 0x91B6 el sonido x 2
+C 0x91BC su cabecera
+C 0x91C3 23 bytes
+C 0x91C6 a 0xBEBA
+C 0x91CF canal 1 (PSG)?
+C 0x91D3 los punteros
+C 0x91D9 el canal limpio
+C 0x91DE la prioridad...
+C 0x91E0 la prioridad
+C 0x91E4 se toma si puede
+C 0x91E7 el puntero siguiente
+C 0x91EE canal 2 (PSG)?
+C 0x920D canal 3 (PSG)?
+C 0x922C canal 4 (FM)?
+C 0x924B canal 5 (FM)?
+C 0x926A canal 6 (FM)?
+C 0x9289 canal 7 (FM)?
+C 0x92A8 canal 8 (FM)?
+C 0x92C7 canal 9 (FM)?
+C 0x92E5 canal 10 (ritmo)?
+C 0x964F las listas de notas
+C 0x9653 las listas de notas
+C 0x9664 las listas de notas
+C 0x9668 las listas de notas
+C 0x983C un cuadro mas
+C 0x983E 32?
+C 0x9841 otra vez a 0
+C 0x9843 los pasos del fundido
+C 0x9844 un paso mas
+C 0x9846 9: acabado
+C 0x984E las cuentas a 0
+C 0x9874 de registro en registro
+C 0x9885 canal 7
+C 0x988A canal 8
+C 0x988F canal 9
+C 0x9894 canal 10
+C 0x9CB3 el periodo bajo
+C 0x9CB4 R#0, 2 o 4
+C 0x9CB8 el periodo alto
+C 0x9CBA el periodo alto
+C 0x9CBB R#1, 3 o 5
+C 0x9CBF el volumen
+C 0x9CC1 R#8, 9 o 10
+C 0x9CC4 el modo
+C 0x9CC5 envolvente ya escrita?
+C 0x9CCB con envolvente...
+C 0x9CCE ...marcada como escrita
+C 0x9CD4 el del canal 3?
+C 0x9CD8 atendido
+C 0x9CE0 R#6
+C 0x9CE5 ya escrito el del 3?
+C 0x9CE8 el de otro?
+C 0x9CEB atendido
+C 0x9CF3 R#6
+C 0x9CFB envolvente nueva?
+C 0x9CFE atendida
+C 0x9D04 R#11
+C 0x9D09 el alto?
+C 0x9D12 R#12
+C 0x9D17 la forma?
+C 0x9D20 R#13
+C 0x9DF7 la copia...
+C 0x9DF8 ...sin el bloque
+C 0x9DFA con el nuevo
+C 0x9DFB el valor
+C 0x9E2E la copia...
+C 0x9E2F ...sin el bloque
+C 0x9E31 con el nuevo
+C 0x9E32 el valor
+C 0x9E65 la copia...
+C 0x9E66 ...sin el bloque
+C 0x9E68 con el nuevo
+C 0x9E69 el valor
+C 0x9E9C la copia...
+C 0x9E9D ...sin el bloque
+C 0x9E9F con el nuevo
+C 0x9EA0 el valor
+C 0x9ED3 la copia...
+C 0x9ED4 ...sin el bloque
+C 0x9ED6 con el nuevo
+C 0x9ED7 el valor
+C 0x9F0A la copia...
+C 0x9F0B ...sin el bloque
+C 0x9F0D con el nuevo
+C 0x9F0E el valor
+C 0xA194 soltar?
+C 0xA198 atendida
+C 0xA1B7 soltar?
+C 0xA1BB atendida
+C 0xA1DA soltar?
+C 0xA1DE atendida
+C 0xA1FD soltar?
+C 0xA201 atendida
+C 0xA220 soltar?
+C 0xA224 atendida
+L 0x918B arranca  el sonido C: 0x80/0x81 nada, 0x82 quita el fundido, 0x83/0x84 empiezan un fundido; los demas: su cabecera (tabla 0xAC2C, 23 bytes a 0xBEBA): en 0xBEBA/0xBEBB un bit por canal y en 0xBEBC la prioridad; cada canal marcado se toma si su prioridad no es mayor (0x92F8)
+L 0x9351 sin_fundido  0x82: quita el fundido (bit 0 de 0xBEB8)
+L 0x9358 fundido1  0x83: fundido (0xBEC6 = 0x25, 0xBEC7 = 0x0A)
+L 0x9363 fundido2  0x84: lo mismo
+L 0x936B fundido_on  bit 0 de 0xBEB8 = fundido en marcha
+L 0x9372 fundido_cero  la cuenta del fundido (0xBEC8/0xBEC9) a 0
+L 0x937B nada_81  0x81: nada
+L 0x942D canal_ritmo  el canal de ritmo, si suena (0x9447)
+L 0x9437 canal  un canal, si suena (0x9463)
+L 0x943E fundido_paso  con fundido, un paso (0x9839)
+L 0x9513 silencio  volumen 15 (apagado) y sin nota
+L 0x9595 solo_frec  solo la frecuencia
+L 0x95A9 vol_bajo  el volumen del byte bajo
+L 0x9642 lista2  HL = 0xA4B1
+L 0x9657 lista3  HL = 0xA4B1
+L 0x971D a_sonar  la frecuencia (0x97AB), el volumen (+0xC) y, en FM, la cuenta de la nota (+0x24 x la espera: +0x28/+0x29)
+L 0x974B cero  A = 0
+L 0x974D cuenta_nota  FM: cuantos cuadros suena la nota antes de soltarla (+0x24 x la espera)
+L 0x9774 sin_cuenta  sin soltar
+L 0x9779 entre_notas  sin nota nueva: la lista (0x978F), el vibrato (0x97C6) y soltar la nota (0x9814)
+L 0x97A2 lista_fin  fin de la lista
+L 0x9831 avanza  el puntero (+2/+3) = HL + 1
+L 0x9839 fundido  cada 32 cuadros (0xBECA) un paso del fundido
+L 0x98C1 vol_cero  E = 0
+L 0x990B calla_ruido  el ruido del canal fuera
+L 0x9961 cod_e0  0xE0 y 0xE2: el modo del PSG (+0xD: tono, ruido o los dos, 2 bits) y la espera de la nota (+0x13) del byte siguiente; con modo 0 el byte no se gasta
+L 0x998B ruido_otro  el ruido para los demas
+L 0x9A15 cod_e8  0xE8: cuanto suena la nota antes de soltarse (+0x24)
+L 0x9A1C cod_e9  0xE9: la unidad de tiempo (+0x14)
+L 0x9A30 pon_volumen  +0x15
+L 0x9A38 cod_eb  0xEB: +0xF bit 0 a 1
+L 0x9A3E cod_ec  0xEC: +0xF bit 0 a 0
+L 0x9A44 cod_ed  0xED: 0xBEF8 = 1 (el golpe siguiente lleva el bit 4 del ritmo)
+L 0x9A56 cod_ef  0xEF: sin desafinar
+L 0x9A5C cod_f0  0xF0: sin vibrato
+L 0x9A90 cod_f3  0xF3: sin retraso
+L 0x9A96 cod_f4  0xF4: nota ligada: solo frecuencia (+0xE bit 6)
+L 0x9A9C cod_f5  0xF5: nota ligada: solo volumen (+0xE bit 5)
+L 0x9AA2 cod_f6  0xF6: notas normales
+L 0x9AAC cod_f7  0xF7: nada
+L 0x9ACC instr_marca  +0xF bit 7: escribir el instrumento
+L 0x9AD1 cod_f9  0xF9: llamada: salta y guarda la vuelta en +7/+8
+L 0x9ADC cod_fa  0xFA: vuelve de la llamada
+L 0x9AF7 repe_fin  las veces hechas: cuenta a 0 y sigue
+L 0x9B0C repe2_fin  hechas: cuenta a 0
+L 0x9B13 cod_fd  0xFD: salta
+L 0x9C4F octava_psg  PSG: la octava del codigo
+L 0x9C52 pon_octava  +9
+L 0x9C56 cod_d8  0xD8-0xDF: un byte a 0xBEEE-0xBEF5 (uno por codigo)
+L 0x9C5D cod_d9  0xD9: 0xBEEF
+L 0x9C64 cod_da  0xDA: 0xBEF0
+L 0x9C6B cod_db  0xDB: 0xBEF1
+L 0x9C72 cod_dc  0xDC: 0xBEF2
+L 0x9C79 cod_dd  0xDD: 0xBEF3
+L 0x9C80 cod_de  0xDE: 0xBEF4
+L 0x9C87 cod_df  0xDF: 0xBEF5
+L 0x9C8E psg  cada cuadro, el PSG (0x9C94) y el FM (0x9D64)
+L 0x9C94 psg_escribe  tonos y volumenes, ruido, envolvente y mezclador
+L 0x9CB3 psg_canal  periodo bajo, alto y volumen (no si la envolvente ya esta escrita)
+L 0x9CD1 psg_ruido  el periodo del ruido (R#6) del canal 3 (0xBECD) o de otro (0xBECE), segun 0xBECF
+L 0x9CE5 psg_ruido2  el de los demas
+L 0x9CF8 psg_envolvente  la envolvente marcada en 0xBECF: R#11, R#12 y R#13
+L 0x9D51 tabla_a  HL = HL + (A and 3)
+L 0x9D64 fm  cada cuadro, el FM: calcula los registros que han cambiado (0x9D6A) y los escribe (0xA031)
+L 0x9DF7 fm_bloque4b  sin sumar
+L 0x9E2E fm_bloque5b  sin sumar
+L 0x9E65 fm_bloque6b  sin sumar
+L 0x9E9C fm_bloque7b  sin sumar
+L 0x9ED3 fm_bloque8b  sin sumar
+L 0x9F0A fm_bloque9b  sin sumar
+L 0xA043 fm_esc5  canal 5
+L 0xA04E fm_esc6  canal 6
+L 0xA059 fm_esc7  canal 7
+L 0xA064 fm_esc8  canal 8
+L 0xA06F fm_esc9  canal 9
+L 0xA194 fm_pulsa4b  soltar?
+L 0xA1B7 fm_pulsa5b  soltar?
+L 0xA1DA fm_pulsa6b  soltar?
+L 0xA1FD fm_pulsa7b  soltar?
+L 0xA220 fm_pulsa8b  soltar?
+L 0xA243 fm_pulsa9b  soltar?
+L 0xA2CF motor_calla  el canal 4 sin carrera: instrumento propio 0 y volumen 15 (callado)
+L 0xA302 motor_pon  el volumen y la nota
+L 0xA317 motor_pon2  el volumen y la nota
+L 0xA38C motor_tope  0x1A0
+L 0xA38F motor_guarda  0xBF0A y 0xBF0C
+L 0xA3C0 div2  HL / 2 (la ultima vuelta)
+L 0xA3C8 motor_vol  0xBF08 = HL y el volumen 2 (0xBF10)
+L 0x937A nada_80  0x80: nada
+L 0x9395 nada_86  0x86: nada (codigo que son2fm no tiene)
+L 0x9396 nada_85  0x85: nada (codigo que son2fm no tiene)
+C 0x91A0 0x86?
+C 0x91A5 0x85?
+C 0x96AC + 2...
+C 0x96AE ...a los 4 bits altos
+C 0x96B4 el otro tambor...
+C 0x96B8 ...con este
+C 0x96BC el valor
+C 0x96BD R#0x37
+C 0x96C5 a los 4 bits altos
+C 0x96D1 + 3
+C 0x96D4 el otro tambor
+C 0x96D8 con este
+C 0x96DC el valor
+C 0x96DD R#0x38
+C 0x9169 guarda los registros
+C 0x917A el sonido
+C 0x9182 los registros como estaban
+C 0x9177 arrancando
+C 0x917F ya
+C 0x9170 A dos veces
+D 0x9318 0x9351 plantilla_canal  los 40 bytes con que empieza el registro de un canal (desde +4) y uno mas
+D 0x951C 0x9541 tablas_notas  las frecuencias de las 12 notas: palabras para el FM y bytes para el PSG
+D 0x98C4 0x98CE resto_98c4  10 bytes de codigo sin referencia: xor a / ld (0xBEFF),a / ld a,(0xBF00) / jp 0x918B (volver a arrancar el ultimo sonido)
+D 0x9923 0x9961 tabla_codigos  31 rutinas de los codigos 0xE0-0xFE
+D 0x9BCF 0x9BEF tabla_codigos_d  16 rutinas de los codigos 0xD0-0xDF
+D 0x9D58 0x9D64 bits_r7  los bits de R#7 por modo (nada, tono, ruido, los dos) de cada canal PSG
+D 0xA3ED 0xA43D instrumentos  punteros (0xA3ED) a los instrumentos propios del OPLL, 8 bytes cada uno
+D 0xA43D 0xA4B1 tambores  las frecuencias de los tambores (punteros a ternas de bytes, R#0x16-0x18)
+D 0xA4B1 0xAC2C partituras  las listas de notas y las partituras de los canales
+D 0xAC2C 0xAC82 tabla_sonidos  43 punteros a las cabeceras: el 0 no se usa (0xFFFF), del 1 al 0x2A los sonidos
+D 0xAC82 0xB000 cabeceras  cabeceras de los sonidos (canales, prioridad y un puntero por canal) y sus partituras

@@ -33,17 +33,17 @@ DATA_tabla_pasos:
 
 
 paso_prepara:		; la segunda pieza (0x4227) y, cuando el cargador ya esta en su paso 1, prepara todo lo de la carrera
-	call 04227h		;0218   ; -> carr3b L_4227 | en 0x4000
+	call 04227h		;0218   ; -> carr3b cable | en 0x4000
 	ld a,(0c001h)		;021b   ; 0xC001 = 0: aun no
 	and a			;021e
 	ret z			;021f
 	call prepara_carrera		;0220   ; la puesta a cero
 	call prepara_todo		;0223   ; los dibujos y la pantalla
 	call salida_battle		;0226   ; la salida en BATTLE
-	call 07fe0h		;0229   ; -> carr3b L_7FE0 | de la segunda pieza
+	call 07fe0h		;0229   ; -> carr3b color_cielo | de la segunda pieza
 	call sortea_c144		;022c   ; 0xC144 al azar
 	call prepara_c5		;022f   ; el orden de los rivales y el puesto
-	call 07a37h		;0232   ; -> carr3b L_7A37 | de la segunda pieza
+	call 07a37h		;0232   ; -> carr3b nada_7a37 | de la segunda pieza
 	call prepara_sprites		;0235   ; los dibujos de los sprites
 	xor a			;0238   ; 0xC09A = 0 (la musica)...
 	ld (0c09ah),a		;0239
@@ -61,7 +61,7 @@ paso_salida:		; pone a 0 0xC02B, 0xC02C y 0xC043, 0xC042 = 1; en BATTLE (0xC047 
 	ld (0c042h),a		;0252
 	ld a,(0c047h)		;0255   ; el modo de juego
 	cp 003h		;0258   ; BATTLE?
-	call z,04385h		;025a   ; -> carr3b L_4385
+	call z,04385h		;025a   ; -> carr3b cable_cuadro
 paso_sig:		; 0xC00F + 1
 	ld hl,0c00fh		;025d
 	inc (hl)			;0260
@@ -69,7 +69,7 @@ paso_sig:		; 0xC00F + 1
 paso_carrera:		; un cuadro de carrera: lo comun, la pausa (F1), la musica (F2), el final y la logica de la carrera
 	call enciende_luego		;0262   ; la pantalla, si toca encenderla
 	call cada_cuadro		;0265   ; lo de cada cuadro
-	call 04385h		;0268   ; -> carr3b L_4385
+	call 04385h		;0268   ; -> carr3b cable_cuadro
 	call tecla_f1		;026b   ; F1: la pausa
 	ret c			;026e   ; en pausa: nada mas
 	call tecla_f2		;026f   ; F2: musica si o no
@@ -83,20 +83,20 @@ paso_carrera:		; un cuadro de carrera: lo comun, la pausa (F1), la musica (F2), 
 	cp 002h		;0284
 	jp z,paso_2b		;0286   ; ...a 0x0445
 	call cuenta_retira		;0289
-	call 07fb1h		;028c   ; -> carr3b L_7FB1
+	call 07fb1h		;028c   ; -> carr3b tiempo_gp
 	call cronometros		;028f
-	call 05e8bh		;0292   ; -> carr3b L_5E8B
+	call 05e8bh		;0292   ; -> carr3b meta
 	call jugador		;0295
-	call 060f5h		;0298   ; -> carr3b L_60F5
+	call 060f5h		;0298   ; -> carr3b jugador_cuadro
 	call marcadores		;029b
 	call rivales		;029e
-	call 060aeh		;02a1   ; -> carr3b L_60AE
-	call 05f0bh		;02a4   ; -> carr3b L_5F0B
-	call 07a3ch		;02a7   ; -> carr3b L_7A3C
-	call 058b8h		;02aa   ; -> carr3b L_58B8
+	call 060aeh		;02a1   ; -> carr3b rival_cerca
+	call 05f0bh		;02a4   ; -> carr3b linea_salida
+	call 07a3ch		;02a7   ; -> carr3b objetos
+	call 058b8h		;02aa   ; -> carr3b choques
 	ret			;02ad
 paso_4:		; 0x6ACF de la segunda pieza
-	call 06acfh		;02ae   ; -> carr3b L_6ACF
+	call 06acfh		;02ae   ; -> carr3b boxes_pantalla
 	ret			;02b1
 paso_resultados:		; el modulo de resultados (0x0800) cada cuadro; cuando pone 0xC057 a 0, segun 0xC058 vuelve a leer la carrera o acaba
 	call rivales6b		;02b2   ; los resultados
@@ -164,7 +164,7 @@ paso_pausa:		; la pausa (0xC00D: 1 = musica 2, 2 = espera F1, 3 = sigue)
 pausa_musica:		; subpaso 1: orden 2 a la musica
 	inc (hl)			;0332
 	ld a,002h		;0333   ; orden 2
-	call 09003h		;0335   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0335   ; -> son2fm entrada_pide o son2 L_9003
 	ret			;0338
 pausa_espera:		; subpaso 2: espera F1 y vuelve a poner la musica
 	ld a,(0c009h)		;0339   ; las teclas de funcion recien pulsadas
@@ -246,13 +246,13 @@ acaba2:		; 0xC402 = 0xE0; en BATTLE, 0x5EC2 decide; para la musica y lee los res
 	ld a,(0c047h)		;03a6   ; BATTLE?
 	cp 003h		;03a9
 	jr nz,L_03B1		;03ab
-	call 05ec2h		;03ad   ; -> carr3b L_5EC2 | sin acarreo, aun no
+	call 05ec2h		;03ad   ; -> carr3b battle_fin | sin acarreo, aun no
 	ret nc			;03b0
 L_03B1:
 	call 08116h		;03b1   ; -> carg2 apaga_pantalla | pantalla negra
 	ld a,001h		;03b4   ; orden 1 a la musica...
-	call 09003h		;03b6   ; -> son2fm L_9003 o son2 L_9003
-	call 09000h		;03b9   ; -> son2fm L_9000 o son2 L_9000 | ...y la puesta en marcha
+	call 09003h		;03b6   ; -> son2fm entrada_pide o son2 L_9003
+	call 09000h		;03b9   ; -> son2fm entrada_inicia o son2 L_9000 | ...y la puesta en marcha
 	xor a			;03bc   ; 0xC056 = 0 (paso de los resultados)
 	ld (0c056h),a		;03bd
 	ld (0c042h),a		;03c0
@@ -280,7 +280,7 @@ cada_cuadro:		; lo de cada cuadro de la carrera, tambien en la pausa
 	call dibuja_coche		;03ed   ; el dibujo del coche
 	call anima_rivales		;03f0   ; los rivales
 	call rota_lineas		;03f3   ; las lineas que rotan
-	call 07c42h		;03f6   ; -> carr3b L_7C42 | de la segunda pieza
+	call 07c42h		;03f6   ; -> carr3b dibuja_objetos | de la segunda pieza
 	call coche_humo		;03f9   ; los sprites de atras del coche
 	call sprites_arriba		;03fc   ; la tabla de sprites de arriba...
 	call sprites_abajo16		;03ff   ; ...y 16 bytes de la de abajo
@@ -295,7 +295,7 @@ tecla_f2:		; F2 cambia 0xC09A: impar = orden 0x20 a la musica (callar), par = la
 	and 001h		;040e   ; par: la musica
 	jp z,pon_musica		;0410
 	ld a,020h		;0413   ; impar: orden 0x20
-	jp 09003h		;0415   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;0415   ; -> son2fm entrada_pide o son2 L_9003
 tecla_f1:		; F1 (no en BATTLE): para la musica, 0xC00D = 0 y al paso 8 (la pausa); acarreo
 	ld a,(0c047h)		;0418   ; BATTLE: no hay pausa
 	cp 003h		;041b
@@ -304,7 +304,7 @@ tecla_f1:		; F1 (no en BATTLE): para la musica, 0xC00D = 0 y al paso 8 (la pausa
 	rra			;0421   ; F1?
 	ret nc			;0422
 	ld a,001h		;0423   ; orden 1 a la musica
-	call 09003h		;0425   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0425   ; -> son2fm entrada_pide o son2 L_9003
 	xor a			;0428   ; subpaso 0
 	ld (0c00dh),a		;0429
 	ld a,008h		;042c   ; paso 8
@@ -320,10 +320,10 @@ pon_musica:		; si 0xC0A5 no es 0 y la musica no esta callada (0xC09A par): la ca
 	ret c			;043c
 	ld a,(0c090h)		;043d   ; la cancion...
 	add a,008h		;0440   ; ...8 + 0xC090
-	jp 09003h		;0442   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;0442   ; -> son2fm entrada_pide o son2 L_9003
 paso_2b:		; para la musica, 0xC026 = 0xC042 = 0xC412 = 0 y al paso siguiente
 	ld a,001h		;0445   ; orden 1 a la musica
-	call 09003h		;0447   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0447   ; -> son2fm entrada_pide o son2 L_9003
 	xor a			;044a
 	ld (0c026h),a		;044b
 	ld (0c042h),a		;044e
@@ -3101,7 +3101,7 @@ L_1683:
 	cp 080h		;168c   ; por debajo de 0x80?
 	jr c,en_vista		;168e
 	ld a,019h		;1690   ; efecto 0x19 de la musica
-	call 09003h		;1692   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;1692   ; -> son2fm entrada_pide o son2 L_9003
 	jr quita		;1695
 en_vista:		; se ve
 	jr pon_visible		;1697
@@ -4417,7 +4417,7 @@ DATA_1F91:
 
 
 tiempo_pinta:		; 0x403D y, si 0xC185 < 10, el tiempo de la vuelta: 0xC183, 0xC184 y 0xC185 en (0x68, 0xC8), (0x50, 0xC8) y (0x38, 0xC8)
-	call 0403dh		;1fa1   ; -> carr3b L_403D | de la segunda pieza
+	call 0403dh		;1fa1   ; -> carr3b diferencia | de la segunda pieza
 	ld a,(0c185h)		;1fa4   ; 0xC185
 	cp 00ah		;1fa7   ; 10 o mas: no se pinta
 	ret nc			;1fa9
@@ -4734,7 +4734,7 @@ calcula_c11f:		; 0xC11F/0xC120 a partir de los neumaticos (0xC353, tabla 0x229F)
 	ex de,hl			;2283   ; HL = el de los neumaticos, DE = el de la suspension
 	ld c,l			;2284
 	ld b,e			;2285
-	call 06a82h		;2286   ; -> carr3b L_6A82 | se combinan
+	call 06a82h		;2286   ; -> carr3b suma_f | se combinan
 	ld l,c			;2289   ; el resultado en HL
 	ex de,hl			;228a   ; DE = el resultado
 	ld a,(0c357h)		;228b   ; el aleron
@@ -4743,7 +4743,7 @@ calcula_c11f:		; 0xC11F/0xC120 a partir de los neumaticos (0xC353, tabla 0x229F)
 	ex de,hl			;2294
 	ld c,l			;2295
 	ld b,e			;2296
-	call 06a82h		;2297   ; -> carr3b L_6A82 | se combinan
+	call 06a82h		;2297   ; -> carr3b suma_f | se combinan
 	ld l,c			;229a   ; el resultado
 	ld (0c11fh),hl		;229b   ; 0xC11F
 	ret			;229e
@@ -4790,7 +4790,7 @@ recalcula_aleron:		; 0xC36C y el aleron otra vez sobre 0xC11F
 	ld b,e			;22fd
 	ld hl,(0c11fh)		;22fe   ; 0xC11F
 	ld c,l			;2301
-	call 06a82h		;2302   ; -> carr3b L_6A82 | se combinan
+	call 06a82h		;2302   ; -> carr3b suma_f | se combinan
 	ld l,c			;2305
 	ld (0c11fh),hl		;2306   ; 0xC11F
 	ret			;2309
@@ -4802,7 +4802,7 @@ recalcula_susp:		; la suspension otra vez sobre 0xC11F y 0xC131
 	ld hl,(0c11fh)		;2314   ; 0xC11F
 	ld c,l			;2317
 	ld b,e			;2318
-	call 06a82h		;2319   ; -> carr3b L_6A82 | se combinan
+	call 06a82h		;2319   ; -> carr3b suma_f | se combinan
 	ld l,c			;231c
 	ld (0c11fh),hl		;231d   ; 0xC11F
 	call prepara_susp		;2320   ; y 0xC131
@@ -5024,7 +5024,7 @@ prepara_todo:		; el fondo de la pantalla, pantalla negra, la paleta, la cabina, 
 	call lee_864		;24ba   ; los dibujos de 864
 	call lee_cabecera		;24bd   ; la cabecera del circuito
 	call 08a81h		;24c0   ; -> carg2 lee_carrera | lee_carrera
-	call 07fe0h		;24c3   ; -> carr3b L_7FE0
+	call 07fe0h		;24c3   ; -> carr3b color_cielo
 	ret			;24c6
 prepara_otra:		; lo mismo para la carrera que vuelve a empezar (paso 6)
 	call paleta_carrera		;24c7   ; la paleta
@@ -5033,7 +5033,7 @@ prepara_otra:		; lo mismo para la carrera que vuelve a empezar (paso 6)
 	call pinta_carretera		;24d0
 	call prepara_paisaje		;24d3   ; el paisaje
 	call pinta_c19f		;24d6
-	jp 07fe0h		;24d9   ; -> carr3b L_7FE0
+	jp 07fe0h		;24d9   ; -> carr3b color_cielo
 lee_sprites:		; los dibujos de los sprites: 2 sectores desde el 1104 descomprimidos en la VRAM 0x1F800, y la tabla de abajo (0xC700) con Y = 0xE0
 	ld de,00450h		;24dc   ; desde el 1104...
 	ld hl,00200h		;24df   ; ...2 sectores
@@ -5402,7 +5402,7 @@ mueve_jugador:		; la posicion (0xC110) += velocidad (0xC114) x 2; al pasar de tr
 	ld (0c112h),hl		;299e
 	ld a,(0c101h)		;29a1   ; 0xCA33 = las vueltas que quedan
 	ld (0ca33h),a		;29a4
-	call 07a5ch		;29a7   ; -> carr3b L_7A5C
+	call 07a5ch		;29a7   ; -> carr3b objetos_a_0
 	ret			;29aa
 vuelta:		; una vuelta: si el tiempo de la vuelta (0xC183-0xC185) es mejor que el mejor (0xC43C-0xC43E), se guarda; tramo 0, se pinta y se pone a 0 el tiempo, vueltas que quedan - 1 en BCD; a la ultima, 0xC420 = 1 (se acabo), 0xC19A = 2 y orden 1 a la musica
 	ld hl,(0c184h)		;29ab   ; los minutos y segundos de la vuelta
@@ -5440,7 +5440,7 @@ vuelta_cuenta:		; tramo 0, el tiempo pintado y a 0, una vuelta menos
 	ld a,002h		;29f0   ; 0xC19A = 2
 	ld (0c19ah),a		;29f2
 	ld a,001h		;29f5   ; orden 1 a la musica
-	call 09003h		;29f7   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;29f7   ; -> son2fm entrada_pide o son2 L_9003
 	ret			;29fa
 carretera:		; la tabla de la carretera (0xD820-0xD89F, una palabra por linea, la que lee la interrupcion de linea): integra la curva de los 15 tramos de delante (de 0xCC02 + tramo) linea a linea; en boxes, 0x2B54
 	ld a,(0c020h)		;29fb   ; entrando en boxes?
@@ -6799,7 +6799,7 @@ semaforo_1:		; 60 cuadros; luego los colores de 0x37D5 y el efecto 0x1E
 	ret nz			;36ae
 	call colores_1		;36af   ; los colores
 	ld a,01eh		;36b2   ; el pitido
-	call 09003h		;36b4   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;36b4   ; -> son2fm entrada_pide o son2 L_9003
 	jr semaforo_sig		;36b7
 semaforo_2:		; 60 cuadros; los colores de 0x37ED y el efecto 0x1E
 	call semaforo_sprites		;36b9
@@ -6808,7 +6808,7 @@ semaforo_2:		; 60 cuadros; los colores de 0x37ED y el efecto 0x1E
 	ret nz			;36c0
 	call colores_2		;36c1   ; los colores
 	ld a,01eh		;36c4   ; el pitido
-	call 09003h		;36c6   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;36c6   ; -> son2fm entrada_pide o son2 L_9003
 	jr semaforo_sig		;36c9
 semaforo_3:		; 60 cuadros; los colores de 0x3805, el efecto 0x1F y la carrera en marcha (0xC02C = 1, 0xC19A = 1)
 	call semaforo_sprites		;36cb
@@ -6817,7 +6817,7 @@ semaforo_3:		; 60 cuadros; los colores de 0x3805, el efecto 0x1F y la carrera en
 	ret nz			;36d2
 	call colores_3		;36d3   ; los colores
 	ld a,01fh		;36d6   ; el pitido de salida
-	call 09003h		;36d8   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;36d8   ; -> son2fm entrada_pide o son2 L_9003
 	ld a,001h		;36db   ; 0xC02C = 1: en marcha
 	ld (0c02ch),a		;36dd
 	ld (0c19ah),a		;36e0

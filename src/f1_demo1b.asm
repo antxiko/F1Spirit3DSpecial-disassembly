@@ -1712,7 +1712,7 @@ L_502A:
 L_5031:
 	add hl,de			;5031
 	ld de,032c8h		;5032   ; el tope
-	call 01373h		;5035   ; -> demo1a L_1373
+	call 01373h		;5035   ; -> demo1a compara
 	ret nc			;5038
 L_5039:
 	ld (0c11ah),hl		;5039
@@ -1720,7 +1720,7 @@ L_5039:
 L_503F:
 	sbc hl,de		;503f   ; - 0x190
 	ld de,00320h		;5041   ; 0x320
-	call 01373h		;5044   ; -> demo1a L_1373
+	call 01373h		;5044   ; -> demo1a compara
 	ret c			;5047   ; por encima: ya
 	jr L_5039		;5048
 ruido_pista:		; el turbo y, fuera de la pista (0xC055), el ruido 0x1A o 0x1B cada tanto camino recorrido
@@ -1756,7 +1756,7 @@ L_507A:
 	ret z			;507e
 	ld hl,(0c11ah)		;507f
 	ld de,01770h		;5082
-	call 01373h		;5085   ; -> demo1a L_1373
+	call 01373h		;5085   ; -> demo1a compara
 	jr c,L_5096		;5088
 	ld hl,0c439h		;508a
 	ld a,(hl)			;508d
@@ -1776,10 +1776,10 @@ L_5096:
 L_50A3:
 	ld hl,(0c11ah)		;50a3   ; las revoluciones
 	ld de,036b0h		;50a6
-	call 01373h		;50a9   ; -> demo1a L_1373
+	call 01373h		;50a9   ; -> demo1a compara
 	ret c			;50ac
 	ld de,04650h		;50ad
-	call 01373h		;50b0   ; -> demo1a L_1373
+	call 01373h		;50b0   ; -> demo1a compara
 	jr nc,L_50CB		;50b3   ; pasado del tope
 	ld a,(0c003h)		;50b5   ; cada 4 cuadros
 	and 003h		;50b8
@@ -1854,7 +1854,7 @@ L_5113:
 L_5128:
 	ld hl,(0c11ah)		;5128   ; las revoluciones
 	ld de,00320h		;512b
-	call 01373h		;512e   ; -> demo1a L_1373
+	call 01373h		;512e   ; -> demo1a compara
 	ret z			;5131
 	ld (0c11ah),de		;5132
 	ret			;5136
@@ -1882,7 +1882,7 @@ L_515B:
 	push de			;515b   ; DE
 	ld hl,(0c114h)		;515c   ; la velocidad
 	ld de,00300h		;515f   ; 0x300
-	call 01373h		;5162   ; -> demo1a L_1373
+	call 01373h		;5162   ; -> demo1a compara
 	pop de			;5165
 	ret c			;5166   ; ya por debajo: nada
 	sbc hl,de		;5167   ; - DE
@@ -2129,7 +2129,7 @@ L_5326:
 	call revoluciones		;5329
 	ld hl,(0c114h)		;532c
 	ld de,00320h		;532f
-	call 01373h		;5332   ; -> demo1a L_1373
+	call 01373h		;5332   ; -> demo1a compara
 	ret nc			;5335
 	ld (0c114h),hl		;5336
 c410_3:		; 0xC410 = 0xC411 = 3
@@ -2883,7 +2883,7 @@ L_57F7:
 	jr c,L_588A		;5878   ; la resistencia gana
 	add hl,de			;587a   ; suben
 	ld de,03a98h		;587b   ; hasta 0x3A98
-	call 01373h		;587e   ; -> demo1a L_1373
+	call 01373h		;587e   ; -> demo1a compara
 	jr c,L_5886		;5881   ; por debajo
 	ld hl,03a98h		;5883   ; el tope
 L_5886:
@@ -2913,7 +2913,7 @@ L_589E:
 	ld de,00020h		;58a1
 	add hl,de			;58a4   ; + 0x20
 	ld de,032c8h		;58a5
-	call 01373h		;58a8   ; -> demo1a L_1373
+	call 01373h		;58a8   ; -> demo1a compara
 	jr c,L_58AE		;58ab
 	ex de,hl			;58ad
 L_58AE:
@@ -3275,7 +3275,7 @@ L_5AB5:
 	ret			;5ab9
 L_5ABA:
 	call 0144ch		;5aba   ; -> demo1a L_144C
-	call 01864h		;5abd   ; -> demo1a L_1864
+	call 01864h		;5abd   ; -> demo1a marcadores
 	ld a,(0c026h)		;5ac0
 	call 0807eh		;5ac3   ; -> carg1 despacha
 
@@ -3808,7 +3808,7 @@ L_5DFD:
 	call frena_ya		;5dfd   ; el freno
 	ld hl,(0c11ah)		;5e00
 	ld de,01388h		;5e03   ; 0x1388
-	call 01373h		;5e06   ; -> demo1a L_1373
+	call 01373h		;5e06   ; -> demo1a compara
 	ret nc			;5e09
 	ld a,002h		;5e0a   ; baja una marcha
 	ld hl,0c11eh		;5e0c
@@ -3843,7 +3843,7 @@ L_5E2E:
 	ld hl,(0cb55h)		;5e4f
 	add hl,de			;5e52
 	ld de,00801h		;5e53
-	call 01373h		;5e56   ; -> demo1a L_1373
+	call 01373h		;5e56   ; -> demo1a compara
 	jr c,L_5E5C		;5e59
 	ex de,hl			;5e5b
 L_5E5C:
@@ -4784,7 +4784,7 @@ L_6836:
 	call fin_lista		;685e
 	ret c			;6861
 	ld hl,(0c112h)		;6862
-	call 01373h		;6865   ; -> demo1a L_1373
+	call 01373h		;6865   ; -> demo1a compara
 	ret c			;6868
 	exx			;6869
 	call L_6890		;686a
@@ -4883,10 +4883,10 @@ objeto_lee:		; el objeto (HL) a IX: tipo, posicion y lado
 L_68F7:
 	ld a,(0c101h)		;68f7
 	ld (0cacdh),a		;68fa
-	call 00cdfh		;68fd   ; -> demo1a L_0CDF
+	call 00cdfh		;68fd   ; -> demo1a distancia
 	call L_6A9D		;6900
 	call L_6956		;6903
-	call 00f17h		;6906   ; -> demo1a L_0F17
+	call 00f17h		;6906   ; -> demo1a tamano
 	ld a,b			;6909
 	ld (0cab4h),a		;690a
 	ret			;690d
@@ -4940,7 +4940,7 @@ L_6956:
 	ld a,h			;695f
 	and 080h		;6960
 	push af			;6962
-	call nz,013a1h		;6963   ; -> demo1a L_13A1
+	call nz,013a1h		;6963   ; -> demo1a negativo
 	ld c,e			;6966
 	ex de,hl			;6967
 	call 01389h		;6968   ; -> demo1a L_1389
@@ -4950,7 +4950,7 @@ L_6956:
 	ld l,a			;696f
 	ld h,000h		;6970
 	pop af			;6972
-	call nz,013a1h		;6973   ; -> demo1a L_13A1
+	call nz,013a1h		;6973   ; -> demo1a negativo
 	push hl			;6976
 	ld hl,0d828h		;6977
 	exx			;697a

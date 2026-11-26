@@ -1,0 +1,129 @@
+# El controlador de sonido con FM (son2fm, y son1 en el disco de apertura): un registro de 0x2C bytes por canal
+# desde 0xBD00 (canales 1-3 PSG, 4-9 FM, 10 ritmo). Campos leidos en son2fm 0x92AE, 0x9451, 0x98DD y siguientes.
+rango 0xBD00 0x2C 10 canal
+0xBD00  el registro del canal 1 (PSG)
+0xBD2C  el registro del canal 2 (PSG)
+0xBD58  el registro del canal 3 (PSG)
+0xBD84  el registro del canal 4 (FM)
+0xBDB0  el registro del canal 5 (FM)
+0xBDDC  el registro del canal 6 (FM)
+0xBE08  el registro del canal 7 (FM)
+0xBE34  el registro del canal 8 (FM)
+0xBE60  el registro del canal 9 (FM)
+0xBE8C  el registro del canal 10 (ritmo)
+ix+0x00 el sonido que toca (0 = libre)
+ix+0x01 su prioridad
+ix+0x02 el puntero de la partitura
+ix+0x03 el puntero de la partitura (alto)
+ix+0x04 la espera hasta la nota siguiente
+ix+0x05 la cuenta de la repeticion (0xFB)
+ix+0x06 la cuenta de la otra repeticion (0xFC)
+ix+0x07 la vuelta de la llamada (0xF9)
+ix+0x08 la vuelta de la llamada (alto)
+ix+0x09 la octava (PSG) o el bloque (FM)
+ix+0x0a la frecuencia que se escribe
+ix+0x0b la frecuencia que se escribe (alto)
+ix+0x0c el volumen que se escribe
+ix+0x0d el modo PSG (tono/ruido) y la envolvente
+ix+0x0e banderas: vibrato, ligado, lista, desafinado
+ix+0x0f banderas: nota nueva, suelta, instrumento, sustain, tambores
+ix+0x10 la frecuencia de la nota
+ix+0x11 la frecuencia de la nota (alto)
+ix+0x12 el volumen de la nota
+ix+0x13 la espera de la nota de la lista
+ix+0x14 la unidad de tiempo
+ix+0x15 el volumen del canal
+ix+0x16 los tambores: frecuencias
+ix+0x17 donde sigue la lista
+ix+0x18 donde sigue la lista (alto)
+ix+0x19 la espera de la lista
+ix+0x1a el retraso del vibrato
+ix+0x1b cada cuantos cuadros el vibrato
+ix+0x1c cuanto vibra
+ix+0x1d el sentido del vibrato
+ix+0x1e la cuenta del vibrato
+ix+0x1f el modo de nota (normal, ligada, lista)
+ix+0x20 el instrumento propio (puntero)
+ix+0x21 el instrumento propio (alto)
+ix+0x22 las frecuencias de los tambores (puntero)
+ix+0x23 las frecuencias de los tambores (alto)
+ix+0x24 cuanto suena la nota antes de soltarla
+ix+0x25 la cuenta para soltarla
+ix+0x26 el desafinado
+ix+0x27 el instrumento del OPLL
+ix+0x28 la cuenta de la nota (bajo)
+ix+0x29 la cuenta de la nota
+ix+0x2a las banderas guardadas (+0xE)
+ix+0x2b las banderas guardadas (+0xF)
+0xBEB8  las banderas del fundido
+0xBEB9  el sonido que se arranca
+0xBEBA  su cabecera: los canales 1-8
+0xBEBB  su cabecera: los canales 9-10
+0xBEBC  su cabecera: la prioridad
+0xBEBD  su cabecera: los punteros de los canales
+0xBEC6  el fundido: paso
+0xBEC7  el fundido: tope
+0xBEC8  la cuenta del fundido
+0xBEC9  lo que va de fundido
+0xBECA  la cuenta de cuadros del fundido
+0xBECB  el mezclador del PSG (R#7)
+0xBECC  el canal que se toca
+0xBECD  el periodo del ruido del canal 3
+0xBECE  el periodo del ruido de los otros
+0xBECF  banderas del ruido y de la envolvente del PSG
+0xBED0  la forma de la envolvente (R#13)
+0xBED1  el periodo de la envolvente, bajo (R#11)
+0xBED2  el periodo de la envolvente, alto (R#12)
+0xBED3  los registros FM cambiados (1)
+0xBED4  los registros FM cambiados (2)
+0xBED5  los registros FM cambiados (3)
+0xBED6  copia de R#0x10-0x15 (frecuencias)
+0xBEDC  copia de R#0x20 (canal 4: bloque y nota)
+0xBEDD  copia de R#0x21
+0xBEDE  copia de R#0x22
+0xBEDF  copia de R#0x23
+0xBEE0  copia de R#0x24
+0xBEE1  copia de R#0x25
+0xBEE2  copia de R#0x30 (canal 4: instrumento y volumen)
+0xBEE3  copia de R#0x31
+0xBEE4  copia de R#0x32
+0xBEE5  copia de R#0x33
+0xBEE6  copia de R#0x34
+0xBEE7  copia de R#0x35
+0xBEE8  el valor que se calcula
+0xBEEE  el dato del codigo 0xD8
+0xBEEF  el dato del codigo 0xD9
+0xBEF0  el dato del codigo 0xDA
+0xBEF1  el dato del codigo 0xDB
+0xBEF2  el dato del codigo 0xDC
+0xBEF3  el dato del codigo 0xDD
+0xBEF4  el dato del codigo 0xDE
+0xBEF5  el dato del codigo 0xDF
+0xBEF6  los tambores que se golpean
+0xBEF8  el bit 4 del golpe siguiente (0xED)
+0xBEFA  la ranura del cartucho FM
+0xBEFC  volumen de tambor (R#0x36)
+0xBEFD  volumen de tambor (R#0x37)
+0xBEFE  volumen de tambor (R#0x38)
+0xBF00  el sonido que se atiende
+0xBF01  la cuenta del golpe de marcha
+0xBF06  la cuenta de cuadros del motor
+0xBF07  la marcha de antes
+0xBF08  el motor: valor
+0xBF0A  el motor: frecuencia
+0xBF0C  el motor: frecuencia + 0x190
+0xBF10  el motor: volumen
+0xC042  la carrera en marcha?
+0xC047  el modo (3 = BATTLE)
+0xC062  el cartucho FM (1-3)
+0xC091  la cola de sonidos pedidos
+0xC0A6  la espera tras el sonido 1
+0xC11A  las revoluciones
+0xC11E  la marcha
+0xC031  las revoluciones (copia)
+0xF342  la ranura de la RAM en la pagina 1
+0x7FF6  el registro del cartucho FM
+0xA382  los instrumentos propios
+0xA3D2  las frecuencias de los tambores
+0xA446  las listas de notas
+0xAC73  la tabla de los sonidos

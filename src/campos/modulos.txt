@@ -1,0 +1,5 @@
+# que diccionarios usa cada modulo (tools/campos.py)
+son2fm: musica_fm
+son1: musica_fm
+#ixsi son2fm 0xA264
+#ixsi son1 0xA2CF

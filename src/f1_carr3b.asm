@@ -203,13 +203,13 @@ dif_pinta:		; si los minutos son menos de 10: centesimas, segundos y minutos en 
 	ret nc			;4144
 	ld hl,0ca23h		;4145   ; las centesimas
 	ld de,0b8c8h		;4148   ; en (0xB8, 0xC8)
-	call 01ff4h		;414b   ; -> carr3a L_1FF4
+	call 01ff4h		;414b   ; -> carr3a dos_cifras
 	inc hl			;414e   ; los segundos
 	ld de,0a0c8h		;414f   ; en (0xA0, 0xC8)
-	call 01ff4h		;4152   ; -> carr3a L_1FF4
+	call 01ff4h		;4152   ; -> carr3a dos_cifras
 	inc hl			;4155   ; los minutos
 	ld de,088c8h		;4156   ; en (0x88, 0xC8)
-	jp 02009h		;4159   ; -> carr3a L_2009
+	jp 02009h		;4159   ; -> carr3a dos_cifras_b
 
 ; ----------------------------------------------------------------------
 ; DATOS tablas_dif: un byte y 16 palabras por circuito (0x415D) y sus listas
@@ -1036,7 +1036,7 @@ choque_mira:		; H = dx, L = dy - 8; fuera de alcance, nada
 	jr c,L_5914		;5910
 	ld a,015h		;5912   ; ...o 0x15 a 18 o mas
 L_5914:
-	call 09003h		;5914   ; -> son2fm L_9003 o son2 L_9003 | el golpe
+	call 09003h		;5914   ; -> son2fm entrada_pide o son2 L_9003 | el golpe
 	ld a,h			;5917   ; de frente (dx entre -4 y 4)?
 	add a,004h		;5918
 	cp 009h		;591a
@@ -1218,7 +1218,7 @@ L_5A20:
 	ld a,001h		;5a38
 	ld (0c412h),a		;5a3a   ; 0xC412 = 1: trompo
 	ld a,01dh		;5a3d   ; el chirrido
-	jp 09003h		;5a3f   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;5a3f   ; -> son2fm entrada_pide o son2 L_9003
 negativo2:		; HL = -HL
 	ld a,l			;5a42
 	cpl			;5a43   ; complemento...
@@ -1363,7 +1363,7 @@ averia_sube:		; + 1 hasta 3
 	ld (hl),a			;5b33   ; + 1
 averia_ruido:		; el efecto 0x16
 	ld a,016h		;5b34
-	jp 09003h		;5b36   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;5b36   ; -> son2fm entrada_pide o son2 L_9003
 averia_c13d:		; 0xC13D + 1 hasta 3
 	ld hl,0c13dh		;5b39
 	jr averia_sube		;5b3c
@@ -1410,7 +1410,7 @@ chirrido:		; cada 0xC43F cuadros el efecto 0x1D (cada vez mas espaciados)
 	inc a			;5b89
 	ld (hl),a			;5b8a
 	ld a,01dh		;5b8b   ; el chirrido
-	jp 09003h		;5b8d   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;5b8d   ; -> son2fm entrada_pide o son2 L_9003
 gasta_neumaticos:		; los cuatro neumaticos (0xC129-0xC130) + 16; al pasar de 65535, su desgaste (0xC135-0xC138) + 1
 	ld hl,0c129h		;5b90
 	ld de,0c135h		;5b93
@@ -1634,7 +1634,7 @@ L_5CDC:
 	and a			;5cf1
 	ret z			;5cf2
 	dec (hl)			;5cf3
-	jp 01f3ch		;5cf4   ; -> carr3a L_1F3C | el indicador
+	jp 01f3ch		;5cf4   ; -> carr3a indicador | el indicador
 tira:		; con los neumaticos de un lado gastados (0xC135, 0xC136) y a 13 o mas, el coche tira hacia ese lado (al azar); con los dos, 0xC199 = el disparo 1
 	xor a			;5cf7   ; 0xC199 = 0
 	ld (0c199h),a		;5cf8
@@ -1878,7 +1878,7 @@ meta:		; acabada la carrera (0xC420 = 1): el coche va a su linea de la meta y a 
 	and a			;5e9e   ; el primer cuadro...
 	ret nz			;5e9f
 	ld a,01ch		;5ea0   ; ...el efecto 0x1C
-	jp 09003h		;5ea2   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;5ea2   ; -> son2fm entrada_pide o son2 L_9003
 meta_fin:		; 0xC402 = 0xE0, 0xC19A = 15, 0xC446 = 1 si el otro MSX acabo (0xC1E0 = 15), 0xC420 = 2
 	ld a,0e0h		;5ea5   ; 0xC402 = 0xE0
 	ld (0c402h),a		;5ea7
@@ -2164,7 +2164,7 @@ vacio_mando:		; el disparo 1
 vacio_sube:		; + 0x190 hasta 0x32C8
 	add hl,de			;6169
 	ld de,032c8h		;616a   ; el tope
-	call 017e3h		;616d   ; -> carr3a L_17E3
+	call 017e3h		;616d   ; -> carr3a compara
 	ret nc			;6170
 pon_revol:		; 0xC11A y 0xC410 = 0xC411 = 3
 	ld (0c11ah),hl		;6171
@@ -2172,7 +2172,7 @@ pon_revol:		; 0xC11A y 0xC410 = 0xC411 = 3
 vacio_baja:		; - 0x190 hasta 0x320
 	sbc hl,de		;6177   ; - 0x190
 	ld de,00320h		;6179   ; 0x320
-	call 017e3h		;617c   ; -> carr3a L_17E3
+	call 017e3h		;617c   ; -> carr3a compara
 	ret c			;617f   ; por encima: ya
 	jr pon_revol		;6180
 ruido_pista:		; el turbo y, fuera de la pista (0xC055), el ruido 0x1A o 0x1B cada tanto camino recorrido
@@ -2201,7 +2201,7 @@ L_619B:
 	jr c,L_61AF		;61ab
 	ld a,01bh		;61ad   ; ...o 0x1B
 L_61AF:
-	jp 09003h		;61af   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;61af   ; -> son2fm entrada_pide o son2 L_9003
 turbo:		; con 0xC351 (motor turbo): el efecto 0x17 al pasar de 0x1770 revoluciones y el 0x18 al bajar de 0x9C4
 	ld a,(0c351h)		;61b2   ; turbo?
 	and a			;61b5   ; sin turbo: nada
@@ -2212,28 +2212,28 @@ turbo:		; con 0xC351 (motor turbo): el efecto 0x17 al pasar de 0x1770 revolucion
 	jr nz,turbo_baja		;61bc
 	ld hl,(0c11ah)		;61be   ; las revoluciones
 	ld de,01770h		;61c1   ; 0x1770
-	call 017e3h		;61c4   ; -> carr3a L_17E3
+	call 017e3h		;61c4   ; -> carr3a compara
 	ret c			;61c7   ; por debajo: nada
 	ld a,001h		;61c8   ; 0xC43B = 1
 	ld (0c43bh),a		;61ca   ; 0xC43B = 1
 	ld a,017h		;61cd   ; el efecto 0x17
-	jp 09003h		;61cf   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;61cf   ; -> son2fm entrada_pide o son2 L_9003
 turbo_baja:		; al bajar de 0x9C4: 0xC43B = 0 y el efecto 0x18
 	ld hl,(0c11ah)		;61d2   ; las revoluciones
 	ld de,009c4h		;61d5   ; 0x9C4
-	call 017e3h		;61d8   ; -> carr3a L_17E3
+	call 017e3h		;61d8   ; -> carr3a compara
 	ret nc			;61db   ; aun por encima
 	xor a			;61dc   ; 0xC43B = 0
 	ld (0c43bh),a		;61dd
 	ld a,018h		;61e0   ; el efecto 0x18
-	jp 09003h		;61e2   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;61e2   ; -> son2fm entrada_pide o son2 L_9003
 pasado:		; el motor pasado de vueltas: entre 0x36B0 y 0x4650, cada 4 cuadros 0xC133 + 1 y al dar la vuelta la averia del motor (0xC13D) + 1 hasta 3; por encima, 0x4650
 	ld hl,(0c11ah)		;61e5   ; las revoluciones
 	ld de,036b0h		;61e8
-	call 017e3h		;61eb   ; -> carr3a L_17E3
+	call 017e3h		;61eb   ; -> carr3a compara
 	ret c			;61ee   ; por debajo: nada
 	ld de,04650h		;61ef   ; el tope
-	call 017e3h		;61f2   ; -> carr3a L_17E3
+	call 017e3h		;61f2   ; -> carr3a compara
 	jr nc,pon_tope		;61f5   ; pasado del tope
 	ld a,(0c003h)		;61f7   ; cada 4 cuadros
 	and 003h		;61fa
@@ -2308,7 +2308,7 @@ c410:		; con 0xC410: con el disparo 1 cuenta 0xC411 de 3 en 3 y baja 0xC410; sin
 L_6269:
 	ld hl,(0c11ah)		;6269   ; las revoluciones
 	ld de,00320h		;626c
-	call 017e3h		;626f   ; -> carr3a L_17E3
+	call 017e3h		;626f   ; -> carr3a compara
 	ret z			;6272
 	ld (0c11ah),de		;6273
 	ret			;6277
@@ -2337,7 +2337,7 @@ frena_hasta:		; la velocidad - DE, sin bajar de 0x300
 	push de			;629f   ; DE
 	ld hl,(0c114h)		;62a0   ; la velocidad
 	ld de,00300h		;62a3   ; 0x300
-	call 017e3h		;62a6   ; -> carr3a L_17E3
+	call 017e3h		;62a6   ; -> carr3a compara
 	pop de			;62a9
 	ret c			;62aa   ; ya por debajo: nada
 	sbc hl,de		;62ab   ; - DE
@@ -2651,7 +2651,7 @@ pon_vel2:		; 0xC114
 	call revoluciones		;64d7   ; 0x6764
 	ld hl,(0c114h)		;64da   ; por debajo de 0x320...
 	ld de,00320h		;64dd
-	call 017e3h		;64e0   ; -> carr3a L_17E3
+	call 017e3h		;64e0   ; -> carr3a compara
 	ret nc			;64e3
 c410_3:		; 0xC410 = 0xC411 = 3
 	ld a,003h		;64e4
@@ -2709,7 +2709,7 @@ chirrido_freno:		; a 2 o mas de velocidad, 3 de cada 4 cuadros el efecto 0x13
 	and 003h		;6527
 	ret z			;6529   ; uno de cada 4 no
 	ld a,013h		;652a   ; el efecto 0x13
-	jp 09003h		;652c   ; -> son2fm L_9003 o son2 L_9003
+	jp 09003h		;652c   ; -> son2fm entrada_pide o son2 L_9003
 
 ; ----------------------------------------------------------------------
 ; DATOS frenadas: 8 frenadas
@@ -2974,7 +2974,7 @@ cambio:		; las marchas (0xC11E): en automatico (0xC100) sube a 0x2EE0 revolucion
 	jr z,cambio_manual		;671d
 	ld hl,(0c11ah)		;671f   ; las revoluciones
 	ld de,02ee0h		;6722   ; 0x2EE0 o mas: sube
-	call 017e3h		;6725   ; -> carr3a L_17E3
+	call 017e3h		;6725   ; -> carr3a compara
 	jr nc,sube_marcha		;6728
 	ld de,01d4ch		;672a
 	sbc hl,de		;672d   ; por debajo de 0x1D4C: baja
@@ -3165,7 +3165,7 @@ acelera:		; con el disparo 1 (sin freno, con gasolina y sin trompo): las revoluc
 	jr c,rev_baja		;6883   ; la resistencia gana
 	add hl,de			;6885   ; suben
 	ld de,03a98h		;6886   ; hasta 0x3A98
-	call 017e3h		;6889   ; -> carr3a L_17E3
+	call 017e3h		;6889   ; -> carr3a compara
 	jr c,pon_rev		;688c   ; por debajo
 	ld hl,03a98h		;688e   ; el tope
 pon_rev:		; 0xC11A
@@ -3196,7 +3196,7 @@ marcha_rota:		; las revoluciones + 0x20 hasta 0x32C8 y la velocidad - un octavo
 	ld de,00020h		;68ac
 	add hl,de			;68af   ; + 0x20
 	ld de,032c8h		;68b0
-	call 017e3h		;68b3   ; -> carr3a L_17E3 | el tope
+	call 017e3h		;68b3   ; -> carr3a compara | el tope
 	jr c,L_68B9		;68b6
 	ex de,hl			;68b8
 L_68B9:
@@ -3338,7 +3338,7 @@ patina:		; las revoluciones a la mitad, el chirrido y el exponente - 3
 	rr l		;699c
 	ld (0c11ah),hl		;699e
 	ld a,013h		;69a1   ; el chirrido
-	call 09003h		;69a3   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;69a3   ; -> son2fm entrada_pide o son2 L_9003
 	dec b			;69a6
 	dec b			;69a7
 	dec b			;69a8
@@ -3563,12 +3563,12 @@ iguala_d1:		; uno
 	djnz iguala_d1		;6acc
 	ret			;6ace
 boxes_pantalla:		; el paso 4 de la carrera: la parada en boxes. Cada cuadro, las tablas de sprites, los marcadores (si 0xC026 no es 0) y el subpaso 0xC026 de la tabla 0x6AE4
-	call 01ab3h		;6acf   ; -> carr3a L_1AB3 | la tabla de sprites de arriba
-	call 01ac9h		;6ad2   ; -> carr3a L_1AC9 | y la de abajo
+	call 01ab3h		;6acf   ; -> carr3a sprites_arriba | la tabla de sprites de arriba
+	call 01ac9h		;6ad2   ; -> carr3a sprites_abajo16 | y la de abajo
 	ld a,(0c026h)		;6ad5   ; el subpaso
 	and a			;6ad8
 	jr z,boxes_paso		;6ad9
-	call 01cfdh		;6adb   ; -> carr3a L_1CFD | los marcadores
+	call 01cfdh		;6adb   ; -> carr3a marcadores | los marcadores
 boxes_paso:		; a su rutina
 	ld a,(0c026h)		;6ade
 	call 08075h		;6ae1   ; -> carg2 despacha
@@ -3589,7 +3589,7 @@ DATA_tabla_boxes:
 boxes_prepara:		; pantalla negra, modo_carrera, los dibujos de boxes y de los ajustes, la pantalla, la musica (bloque 10 y cancion 5) y la pantalla visible
 	call 08116h		;6af8   ; -> carg2 apaga_pantalla | pantalla negra
 	call 08e83h		;6afb   ; -> carg2 modo_carrera | modo_carrera
-	call 00469h		;6afe   ; -> carr3a L_0469 | los dibujos de los ajustes
+	call 00469h		;6afe   ; -> carr3a lee_todo | los dibujos de los ajustes
 	call copia_ajustes		;6b01
 	call dibujo_0		;6b04
 	call dibujos_1_2		;6b07
@@ -3601,7 +3601,7 @@ boxes_prepara:		; pantalla negra, modo_carrera, los dibujos de boxes y de los aj
 	call 08136h		;6b18   ; -> carg2 enciende_sprites | los sprites...
 	call 08109h		;6b1b   ; -> carg2 enciende_pantalla | ...y la pantalla
 	ld a,005h		;6b1e   ; la cancion 5
-	call 09003h		;6b20   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6b20   ; -> son2fm entrada_pide o son2 L_9003
 	ld a,001h		;6b23   ; 0xC042 = 1
 	ld (0c042h),a		;6b25
 	jr boxes_sig		;6b28
@@ -3636,7 +3636,7 @@ boxes_elige:		; el menu (0x6CFB) hasta que se acepta
 	jr boxes_sig		;6b67
 boxes_testigos:		; los testigos de la cabina
 	call testigos_apaga		;6b69
-	call 01e3eh		;6b6c   ; -> carr3a L_1E3E
+	call 01e3eh		;6b6c   ; -> carr3a testigos_otra_vez
 	jr boxes_sig		;6b6f
 boxes_arregla:		; lo que se ha pedido se arregla (0x72AE) y se vuelve a pintar
 	call arreglos		;6b71   ; los arreglos
@@ -3654,7 +3654,7 @@ boxes_espera2:		; espera (0x6EED)
 boxes_sale:		; el coche al centro, la musica parada y pantalla negra
 	call coche_centro		;6b8c   ; el coche al centro
 	ld a,001h		;6b8f   ; orden 1 a la musica
-	call 09003h		;6b91   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6b91   ; -> son2fm entrada_pide o son2 L_9003
 	call 08116h		;6b94   ; -> carg2 apaga_pantalla | pantalla negra
 	jr boxes_sig		;6b97
 boxes_fin:		; la carrera al paso 6 (se vuelve a leer)
@@ -3841,7 +3841,7 @@ coche_centro:		; el coche al centro (0xC404 = 0x80), 0xC410 = 0, 0xCA0B = 0 y su
 	xor a			;6ca5   ; 0xC410 = 0
 	ld (0c410h),a		;6ca6
 	ld (0ca0bh),a		;6ca9   ; 0xCA0B = 0
-	call 03577h		;6cac   ; -> carr3a L_3577 | su dibujo
+	call 03577h		;6cac   ; -> carr3a coche_redibuja | su dibujo
 	ret			;6caf
 orden_rivales:		; segun el puesto: del 1 al 4, 0xC53B = puesto - 5 y las marcas de 0xC53E a 1 hasta el puesto y a 0 despues; del 5 en adelante, 0xC53B = 0 y todas a 1
 	ld a,(0c103h)		;6cb0   ; el puesto
@@ -3924,7 +3924,7 @@ menu_tecla:		; arriba o abajo mueven el cursor (efecto 0x10); un disparo cambia 
 	ret c			;6d37   ; la 7: ya
 	push af			;6d38
 	ld a,012h		;6d39   ; el efecto 0x12
-	call 09003h		;6d3b   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6d3b   ; -> son2fm entrada_pide o son2 L_9003
 	pop af			;6d3e
 	ld a,(hl)			;6d3f   ; la opcion
 	ld b,a			;6d40   ; B = la opcion
@@ -3938,7 +3938,7 @@ menu_tecla:		; arriba o abajo mueven el cursor (efecto 0x10); un disparo cambia 
 menu_mueve:		; el cursor arriba o abajo, de 0 a 7 dando la vuelta (efecto 0x10)
 	push af			;6d4d
 	ld a,010h		;6d4e   ; el efecto 0x10
-	call 09003h		;6d50   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6d50   ; -> son2fm entrada_pide o son2 L_9003
 	pop af			;6d53
 	ld b,(hl)			;6d54   ; el cursor...
 	dec b			;6d55   ; ...arriba...
@@ -3968,7 +3968,7 @@ menu_acepta:		; en la 7: el efecto 0x11, cursor 0 y sin acarreo
 	jr nz,menu_cf		;6d71
 	push af			;6d73
 	ld a,011h		;6d74   ; el efecto 0x11
-	call 09003h		;6d76   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6d76   ; -> son2fm entrada_pide o son2 L_9003
 	pop af			;6d79
 	xor a			;6d7a   ; cursor 0
 	ld (0cb57h),a		;6d7b
@@ -3996,7 +3996,7 @@ neum_tecla:		; en el submenu: izquierda o derecha entre 8 y 9 (efecto 0x10); un 
 	ret z			;6d9a
 	push af			;6d9b
 	ld a,012h		;6d9c   ; el efecto 0x12
-	call 09003h		;6d9e   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6d9e   ; -> son2fm entrada_pide o son2 L_9003
 	pop af			;6da1
 	ld b,000h		;6da2   ; B = 0
 	ld a,(hl)			;6da4   ; 8 o 9
@@ -4014,7 +4014,7 @@ neum_elige:		; 0xCB7F = B
 neum_mueve:		; el cursor a 8 o 9 (efecto 0x10)
 	push af			;6db8
 	ld a,010h		;6db9   ; el efecto 0x10
-	call 09003h		;6dbb   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6dbb   ; -> son2fm entrada_pide o son2 L_9003
 	pop af			;6dbe
 	ld b,008h		;6dbf   ; 8...
 	and 008h		;6dc1   ; ...o 9 con la derecha
@@ -4039,7 +4039,7 @@ elige_dos:		; dos opciones con el cursor: izquierda o derecha cambian (efecto 0x
 	ret z			;6de2
 	push af			;6de3
 	ld a,011h		;6de4   ; el efecto 0x11
-	call 09003h		;6de6   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6de6   ; -> son2fm entrada_pide o son2 L_9003
 	pop af			;6de9
 	ld a,(hl)			;6dea   ; la elegida
 	and 001h		;6deb
@@ -4048,7 +4048,7 @@ elige_dos:		; dos opciones con el cursor: izquierda o derecha cambian (efecto 0x
 	ret			;6df1
 dos_mueve:		; la otra (efecto 0x10)
 	ld a,010h		;6df2   ; el efecto 0x10
-	call 09003h		;6df4   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;6df4   ; -> son2fm entrada_pide o son2 L_9003
 	ld a,(hl)			;6df7
 	xor 001h		;6df8   ; la otra
 	ld (hl),a			;6dfa
@@ -4187,7 +4187,7 @@ freno_boxes:		; frena y, por debajo de 0x1388 revoluciones, baja una marcha
 	call frena_ya		;6ed4   ; el freno
 	ld hl,(0c11ah)		;6ed7
 	ld de,01388h		;6eda   ; 0x1388
-	call 017e3h		;6edd   ; -> carr3a L_17E3
+	call 017e3h		;6edd   ; -> carr3a compara
 	ret nc			;6ee0
 	ld a,002h		;6ee1   ; baja una marcha
 	ld hl,0c11eh		;6ee3
@@ -4664,7 +4664,7 @@ figura_sprite:		; uno
 	ret			;71c3
 figura_grande:		; la parte grande: tiras de 64 x 1 de 0x7912 a la fila 0xF0
 	call figura_grande_de		;71c4
-	call 0151dh		;71c7   ; -> carr3a L_151D
+	call 0151dh		;71c7   ; -> carr3a tiras_64
 	ret			;71ca
 figura_grande_de:		; la lista y la fila de destino
 	ld hl,07912h		;71cb   ; la tabla
@@ -4692,7 +4692,7 @@ figura_grande_de:		; la lista y la fila de destino
 	ret			;71ed
 figura_pequena:		; la parte pequena: tiras de 32 x 1 de 0x7932 a la fila 0xE8
 	call figura_pequena_de		;71ee
-	call 01578h		;71f1   ; -> carr3a L_1578
+	call 01578h		;71f1   ; -> carr3a tiras_32
 	ret			;71f4
 figura_pequena_de:		; la lista y la fila de destino
 	ld hl,07932h		;71f5   ; la tabla
@@ -4724,13 +4724,13 @@ figura_pequena_de:		; la lista y la fila de destino
 figuras_fijas:		; las tiras de 0x79E7 (64 x 1, fila 0xF0) y de 0x79EE (32 x 1, fila 0xE8)
 	ld hl,079e7h		;721b   ; la parte grande...
 	ld de,000f0h		;721e   ; ...a la fila 0xF0
-	call 0151dh		;7221   ; -> carr3a L_151D | tiras de 64
+	call 0151dh		;7221   ; -> carr3a tiras_64 | tiras de 64
 	ld hl,079eeh		;7224   ; la pequena...
 	ld de,000e8h		;7227   ; ...a la 0xE8
-	call 01578h		;722a   ; -> carr3a L_1578
+	call 01578h		;722a   ; -> carr3a tiras_32
 	ret			;722d
 coche_boxes:		; los sprites del coche en boxes: dos dibujos alternos (como en carrera) de 0x79F7 o 0x7A17 (segun los ajustes) a la tabla, con la Y menos 0xCB68
-	call 01af1h		;722e   ; -> carr3a L_1AF1 | los sprites a su sitio
+	call 01af1h		;722e   ; -> carr3a limpia_sprites | los sprites a su sitio
 	ld a,(0c115h)		;7231   ; la velocidad
 	cp 00ah		;7234
 	ld a,(0c003h)		;7236   ; el contador de cuadros
@@ -4888,7 +4888,7 @@ pierde_puesto:		; cada 128 cuadros, la mitad de las veces (R), el puesto (0xC103
 	add a,001h		;7332   ; + 1 en BCD
 	daa			;7334
 	ld (hl),a			;7335
-	jp 01f6ch		;7336   ; -> carr3a L_1F6C | se pinta
+	jp 01f6ch		;7336   ; -> carr3a puesto_pinta | se pinta
 bcd_bin3:		; A en BCD a binario
 	ld b,a			;7339   ; unidades
 	and 00fh		;733a   ; las unidades
@@ -4996,7 +4996,7 @@ fuente_pos:		; x = (A mod 32) x 8, y = base + (A / 32) x 8
 	ld l,a			;74b4
 	ret			;74b5
 fuentes_boxes:		; la fuente del sector 1 en tres colores (3, 10 y 11) en las filas 0x20, 0x28 y 0x30 de la pagina 1
-	call 0045fh		;74b6   ; -> carr3a L_045F | lee la fuente
+	call 0045fh		;74b6   ; -> carr3a lee_fuente | lee la fuente
 	ld a,001h		;74b9   ; 0xFAF6 = 1
 	ld (0faf6h),a		;74bb
 	ld c,003h		;74be   ; color 3...
@@ -5060,7 +5060,7 @@ apaga_testigo:		; (HL) = C (0); la primera (el aleron), si se cambio, recalcula
 	push bc			;7527
 	ld a,(0cb70h)		;7528   ; el aleron cambiado?
 	and a			;752b   ; cambiado?
-	call nz,022f0h		;752c   ; -> carr3a L_22F0 | recalcula
+	call nz,022f0h		;752c   ; -> carr3a recalcula_aleron | recalcula
 	pop bc			;752f
 	pop hl			;7530
 	pop de			;7531
@@ -5077,7 +5077,7 @@ arregla_susp:		; la suspension: 0xC13C a 0, 0xC131 a 0 y, si se cambio, recalcul
 	ld a,(0cb73h)		;753f   ; cambiada?
 	and a			;7542
 	jr z,arregla_fin		;7543
-	call 0230ah		;7545   ; -> carr3a L_230A | recalcula
+	call 0230ah		;7545   ; -> carr3a recalcula_susp | recalcula
 arregla_fin:		; vuelve
 	pop bc			;7548
 	pop hl			;7549
@@ -5332,7 +5332,7 @@ saca_objeto:		; el siguiente de la lista (3 bytes: tipo, tramo): si su tramo ya 
 	call fin_lista		;7a92   ; 0xFF: fin
 	ret c			;7a95   ; fin
 	ld hl,(0c112h)		;7a96   ; el tramo del jugador
-	call 017e3h		;7a99   ; -> carr3a L_17E3 | aun no
+	call 017e3h		;7a99   ; -> carr3a compara | aun no
 	ret c			;7a9c   ; aun no ha llegado
 	ld a,(0ca31h)		;7a9d   ; 3 objetos ya?
 	cp 003h		;7aa0   ; 3?
@@ -5463,10 +5463,10 @@ objeto_lee:		; el objeto (HL) a IX: tipo, posicion y lado
 objeto_calcula:		; distancia (como un rival), linea, x y tamano
 	ld a,(0c101h)		;7b5c
 	ld (0cacdh),a		;7b5f
-	call 010bdh		;7b62   ; -> carr3a L_10BD | la distancia
+	call 010bdh		;7b62   ; -> carr3a distancia2 | la distancia
 	call objeto_linea		;7b65   ; la linea
 	call objeto_x		;7b68   ; la x
-	call 012dch		;7b6b   ; -> carr3a L_12DC | el tamano
+	call 012dch		;7b6b   ; -> carr3a tamano | el tamano
 	ld a,b			;7b6e
 	ld (0cab4h),a		;7b6f
 	ret			;7b72
@@ -5557,7 +5557,7 @@ objeto_x3:		; con su lado
 	ld a,(ix+021h)		;7bf6
 	and a			;7bf9
 	jr z,objeto_x4		;7bfa
-	call 01811h		;7bfc   ; -> carr3a L_1811 | al otro lado
+	call 01811h		;7bfc   ; -> carr3a negativo | al otro lado
 objeto_x4:		; + 0x8A + la curva
 	ld de,0008ah		;7bff   ; + 0x8A
 	add hl,de			;7c02
@@ -5645,10 +5645,10 @@ objeto_sprite:		; dos sprites: + la x y la linea
 	djnz objeto_sprite		;7c8e   ; los 2
 	call objeto_tiras		;7c90   ; la parte grande
 	call objeto_fila		;7c93
-	call 0151dh		;7c96   ; -> carr3a L_151D | tiras de 64
+	call 0151dh		;7c96   ; -> carr3a tiras_64 | tiras de 64
 	call objeto_tiras2		;7c99   ; la pequena
 	call objeto_fila2		;7c9c
-	call 01578h		;7c9f   ; -> carr3a L_1578 | tiras de 32
+	call 01578h		;7c9f   ; -> carr3a tiras_32 | tiras de 32
 	ret			;7ca2
 objeto_ve:		; 0xCA35 = tipo, 0xCA36 = tamano, 0xCA37 = cual, 0xCA38/0xCA39 = linea y x; acarreo si no se ve
 	ld de,00007h		;7ca3   ; +7: linea y x
@@ -5775,7 +5775,7 @@ objeto_linea:		; la linea de pantalla: 0x38 + 0x3000 / (distancia + 0x1F4)
 	ld b,h			;7d7e   ; BC
 	ld c,l			;7d7f
 	ld de,03000h		;7d80   ; 0x3000 / eso
-	call 0182ah		;7d83   ; -> carr3a L_182A
+	call 0182ah		;7d83   ; -> carr3a divide
 	ld a,e			;7d86
 	add a,038h		;7d87   ; + 0x38
 	exx			;7d89

@@ -79,7 +79,7 @@ paso_sig:		; 0xC00F + 1
 	ret			;0276
 paso_musica:		; la cancion 3 y al paso siguiente
 	ld a,003h		;0277   ; orden 3 a la musica
-	call 09003h		;0279   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0279   ; -> son2fm entrada_pide o son2 L_9003
 	jr paso_sig		;027c
 paso_texto:		; la pantalla del texto, visible, y la cuenta (0xC004 = 0)
 	call 08116h		;027e   ; -> carg2 apaga_pantalla | pantalla negra

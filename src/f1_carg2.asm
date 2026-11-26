@@ -109,7 +109,7 @@ despacha:		; salta a la entrada A de la tabla de palabras que va justo detras de
 	ld l,a			;807d   ; ...en HL
 	jp (hl)			;807e   ; a la entrada, sin volver aqui
 prepara_video:		; pone en marcha la musica, el borde a 15 y sigue en borra_pantallas
-	call 09000h		;807f   ; -> son2fm L_9000 o son2 L_9000 | la puesta en marcha del modulo de musica
+	call 09000h		;807f   ; -> son2fm entrada_inicia o son2 L_9000 | la puesta en marcha del modulo de musica
 	ld a,00fh		;8082   ; color del borde = 15...
 	ld (0f3ebh),a		;8084   ; color del borde
 	call chgclr		;8087   ; ...CHGCLR
@@ -1152,7 +1152,7 @@ cada_cuadro:		; lo de cada cuadro: la musica, el mando y el estado del cargador 
 	and a			;8712
 	ret nz			;8713   ; si, fuera
 	ld (hl),001h		;8714   ; dentro
-	call 09006h		;8716   ; -> son2fm L_9006 o son2 L_9006 | la musica de cada cuadro
+	call 09006h		;8716   ; -> son2fm entrada_cuadro o son2 L_9006 | la musica de cada cuadro
 	xor a			;8719   ; fuera
 	ld (0c006h),a		;871a
 	ld hl,0c005h		;871d   ; el mando y el estado, si no estan ya en marcha
@@ -1439,7 +1439,7 @@ estado_2:		; vuelve al estado 0
 	jr al_estado_0		;88e0   ; al estado 0
 estado_prepara:		; para la musica, borra las pantallas y pasa al estado 4
 	ld a,001h		;88e2   ; orden 1 a la musica
-	call 09003h		;88e4   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;88e4   ; -> son2fm entrada_pide o son2 L_9003
 	call borra_pantallas		;88e7   ; SCREEN 5, borra las dos paginas
 	jr estado_sig		;88ea   ; estado siguiente
 estado_juego:		; los menus y la carrera; cuando 0xC010 queda a 0, otra vez el estado 0
@@ -1465,7 +1465,7 @@ bdos_sin:		; llama a la BDOS como bdos pero sin mandar parar la musica
 bdos:		; manda parar la musica, espera a que 0xC0A6 sea 0 y llama a la BDOS (0xF37D) con 0xC01F = 1
 	push af			;890b
 	ld a,001h		;890c   ; orden 1 a la musica
-	call 09003h		;890e   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;890e   ; -> son2fm entrada_pide o son2 L_9003
 bdos_espera:		; espera 0xC0A6 = 0 y llama
 	ei			;8911   ; con interrupciones
 	ld a,(0c0a6h)		;8912
@@ -1904,7 +1904,7 @@ DATA_resto_esc:
 
 carrera_lee:		; para la musica, lee la carrera y el bloque extra 5 + 0xC090 y pasa a correrla
 	ld a,001h		;8bed   ; orden 1 a la musica
-	call 09003h		;8bef   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;8bef   ; -> son2fm entrada_pide o son2 L_9003
 	call lee_carrera		;8bf2   ; lee la carrera
 	ld a,(0c090h)		;8bf5   ; el bloque 5, 6, 7 u 8 segun 0xC090
 	add a,005h		;8bf8
@@ -1915,7 +1915,7 @@ carrera_lee:		; para la musica, lee la carrera y el bloque extra 5 + 0xC090 y pa
 	ld (0c018h),a		;8c02   ; 0xC018 = 1
 	jr $-60		;8c05   ; al paso siguiente
 carrera_corre:		; la carrera cada cuadro; al acabar (0xC018 = 0), 0xC090 + 1 (de 0 a 3) y el paso 0: vuelta al programa de los menus
-	call 00200h		;8c07   ; -> carr3a L_0200 | la carrera
+	call 00200h		;8c07   ; -> carr3a carrera | la carrera
 	ld a,(0c018h)		;8c0a   ; ha acabado?
 	and a			;8c0d
 	ret nz			;8c0e   ; aun no
@@ -2510,7 +2510,7 @@ titulo_lee:		; lee el titulo y pasa a correrlo
 	inc (hl)			;8f85
 	ret			;8f86
 titulo_corre:		; el titulo cada cuadro
-	call 00200h		;8f87   ; -> tit2 L_0200
+	call 00200h		;8f87   ; -> tit2 titulo
 	ret			;8f8a
 que_disco:		; lee el sector 0 del disco puesto en 0xD000 y mira que lleve "NO." y la cifra de 0xC08F; si no, 0xC08E = 1
 	call gestor_errores2		;8f8b   ; el gestor de errores de 0x8FE4

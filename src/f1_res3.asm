@@ -191,7 +191,7 @@ L_0935:
 	jp 08476h		;0955   ; -> carg2 escribe
 L_0958:
 	ld a,001h		;0958
-	call 09003h		;095a   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;095a   ; -> son2fm entrada_pide o son2 L_9003
 	ld a,(0c047h)		;095d
 	and a			;0960
 	jr nz,L_097D		;0961
@@ -282,7 +282,7 @@ L_0A1A:
 	ld hl,00000h		;0a2f
 	ld (0c022h),hl		;0a32
 	ld a,001h		;0a35
-	call 09003h		;0a37   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0a37   ; -> son2fm entrada_pide o son2 L_9003
 	call L_1501		;0a3a
 	ld hl,00a44h		;0a3d
 	call 08476h		;0a40   ; -> carg2 escribe
@@ -625,7 +625,7 @@ L_0D19:
 	jr L_0D62		;0d1c
 L_0D1E:
 	ld a,00dh		;0d1e
-	call 09003h		;0d20   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0d20   ; -> son2fm entrada_pide o son2 L_9003
 	jr L_0D62		;0d23
 L_0D25:
 	ld hl,(0ca04h)		;0d25
@@ -667,7 +667,7 @@ L_0D62:
 	ret			;0d66
 L_0D67:
 	ld a,001h		;0d67
-	call 09003h		;0d69   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0d69   ; -> son2fm entrada_pide o son2 L_9003
 	call 08116h		;0d6c   ; -> carg2 apaga_pantalla
 	call L_16CA		;0d6f
 	ld a,001h		;0d72
@@ -701,7 +701,7 @@ L_0D9E:
 	ld (0ca18h),a		;0d9f
 	call 08109h		;0da2   ; -> carg2 enciende_pantalla
 	ld a,00eh		;0da5
-	call 09003h		;0da7   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0da7   ; -> son2fm entrada_pide o son2 L_9003
 	jr $-72		;0daa
 L_0DAC:
 	call L_0E95		;0dac
@@ -743,7 +743,7 @@ L_0DE7:
 L_0DED:
 	call 08109h		;0ded   ; -> carg2 enciende_pantalla
 	ld a,00eh		;0df0
-	call 09003h		;0df2   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0df2   ; -> son2fm entrada_pide o son2 L_9003
 	xor a			;0df5
 	ld (0ca18h),a		;0df6
 	jp L_0D62		;0df9
@@ -886,7 +886,7 @@ L_0F3D:
 	call L_1534		;0f40
 	call L_0A89		;0f43
 	ld a,007h		;0f46
-	call 09003h		;0f48   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;0f48   ; -> son2fm entrada_pide o son2 L_9003
 	ld a,00bh		;0f4b
 	ld (0ca28h),a		;0f4d
 	ld a,05ch		;0f50
@@ -1121,7 +1121,7 @@ L_113C:
 	or l			;1144
 	ret nz			;1145
 	ld a,001h		;1146
-	call 09003h		;1148   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;1148   ; -> son2fm entrada_pide o son2 L_9003
 	call 08116h		;114b   ; -> carg2 apaga_pantalla
 	jp L_1073		;114e
 L_1151:
@@ -1438,7 +1438,7 @@ L_1352:
 	call L_1643		;1369
 	call 08109h		;136c   ; -> carg2 enciende_pantalla
 	ld a,00ch		;136f
-	call 09003h		;1371   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;1371   ; -> son2fm entrada_pide o son2 L_9003
 	call L_1420		;1374
 	ld hl,000f0h		;1377
 	ld (0ca02h),hl		;137a
@@ -1511,7 +1511,7 @@ L_13F1:
 	or l			;13f9
 	ret nz			;13fa
 	ld a,001h		;13fb
-	call 09003h		;13fd   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;13fd   ; -> son2fm entrada_pide o son2 L_9003
 	call 08116h		;1400   ; -> carg2 apaga_pantalla
 	xor a			;1403
 	call L_140D		;1404
@@ -2350,11 +2350,11 @@ L_1C28:
 	ld (hl),a			;1c3c
 	call L_1CFD		;1c3d
 	ld a,010h		;1c40
-	call 09003h		;1c42   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;1c42   ; -> son2fm entrada_pide o son2 L_9003
 	ret			;1c45
 L_1C46:
 	ld a,011h		;1c46
-	call 09003h		;1c48   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;1c48   ; -> son2fm entrada_pide o son2 L_9003
 	ld a,03ch		;1c4b
 	ld (0ca02h),a		;1c4d
 	jr L_1C23		;1c50
@@ -2713,7 +2713,7 @@ L_1F55:
 	jr nz,L_1F63		;1f5a
 	inc (hl)			;1f5c
 	ld a,006h		;1f5d
-	call 09003h		;1f5f   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;1f5f   ; -> son2fm entrada_pide o son2 L_9003
 	ret			;1f62
 L_1F63:
 	call L_2370		;1f63
@@ -2773,7 +2773,7 @@ L_205A:
 	and 030h		;205d
 	ret z			;205f
 	ld a,011h		;2060
-	call 09003h		;2062   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;2062   ; -> son2fm entrada_pide o son2 L_9003
 	jp L_1F50		;2065
 L_2068:
 	ld hl,01820h		;2068
@@ -2823,7 +2823,7 @@ L_20C9:
 	ret			;20d0
 L_20D1:
 	ld a,011h		;20d1
-	call 09003h		;20d3   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;20d3   ; -> son2fm entrada_pide o son2 L_9003
 	ld hl,0c004h		;20d6
 	ld (hl),03ch		;20d9
 	ld hl,0c027h		;20db
@@ -2835,7 +2835,7 @@ L_20E1:
 	ret nz			;20e5
 L_20E6:
 	ld a,001h		;20e6
-	call 09003h		;20e8   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;20e8   ; -> son2fm entrada_pide o son2 L_9003
 	jp L_1F50		;20eb
 L_20EE:
 	xor a			;20ee
@@ -2846,7 +2846,7 @@ L_20F3:
 	and 030h		;20f6
 	ret z			;20f8
 	ld a,001h		;20f9
-	call 09003h		;20fb   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;20fb   ; -> son2fm entrada_pide o son2 L_9003
 	call 08116h		;20fe   ; -> carg2 apaga_pantalla
 	ld a,031h		;2101
 	ld (0c08fh),a		;2103
@@ -2866,7 +2866,7 @@ L_2112:
 	and 003h		;211e
 	ret pe			;2120
 	ld a,010h		;2121
-	call 09003h		;2123   ; -> son2fm L_9003 o son2 L_9003
+	call 09003h		;2123   ; -> son2fm entrada_pide o son2 L_9003
 	ld hl,0c058h		;2126
 	ld a,(hl)			;2129
 	inc a			;212a
