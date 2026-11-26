@@ -1205,3 +1205,174 @@ C 0x7332 + 1 en BCD
 C 0x7336 se pinta
 L 0x7339 bcd_bin3  A en BCD a binario
 D 0x734B 0x7466 tablas_textos  posiciones y listas de los textos de boxes y los textos (codigos de caracteres)
+L 0x7466 texto_xy_b  D = x, E = y
+L 0x746A texto_b  escribe la lista HL (x, y, letras..., 0xFE otra posicion, 0xFF fin) con los caracteres + C, de la fuente que diga 0xCA10
+C 0x746A la letra
+C 0x746D 0xFF: fin
+C 0x7470 0xFE: otra posicion
+C 0x7473 + C
+C 0x7474 la pinta
+C 0x7477 8 a la derecha
+L 0x747D texto_fin  0xCA10 = 0
+L 0x7482 letra_b  el caracter A (8 x 8) de la fuente de la pagina 1 en (D, E) de la pagina 0
+C 0x7485 donde esta
+C 0x7488 8 x 8
+C 0x748B de la pagina 1 a la 0
+L 0x7494 en_fuente_b  H, L del caracter A: la fuente 0 (y desde 0), 1 (desde 0x40) o 2 (desde 0x80) segun 0xCA10
+C 0x7498 cual
+C 0x74A0 la 1
+C 0x74A5 la 2
+L 0x74A8 fuente_pos  x = (A mod 32) x 8, y = base + (A / 32) x 8
+L 0x74B6 fuentes_boxes  la fuente del sector 1 en tres colores (3, 10 y 11) en las filas 0x20, 0x28 y 0x30 de la pagina 1
+C 0x74B6 lee la fuente
+C 0x74B9 0xFAF6 = 1
+C 0x74BE color 3...
+C 0x74C0 ...fila 0x20
+C 0x74C6 color 10, fila 0x28
+C 0x74CE color 11, fila 0x30
+C 0x74D6 0xFAF6 = 0
+L 0x74DB fuente_color  32 caracteres de 0xD080 en el color C
+C 0x74DB 32
+L 0x74E3 testigos_apaga  las opciones arregladas apagan sus testigos: las 3 primeras ponen a 0 0xC139-0xC13B (la del aleron lo recalcula), la 4 la suspension, la 5 el motor y la 6 las marchas (5); la 7, los neumaticos
+C 0x74E3 opcion 0
+C 0x74E9 los testigos
+C 0x74EC las opciones
+L 0x74EF testigos_tres  las tres primeras
+C 0x74F0 marcada?
+C 0x74FE las 3?
+C 0x7503 la 4
+C 0x750B la 5
+C 0x7513 la 6
+C 0x751A la 7
+L 0x751F apaga_testigo  (HL) = C (0); la primera (el aleron), si se cambio, recalcula
+C 0x7528 el aleron cambiado?
+C 0x752C recalcula
+L 0x7533 arregla_susp  la suspension: 0xC13C a 0, 0xC131 a 0 y, si se cambio, recalcula
+C 0x7538 0xC131 = 0
+C 0x753F cambiada?
+L 0x7548 arregla_fin  vuelve
+L 0x754C arregla_motor  0xC13D = 0 y 0xC133 = 0
+L 0x7556 arregla_cambio  0xC13E = 5: todas las marchas
+D 0x7559 0x755A resto  un byte
+L 0x755A neumaticos_cambia  los neumaticos nuevos: 0xC129-0xC130 y el desgaste (0xC135-0xC138) a 0, el tipo elegido (0xCB7F) a 0xC352 y la cuenta de su dureza
+C 0x755A a 0
+C 0x7567 el desgaste a 0
+C 0x7573 el tipo
+C 0x7579 la cuenta
+L 0x757D opciones_iniciales  el estado inicial de las opciones: la 6 (neumaticos) a 1 si alguno esta gastado; las 5 primeras + 1 si su testigo esta encendido (0xC139-0xC13D); la de las marchas + 1 si faltan
+C 0x757D el desgaste de los cuatro
+C 0x758D 0xCB76
+C 0x7590 los testigos
+C 0x7596 5
+L 0x7598 opcion_ini  una
+L 0x759D opcion_ini2  la siguiente
+C 0x75A1 las marchas (0xC13E)
+C 0x75A2 menos de 5?
+L 0x75A7 suma_tiempo  el reloj de la parada (0xCB80-0xCB85) + 1 en cada cifra con su tope (tabla 0x75C6), como un cuentakilometros
+C 0x75A7 el reloj
+C 0x75AA los topes
+C 0x75AD 6 cifras
+L 0x75AF tiempo_cifra2  una cifra + 1
+C 0x75B2 la primera...
+C 0x75B8 ...cuenta doble
+L 0x75B9 tope_cifra  si llega al tope, 0 y la siguiente
+C 0x75BB por debajo: ya
+C 0x75BD a 0
+D 0x75C6 0x7A37 datos_boxes2  topes del reloj, dibujos de boxes (8 bytes cada uno, 0x75CB), colores por ajustes (0x7643), guiones (0x7783), listas (0x7838), sprites (0x78F2) y tiras (0x7912, 0x7932) de los mecanicos, y los sprites del coche (0x79F7, 0x7A17)
+L 0x7A37 nada_7a37  ret
+D 0x7A38 0x7A3C resto2  4 bytes que nadie lee
+L 0x7A3C objetos  los objetos de la pista (fuera de la salida y sin acabar): al empezar cada vuelta se vuelve a la lista; se sacan de la lista de la cabecera del circuito (0xC800) cuando se llega a su tramo, se mueven y se quitan
+C 0x7A3C en la salida?
+C 0x7A41 acabada?
+C 0x7A46 vuelta nueva?
+C 0x7A49 sacar
+C 0x7A4C mover
+C 0x7A4F quitar
+L 0x7A53 vuelta_nueva  si las vueltas que quedan (0xC101) han cambiado (0xCA33), la lista vuelve a empezar
+L 0x7A5C objetos_a_0  0xCA34, 0xCA30 y los tres huecos (0xCA50, 0xCA70, 0xCA90) a 0
+L 0x7A6D saca_objeto  el siguiente de la lista (3 bytes: tipo, tramo): si su tramo ya ha llegado y hay hueco (menos de 3), se pone en el hueco libre con su tipo, posicion y lado
+C 0x7A6D lista acabada?
+C 0x7A72 la lista
+C 0x7A75 el siguiente
+C 0x7A7F el tipo
+C 0x7A84 tipo 1 en BATTLE: fin
+C 0x7A8A el bit 7: el lado
+C 0x7A8F el tramo
+C 0x7A92 0xFF: fin
+C 0x7A96 el tramo del jugador
+C 0x7A99 aun no
+C 0x7A9D 3 objetos ya?
+C 0x7AA5 el siguiente de la lista
+C 0x7AAE el hueco libre
+C 0x7AB1 el tipo
+C 0x7AB5 el tramo
+C 0x7AB9 el lado: 0 o 1
+C 0x7AC6 0xCA46 + 1
+L 0x7AC3 pon_lado_o  el lado
+L 0x7ACB tipo_1  acarreo con el tipo 1 fuera de BATTLE
+L 0x7AD5 tipo_cf  ccf
+L 0x7AD7 salta_objeto  0xCA30 + 1
+L 0x7ADC cuenta_objetos  0xCA30 y 0xCA31 + 1
+L 0x7AE3 fin_lista  0xFF: fin
+L 0x7AE7 objetos_fin  0xCA30 = 0xCA46 = 0, 0xCA34 = 1 y acarreo
+L 0x7AF5 hueco_libre  HL = el primero de 0xCA50, 0xCA70 o 0xCA90 que este a 0
+L 0x7B05 mueve_objetos  los tres huecos con objeto: su distancia, linea, x y tamano, como los rivales (con IX = 0xCAB0)
+L 0x7B1B mueve_o2  el segundo
+L 0x7B2D mueve_o3  el tercero
+L 0x7B3F objeto_lee  el objeto (HL) a IX: tipo, posicion y lado
+L 0x7B5C objeto_calcula  distancia (como un rival), linea, x y tamano
+C 0x7B62 la distancia
+C 0x7B65 la linea
+C 0x7B68 la x
+C 0x7B6B el tamano
+L 0x7B73 objeto_guarda  de IX al hueco
+D 0x7BA3 0x7BBB resto3  24 bytes que nadie lee
+L 0x7BBB objeto_x  la x en pantalla del objeto: segun su linea (tablas 0x5443, o 0x5484 con eventos de la pista), su lado y la curva de la carretera en esa linea (0xD820)
+C 0x7BBB un evento?
+C 0x7BC6 la tabla del evento
+L 0x7BE6 objeto_x2  la tabla normal
+L 0x7BF3 objeto_x3  con su lado
+C 0x7BFC al otro lado
+L 0x7BFF objeto_x4  + 0x8A + la curva
+C 0x7C09 la carretera
+C 0x7C1B la x
+L 0x7C19 objeto_x5  suma
+D 0x7C26 0x7C42 tabla_obj_evento  por evento: hasta que linea y su tabla
+L 0x7C42 dibuja_objetos  los objetos por debajo de la linea 0x42: sus sprites y sus dos partes de dibujo
+L 0x7C53 dibuja_o2  el segundo
+L 0x7C64 dibuja_o3  el tercero
+L 0x7C72 dibuja_objeto  el objeto B (HL)
+C 0x7C72 se ve?
+C 0x7C76 su lista de sprites
+C 0x7C79 sus sprites
+L 0x7C7E objeto_sprite  dos sprites: + la x y la linea
+L 0x7CA3 objeto_ve  0xCA35 = tipo, 0xCA36 = tamano, 0xCA37 = cual, 0xCA38/0xCA39 = linea y x; acarreo si no se ve
+L 0x7CC0 objeto_ve2  ccf
+L 0x7CC2 objeto_sprites_de  DE = 0xC7E0, 0xC7E8 o 0xC7F0 segun cual
+L 0x7CD3 objeto_lista  HL = 0x7D90[tipo - 1][tamano]
+L 0x7CE4 objeto_tiras  HL = 0x7DA6[tipo - 1][tamano]
+L 0x7CF5 objeto_fila  DE = la fila de destino de su parte grande
+L 0x7D06 objeto_tiras2  HL = 0x7DBC[tipo - 1][tamano]
+L 0x7D17 objeto_fila2  DE = la de su parte pequena
+L 0x7D28 quita_objetos  el que pasa de la linea 0x79 se quita
+L 0x7D3B quita_o2  el segundo
+L 0x7D4E quita_o3  el tercero
+L 0x7D69 uno_menos  0xCA31 - 1
+L 0x7D6E objeto_linea  la linea de pantalla: 0x38 + 0x3000 / (distancia + 0x1F4)
+C 0x7D71 la de antes
+C 0x7D7A + 0x1F4
+C 0x7D80 0x3000 / eso
+C 0x7D87 + 0x38
+D 0x7D90 0x7FB1 tablas_objetos  sprites y tiras de los objetos por tipo y tamano
+L 0x7FB1 tiempo_gp  en el GRAND PRIX, cada 0x41A cuadros el tiempo (0xC449) se acerca un paso al de destino (0xC05E) y cambia el color 4 (el cielo)
+C 0x7FB1 GRAND PRIX?
+C 0x7FB6 la cuenta
+C 0x7FC0 otra vez
+C 0x7FC6 se acerca
+C 0x7FC9 igual: nada
+L 0x7FCE acerca_tiempo  0xC449 un paso hacia 0xC05E; Z si ya esta
+L 0x7FDC tiempo_baja  - 1
+L 0x7FE0 color_cielo  en el GRAND PRIX, el color 4 de la paleta de la tabla 0x7FF5[0xC449]
+C 0x7FE5 el tiempo
+C 0x7FEF el color 4
+D 0x7FF5 0x8000 colores_tiempo  el color 4 por tiempo
