@@ -830,3 +830,606 @@ C 0x1733 el jugador adelanta: puesto - 1
 L 0x1738 le_adelantan  antes abajo y ahora arriba: puesto + 1
 L 0x1741 sin_linea  acarreo si no hay linea de antes (+0x2D = 0xFF) o el tipo es 5 o mas; C = +0x35
 L 0x1755 da_vuelta2  ccf
+L 0x1757 mira_puesto  al cambiar el puesto (0xC103 contra 0xC52C): al llegar al 1, 0xC52F + 1; del 3 al 2, 0xC52A = 2; del 1 al 2, 0xC52B = 1 y 0xC52E = 0; del 2 al 3, 0xC52A = 1. Sin cambio, cada 256 cuadros 0xC52B sube (0xC52A = 1) o baja (2)
+C 0x1757 el puesto de antes
+C 0x175A el de ahora
+C 0x175E el mismo?
+C 0x1761 se guarda
+C 0x1762 0xC52A = 0
+C 0x1767 al 1?
+C 0x176B al 2?
+C 0x176F al 3?
+C 0x1772 desde el 2...
+C 0x1776 ...0xC52A = 1
+L 0x1779 al_2  desde el 3: 0xC52A = 2; desde el 1: 0xC52B = 1 y 0xC52E = 0
+C 0x1779 desde el 3?
+C 0x177E 0xC52A = 2
+L 0x1781 del_1_al_2  desde el 1
+C 0x1784 0xC52B = 1
+C 0x1788 0xC52E = 0
+L 0x178D al_1  0xC52F + 1
+L 0x1792 cada_256  cada 256 cuadros, 0xC52B + 1 (con 0xC52A = 1, sin pasar de 255) o - 1 (con 2, sin bajar de 0)
+C 0x1792 el contador de cuadros...
+C 0x1795 ...una vez cada 256
+C 0x1798 A es 0 aqui: el salto a 0x17B5 no se da nunca
+C 0x179C 0xC52B
+C 0x179F 0xC52A
+C 0x17A3 0: nada
+C 0x17A4 1?
+C 0x17A7 2?
+L 0x17AA sube_c52b  + 1 sin pasar de 255
+L 0x17AF baja_c52b  - 1 sin bajar de 0
+L 0x17B5 alterna_c52e  cada dos veces, 0xC52E y 0xC52F se cambian entre 0 y 1 (nadie llega aqui: ver 0x1798)
+C 0x17B5 la cuenta de dos
+D 0x17D8 0x17E3 resto_c52d  codigo que nadie llama: cada 128 cuadros, 0xC52D + 1
+D 0x1867 0x18DC restos_carga  codigo que nadie llama: lecturas del disco a la VRAM con copias de 32 x 64 y una tabla de piezas
+L 0x18DC lee_pista  los dos sectores de la pista del circuito (768 + circuito x 2) en 0xCC00
+C 0x18DC el circuito
+C 0x18DF x 2
+C 0x18E0 + 768
+C 0x18E7 lee_cc00
+L 0x18EB dibuja_coche  el coche del jugador: con 0xC405 de 0 a 4, 8, 9, 10 o 12 en adelante, su dibujo (0x18FF) y sus sprites (0x1945)
+C 0x18EB 0xC405: la postura del coche
+C 0x18F2 5 a 7: nada
+C 0x18F5 11: nada
+L 0x18F8 dibuja_coche2  el dibujo y los sprites
+L 0x18FF coche_dibujo  las tiras de 32 x 1 del coche segun los ajustes (0xC060 / 4: tabla 0x57A0) y la postura (0xC405), con dos dibujos que se alternan (las ruedas): con velocidad 10 o mas (0xC115) cada cuadro, si no segun la posicion en la pista (bit 4 de 0xC111)
+C 0x18FF la velocidad
+C 0x1904 el contador de cuadros, bit 0
+C 0x190D o la posicion, bit 4
+L 0x1912 coche_alterna  B = 0 o 1: cual de los dos dibujos
+L 0x1916 coche_lista  la lista de tiras
+C 0x1916 los ajustes...
+C 0x1919 ...entre 4
+C 0x191D la tabla de coches
+C 0x1923 la postura...
+C 0x1928 ...0-4 tal cual
+C 0x192C ...8-10 menos 3
+C 0x1932 ...12 en adelante menos 4
+L 0x1934 coche_postura  la lista de esa postura
+C 0x1939 el otro dibujo...
+C 0x193C ...3 bytes mas alla
+L 0x193F coche_tiras  las tiras a la fila 0xE0
+L 0x1945 coche_sprites  los dibujos de dos sprites del coche (en la tabla de 0xC782) segun la postura: 0-4 de la tabla 0x1990, 12 en adelante de 0x1994[ajustes]; y el par alterno como coche_dibujo
+C 0x1945 la postura
+C 0x1948 11: nada
+C 0x194B 12 o mas?
+C 0x194F 5 o mas: nada
+C 0x1952 0-4: la tabla fija
+L 0x1957 sprites_ajustes  de la tabla de los ajustes
+C 0x1957 los ajustes...
+C 0x195A ...entre 4
+C 0x1964 la postura - 8
+L 0x196C sprites_alterna  los dos bytes que tocan
+C 0x196C la velocidad
+C 0x1971 el contador de cuadros
+C 0x1978 o la posicion
+L 0x197D sprites_par  el par siguiente si toca
+L 0x1982 pon_patrones  en la tabla de sprites de 0xC780: el patron del primero (0xC782) y el del segundo (0xC786)
+C 0x1982 el patron del primero
+C 0x1988 4 bytes por sprite
+C 0x198D el del segundo
+D 0x1990 0x19E0 tablas_sprites  los patrones de los sprites del coche: 4 bytes fijos (0x1990) y, por ajustes, listas de parejas
+L 0x19E0 anima_rivales  los dos dibujos alternos de cada rival (un cuadro si y otro no, 0xC508), solo con figura (+0x2B) menor de 20: sus tiras de 32 x 1 a la fila 0xE1 (el primero) o 0xE2 (el segundo) y sus patrones de sprite
+C 0x19E0 el contador de cuadros...
+C 0x19E4 ...bit 1: cual de los dos dibujos
+C 0x19E9 el primero
+C 0x19EE activo?
+C 0x19F2 su figura
+C 0x19F5 20 o mas: nada
+C 0x19F7 las tiras
+C 0x19FA los patrones
+L 0x19FD anima_rival2  el segundo
+C 0x19FF el segundo
+C 0x1A02 activo?
+L 0x1A10 rival_figura  0xC50A = tipo - 1, 0xC509 = cual, 0xC50B = la figura; acarreo si la figura es 20 o mas
+C 0x1A10 el tipo - 1
+C 0x1A14 cual
+C 0x1A18 +0x2B
+C 0x1A1D la figura
+C 0x1A20 20 o mas?
+L 0x1A24 rival_tiras  la lista de 0x4905[tipo - 1][figura] (o 3 bytes mas alla en los cuadros impares) a su fila
+C 0x1A24 el tipo
+C 0x1A27 la tabla
+C 0x1A2D la figura
+C 0x1A33 cuadro impar?
+C 0x1A39 el otro dibujo
+L 0x1A3E rival_tiras2  a la fila
+C 0x1A41 tiras de 32 x 1
+L 0x1A45 rival_fila  DE = 0xE1 (el primero) o 0xE2 (el segundo)
+L 0x1A51 sale_fila  vuelve
+L 0x1A52 rival_patrones  suma a los patrones de sus dos primeros sprites (0xC7A2 o 0xC7C2) la pareja de 0x1A97 segun la figura (+2 en los cuadros impares)
+C 0x1A52 la pareja
+C 0x1A55 sus sprites
+C 0x1A59 cuadro impar?
+C 0x1A5F la otra pareja
+L 0x1A61 suma_patron  + al patron del primero y del segundo (4 bytes mas alla)
+C 0x1A62 el primero
+C 0x1A64 4 bytes por sprite
+C 0x1A6A el segundo
+L 0x1A6D rival_atributos  DE = 0xC7A2 (el primero) o 0xC7C2 (el segundo)
+L 0x1A79 sale_atrib  vuelve
+L 0x1A7A rival_pareja  HL = 0x1A97 + ((primer byte de la lista 0x48D5[tipo - 1][figura] and 15) - 4) x 4
+C 0x1A7A el tipo
+C 0x1A7D la tabla de las tiras grandes
+C 0x1A83 la figura
+C 0x1A89 su cabecera: n tiras
+C 0x1A8C - 4...
+C 0x1A8E ...x 4
+D 0x1A97 0x1AB3 parejas  7 x 4 bytes: lo que se suma a los patrones de los dos sprites de cada rival (0, 8, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20)
+L 0x1AB3 sprites_arriba  la tabla de sprites (128 bytes de 0xC780) a la VRAM 0xF600
+C 0x1AB3 bit 16 a 0
+C 0x1AB7 a la VRAM 0xF600...
+C 0x1ABA ...desde 0xC780...
+C 0x1ABD ...128 bytes
+L 0x1AC4 sprites_abajo  128 bytes de 0xC700 a la VRAM 0x1F600
+L 0x1AC9 sprites_abajo16  solo 16
+L 0x1ACC sprites_abajo2  BC bytes de 0xC700 a la VRAM 0x1F600
+C 0x1ACC bit 16 a 1
+C 0x1AD1 a 0xF600 (+ 0x10000)
+C 0x1AD4 desde 0xC700
+L 0x1ADB prepara_sprites  descomprime 0x1BF1 en la VRAM (con el bit 16 de 0xFAF6 = 1) y pone 32 bytes de 0x0B en la VRAM 0xF5E0
+C 0x1ADB 0xFAF6 = 1
+C 0x1AE0 los datos
+C 0x1AE3 rle_dir
+C 0x1AE6 0x0B...
+C 0x1AE8 ...en 0xF5E0...
+C 0x1AEB ...32 bytes
+L 0x1AF1 limpia_sprites  los 30 sprites de 0xC780: Y = 0xD5 y el patron 0, 4, 8... con un salto de 0x20 cada 8
+C 0x1AF1 el patron
+C 0x1AF3 30 sprites
+L 0x1AF8 sprite_limpio  uno
+C 0x1AFA Y = 0xD5
+C 0x1AFF patron 32 o mas?
+C 0x1B06 64 o mas?
+C 0x1B0C 96 o mas?
+L 0x1B12 pon_patron  el patron + el salto
+C 0x1B14 el siguiente: + 4
+C 0x1B18 4 bytes por sprite
+L 0x1B1D rota_lineas  salvo con un rival cerca (linea >= 0x58), 0xCA0B a 0; luego, segun 0xCA0B (que va de 0 a 1), copia tres lineas de la pagina 1 (224-226) a 232-234 en un orden u otro y cambia de sitio bloques de 32 bytes en 0xC780
+C 0x1B1D el primero
+C 0x1B23 su linea
+C 0x1B26 cerca?
+C 0x1B2A el segundo
+C 0x1B30 su linea
+L 0x1B37 sin_rival_cerca  0xCA0B = 0
+L 0x1B3C rota_tres  el orden de 0xCA0B
+C 0x1B3C 0xCA0B + 1 (de 0 a 1)
+C 0x1B3F orden 0
+C 0x1B46 orden 1
+C 0x1B4C orden 2
+L 0x1B4F rota_lineas2  3 copias
+L 0x1B52 rota_una  YMMM de una linea en la pagina 1
+C 0x1B54 SY y DY
+C 0x1B57 de la pagina 1 a la 1
+C 0x1B59 copia_lineas
+C 0x1B5D 4 bytes por copia
+C 0x1B65 orden 0: nada mas
+C 0x1B67 orden 1
+C 0x1B6D orden 2
+L 0x1B70 rota_bloques  4 movimientos de 32 bytes
+L 0x1B73 rota_bloque  uno
+C 0x1B75 desde y a donde
+C 0x1B78 32 bytes
+L 0x1B85 dos_sitios  HL y DE de la pareja de bytes: 0xC780 + n (0xFF = 0xD000)
+L 0x1B91 sitio  DE = 0xC780 + A (0xFF: 0xD000)
+C 0x1B95 0xFF: + 0x880
+L 0x1B9F pon_sitio  el sitio
+L 0x1BA3 cuenta_ca0b  0xCA0B + 1, de 0 a 1
+L 0x1BAE pon_ca0b  0xCA0B = A
+L 0x1BB2 sale_ca0b  vuelve
+L 0x1BB3 lee_copia  HL = la primera palabra (H = x, L = SY), DE = la segunda (D = lineas, E = DY)
+D 0x1BBD 0x1BF1 ordenes  tres ordenes de 3 copias de linea (224, 225, 226 a 232, 233, 234 en distinto orden) y dos listas de 4 movimientos de bloques
+D 0x1BF1 0x1C20 dibujos_sprites  los datos comprimidos de prepara_sprites: direccion de VRAM y codigos de rle_vram
+L 0x1C20 lee_plano  el plano del circuito del marcador: 2 sectores desde el 648 + circuito x 2 en 0xD000, descomprimidos (rle_caja de 64 bytes de ancho) en (0, 0) de la pagina 0 y copiados (72 x 48) a (14, 136)
+C 0x1C20 el circuito
+C 0x1C23 x 2
+C 0x1C24 + 648
+C 0x1C2B lee_d000_2
+C 0x1C2E desde 0xD000...
+C 0x1C31 ...a la VRAM 0...
+C 0x1C34 ...64 bytes (128 puntos) de ancho
+C 0x1C39 desde (0, 0)...
+C 0x1C3C ...a (14, 136)...
+C 0x1C3F ...72 x 48...
+C 0x1C42 ...en la pagina 0
+L 0x1C47 lee_cabina  los dibujos fijos del marcador: 6 tandas de 2 sectores desde el 600 y 6 desde el 616 (rectangulos de 128 x 16 con HMMC, lista 0x1CB2) y 4 desde el 632 (32 bloques de 8 x 8 cada una a la VRAM 0xC000, 0xC400, 0xC800 y 0xCC00)
+C 0x1C47 la lista
+C 0x1C4A desde el 600...
+C 0x1C4D ...6 tandas
+C 0x1C52 desde el 616
+C 0x1C5A a la VRAM 0xC000
+C 0x1C5D desde el 632...
+C 0x1C60 ...4 tandas
+L 0x1C62 lee_bloques  una tanda: 2 sectores y 32 bloques a la VRAM HL; HL + 0x400
+C 0x1C65 lee_d000_2
+C 0x1C6E 32 bloques
+C 0x1C70 copia_bloques
+C 0x1C74 HL + 0x400
+C 0x1C7A el sector siguiente (de 2 en 2)
+L 0x1C7F lee_rectangulos  B tandas: 2 sectores y un rectangulo de la lista HL
+C 0x1C82 lee_d000_2
+C 0x1C86 posicion y alto
+C 0x1C8A a la pagina 0
+C 0x1C90 de 2 en 2
+L 0x1C95 rect_datos  DE = (x, y), C = alto, B = 128 de ancho, A = pagina 0
+D 0x1C9C 0x1CA4 resto  codigo que nadie llama: otra version de rect_datos que lee tambien el ancho
+L 0x1CA4 lee3  DE y C de la lista HL
+L 0x1CAB rect_manda  desde 0xD000 con HMMC
+D 0x1CB2 0x1CD6 lista_cabina  12 rectangulos (x, y, alto): (128, 0x90-0xD0) de 16 y 4 de alto, y (0, 0x80-0xD0)
+L 0x1CD6 prepara_cabina  los dibujos fijos, el plano, 0x2682 y los marcadores
+C 0x1CD6 bit 16 a 0
+L 0x1CE7 prepara_marcadores  velocidad, 0x3F61, marcha, testigos, plano, indicador y vuelta
+C 0x1CE7 la velocidad
+C 0x1CED la marcha
+C 0x1CF0 los testigos a 0
+C 0x1CF3 el punto en el plano
+C 0x1CF6 el indicador de 0xC41B
+C 0x1CF9 la vuelta
+L 0x1CFD marcadores  uno de cuatro cada cuadro: 0 = marcha y punto del plano, 1 = testigos, 2 = 0x3F85, 3 = la velocidad
+C 0x1CFD el contador de cuadros...
+C 0x1D00 ...de 0 a 3
+C 0x1D10 la marcha
+C 0x1D13 el punto del plano
+L 0x1D17 velocidad  los km/h: 0xC114 x 8 / 256 en BCD, tres cifras en (0x6D, 0x88)
+C 0x1D18 0xC114...
+C 0x1D1B ...x 8...
+C 0x1D21 .../ 256
+C 0x1D23 a BCD
+C 0x1D26 en 0xD000
+C 0x1D2A la cifra mas alta
+C 0x1D2D 3 cifras
+C 0x1D2F en (0x6D, 0x88)
+C 0x1D32 caracteres desde el 0x50
+L 0x1D37 a_bcd  DE = HL en BCD (16 bits)
+C 0x1D37 16 bits
+L 0x1D3C bcd_bit  uno: DE x 2 + el bit, en decimal
+L 0x1D48 marcha_inicial  la marcha (0xC11E) a 0xC370 y se pinta
+L 0x1D50 marcha  si la marcha (0xC11E) ha cambiado, borra la de antes (0x207E) y pinta la nueva (0x208D)
+C 0x1D50 la marcha
+C 0x1D53 la de antes
+C 0x1D56 la misma: nada
+C 0x1D5A se guarda
+C 0x1D5B la de antes...
+C 0x1D61 ...en blanco
+L 0x1D67 marcha_pinta  la de la tabla 0x208D: (caracter, x, y)
+L 0x1D70 testigos_a_0  0xC376-0xC37F a 0
+L 0x1D7E testigos  los testigos de la cabina: los de 0xC135-0xC13E (0x1DAA) y tres sueltos (0xC139, 0xC13C, 0xC13D) que se encienden una vez
+C 0x1D81 0xC139
+C 0x1D84 su marca
+C 0x1D8A 0xC13C
+C 0x1D8D su marca
+C 0x1D90 el dibujo 0x16
+C 0x1D95 0xC13D
+C 0x1D9B el dibujo 0x17
+L 0x1D9D testigo_una_vez  si (HL) no es 0 y su marca (DE) aun no, se marca y se pinta el dibujo C
+C 0x1D9D encendido?
+C 0x1DA1 ya pintado?
+C 0x1DA4 se marca
+L 0x1DAA testigos_pares  cada testigo de 0xC376 (IX) segun dos variables (0xC135 con 0xC13B, ...): 4 + 1 + 2 pares
+C 0x1DAA los estados
+C 0x1DAE las primeras...
+C 0x1DB1 ...y las segundas
+C 0x1DB4 dibujo 0
+C 0x1DB6 4 pares
+C 0x1DBB 0xC13E - 5...
+C 0x1DC0 ...en 0xD000 como segunda
+C 0x1DC4 0xC13A
+C 0x1DCC 0xC137 con 0xC139
+L 0x1DD4 testigo_par  uno y el siguiente (dibujo + 3)
+L 0x1DE8 testigo  C = 1 (la primera) + 2 (la segunda); si cambia y el estado no es ya 3, se suma y se pinta su dibujo
+C 0x1DE8 la primera?
+C 0x1DEF la segunda?
+C 0x1DF6 ninguna: nada
+C 0x1DF9 el estado
+C 0x1DFC 3: ya todo
+C 0x1E01 se suma
+C 0x1E05 el dibujo: estado - 1 + B
+L 0x1E07 pinta_dibujo  el dibujo A de la tabla 0x209C: n piezas de 8 x 8 (caracter, x, y)
+C 0x1E0E n
+L 0x1E13 dibujo_pieza  una pieza
+C 0x1E19 8 x 8
+L 0x1E1F testigo_una_vez6  como testigo_una_vez con piezas de 6 x 6
+C 0x1E26 se marca
+C 0x1E29 la tabla
+L 0x1E32 dibujo_pieza6  una pieza de 6 x 6
+L 0x1E3E testigos_otra_vez  pinta 0x214C, los testigos a 0 y otra vez
+L 0x1E47 dibujo_214c  las piezas de 0x214C
+L 0x1E4E prepara_plano  el punto del plano: 0xC374 = el byte de 0xCC12 + largo de la pista; 0xC044 = la tabla de puntos de detras; el sprite del punto y la posicion de antes a 0xFFFF
+C 0x1E4E el largo de la pista
+C 0x1E51 + 0xCC12
+C 0x1E56 0xC374
+C 0x1E5A la tabla de puntos
+C 0x1E5D los sprites del plano
+C 0x1E60 sin posicion de antes
+L 0x1E69 punto_plano  el punto del jugador en el plano (y en BATTLE tambien el del otro)
+C 0x1E69 BATTLE?
+L 0x1E75 punto_jugador  con la posicion del jugador (0xC111-0xC113): si el punto ha cambiado, su sprite (0xC708) = la palabra de la tabla del plano
+C 0x1E75 la posicion...
+C 0x1E78 ...en 0xD000
+C 0x1E80 el punto de antes
+C 0x1E86 el de ahora
+C 0x1E89 el mismo: nada
+C 0x1E90 Y y X...
+C 0x1E93 ...del sprite
+L 0x1E97 punto_otro  lo mismo con la del otro MSX (0xC1E1) y el sprite 0xC70C
+L 0x1EB9 punto_indice  el punto de la posicion de 0xD000 (si 0xC374, de una posicion /128 en vez de /256); Z si es el de antes; si no, 0xD003 = el nuevo y 0xD005 = su palabra de la tabla
+C 0x1EB9 la posicion / 256
+C 0x1EBC 0xC374?
+C 0x1EC2 si: / 128
+L 0x1ECD punto_igual  el mismo que antes?
+L 0x1ED9 punto_nuevo  el nuevo: (Y, X) de la tabla
+C 0x1EDD 2 bytes por punto
+C 0x1EDF la tabla
+C 0x1EEA NZ
+L 0x1EED sprites_plano  los patrones de los dos puntos (0x8C), sus colores (16 x 0x0B y 16 x 7 en la VRAM 0x1F420 y 0x1F430) y el del otro escondido
+C 0x1EED bit 16 a 1
+C 0x1EF2 el patron 0x8C
+C 0x1EFA los colores del primero...
+C 0x1F00 ...11
+C 0x1F05 los del segundo...
+C 0x1F0B ...7
+C 0x1F10 Y = 0xE0: no se ve
+L 0x1F16 prepara_indicador  el sprite del indicador (4 bytes de 0x1F38 a 0xC704), sus colores (7) y el dibujo 7
+C 0x1F16 los 4 bytes
+C 0x1F21 bit 16 a 1
+C 0x1F26 sus colores...
+C 0x1F2C ...7
+C 0x1F31 el dibujo 7
+D 0x1F38 0x1F3C sprite_indicador  Y, X, patron y color del sprite del indicador
+L 0x1F3C indicador  el sprite del indicador segun los 3 bits altos de 0xC41B: posicion de la tabla 0x1F5C y patron x 4
+C 0x1F3C 0xC41B...
+C 0x1F3F ...los 3 bits altos
+C 0x1F47 el mismo: nada
+L 0x1F49 indicador_pon  0xC373 = A; Y y X de 0x1F5C[A]; patron A x 4
+C 0x1F4A la tabla
+C 0x1F50 Y y X
+C 0x1F56 x 4
+C 0x1F58 el patron
+D 0x1F5C 0x1F6C pos_indicador  8 palabras (Y, X) del sprite del indicador
+L 0x1F6C puesto_pinta  en el GRAND PRIX con RACE: el puesto (0xC103) en (0xD8, 0xC8)
+C 0x1F6C GRAND PRIX?
+C 0x1F71 RACE?
+C 0x1F76 el puesto
+C 0x1F7D en (0xD8, 0xC8)
+L 0x1F83 vuelta_pinta  la vuelta: vueltas que quedan (0xC101) + 1 en (0x18, 0xC8)
+C 0x1F86 las que quedan...
+C 0x1F89 ...+ 1
+C 0x1F8B en (0x18, 0xC8)
+D 0x1F91 0x1FA1 resto  codigo que nadie llama: dos parejas de cifras de 0xD005 en (0xA8, 0xC8) y (0x90, 0xC8)
+L 0x1FA1 tiempo_pinta  0x403D y, si 0xC185 < 10, el tiempo de la vuelta: 0xC183, 0xC184 y 0xC185 en (0x68, 0xC8), (0x50, 0xC8) y (0x38, 0xC8)
+C 0x1FA1 de la segunda pieza
+C 0x1FA4 0xC185
+L 0x1FC1 pinta_cifras  pinta B cifras BCD (de HL hacia atras) en (D, E): caracteres 0x50-0x59 y los ceros de delante en blanco
+L 0x1FC8 cifras_par  las dos de un byte
+C 0x1FC8 la ultima?
+C 0x1FCB ...el 0 se pinta
+C 0x1FCE la alta
+L 0x1FD5 cifra_baja  la baja
+L 0x1FDB cifra_baja2  sigue
+C 0x1FDF el byte anterior
+L 0x1FE3 cifra  pinta la cifra A (0 en blanco si aun no hubo otra) y avanza 8
+C 0x1FE5 una cifra distinta de 0...
+C 0x1FE7 ...las de detras se pintan
+C 0x1FE9 el caracter
+L 0x1FE9 cifra_car  el caracter 0x50 + cifra
+L 0x1FF4 dos_cifras  las dos cifras BCD de (HL) con los caracteres 0x40-0x49 en (D, E)
+C 0x1FF5 la alta
+C 0x1FFC la baja
+L 0x1FFD cifra40  el caracter 0x40 + cifra y avanza 8
+L 0x2009 dos_cifras_b  igual, con la alta en blanco si es 0
+C 0x2012 la alta 0: en blanco
+L 0x2016 cifra40b  pinta
+L 0x201C cifra40c  el caracter, en blanco si C = 0
+L 0x2027 pieza_lista  una pieza (caracter, x, y) de HL
+D 0x202E 0x2035 resto2  codigo que nadie llama: una pieza de 6 x 6 de la lista
+L 0x2035 lee_pieza  A = caracter, DE = (x, y)
+L 0x203C tabla3  HL += A x 3
+L 0x2042 palabra_b  DE = palabra A de la tabla HL
+L 0x204A pinta_car  el caracter A (8 x 8) de la fuente del marcador (pagina 1, desde la fila 0x80) en (D, E) de la pagina 0
+C 0x204D en la fuente
+C 0x2050 8 x 8
+C 0x2053 de la pagina 1 a la 0
+L 0x205C pinta_car6  lo mismo con 6 x 6
+C 0x2062 6 x 6
+L 0x206E en_fuente_m  H, L = el caracter A en la fuente del marcador: (A mod 32) x 8, 0x80 + (A / 32) x 8
+C 0x206F columna
+C 0x2076 fila
+D 0x207E 0x2189 piezas  las piezas del marcador: la marcha en blanco (0x207E) y pintada (0x208D), los dibujos de los testigos (palabras de 0x209C) y la lista de 0x214C
+L 0x2189 prepara_carrera  la puesta a cero de la carrera: registros del VDP, 0xC100-0xC13F y 0xC400-0xCFFF a 0, variables de salida, los ajustes del coche pasados a sus valores, las vueltas, los dibujos de los sprites y la tabla de sprites de abajo
+C 0x2189 la pantalla se enciende dentro de 2 cuadros
+C 0x218E los registros del VDP
+C 0x2191 0xC100-0xC13F a 0
+C 0x219E 0xC400-0xCFFF a 0
+C 0x21AB a 0: 0xC190, 0xC029, 0xC196, 0xC03A, 0xC432, 0xC192, 0xC09C y 0xC0A5
+C 0x21C7 0xC433 = 1
+C 0x21CB 0xC053 = 0xFF
+C 0x21D0 9999 en 0xC43C-0xC43E
+C 0x21D9 los ajustes de 0xC05D-0xC05F...
+C 0x21DD ...0xC05D convertido a 0xC449
+C 0x21E3 ...0xC05E
+C 0x21EA ...0xC05F
+C 0x21F3 0xC44A = 0x708 + R x 4 (al azar)
+C 0x2201 0xC11F de los neumaticos, la suspension y el aleron
+C 0x2204 0xC36C del aleron
+C 0x2207 el cambio
+C 0x220A 0xC1A3 del motor
+C 0x220D 0xC131 de la suspension
+C 0x2210 0x356C y lo de la salida
+C 0x2213 sin mando (la demostracion)...
+C 0x2219 ...2 vueltas
+L 0x221E prep_sprites  los dibujos de los sprites, la tabla de abajo y 0xC09B = 1
+C 0x221E los dibujos de los sprites
+C 0x2221 la tabla de abajo
+L 0x222A salida_battle  en BATTLE: el otro coche (0xC550) activo, 0xC104 = 1; con 0xC049 el jugador sale a un lado (0xC404 = 0x60); si no, al otro (0xA0), un poco por detras, y 0xC432 = 1, 0xC427 = 0x140, 0xC425 = 16
+C 0x222A BATTLE?
+C 0x2230 el otro coche activo
+C 0x2238 0xC049?
+C 0x223E un lado
+C 0x2244 el otro lado
+C 0x2249 el largo de la pista - 1...
+C 0x224D ...la posicion
+C 0x2250 0xC111 = 0x80
+L 0x2266 convierte  A: 0 = 0, 3 = 2, los demas + 1
+L 0x226E mas1  A + 1
+L 0x2270 calcula_c11f  0xC11F/0xC120 a partir de los neumaticos (0xC353, tabla 0x229F), la suspension (0xC355, tabla 0x22B3) y el aleron (0xC357, tabla 0x22C3), combinados por 0x6A82
+C 0x2270 los neumaticos (dureza)
+C 0x227A la suspension
+C 0x2286 se combinan
+C 0x228B el aleron
+C 0x2297 se combinan
+C 0x229B 0xC11F
+D 0x229F 0x22D3 tablas_ajustes  palabras por dureza de neumatico (0x229F), suspension (0x22B3) y aleron (0x22C3)
+L 0x22D3 calcula_c36c  0xC36C = palabra de 0x22E0[aleron]
+D 0x22E0 0x22F0 tabla_aleron  8 palabras por el aleron (0xC357)
+L 0x22F0 recalcula_aleron  0xC36C y el aleron otra vez sobre 0xC11F
+L 0x230A recalcula_susp  la suspension otra vez sobre 0xC11F y 0xC131
+L 0x2324 prepara_cambio  0xC100 = manual o automatico (0xC35A), 0xC13E = 5 y los 10 bytes del cambio (0xC358, tabla 0x2346) a 0xC360
+C 0x2324 manual o automatico
+C 0x232A 0xC13E = 5
+C 0x232F el cambio...
+C 0x2333 ...x 10
+C 0x233D a 0xC360...
+C 0x2340 ...10 bytes
+D 0x2346 0x2364 tabla_cambio  10 bytes por cambio (HI GEAR, BALANCED, LOW GEAR)
+L 0x2364 prepara_motor  0xC1A3 = 20, o con 0xC351 (la carroceria) 0x1C (motor V8) o 0x1E (V6)
+C 0x2364 0xC351
+C 0x236A el motor
+C 0x236E V8: 0x1C
+C 0x2372 V6: 0x1E
+L 0x2378 motor_20  0xC1A3 = 20
+L 0x237E prepara_salida  0x356C y prepara_salida2
+L 0x2385 prepara_parrilla  la posicion del jugador en la parrilla (0xC121 = largo de la pista - 18, 0xC429 + 15), 0x2C7E, y una tabla de 80 palabras hacia atras desde 0xC4FE que crecen cada vez mas (pasos de 8 en 8)
+C 0x2385 el largo de la pista...
+C 0x2388 ...- 18
+C 0x238F + 15
+C 0x2399 0xC427 = 0x1C0
+C 0x239F 0xC423 = 1
+C 0x23A4 0xC425 = 0x38
+C 0x23A9 0xC421 = 0x800
+C 0x23B4 la tabla de detras a delante
+C 0x23B8 el paso crece 8
+C 0x23BC 80 palabras
+L 0x23BE parrilla_sig  una palabra
+L 0x23D4 registros_carrera  espera al VDP y escribe 5 registros de 0x23EA
+C 0x23D4 espera_vdp
+C 0x23D7 5
+L 0x23DC registro_sig  uno
+D 0x23EA 0x23F4 registros  R#1 = 0x62, R#5 = 0xEF, R#6 = 0x1F, R#11 = 1, R#25 = 3
+L 0x23F4 prepara_salida2  0xC400-0xC406 de 0x2448, 0xC40B = 8, 0xC40C = 0xC411 = 3, los tiempos (0xC180-0xC185) a 0, las vueltas del circuito (tabla 0x2492) en 0xC101 y 0xCA28, los neumaticos, 0xC11A = 0x320, 0xC41B = 0xFF, 0xC36A = 0xF009; en BATTLE, 0xC402 = 0x6C
+C 0x23F4 7 bytes
+C 0x2404 0xC40C = 0xC411 = 3
+C 0x240C los tiempos a 0
+C 0x2418 la tabla de vueltas
+C 0x241B el circuito
+C 0x2422 las vueltas que quedan
+C 0x2425 y las del circuito
+C 0x2428 los neumaticos
+C 0x2431 0xC41B = 0xFF
+C 0x243C BATTLE?
+D 0x2448 0x244F salida  7 bytes de 0xC400
+L 0x244F prepara_neumaticos  0xC129, 0xC12B, 0xC12D y 0xC12F = palabra de 0x2465[dureza (0xC353)]
+D 0x2465 0x2475 tabla_neumaticos  8 palabras por dureza
+L 0x2475 prepara_susp  0xC131 = palabra de 0x2482[suspension (0xC355)]
+D 0x2482 0x24A2 tabla_susp  8 palabras por suspension y las vueltas de cada circuito desde 0x2492 (16 bytes)
+L 0x24A2 prepara_todo  el fondo de la pantalla, pantalla negra, la paleta, la cabina, la parrilla, los rellenos, 0x3032, 0x2651, los dibujos de 864, la cabecera del circuito, otra vez la carrera y 0x7FE0
+C 0x24A2 el paisaje del circuito
+C 0x24A5 pantalla negra
+C 0x24A8 la paleta
+C 0x24AB la cabina y los marcadores
+C 0x24AE la parrilla
+C 0x24B1 los rellenos de color
+C 0x24BA los dibujos de 864
+C 0x24BD la cabecera del circuito
+C 0x24C0 lee_carrera
+L 0x24C7 prepara_otra  lo mismo para la carrera que vuelve a empezar (paso 6)
+L 0x24DC lee_sprites  los dibujos de los sprites: 2 sectores desde el 1104 descomprimidos en la VRAM 0x1F800, y la tabla de abajo (0xC700) con Y = 0xE0
+C 0x24DC desde el 1104...
+C 0x24DF ...2 sectores
+C 0x24E5 bit 16 a 1
+C 0x24EA a 0xF800 (+ 0x10000)
+C 0x24F0 rle_vram0
+C 0x24F3 la tabla de abajo
+C 0x24F6 Y = 0xE0...
+C 0x24F8 ...128 bytes
+L 0x24FA llena_e0  uno
+L 0x24FF lee_864  16 sectores desde el 864: 192 bloques de 8 x 8 a la VRAM 0x6800 y 64 desde 0x5800 a la 0; y un relleno de 4 lineas desde (0, 0xD0)
+C 0x24FF desde el 864...
+C 0x2502 ...16 sectores
+C 0x2508 bit 16 a 0
+C 0x250C desde 0x4000...
+C 0x250F ...a la VRAM 0x6800...
+C 0x2512 ...192 bloques
+C 0x2517 desde 0x5800...
+C 0x251A ...a la VRAM 0...
+C 0x251D ...64 bloques
+C 0x2522 desde (0, 0xD0)...
+C 0x2525 ...256 x 4...
+C 0x2528 ...color 0, pagina 0
+L 0x252F paleta_carrera  la paleta comun (0x2541) y la del circuito (0x255D[circuito])
+C 0x252F la comun
+C 0x2535 la del circuito
+D 0x2541 0x2651 paletas  la paleta comun y las 16 de los circuitos (palabras desde 0x255D y sus listas)
+L 0x2651 pinta_c19f  dos copias de 128 x 32 segun 0xC19F y 0xC1A0 a (0, 0x10) y (0x80, 0x10)
+C 0x2651 0xC19F
+C 0x2656 a (0, 0x10)
+C 0x265E a (0x80, 0x10)
+L 0x2665 copia_c19f  la copia de 128 x 32 desde (bit 0 de A: 0 o 128, bits 1-2 de A x 16) de la pagina 3 a la 0
+C 0x2665 el valor
+C 0x2669 bit 0: x = 128
+C 0x266F bits 1-2...
+C 0x2675 ...la y
+C 0x2676 de la pagina 3
+C 0x2679 128 x 32
+L 0x2682 prepara_pista  lee la pista (0xCC00) y su largo (la primera palabra) en 0xC116
+C 0x2682 lee_pista
+C 0x2685 el largo
+L 0x2690 rellenos  cinco rellenos de color: lineas 0-47 y 212-255 (0x44), 48-127 (0x88) de la pagina 0; 0-127 y 160-223 (0x88) de la pagina 1
+C 0x2690 desde (0, 0)...
+C 0x2693 ...48 lineas...
+C 0x2696 ...color 0x44...
+C 0x2698 ...pagina 0
+C 0x269D desde (0, 0xD4), 44 lineas
+C 0x26AA desde (0, 0x30), 80 lineas, color 0x88
+C 0x26B7 pagina 1, 128 lineas
+C 0x26C4 pagina 1, desde 0xA0, 64 lineas
+L 0x26D2 paisaje  el paisaje del circuito: 32 sectores (tabla 0x271B[circuito]) en 0x4000 y 16 piezas de 64 x 32 a la pagina 3
+C 0x26D2 bit 16 a 1
+C 0x26D7 el circuito
+C 0x26DA la tabla
+C 0x26E1 lee_32
+C 0x26E4 16 piezas
+L 0x26E9 paisaje_pieza  una: en la VRAM 0x18000 + (n / 4) x 0x1000 + (n mod 4) x 0x20, es decir x = (n mod 4) x 64, y = (n / 4) x 32 de la pagina 3
+C 0x26E9 n
+C 0x26F2 la fila
+C 0x26FC en 0xC452
+C 0x26FC la direccion de VRAM
+C 0x2701 la pieza
+L 0x2708 pieza_64x32  32 filas de 32 bytes (64 puntos) de HL a la VRAM DE, 128 bytes entre fila y fila
+C 0x2708 32 filas
+L 0x270A pieza_fila  una
+C 0x270B 32 bytes
+C 0x270E ldirvm
+C 0x2712 la fila siguiente de la VRAM
+D 0x271B 0x273B sectores_paisaje  16 palabras: el primer sector del paisaje de cada circuito
+L 0x273B cronometros  con la carrera en marcha (0xC02C) y sin acabar: los dos cronometros en BCD, el total (0xC180-0xC182) y el de la vuelta (0xC183-0xC185)
+C 0x273B en marcha?
+C 0x2740 acabada?
+C 0x2745 el total
+C 0x274B el de la vuelta
+L 0x274E cronometro  el primer byte + 6 en BCD; al pasar de 99, el segundo + 1 (de 0 a 59); al pasar de 59, el tercero + 1 (sin pasar de 99)
+C 0x274E + 6...
+C 0x2751 ...en BCD
+C 0x2753 sin pasar de 99: ya esta
+C 0x2754 el segundo + 1
+C 0x275A 60?
+C 0x275D a 0...
+C 0x275F ...y el tercero + 1
+C 0x2764 99: se queda
+L 0x2767 jugador  mueve al jugador (0x2972) y guarda en 0xC440 lo que ha avanzado (0xC110 antes - despues); sin acabar, 0x278E
+C 0x2767 la posicion de antes
+C 0x276B se mueve
+C 0x276F la de despues
+C 0x2774 la diferencia
+C 0x2776 en 0xC440
+C 0x2779 acabada?
