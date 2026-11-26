@@ -22,17 +22,48 @@ from modulos import MODULOS, SECTOR   # noqa: E402
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
+INSTRUCCIONES_CRUDAS = {}
+
+
+def operandos(ins, dir_et, org, fin):
+    """Las direcciones de dentro del modulo que cita una instruccion (numeros o etiquetas), en orden."""
+    r = []
+    for t in re.finditer(r"\b0*([0-9a-f]{1,5})h\b|\b([A-Za-z_]\w*)\b", ins):
+        if t.group(1):
+            v = int(t.group(1), 16)
+        elif t.group(2) in dir_et:
+            v = dir_et[t.group(2)]
+        else:
+            continue
+        if org <= v < fin:
+            r.append(v)
+    return r
+
+
 def instrucciones(m):
     org = MODULOS[m][3]
     fin = org + MODULOS[m][2] * SECTOR
     lineas = open(os.path.join(RAIZ, "src", "f1_%s.asm" % m), encoding="utf-8").read().splitlines()
     etiquetas = {re.match(r"^([A-Za-z_]\w*):", ln).group(1) for ln in lineas if re.match(r"^[A-Za-z_]\w*:", ln)}
     r = []
+    dir_et, pend = {}, []          # cada etiqueta con su direccion (la de la primera linea que la sigue)
+    for ln in lineas:
+        e = re.match(r"^([A-Za-z_]\w*):", ln)
+        if e:
+            pend.append(e.group(1))
+            continue
+        d = re.search(r";\s*([0-9a-f]{4})\b", ln)
+        if d and pend:
+            for n in pend:
+                dir_et[n] = int(d.group(1), 16)
+            pend = []
+    INSTRUCCIONES_CRUDAS[m] = {}
     for ln in lineas:
         x = re.match(r"^\t([^;\t][^;]*?)\s*;([0-9a-f]{4})", ln)
         if not x or x.group(1).startswith("def"):
             continue
         ins = x.group(1)
+        INSTRUCCIONES_CRUDAS[m][int(x.group(2), 16)] = operandos(ins, dir_et, org, fin)
         ins = re.sub(r"\b[A-Za-z_]\w*\b", lambda t: "@" if t.group(0) in etiquetas else t.group(0), ins)
 
         def num(t):
@@ -97,13 +128,31 @@ def main():
         k = hits[0]
         for j in range(i1 - i0):
             mapa[a[i0 + j][0]] = b[k + j][0]
+    ops = {}
+    for x, y in mapa.items():
+        oa, ob = INSTRUCCIONES_CRUDAS[src].get(x, []), INSTRUCCIONES_CRUDAS[dst].get(y, [])
+        if len(oa) == len(ob):
+            for u, w in zip(oa, ob):
+                ops.setdefault(u, set()).add(w)
+    ops = {u: w.pop() for u, w in ops.items() if len(w) == 1}
     usados = {v.split()[0] for v in Lb.values()}
 
     def cambia(texto):
         def f(t):
             v = int(t.group(1), 16)
-            if v in mapa and v in La:
+            if v in mapa:
                 return "0x%04X" % mapa[v]
+            if v in ops:
+                return "0x%04X" % ops[v]
+            # una tabla leida por puntero calculado: los mismos 12 bytes, UNA sola vez en el destino
+            from modulos import bytes_de
+            ba, bb = bytes_de(src), bytes_de(dst)
+            oa, ob = MODULOS[src][3], MODULOS[dst][3]
+            if oa <= v < oa + len(ba) - 12:
+                trozo = ba[v - oa:v - oa + 12]
+                k = bb.find(trozo)
+                if k >= 0 and bb.find(trozo, k + 1) < 0 and len(set(trozo)) > 2:
+                    return "0x%04X" % (ob + k)
             org = MODULOS[src][3]
             if org <= v < org + MODULOS[src][2] * SECTOR:
                 print("AVISO %s: 0x%04X sin pareja en %s" % (dst, v, texto[:60]), file=sys.stderr)

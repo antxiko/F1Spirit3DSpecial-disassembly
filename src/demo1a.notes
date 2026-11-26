@@ -1,0 +1,1257 @@
+L 0x031C mira_c043  con 0xC043 = 0, 0x3101
+L 0x0542 rivales2  0x07FD, 0x054D y, sin acarreo, 0x0625
+C 0x0542 la pista bajo el jugador
+C 0x0545 las ternas
+C 0x0548 aun no toca
+C 0x0549 un rival nuevo
+L 0x0571 cada_16  cada 16 cuadros baja 0xC518; a 0, la siguiente terna de 0x0588 a 0xC517-0xC519
+C 0x0571 cada 16 cuadros
+C 0x0577 la cuenta
+C 0x057A - 1
+C 0x057B aun no
+C 0x057C la terna siguiente
+C 0x057F a 0xC517-0xC519
+L 0x069B entrada_ant  la entrada (0xC53B - 1) mod 4
+L 0x0709 nuevo_rival  borra los 64 bytes del rival HL, pone en +0 el tipo (0xC51B) y 0xFF en +0x23 y +0x2D
+C 0x0709 el rival
+C 0x070A 64 bytes a 0
+C 0x070C DE = HL + 1
+C 0x070E 63 bytes mas
+C 0x0715 +0 = 0xC51B
+C 0x071A +0x23...
+C 0x071E ...= 0xFF
+C 0x0721 +0x2D = 0xFF
+C 0x0725 +0x2D
+L 0x0728 calcula_c521  0xC521 = 0 si 0xC51D y 0xC51E (5 bits) son 0; 1 si solo 0xC51E; 2 si 0xC51D; 0xC520 = 0
+C 0x072B 0xC51D...
+C 0x0731 ...y 0xC51E
+C 0x0739 los dos 0: 0
+C 0x073B 2...
+C 0x0740 ...si 0xC51D no es 0
+C 0x0743 ...1 si no
+C 0x0745 0xC521
+C 0x074B 0xC520 = 0
+L 0x0772 mira_c114  0xC523 = 0 si 0xC114 < DE (la posicion que dejo pon_13), 1 si no
+C 0x0773 0xC114
+L 0x0783 pon_15  en el rival HL, +0x15..+0x18 = 4 bytes de 0xC535 (con 0xC523) o de 0xC110
+C 0x0784 +0x15
+C 0x0789 0xC523?
+C 0x0795 4 bytes
+L 0x07DC prueba_c502b  0xC502 bits 6-7
+C 0x07DC 0xC502 bits 6-7
+C 0x07E1 sin ellos: sin acarreo
+C 0x07E2 acarreo
+L 0x08A2 baja_0d  +0x0D - 1 sin bajar de 1 (Z cuando ya era 1)
+C 0x08A2 +0x0D
+C 0x08A5 - 1
+C 0x08A6 a 1 se queda
+L 0x0954 paso_vuelve  0x0A4D y, si 0x0A79 (A = 3) no tiene los bits 6-7, el otro lado y paso siguiente
+C 0x0954 hacia el lado
+C 0x0957 la columna 3 de la pista
+C 0x095C libre?
+C 0x095F al otro lado
+L 0x096F paso_c68  0x0A57 y, sin el bit 5 de 0x0A79 (A = 2), paso siguiente
+C 0x096F frena y vuelve
+C 0x0972 la columna 2
+C 0x0977 bit 5?
+L 0x097C paso_fin  0x0A4D y, con el bit 5 de 0x0A79 (A = 0), se acaba la maniobra
+C 0x097C hacia el lado
+C 0x097F la columna 0
+C 0x0984 bit 5?
+L 0x0989 paso_c82  con +0x23 >= 0x58 se acaba; si no, paso siguiente
+L 0x0A0B mueve  si +6 y +7 no tienen bits en comun, +9 += +0x0C (o -, segun cual es mayor) y sin acarreo; si los tienen, frena +9 (0x0A27)
+C 0x0A0B el objetivo
+C 0x0A0F ya alli?
+L 0x0A14 acelera_9  +9 += +0x0C (o -= si +6 < +7)
+C 0x0A15 +6 < +7?
+C 0x0A18 el paso
+C 0x0A1F + +9
+L 0x0A27 frena_9  +9 hacia 0 en +0x0C; a 0, acarreo
+C 0x0A27 +9
+C 0x0A2C ya 0
+C 0x0A30 el signo
+C 0x0A37 menos el paso
+C 0x0A3A pasa de 0
+C 0x0A3C el signo otra vez
+L 0x0A4D mueve2  si +7 y +6 no tienen bits en comun, acelera_9
+C 0x0A4D la franja de ahora
+C 0x0A51 ya en el objetivo?
+C 0x0A55 si no, hacia el
+L 0x0A57 frena_y_mueve  frena_9 y acelera_9 hacia +6
+L 0x0A61 bit_azar  A = 1 << (R and 7) (0 = +7)
+C 0x0A61 R
+C 0x0A64 de 0 a 7
+C 0x0A66 0: la franja de ahora
+C 0x0A69 desde 1
+L 0x0A79 mira_pista_rival  A = byte de la pista en la posicion del rival (+0x29) + la columna A
+C 0x0A7A la columna
+C 0x0A7D +0x29
+L 0x0A8B mira_pista_hl  A = byte de la pista en la posicion HL + la columna A
+C 0x0A8C HL = la columna
+C 0x0A8D columna
+C 0x0A91 el byte
+C 0x0A94 sus bits
+L 0x0AA1 pista_bits  los 6 bits de abajo del byte de la pista, con el signo de 0x0AB7
+C 0x0AA1 6 bits
+C 0x0AA4 el signo
+L 0x0AB7 pista_signo  B = 0x20, 0x40 o 0x80 segun A
+C 0x0AB7 0x20
+C 0x0ABA A = 0: ya
+C 0x0ABB 0x40
+C 0x0ABD bit 5?
+C 0x0AC0 negativo...
+C 0x0AC2 ...0x80
+L 0x0AD2 dentro  si HL >= la palabra de 0xCC00 (el largo de la pista), HL - ese largo
+C 0x0AD3 el largo
+C 0x0AD7 por debajo: ya
+C 0x0ADD menos el largo
+L 0x0AE1 mira_c502  0xC507 y 0xC502 (0x0AEB)
+L 0x0AEB lado_c404  A = un bit segun 0xC404 - 0x80: de 16 en 16 hacia un lado u otro; desde 64, 0x80 o 0x01
+C 0x0AED 0xC404 - 0x80
+C 0x0AF3 negativo?
+C 0x0AF9 64 o mas?
+L 0x0AFD cuenta16  cuantas veces 16
+C 0x0AFD - 16
+C 0x0AFF una mas
+C 0x0B02 B = cuantas
+C 0x0B03 el lado
+C 0x0B08 desde 0x10
+L 0x0B0E rota_i  hacia la izquierda
+L 0x0B14 extremo  0x80 o 0x01
+C 0x0B14 0x80...
+C 0x0B17 ...hacia un lado
+C 0x0B1B 0x01 hacia el otro
+L 0x0B1F mira_c112  0xC507 = byte de la pista en 0xC112
+C 0x0B1F columna 0
+C 0x0B21 el tramo del jugador
+C 0x0B27 0xC507
+L 0x0B2E tope_9  +9 entre -16 y 16
+C 0x0B2E lo torcido
+C 0x0B32 el signo
+C 0x0B38 sin signo
+L 0x0B3A tope16  16 como mucho
+C 0x0B3A 16
+C 0x0B3D menos: ya
+C 0x0B3E el signo
+C 0x0B43 negativo
+L 0x0B79 mira_objetivo  calcula la velocidad objetivo (0x0B94) y +0x0F = 1 si la velocidad (+0x13) no la pasa, 0 si la pasa
+C 0x0B79 el objetivo
+C 0x0B7C la velocidad
+C 0x0B82 el objetivo
+C 0x0B88 objetivo < velocidad?
+C 0x0B8B frenar
+C 0x0B8F acelerar
+L 0x0BB7 de_31  DE = (+0x31) x 256
+L 0x0BBE menos_1000  HL = 0xF000 (- 0x1000) si el bit 0 de +0x3A, 0 si no
+C 0x0BBE 0
+C 0x0BC1 +0x3A
+C 0x0BC4 bit 0?
+C 0x0BC6 - 0x1000
+L 0x0BC9 rival_mueve  velocidad, avance, lado, distancia al jugador, franja, linea de pantalla, x de pantalla y lo demas
+C 0x0BC9 velocidad += aceleracion
+C 0x0BCC x 2 en +0x26
+C 0x0BCF avance por la pista
+C 0x0BD2 movimiento de lado
+C 0x0BD5 distancia al jugador
+C 0x0BD8 la franja
+C 0x0BDB la linea de pantalla
+C 0x0BDE la x de pantalla
+L 0x0BE5 acelera  velocidad (+0x13/+0x14) += aceleracion (+0x10/+0x11); si pasa de 0xF000 (por debajo de 0), 0
+C 0x0BE8 la velocidad
+C 0x0BEE la aceleracion
+C 0x0BF5 0xF000 o mas...
+C 0x0BFD ...es negativa: 0
+L 0x0C07 velocidad_x2  +0x26/+0x27 = velocidad x 2
+C 0x0C07 la velocidad
+C 0x0C0D x 2
+L 0x0C58 pon_posicion  la posicion nueva en +0x15..+0x18
+C 0x0C58 +0x15
+C 0x0C5B +0x16
+C 0x0C5E +0x17
+C 0x0C61 +0x18
+L 0x0CDF distancia  +0x1F/+0x20 = lo que el rival va por delante del jugador (posicion del rival - 0xC110..0xC113, con las vueltas); en BATTLE, respecto a 0xC111/0xC112 y si va 8 o mas por delante se quita (tipo = 0)
+C 0x0CDF BATTLE?
+C 0x0CE4 fuera de BATTLE
+C 0x0CE6 la posicion del otro (0xC111..)
+C 0x0CEA (0xC112)
+C 0x0CEE la del rival
+C 0x0CF7 la diferencia
+C 0x0CF9 la parte alta
+C 0x0CFB B = la baja
+C 0x0CFE menos de 256
+C 0x0D00 negativa?
+C 0x0D03 + el largo de la pista
+C 0x0D09 sigue lejos?
+C 0x0D0C B
+L 0x0D18 distancia2  fuera de BATTLE: la posicion del rival (con una vuelta mas si no va en la misma que el jugador) - la del jugador (0xC110..0xC113)
+C 0x0D18 la posicion del rival
+C 0x0D24 las vueltas que le quedan al jugador
+C 0x0D27 las mismas?
+C 0x0D2C si no, + el largo de la pista
+L 0x0D4C pon_franja  +0x21/+0x22 = la posicion lateral y +7 = su franja
+C 0x0D4C la posicion lateral
+C 0x0D52 a +0x21/+0x22
+C 0x0D58 su franja
+C 0x0D5B a +7
+L 0x0D5F franja  C = un bit por franja de 0x30 de la posicion lateral HL: hacia un lado 0x08, 0x04, 0x02, 0x01; hacia el otro 0x10, 0x20, 0x40, 0x80
+C 0x0D5F negativa?
+C 0x0D64 sin signo
+C 0x0D66 cuantas franjas de 0x30...
+C 0x0D68 ...hasta 3
+L 0x0D71 elige_bit  el bit
+C 0x0D71 B = cuantas
+C 0x0D72 el signo
+C 0x0D76 positiva: desde 0x08 hacia abajo
+C 0x0D78 ninguna: 0x08
+L 0x0D80 bit_arriba  negativa: desde 0x10 hacia arriba
+L 0x0E49 pon_29  +0x29/+0x2A = la posicion en la pista (+0x17/+0x18), la que mira mira_pista_rival
+C 0x0E49 la posicion
+C 0x0E4F a +0x29/+0x2A
+L 0x0ED7 suma_16  +0x16/+0x17 += DE
+C 0x0ED7 la posicion
+C 0x0EDD + DE
+L 0x0F06 figura  +4 = el tamano segun la linea (0x0F17) + el giro (0x0F4E)
+C 0x0F09 el tamano
+C 0x0F0C el giro
+L 0x0F17 tamano  B = 0 (linea >= 0x70), 1 (>= 0x60), 2 (>= 0x54), 3 (>= 0x48) o 4: mas pequeno cuanto mas lejos; con 0xC190 entre 4 y 14, solo hasta 2
+C 0x0F17 0xC190
+L 0x0F22 tamano5  B de 0 a 4 por la linea
+C 0x0F22 la linea de pantalla
+C 0x0F27 muy abajo: 0
+C 0x0F2C 1
+C 0x0F31 2
+C 0x0F36 3
+C 0x0F39 4: el mas pequeno
+L 0x0F3C tamano3  solo 0, 1 o 2
+C 0x0F3C la linea
+C 0x0F41 0
+C 0x0F46 1
+C 0x0F4B 2 como mucho
+L 0x0F7D giro_curva  0x10 o 0x20 segun el bit 7 de A
+C 0x0F7D 0x10
+C 0x0F7F el bit 7 de A
+C 0x0F81 0x20
+L 0x0F84 giro_fuerte  con mucha curva (5 bits >= 7), 0x20 mas
+C 0x0F84 hacia un lado
+C 0x0F87 cuanta curva
+C 0x0F8A 7 o mas?
+C 0x0F8D + 0x20
+L 0x0FA6 tipo_1  si esta a menos de 32 lineas del jugador (0xC407) 48 cuadros seguidos, +0x3A = 3 (va mas despacio); lejos 16 cuadros, vuelve a 0
+C 0x0FA6 la linea del jugador
+C 0x0FA9 menos la del rival
+C 0x0FB2 cerca?
+C 0x0FB6 lejos: un cuadro mas
+C 0x0FBE 16: se olvida
+L 0x0FC9 cerca  un cuadro mas cerca; a 48, +0x3A = 3
+C 0x0FC9 la cuenta
+C 0x0FCD 48?
+C 0x0FD1 +0x3A = 3
+L 0x0FD7 pon_39  +0x39 y +0x38 = 0
+L 0x0FDF tipo_2  +0x3A = 1 (va mas despacio) si hay dos rivales y el otro esta mas arriba en la pantalla
+C 0x0FE1 un solo rival?
+C 0x0FE8 el otro
+C 0x0FF9 su linea
+L 0x1060 dibuja_rivales  los dibujos de los dos rivales (0xC505 = 0 y 1)
+L 0x106F dibuja_rival  la figura, su dibujo si ha cambiado y sus sprites
+C 0x106F 0xC505 = cual
+L 0x107D num_figura  +5 = la figura de antes; +0x2B = (+4 and 15) x 5 + (+4 / 16): la de ahora
+C 0x107D +4: tamano (bits 0-3) y giro (bits 4-7)
+C 0x1081 el tamano...
+C 0x1084 ...x 5
+C 0x1088 el giro...
+C 0x108F ...+
+C 0x1090 la de antes
+C 0x1093 a +5
+C 0x1096 la de ahora
+L 0x109A cambia_dibujo  si la figura ha cambiado, pinta sus dos partes (tiras de 64 x 1 y de 32 x 1 de las tablas de su tipo) donde van los dibujos de este rival
+C 0x109A activo?
+C 0x109F el tipo - 1
+C 0x10A1 la de antes
+C 0x10A4 la misma: nada
+C 0x10A8 donde (0x48C9[0xC505])
+C 0x10AD la lista de la parte grande
+C 0x10B1 tiras de 64 x 1
+C 0x10B4 el tipo - 1
+C 0x10B9 donde la otra (0x48CD[0xC505])
+C 0x10BE la lista de la parte pequena
+C 0x10C2 tiras de 32 x 1
+L 0x110C pon_sprites  si se ve (+3), sus sprites: (dy, dx) de la lista + (linea, x) del rival en la tabla de atributos de 4 en 4
+C 0x110C activo?
+C 0x1111 se ve?
+C 0x1116 la lista
+C 0x1119 cuantos
+C 0x111C la tabla de atributos
+L 0x1120 sprite_sig  uno: Y = dy + linea, X = dx + x
+C 0x1120 dy
+C 0x1121 + la linea
+C 0x1124 Y
+C 0x1127 dx
+C 0x1128 + la x
+C 0x112B X
+C 0x112D 4 bytes por sprite
+L 0x117A fila_64  HL = posicion de la fila A en 64 de ancho
+C 0x117A la fila...
+C 0x117B ...los bits 0-1 x 64
+C 0x1180 la fila / 4
+L 0x11D5 fila_32  HL = posicion de la fila A en 32 de ancho
+C 0x11D5 la fila
+C 0x11D6 los bits 0-2 x 32
+C 0x11DB H
+C 0x11DC la fila / 8
+C 0x11E2 L
+L 0x1290 por_linea  por la linea: por encima de 0x41 se ha ido por delante; desde 0x80 ha pasado por detras (efecto 0x19); en los dos casos el rival se quita; si no, se ve si su x esta en pantalla
+C 0x1290 C = 1 si la x esta en pantalla
+C 0x1299 la linea
+C 0x129E por encima de 0x42?
+C 0x12A2 por debajo de 0x80?
+C 0x12A6 efecto 0x19 de la musica
+L 0x12C9 quita2  tipo = 0 y un rival menos
+L 0x12D1 pon_visible  +3 = B and C; acarreo si se ve
+L 0x1373 compara  compara HL con DE: acarreo si HL < DE, Z si son iguales
+C 0x1373 la parte alta
+C 0x1375 distinta: ya esta
+C 0x1376 la baja
+L 0x1379 guarda4  (HL..HL+3) = C, B, E, D
+C 0x1379 C
+C 0x137B B
+C 0x137D E
+C 0x137F D
+L 0x1381 lee4  C, B, E, D = (HL..HL+3)
+C 0x1381 C
+C 0x1383 B
+C 0x1385 E
+C 0x1387 D
+L 0x138E mult_bit  un bit de C
+C 0x138E C = 0: acabado
+C 0x1392 el bit de abajo
+C 0x1396 + DE (y B arriba)
+L 0x1398 mult_dobla  DE x 2
+L 0x13A1 negativo  HL = -HL
+C 0x13A1 complemento a 1...
+C 0x13A7 ...+ 1
+L 0x13B2 suma4_byte  uno con el acarreo
+C 0x13B2 el sumando
+C 0x13B4 + con acarreo
+C 0x13B7 los 4
+L 0x13C0 div_bit  un bit
+C 0x13C7 cabe?
+C 0x13CB si: 1
+L 0x13D4 suma24  B:H:L += C:D:E
+C 0x13D4 L + E
+C 0x13D7 H + D + acarreo
+C 0x13DA B + C + acarreo
+L 0x13DE resta4  C, B, E, D = (HL..HL+3) - C, B, E, D (32 bits)
+C 0x13DE byte 0
+C 0x13DF - C
+C 0x13E2 byte 1, con el acarreo
+C 0x13E3 - B
+C 0x13E6 byte 2
+C 0x13E7 - E
+C 0x13EA byte 3
+C 0x13EB - D
+L 0x13EE valor_abs  A = |A|; acarreo si era negativo
+C 0x13EE A en B
+C 0x13EF el signo al acarreo
+C 0x13F3 negativo: acarreo...
+C 0x13F4 ...y sin signo
+L 0x1666 sprites_alterna  los dos bytes que tocan
+C 0x1666 la velocidad
+C 0x166B el contador de cuadros
+C 0x1672 o la posicion
+L 0x1677 sprites_par  el par siguiente si toca
+L 0x167C pon_patrones  en la tabla de sprites de 0xC780: el patron del primero (0xC782) y el del segundo (0xC786)
+C 0x167C el patron del primero
+C 0x167F HL = la tabla, DE = los patrones
+C 0x1682 4 bytes por sprite
+C 0x1687 el del segundo
+C 0x1688 a su sitio
+L 0x1464 sprite_limpio  uno
+C 0x1466 Y = 0xD5
+C 0x1468 Y
+C 0x146A el patron
+C 0x146B patron 32 o mas?
+C 0x1470 + 0x20
+C 0x1472 64 o mas?
+C 0x1476 + 0x40
+C 0x1478 96 o mas?
+C 0x147C + 0x60
+L 0x147E pon_patron  el patron + el salto
+C 0x1480 el siguiente: + 4
+C 0x1484 4 bytes por sprite
+L 0x1489 rota_lineas  salvo con un rival cerca (linea >= 0x58), 0xCA0B a 0; luego, segun 0xCA0B (que va de 0 a 1), copia tres lineas de la pagina 1 (224-226) a 232-234 en un orden u otro y cambia de sitio bloques de 32 bytes en 0xC780
+C 0x1489 el primero
+C 0x148F su linea
+C 0x1492 cerca?
+C 0x1496 el segundo
+C 0x149C su linea
+L 0x14DF rota_bloque  uno
+C 0x14E0 la lista
+C 0x14E1 desde y a donde
+C 0x14E4 32 bytes
+C 0x14E7 copia
+C 0x14EA la pareja siguiente
+C 0x14ED los 4
+L 0x14F1 dos_sitios  HL y DE de la pareja de bytes: 0xC780 + n (0xFF = 0xD000)
+C 0x14F1 el primero: origen
+C 0x14F6 el segundo: destino
+L 0x14FD sitio  DE = 0xC780 + A (0xFF: 0xD000)
+C 0x1501 0xFF: + 0x880
+C 0x1505 0xFF?
+C 0x1508 n
+L 0x150B pon_sitio  el sitio
+L 0x150F cuenta_ca0b  0xCA0B + 1, de 0 a 1
+C 0x150F 0xCA0B + 1
+C 0x1514 de 0 a 1
+C 0x1519 vuelve a 0
+L 0x151F lee_copia  HL = la primera palabra (H = x, L = SY), DE = la segunda (D = lineas, E = DY)
+C 0x151F E, D
+C 0x1523 L, H
+C 0x1527 HL la primera, DE la segunda
+L 0x17A5 lee_cabina  los dibujos fijos del marcador: 6 tandas de 2 sectores desde el 600 y 6 desde el 616 (rectangulos de 128 x 16 con HMMC, lista 0x1805) y 4 desde el 632 (32 bloques de 8 x 8 cada una a la VRAM 0xC000, 0xC400, 0xC800 y 0xCC00)
+C 0x17A5 la lista
+C 0x17A8 desde el 600...
+C 0x17AB ...6 tandas
+C 0x17B0 desde el 616
+C 0x17B8 a la VRAM 0xC000
+C 0x17BB desde el 632...
+C 0x17BE ...4 tandas
+L 0x1864 marcadores  uno de cuatro cada cuadro: 0 = marcha y punto del plano, 1 = testigos, 2 = 0x3375, 3 = la velocidad
+C 0x1864 el contador de cuadros...
+C 0x1867 ...de 0 a 3
+C 0x1877 la marcha
+C 0x187A el punto del plano
+L 0x187E velocidad  los km/h: 0xC114 x 8 / 256 en BCD, tres cifras en (0x6D, 0x88)
+C 0x187F 0xC114...
+C 0x1882 ...x 8...
+C 0x1888 .../ 256
+C 0x188A a BCD
+C 0x188D en 0xD000
+C 0x1891 la cifra mas alta
+C 0x1894 3 cifras
+C 0x1896 en (0x6D, 0x88)
+C 0x1899 caracteres desde el 0x50
+L 0x18A3 bcd_bit  uno: DE x 2 + el bit, en decimal
+C 0x18A3 el bit de arriba de HL...
+C 0x18A5 ...entra en E, en decimal
+C 0x18A9 ...y en D
+C 0x18AC los 16
+L 0x18B7 marcha  si la marcha (0xC11E) ha cambiado, borra la de antes (0x1BA6) y pinta la nueva (0x1BB5)
+C 0x18B7 la marcha
+C 0x18BA la de antes
+C 0x18BD la misma: nada
+C 0x18C1 se guarda
+C 0x18C2 la de antes...
+C 0x18C8 ...en blanco
+L 0x18D7 testigos_a_0  0xC376-0xC37F a 0
+C 0x18D7 desde 0xC376
+C 0x18DD 10 bytes
+L 0x18E5 testigos  los testigos de la cabina: los de 0xC135-0xC13E (0x1911) y tres sueltos (0xC139, 0xC13C, 0xC13D) que se encienden una vez
+C 0x18E8 0xC139
+C 0x18EB su marca
+C 0x18F1 0xC13C
+C 0x18F4 su marca
+C 0x18F7 el dibujo 0x16
+C 0x18FC 0xC13D
+C 0x1902 el dibujo 0x17
+L 0x1904 testigo_una_vez  si (HL) no es 0 y su marca (DE) aun no, se marca y se pinta el dibujo C
+C 0x1904 encendido?
+C 0x1908 ya pintado?
+C 0x190B se marca
+L 0x1911 testigos_pares  cada testigo de 0xC376 (IX) segun dos variables (0xC135 con 0xC13B, ...): 4 + 1 + 2 pares
+C 0x1911 los estados
+C 0x1915 las primeras...
+C 0x1918 ...y las segundas
+C 0x191B dibujo 0
+C 0x191D 4 pares
+C 0x1922 0xC13E - 5...
+C 0x1927 ...en 0xD000 como segunda
+C 0x192B 0xC13A
+C 0x1933 0xC137 con 0xC139
+L 0x193B testigo_par  uno y el siguiente (dibujo + 3)
+C 0x193E B = el dibujo
+C 0x193F testigo
+C 0x1945 el dibujo + 3
+C 0x1949 el estado siguiente
+C 0x194B la variable siguiente
+C 0x194C los B
+L 0x194F testigo  C = 1 (la primera) + 2 (la segunda); si cambia y el estado no es ya 3, se suma y se pinta su dibujo
+C 0x194F la primera?
+C 0x1956 la segunda?
+C 0x195D ninguna: nada
+C 0x1960 el estado
+C 0x1963 3: ya todo
+C 0x1968 se suma
+C 0x196C el dibujo: estado - 1 + B
+L 0x196E pinta_dibujo  el dibujo A de la tabla 0x1BC4: n piezas de 8 x 8 (caracter, x, y)
+C 0x196E la tabla de dibujos
+C 0x1971 su lista
+C 0x1975 n
+C 0x1977 0: nada
+L 0x1986 testigo_una_vez6  como testigo_una_vez con piezas de 6 x 6
+C 0x1986 encendido?
+C 0x198A ya pintado?
+C 0x198D se marca
+C 0x1990 la tabla
+C 0x1997 n piezas
+L 0x19AE dibujo_214c  las piezas de 0x1C74
+L 0x1AF0 cifras_par  las dos de un byte
+C 0x1AF0 la ultima?
+C 0x1AF3 ...el 0 se pinta
+C 0x1AF6 la alta
+L 0x1AFD cifra_baja  la baja
+L 0x1B03 cifra_baja2  sigue
+C 0x1B07 el byte anterior
+L 0x1B11 cifra_car  el caracter 0x50 + cifra
+C 0x1B11 el caracter
+L 0x1B25 cifra40  el caracter 0x40 + cifra y avanza 8
+C 0x1B25 la cifra
+C 0x1B27 + 0x40
+C 0x1B29 pinta_car
+C 0x1B2C 8 a la derecha
+L 0x1B31 dos_cifras_b  igual, con la alta en blanco si es 0
+C 0x1B31 C = 0: aun en blanco
+C 0x1B33 la cifra alta
+C 0x1B3A la alta 0: en blanco
+C 0x1B3C C = 0xFF
+L 0x1B44 cifra40c  el caracter, en blanco si C = 0
+C 0x1B44 + 0x40
+C 0x1B46 en blanco si C = 0
+C 0x1B47 pinta_car
+C 0x1B4A 8 a la derecha
+L 0x1B5D lee_pieza  A = caracter, DE = (x, y)
+C 0x1B5D el caracter
+C 0x1B5F x
+C 0x1B61 y
+L 0x1B96 en_fuente_m  H, L = el caracter A en la fuente del marcador: (A mod 32) x 8, 0x80 + (A / 32) x 8
+C 0x1B97 columna
+C 0x1B99 x 8
+C 0x1B9C H = x
+C 0x1B9E fila
+C 0x1BA0 / 4: x 8 por fila
+C 0x1BA2 + 0x80
+C 0x1BA4 L = y
+L 0x1E33 parrilla_sig  una palabra
+C 0x1E34 el paso += 8
+C 0x1E3A la curva += paso
+C 0x1E3B a la tabla
+C 0x1E41 la palabra de antes
+C 0x1E46 las 80
+L 0x13B5 llena_e0  uno
+L 0x20C5 pinta_c19f  dos copias de 128 x 32 segun 0xC19F y 0xC1A0 a (0, 0x10) y (0x80, 0x10)
+C 0x20C5 0xC19F
+C 0x20CA a (0, 0x10)
+C 0x20D2 a (0x80, 0x10)
+L 0x20F6 prepara_pista  lee la pista (0xCC00) y su largo (la primera palabra) en 0xC116
+C 0x20F6 lee_pista
+C 0x20F9 el largo
+L 0x215E paisaje_pieza  una: en la VRAM 0x18000 + (n / 4) x 0x1000 + (n mod 4) x 0x20, es decir x = (n mod 4) x 64, y = (n / 4) x 32 de la pagina 3
+C 0x215E n
+C 0x2161 la columna (n mod 4)...
+C 0x2163 ...x 0x20
+C 0x2167 la fila
+C 0x216A la fila (n / 4)...
+C 0x216C ...x 0x10...
+C 0x216E ...+ 0x80
+C 0x2171 la direccion de VRAM
+C 0x2176 la pieza
+C 0x217A las 16
+L 0x21B9 cronometro  el primer byte + 6 en BCD; al pasar de 99, el segundo + 1 (de 0 a 59); al pasar de 59, el tercero + 1 (sin pasar de 99)
+C 0x21B9 + 6...
+C 0x21BC ...en BCD
+C 0x21BE sin pasar de 99: ya esta
+C 0x21BF el segundo + 1
+C 0x21C5 60?
+C 0x21C8 a 0...
+C 0x21CA ...y el tercero + 1
+C 0x21CF 99: se queda
+L 0x237C carretera_pista  las curvas de los 15 tramos de delante a 0xD002
+C 0x237C en el carril de boxes?
+C 0x2383 el tramo
+C 0x2386 + la pista
+C 0x238A a 0xD002
+C 0x238D 15 tramos
+L 0x23CE carretera_linea  una linea: la pendiente += curva; el desplazamiento += pendiente; a la tabla
+C 0x23CF pendiente...
+C 0x23D1 E
+C 0x23D4 D
+C 0x23D5 ...desplazamiento
+C 0x23D7 la parte alta de la curva de la parrilla (registros de reserva)
+C 0x23D9 + la baja
+C 0x23DA la parte baja
+C 0x23DE su parte alta
+C 0x23DF la curva de reserva += su paso
+C 0x23E1 + la alta
+C 0x23E2 la alta
+C 0x23E5 la linea de arriba
+C 0x23E9 el contador de lineas
+C 0x23EA empieza otro tramo aqui?
+C 0x23EF se guarda
+C 0x23F2 cuantos tramos
+C 0x23F6 los 5 primeros: de la tabla 0x245A
+C 0x23FA del 5 al 14: la linea del siguiente
+C 0x23FE la linea de este tramo...
+C 0x2401 ...= la de ahora
+L 0x2407 linea_tramo  la linea del siguiente cambio: de 0x245A[n] + 0xC111 / 16
+C 0x2407 uno mas
+C 0x2408 x 2
+C 0x240C la tabla de 0x245A
+C 0x2410 la tabla de ese tramo
+C 0x2413 el punto dentro del tramo
+C 0x2416 / 16
+C 0x241C + la tabla
+L 0x2423 tramo_sig  el tramo siguiente; si su curva es otra, se pone
+C 0x2423 la curva siguiente
+C 0x2425 la linea donde cambia
+C 0x242A la curva del tramo
+C 0x242F otra?
+L 0x243B curva_signo  BC = la curva A con signo
+C 0x243B positiva
+C 0x243E negativa?
+C 0x2441 B = 0xFF
+C 0x2442 C con el signo
+L 0x2446 paso_perspectiva  BC = -0xC118 (lo que la carretera se aparta del coche, que pone la camara), HL = 0xC118 x 64: la carretera se corre linea a linea en perspectiva
+C 0x2446 0xC118
+C 0x244A HL = 0xC118
+C 0x244C negativo
+C 0x244D complemento...
+C 0x2450 ...de las dos partes
+C 0x2452 BC = -0xC118
+C 0x2453 x 64
+L 0x24EF boxes_linea  sube 0xC123 mientras la tabla lo pida (hasta 0x50)
+C 0x24EF la linea de 0xC123
+C 0x24F0 al final: se acabo el carril
+C 0x24F4 la de la tabla
+C 0x24F5 aun por debajo?
+C 0x24F8 una mas
+L 0x2501 boxes_tabla  la segunda tabla: copia de la primera y, desde la linea 0xC123, + la curva de 0xC4FE
+C 0x2501 la linea a la que se llega
+C 0x2502 la primera tabla
+C 0x2505 la segunda tabla
+C 0x2508 desde la linea 0x50...
+C 0x250C ...hacia atras: las que se copian
+C 0x250E x 2 bytes
+C 0x2512 copia
+L 0x2514 boxes_suma  0xC123 lineas con la curva sumada
+C 0x2514 lineas con la curva sumada
+C 0x2518 ninguna
+C 0x2519 la curva
+C 0x251C la palabra de arriba
+C 0x251F B = las lineas
+L 0x2520 boxes_suma1  una linea (16 bits)
+C 0x2520 BC = 0xC4FE, HL = la primera tabla, DE = la segunda
+C 0x2521 la curva de 0xC4FE...
+C 0x2522 ...+ la de la carretera...
+C 0x2523 ...a la segunda tabla
+C 0x2524 el byte alto
+C 0x2527 la parte alta
+C 0x252A la palabra de antes
+C 0x2534 las lineas
+L 0x2607 piezas_cuantas  B = las columnas que se ha movido el paisaje + 1 (+ 1 mas hacia la derecha)
+C 0x2607 la columna de ahora
+C 0x260A menos la de antes
+C 0x2610 sin signo
+C 0x2614 hacia que lado (0xD000)
+L 0x2630 pieza_y  L = (bits 1-2 de la pieza) x 32: la fila en la pagina 3
+C 0x2630 la pieza
+C 0x2631 bits 1-2
+C 0x2633 x 32
+L 0x2639 pieza_x  H = la x de origen: la columna (de antes o de ahora, segun el lado) + 128 si la pieza tiene el bit 0
+C 0x2639 bit 0 de la pieza: 128
+C 0x263C x 128
+C 0x263E el lado
+C 0x2644 la columna de antes
+C 0x2649 + el bit
+C 0x264A H
+L 0x264C pieza_x2  la de ahora
+L 0x2654 pieza_dx  D = la x de destino: la columna de antes (o la de ahora)
+C 0x2654 el lado
+C 0x265A la de antes
+L 0x2664 piezas_borde  B = lo que falta hasta el borde de la pieza (hacia un lado u otro)
+C 0x2664 la columna de antes
+C 0x266A el lado
+C 0x2670 hasta 128
+L 0x2679 pieza_x3  la x de origen para la segunda copia
+C 0x2679 bit 0 de la pieza: 128
+C 0x267C x 128
+C 0x267E el lado
+C 0x2683 la columna de antes
+C 0x2689 H
+L 0x268B pieza_dx3  la x de destino para la segunda copia
+C 0x268B la de antes
+C 0x268F el lado
+C 0x2694 solo el bit 7
+L 0x26D1 pieza_pon  en el hueco del borde
+C 0x26D1 B = la pieza
+C 0x26D2 el lado
+C 0x26D9 el otro borde
+L 0x26E5 borde3  B = lo que falta hasta el borde (la columna de ahora)
+C 0x26E5 la columna de ahora
+C 0x26EB el lado
+C 0x26F1 + 2
+L 0x26F4 borde4  hacia el otro lado
+L 0x26FA pieza_x4  la x de origen de la pieza nueva
+C 0x26FA bit 0 de la pieza: 128
+C 0x26FD x 128
+C 0x26FF el lado
+C 0x2704 la columna de ahora
+C 0x270A H
+L 0x270C pieza_dx4  la x de destino de la pieza nueva
+C 0x270C la de ahora
+C 0x2710 el lado
+C 0x2715 solo el bit 7
+L 0x2934 color_6  uno
+C 0x2939 16 trozos
+C 0x293B sus listas
+L 0x293E trozo_sig  uno
+C 0x2940 un trozo
+C 0x2944 13 bytes por trozo
+C 0x2949 los 16
+L 0x2A1C trozo  un trozo: sus 13 bytes a 0xD000 y una raya por linea; la x y el ancho crecen con su paso cada linea
+C 0x2A1C a 0xD000
+C 0x2A24 los colores de cada linea
+C 0x2A28 B = lineas, C = la primera
+L 0x2B1A evento_espera  0xC190 = 0; si el tramo de delante tiene el bit 6, al paso 1; con el bit 7, al 4; las cuentas a 0
+C 0x2B1E el tramo + 6
+C 0x2B21 nada
+C 0x2B22 las cuentas a 0
+C 0x2B2B el bit 6?
+C 0x2B31 el bit 7: paso 4
+L 0x2B37 evento_1  avanza la animacion (tabla 0x2C5C) y cada 4 cuadros baja el desplazamiento vertical; desde el paso 9 de la animacion, al paso 2
+C 0x2B37 la animacion
+C 0x2B3A el desplazamiento
+C 0x2B3D 9 o mas?
+L 0x2B48 evento_2  baja el desplazamiento vertical mientras el tramo siga marcado; al acabar, al paso 3
+C 0x2B48 baja
+C 0x2B4B marcado?
+L 0x2B51 evento_3  baja, avanza la animacion y las lineas tapadas; a los 15 pasos, vuelta a esperar
+C 0x2B5A 15?
+C 0x2B60 vuelta a esperar
+L 0x2B65 evento_4  avanza la animacion (tabla 0x2C6F): hasta el paso 23, las lineas tapadas; desde el 23, el desplazamiento vertical en negativo; a los 29, paso 5
+C 0x2B65 la animacion
+C 0x2B68 23?
+C 0x2B75 29?
+L 0x2B7D evento_5  sube el desplazamiento vertical (hasta 13); a 13, paso 6
+L 0x2B8E evento_7  baja el desplazamiento vertical hasta 0 y vuelta a esperar
+C 0x2B8E baja
+C 0x2B91 0 ya?
+C 0x2B96 vuelta a esperar
+L 0x2B9B desplaz_neg  si las lineas tapadas no cambian, el desplazamiento vertical = - lo de la tabla
+L 0x2BA5 lineas_tapadas  con la animacion en el paso 16 o mas: 0xC03A = 0x2BBE[paso - 16] si es mayor que - desplazamiento; acarreo si no
+C 0x2BA5 el paso
+C 0x2BA8 menos de 16: nada
+C 0x2BAB la tabla
+C 0x2BB2 - el desplazamiento
+C 0x2BB8 por debajo: nada
+C 0x2BBA las lineas tapadas
+L 0x2BCE desplaz_sube  cuando toca (0x2C0F), el desplazamiento vertical + 1 hasta 13
+C 0x2BCE toca?
+C 0x2BD2 el desplazamiento vertical
+C 0x2BD6 13?
+C 0x2BD9 + 1
+L 0x2BDB desplaz_baja0  cuando toca, - 1 hasta 0
+C 0x2BDB toca?
+C 0x2BDF el desplazamiento vertical
+C 0x2BE4 0: ya
+C 0x2BE5 - 1
+L 0x2C01 desplaz_baja  cuando toca, - 1 sin bajar de -24
+C 0x2C01 toca?
+C 0x2C05 el desplazamiento vertical
+C 0x2C09 - 1
+C 0x2C0A -24?
+L 0x2C0F toca  0xC197 += velocidad x 8; acarreo al pasar de 65535 (cada cierto camino recorrido)
+C 0x2C0F la velocidad
+C 0x2C12 lo acumulado
+C 0x2C16 x 8
+L 0x2C20 toca_si  acarreo
+L 0x2C26 tramo_marca  A = bits 6-7 del byte del tramo + 6 (Z si no hay marca)
+C 0x2C26 el tramo del jugador
+C 0x2C2D + 6
+L 0x2C3D anima  0xC193-0xC195 += velocidad; 0xC190 = el byte de la tabla por lo recorrido (0xC194 x 2 / 256)
+C 0x2C3D la velocidad
+C 0x2C40 lo recorrido
+C 0x2C4F lo recorrido...
+C 0x2C53 .../ 128
+C 0x2C57 el paso
+L 0x2E8F coche_sprite  uno
+C 0x2E8F HL = la lista
+C 0x2E90 Y = linea + dy
+C 0x2E93 a la tabla
+C 0x2E95 X = x + dx
+C 0x2E98 a la tabla
+C 0x2E99 4 bytes por sprite
+C 0x2E9D las n
+C 0x2EA0 n
+C 0x2EA1 los que faltan hasta 8
+C 0x2EA7 B = cuantos
+C 0x2EA8 Y = 0xE0
+L 0x2EAA esconde4  Y = 0xE0
+C 0x2EAA Y = 0xE0
+C 0x2EAB 4 bytes por sprite
+L 0x2EB2 coche_dibujo2  si la postura (0xC405) ha cambiado (0xC406): las tiras de 64 x 1 (0x2EE2[postura]: en la demo no cuentan los ajustes) a la fila 0xF0 y las de 32 x 1 (0x2F12) a la 0xE0
+C 0x2EB2 la postura
+C 0x2EB5 la de antes
+C 0x2EB7 la misma: nada
+L 0x3140 semaforo_3  60 cuadros; los colores de 0x3256, el efecto 0x1F y la carrera en marcha (0xC02C = 1, 0xC19A = 1)
+C 0x3148 los colores
+C 0x314B el pitido de salida
+C 0x3150 0xC02C = 1: en marcha
+L 0x316E quita_uno  uno
+C 0x316E Y = 0xE0
+C 0x316F 4 bytes por sprite
+C 0x3173 los 6
+C 0x3175 0xC043 = 1: se acabo
+L 0x31C0 semaforo_sprites  los 6 sprites (24 bytes de 0x320E) a 0xC7D8
+L 0x31FD semaforo_copia  a 0xC7D8
+C 0x31FD los 6 sprites...
+C 0x3200 ...a 0xC7D8...
+C 0x3203 ...24 bytes
+C 0x3208 0xFAF6 = 1
+L 0x3375 aguja  si las revoluciones (0xC11B) han cambiado (0xC375), la posicion de la aguja
+C 0x3375 0xC11B
+C 0x337B la misma: nada
+C 0x337E el punto
+C 0x3381 el sprite
+L 0x3385 aguja_punto  0xD000 = 0x339C[min(0xC11B / 2, 0x22)]
+C 0x3388 / 2
+C 0x338B hasta 0x22
+C 0x13C0 los normales
+C 0x13C1 DE x 2...
+C 0x13C5 ...al resto
+C 0x13C9 no cabe
+C 0x13A2 complemento...
+C 0x02E5 todo a 0
+C 0x02E6 0xC010 = 0: el cargador da la carrera por acabada
+C 0x02E9 el paso
+C 0x02EC el paso del cargador
+C 0x02F2 el circuito
+C 0x05B0 la cuenta
+C 0x05B6 la terna siguiente
+C 0x05B9 a 0xC51A-0xC51C
+C 0x05C1 hay sitio para otro rival?
+C 0x05C4 no
+C 0x05C6 0xC512 + 1: uno mas
+C 0x05E3 la terna que toca...
+C 0x05E7 ...y la siguiente
+C 0x05EA x 3
+C 0x05F0 C
+C 0x05F2 B
+C 0x05F4 E
+C 0x05F6 detras, 0xFF?
+C 0x0602 el maximo
+C 0x0605 los que hay
+C 0x0608 ya estan todos
+C 0x0616 el primero libre?
+C 0x061C el segundo (0x40 mas alla)
+C 0x0625 el rival a 0 con su tipo
+C 0x0628 0xC521
+C 0x062B 0xC51C?
+C 0x0631 el tipo 0x80?
+C 0x068B la velocidad
+C 0x06AC las entradas
+C 0x06AF x 4
+C 0x06B5 el primer byte
+C 0x06B7 el segundo: la marca
+C 0x06BD el primero a (HL)...
+C 0x06BE ...y a 0xC51B
+C 0x07C0 +0x1A
+C 0x07C2 +0x1B
+C 0x07C4 las vueltas que quedan
+C 0x07C8 +0x1D
+C 0x07E8 el tipo
+C 0x07EA +0x0A
+C 0x07F6 8 bytes
+C 0x07FD copia de 0xC110...
+C 0x0803 ...y 0xC112
+C 0x0809 A = 0...
+C 0x080E ...0xC51D
+C 0x0811 A = 3...
+C 0x0816 ...0xC51E
+C 0x0840 + 1 cada cuadro
+C 0x0843 activo?
+C 0x085F +0x0D
+C 0x0862 aun no
+C 0x0870 y la hace
+C 0x0873 la aceleracion
+C 0x0876 lo torcido, con tope
+C 0x0879 se mueve
+C 0x087C los empujones
+C 0x087F lo de su tipo
+C 0x0882 se ve?
+C 0x0885 adelanta o le adelantan
+C 0x09B4 todo a 0
+C 0x09B5 el paso
+C 0x09B8 la maniobra
+C 0x09BB el lado objetivo
+C 0x09C3 B = 0x03, C = 0x0C
+C 0x09C8 +8
+C 0x09CE B = 0xC0, C = 0x30
+C 0x09D3 +0x23
+C 0x09DA 0xC502
+C 0x09E7 B = 0xC0, C = 0x30
+C 0x09EC +8
+C 0x09F2 B = 0x03, C = 0x0C
+C 0x09F7 +0x23
+C 0x09FE 0xC502
+C 0x0A05 el segundo
+C 0x0C15 lo torcido (+9)...
+C 0x0C18 ...sin signo
+C 0x0C1C 0x5A - |+9|
+C 0x0C1F el factor de la tabla 0x5335
+C 0x0C22 la velocidad x 2
+C 0x0C25 x el factor: A:H
+C 0x0C2B el avance en 4 bytes (0, H, A, 0)...
+C 0x0C37 y la posicion del rival en 0xC5D4
+C 0x0C46 sumados
+C 0x0C50 da la vuelta a la pista?
+C 0x0C55 una vuelta menos
+C 0x0C65 lo torcido
+C 0x0C6B el signo
+C 0x0C72 el factor
+C 0x0C75 la velocidad x 2
+C 0x0C7B x la velocidad x 2
+C 0x0C7E A:H en HL
+C 0x0C80 negativo?
+C 0x0C86 (no hace nada)
+C 0x0C8C ...en negativo
+C 0x0CA0 la posicion lateral nueva
+C 0x0D8A la de antes
+C 0x0D90 la distancia
+C 0x0D9F ...entre eso
+C 0x0DA2 + 0x38
+C 0x0DA5 tambien en D de reserva
+C 0x0DAC la escala de la linea
+C 0x0DAF la posicion lateral
+C 0x0DB5 el signo
+C 0x0DB9 sin signo
+C 0x0DBC C = la escala
+C 0x0DBE x la escala
+C 0x0DC1 DE = el resultado / 256
+C 0x0DC3 x 0x75
+C 0x0DC8 / 256
+C 0x0DCC con su signo
+C 0x0DD0 la tabla de la carretera (una palabra por linea)
+C 0x0DD4 la linea (de reserva)
+C 0x0DD6 la linea - 0x40
+C 0x0DDB su desplazamiento x 2...
+C 0x0DE2 ...con signo
+C 0x0DEC la x de pantalla
+C 0x0DF7 la linea
+C 0x0DFA - 0x40
+C 0x0DFC B = la fila de la tabla
+C 0x0DFD 0xC190
+C 0x0E03 14 o menos?
+C 0x0E07 D = 0xC190
+C 0x0E09 hasta que linea
+C 0x0E0F la ultima linea
+C 0x0E11 la tabla
+C 0x0E15 por debajo?
+C 0x0E19 su escala
+C 0x0EF1 el lado
+C 0x0EF7 + DE
+C 0x0EFE la figura...
+C 0x0F01 ...con el bit de C
+C 0x0F65 la x del jugador
+C 0x0F68 la del rival
+C 0x0F72 menos de 24: de frente
+C 0x10EC el tipo
+C 0x10F6 la figura
+C 0x1133 la cabecera
+C 0x1134 bits 4-7...
+C 0x1139 ...pagina (bits 4-5)
+C 0x113D 0xC081 = 4 + pagina
+C 0x1140 bits 6-7...
+C 0x1143 ...la base
+C 0x1146 la base de origen
+C 0x114C DE = la base
+C 0x114E bits 0-3...
+C 0x1151 n tiras
+C 0x1155 la siguiente
+C 0x1159 la fila de origen
+C 0x115B la fila de origen
+C 0x1161 la de destino: n - las que faltan
+C 0x1165 la de destino
+C 0x116B las paginas
+C 0x116E 64 x 1
+C 0x1177 las n
+C 0x118E la cabecera
+C 0x118F bits 4-7...
+C 0x1194 ...pagina (bits 4-5)
+C 0x1198 0xC081 = 4 + pagina
+C 0x119B bits 6-7...
+C 0x119E ...la base
+C 0x11A1 la base de origen
+C 0x11A7 DE = la base
+C 0x11A9 bits 0-3...
+C 0x11AC n tiras
+C 0x11B0 la siguiente
+C 0x11B4 la fila de origen
+C 0x11B5 la base de origen
+C 0x11B6 su posicion
+C 0x11B9 + la base
+C 0x11BC la de destino: n - las que faltan
+C 0x11C0 su posicion
+C 0x11C3 + la base de destino
+C 0x11C5 HL = origen, DE = destino
+C 0x11C6 las paginas
+C 0x11C9 32 x 1
+C 0x11D2 las n
+C 0x11EC 0xC190
+C 0x11F1 sin evento: solo la linea
+C 0x11F9 15?
+C 0x11FE 1-14
+C 0x1200 23 o mas?
+C 0x1204 23-27
+C 0x1206 por la linea
+C 0x1209 no se ve
+C 0x120A 0xC190 - 16
+C 0x120D la tabla de lineas
+C 0x1213 la linea que tapa
+C 0x1217 por la linea
+C 0x121A no se ve
+C 0x121B 0xC190 - 23
+C 0x121E la tabla de parejas
+C 0x1225 C
+C 0x1227 B
+C 0x1229 0xFF: nada
+C 0x122C por encima?
+C 0x1230 B contra la linea
+C 0x1237 la linea sube C - B
+C 0x123D se ve
+C 0x1241 0xC190
+C 0x1243 la tabla de parejas
+C 0x1249 C
+C 0x124B B
+C 0x124D por encima?
+C 0x1252 se ve
+C 0x1257 la linea...
+C 0x125E - C
+C 0x12F7 +0x37
+C 0x12FF 0xC53B - 1
+C 0x133A sin linea de antes, nada
+C 0x133E la linea de arriba
+C 0x1342 la de abajo
+C 0x1346 ahora...
+C 0x134C ...y antes
+C 0x1351 el jugador adelanta: puesto - 1
+C 0x135F sin linea de antes (0xFF)
+C 0x1365 C = 0
+C 0x1367 el tipo
+C 0x136D 5 o mas
+C 0x1389 0
+C 0x13BE 16 bits
+C 0x144C bit 16 a 0
+C 0x1450 a la VRAM 0xF600...
+C 0x1453 ...desde 0xC780...
+C 0x1456 ...128 bytes
+C 0x14A8 0xCA0B + 1 (de 0 a 1)
+C 0x14AB orden 0
+C 0x14B2 orden 1
+C 0x14B8 orden 2
+C 0x14C0 SY y DY
+C 0x14C3 de la pagina 1 a la 1
+C 0x14C9 4 bytes por copia
+C 0x14D1 orden 0: nada mas
+C 0x14D3 orden 1
+C 0x14D9 orden 2
+C 0x17C0 el sector, el contador y la VRAM
+C 0x17C7 HL = la VRAM
+C 0x17C8 DE = la VRAM
+C 0x17C9 desde lo leido
+C 0x17CC 32 bloques
+C 0x17D2 HL + 0x400
+C 0x17D8 el sector siguiente (de 2 en 2)
+C 0x17DD el sector, el contador y la lista
+C 0x17E4 posicion y alto
+C 0x17E8 a la pagina 0
+C 0x17EC el sector siguiente
+C 0x17EE de 2 en 2
+C 0x17F0 las B tandas
+C 0x17F3 E = x
+C 0x17F5 D = y
+C 0x17F7 C = alto
+C 0x184E la velocidad
+C 0x1854 la marcha
+C 0x1857 los testigos a 0
+C 0x185A el punto en el plano
+C 0x185D el indicador de 0xC41B
+C 0x1860 la vuelta
+C 0x189E 16 bits
+C 0x197A el caracter
+C 0x197C x
+C 0x197E y
+C 0x1980 8 x 8
+C 0x1983 las n
+C 0x1999 el caracter
+C 0x199B x
+C 0x199D y
+C 0x199F 6 x 6
+C 0x19B5 el largo de la pista
+C 0x19B8 + 0xCC12
+C 0x19BD 0xC374
+C 0x19C1 la tabla de puntos
+C 0x19C4 los sprites del plano
+C 0x1A5B 0xC41B...
+C 0x1A5E ...los 3 bits altos
+C 0x1A66 el mismo: nada
+C 0x1B0D una cifra distinta de 0...
+C 0x1B0F ...las de detras se pintan
+C 0x1B1D la alta
+C 0x1B24 la baja
+C 0x1B75 en la fuente
+C 0x1B78 8 x 8
+C 0x1B7B de la pagina 1 a la 0
+C 0x1B87 donde esta en la fuente
+C 0x1B8A 6 x 6
+C 0x1B8D de la pagina 1 a la 0
+C 0x1DFA el largo de la pista...
+C 0x1DFD ...- 18
+C 0x1E04 + 15
+C 0x1E0E 0xC427 = 0x1C0
+C 0x1E14 0xC423 = 1
+C 0x1E19 0xC425 = 0x38
+C 0x1E1E 0xC421 = 0x800
+C 0x1E29 la tabla de detras a delante
+C 0x1E31 80 palabras
+C 0x1E52 C = registro
+C 0x1E54 B = valor
+C 0x1E5C los 5
+C 0x20D9 el valor
+C 0x20DD bit 0: x = 128
+C 0x20E3 bits 1-2...
+C 0x20E9 ...la y
+C 0x20EA de la pagina 3
+C 0x20ED 128 x 32
+C 0x2104 desde (0, 0)...
+C 0x2107 ...48 lineas...
+C 0x210A ...color 0x44...
+C 0x210C ...pagina 0
+C 0x2111 desde (0, 0xD4), 44 lineas
+C 0x2117 color 0x44
+C 0x211E desde (0, 0x30), 80 lineas, color 0x88
+C 0x2124 color 0x88
+C 0x212B pagina 1, 128 lineas
+C 0x2131 color 0x88
+C 0x2138 pagina 1, desde 0xA0, 64 lineas
+C 0x213E color 0x88
+C 0x217D 32 filas
+C 0x2180 32 bytes
+C 0x2187 la fila siguiente de la VRAM
+C 0x21EA BATTLE: no hay boxes
+C 0x21F0 el tramo del jugador
+C 0x21F3 el de la entrada
+C 0x2202 ya marcado?
+C 0x2208 0xC40F = 1
+C 0x220A 0xC123 = 0
+C 0x2231 el circuito
+C 0x2234 sus listas
+C 0x223A dentro del tramo
+C 0x223F la tercera
+C 0x2247 la segunda
+C 0x224F la primera
+C 0x2392 0xD040 = 0
+C 0x2396 las curvas
+C 0x239A la tabla, desde abajo
+C 0x239E el punto dentro del tramo...
+C 0x23A4 ...en 32 partes
+C 0x23A6 la linea donde empieza el siguiente
+C 0x23B0 a 0
+C 0x23B7 la curva del tramo
+C 0x23BA 6 bits
+C 0x23BF negativa?
+C 0x23C3 con signo
+C 0x23C8 el paso de perspectiva
+C 0x23CC 78 lineas
+C 0x24C2 el paso
+C 0x24C5 la tabla
+C 0x24C8 78 lineas
+C 0x24CA a la tabla...
+C 0x24CB ...la parte alta
+C 0x24CD ...la baja
+C 0x24D0 + el paso
+C 0x24D1 las 78
+C 0x24D4 el tramo de la entrada
+C 0x24DA lo que se ha avanzado desde ella...
+C 0x24E0 ...x 16
+C 0x24E4 C = la linea a la que se ha llegado
+C 0x24E5 la linea de 0xC123
+C 0x24E9 la tabla de lineas
+C 0x2577 el de antes
+C 0x257A se guarda
+C 0x257D se mueve
+C 0x2580 el de ahora
+C 0x2588 - el de antes
+C 0x258A 0xC436
+C 0x258D la columna de antes...
+C 0x2591 ...y la de ahora
+C 0x2594 hacia el otro lado?
+C 0x259B cuantas
+C 0x259C una sola columna: nada
+C 0x259E la pieza del borde
+C 0x25A1 su fila
+C 0x25A4 la x de origen
+C 0x25A7 la de destino
+C 0x25AA a la fila 0x10, 32 de alto...
+C 0x25AE ...de la pagina 3 a la 0
+C 0x25B4 cuanto falta
+C 0x25B8 una sola?
+C 0x25BB la pieza del borde
+C 0x25BE su fila
+C 0x25C1 la x de origen
+C 0x25C4 la de destino
+C 0x25C7 a la fila 16, 32 de alto
+C 0x25CB de la pagina 3 a la 0
+C 0x25D0 la pieza nueva
+C 0x25D3 cuanto
+C 0x25D6 la del borde
+C 0x25D9 su fila
+C 0x25DC la x de origen
+C 0x25DF la de destino
+C 0x25E2 a la fila 16, 32 de alto
+C 0x25E6 de la pagina 3 a la 0
+C 0x261B el lado
+C 0x261F el giro
+C 0x2624 el otro borde
+C 0x2628 las piezas
+C 0x292F los colores
+C 0x2932 64 lineas
+C 0x2A2C las lineas
+C 0x2A2D L = la linea
+C 0x2A2E H = la x
+C 0x2A32 B = el ancho
+C 0x2A36 C = el color
+C 0x2A39 E = la pagina
+C 0x2A40 x += su paso
+C 0x2A4B ancho += su paso
+C 0x2A57 el color de la linea siguiente
+C 0x2A59 la linea siguiente
+C 0x2AFD el paso del evento
+C 0x2B00 su dibujo
+C 0x2C82 el paso y el de antes
+C 0x2C87 0: nada
+C 0x2C88 el mismo: nada
+C 0x2C8C la lista
+C 0x2C92 n
+C 0x2C98 SX
+C 0x2C9B SY
+C 0x2C9E DX
+C 0x2CA1 DY
+C 0x2CA4 ancho
+C 0x2CA7 alto
+C 0x2CAA de la pagina 1 a la 0
+C 0x2CB3 6 bytes
+C 0x311C sus sprites
+C 0x311F la cuenta
+C 0x3124 los colores
+C 0x3127 el pitido
+C 0x3136 los colores
+C 0x3139 el pitido
+C 0x317B 60 cuadros
+C 0x3180 bit 16 a 0
+C 0x3184 los colores...
+C 0x318A ...0x0E
+C 0x31A8 la cuenta
+C 0x31AB bit 16 a 0
+C 0x31B0 a 0xF160
+C 0x31B3 32 bytes
+C 0x31BA 0xFAF6 = 1
+C 0x13BE 16 bits

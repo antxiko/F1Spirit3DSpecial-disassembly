@@ -88,17 +88,17 @@ L_0249:
 	call L_145D		;026f
 	call L_2E6A		;0272
 	call L_1006		;0275
-	call L_031C		;0278
+	call mira_c043		;0278
 	call 069a4h		;027b   ; -> demo1b L_69A4
 	call L_15DD		;027e
 	call L_16AE		;0281
-	call L_1489		;0284
+	call rota_lineas		;0284
 	call L_144C		;0287
 	call L_21B0		;028a
 	call 04d71h		;028d   ; -> demo1b L_4D71
 	call L_21D2		;0290
 	call 04fbah		;0293   ; -> demo1b L_4FBA
-	call L_1864		;0296
+	call marcadores		;0296
 	call L_0524		;0299
 	call 04f73h		;029c   ; -> demo1b L_4F73
 	call 04dd0h		;029f   ; -> demo1b L_4DD0
@@ -142,12 +142,12 @@ L_02CE:
 	scf			;02e3
 	ret			;02e4
 L_02E5:
-	xor a			;02e5
-	ld (0c010h),a		;02e6
-	ld (0c00fh),a		;02e9
-	ld (0c001h),a		;02ec
+	xor a			;02e5   ; todo a 0
+	ld (0c010h),a		;02e6   ; 0xC010 = 0: el cargador da la carrera por acabada
+	ld (0c00fh),a		;02e9   ; el paso
+	ld (0c001h),a		;02ec   ; el paso del cargador
 	ld (0c042h),a		;02ef
-	ld (0c039h),a		;02f2
+	ld (0c039h),a		;02f2   ; el circuito
 	ld a,001h		;02f5
 	call 09003h		;02f7   ; -> son1 L_9003
 	call 09000h		;02fa   ; -> son1 L_9000
@@ -169,7 +169,7 @@ L_0312:
 	ld (0c026h),a		;0313
 	ld (0c042h),a		;0316
 	jp L_0244		;0319
-L_031C:
+mira_c043:		; con 0xC043 = 0, 0x3101
 	ld a,(0c043h)		;031c
 	and a			;031f
 	call z,L_3101		;0320
@@ -494,19 +494,19 @@ L_0524:
 	ld a,(0c420h)		;0531
 	and a			;0534
 	jp nz,L_04EA		;0535
-	call L_0AE1		;0538
-	call L_0542		;053b
+	call mira_c502		;0538
+	call rivales2		;053b
 	call L_0831		;053e
 	ret			;0541
-L_0542:
-	call L_07FD		;0542
-	call L_054D		;0545
-	ret c			;0548
-	call L_0625		;0549
+rivales2:		; 0x07FD, 0x054D y, sin acarreo, 0x0625
+	call L_07FD		;0542   ; la pista bajo el jugador
+	call L_054D		;0545   ; las ternas
+	ret c			;0548   ; aun no toca
+	call L_0625		;0549   ; un rival nuevo
 	ret			;054c
 L_054D:
 	call L_0557		;054d
-	call L_0571		;0550
+	call cada_16		;0550
 	call L_05B0		;0553
 	ret			;0556
 L_0557:
@@ -522,15 +522,15 @@ L_0569:
 	ld a,(hl)			;056c
 	ld (0c516h),a		;056d
 	ret			;0570
-L_0571:
-	ld a,(0c003h)		;0571
+cada_16:		; cada 16 cuadros baja 0xC518; a 0, la siguiente terna de 0x0588 a 0xC517-0xC519
+	ld a,(0c003h)		;0571   ; cada 16 cuadros
 	and 00fh		;0574
 	ret nz			;0576
-	ld hl,0c518h		;0577
-	dec (hl)			;057a
-	ret nz			;057b
-	call L_0588		;057c
-	ld hl,0c517h		;057f
+	ld hl,0c518h		;0577   ; la cuenta
+	dec (hl)			;057a   ; - 1
+	ret nz			;057b   ; aun no
+	call L_0588		;057c   ; la terna siguiente
+	ld hl,0c517h		;057f   ; a 0xC517-0xC519
 	ld (hl),c			;0582
 	inc l			;0583
 	ld (hl),b			;0584
@@ -564,20 +564,20 @@ L_0588:
 	ld (0c514h),a		;05ac
 	ret			;05af
 L_05B0:
-	ld hl,0c51ah		;05b0
+	ld hl,0c51ah		;05b0   ; la cuenta
 	dec (hl)			;05b3
 	jr nz,L_05CC		;05b4
-	call L_05CE		;05b6
-	ld hl,0c51ah		;05b9
+	call L_05CE		;05b6   ; la terna siguiente
+	ld hl,0c51ah		;05b9   ; a 0xC51A-0xC51C
 	ld (hl),c			;05bc
 	inc l			;05bd
 	ld (hl),b			;05be
 	inc l			;05bf
 	ld (hl),e			;05c0
-	call L_0602		;05c1
-	ret c			;05c4
+	call L_0602		;05c1   ; hay sitio para otro rival?
+	ret c			;05c4   ; no
 	exx			;05c5
-	ld hl,0c512h		;05c6
+	ld hl,0c512h		;05c6   ; 0xC512 + 1: uno mas
 	inc (hl)			;05c9
 	exx			;05ca
 	ret			;05cb
@@ -595,22 +595,22 @@ L_05DA:
 	ld hl,03532h		;05dd
 	call 0806bh		;05e0   ; -> carg1 palabra_tabla
 L_05E3:
-	ld de,0c514h		;05e3
+	ld de,0c514h		;05e3   ; la terna que toca...
 	ld a,(de)			;05e6
-	inc a			;05e7
+	inc a			;05e7   ; ...y la siguiente
 	ld (de),a			;05e8
 	dec a			;05e9
-	ld b,a			;05ea
+	ld b,a			;05ea   ; x 3
 	add a,a			;05eb
 	add a,b			;05ec
 	call 08074h		;05ed   ; -> carg1 suma_hl
-	ld c,(hl)			;05f0
+	ld c,(hl)			;05f0   ; C
 	inc hl			;05f1
-	ld b,(hl)			;05f2
+	ld b,(hl)			;05f2   ; B
 	inc hl			;05f3
-	ld e,(hl)			;05f4
+	ld e,(hl)			;05f4   ; E
 	inc hl			;05f5
-	ld a,(hl)			;05f6
+	ld a,(hl)			;05f6   ; detras, 0xFF?
 	cp 0ffh		;05f7
 	jr z,L_05FC		;05f9
 	ret			;05fb
@@ -619,9 +619,9 @@ L_05FC:
 	ld (0c514h),a		;05fe
 	ret			;0601
 L_0602:
-	ld hl,0c519h		;0602
-	ld a,(0c512h)		;0605
-	cp (hl)			;0608
+	ld hl,0c519h		;0602   ; el maximo
+	ld a,(0c512h)		;0605   ; los que hay
+	cp (hl)			;0608   ; ya estan todos
 	jr nc,L_0623		;0609
 	ld hl,0c52bh		;060b
 	ld a,001h		;060e
@@ -631,11 +631,11 @@ L_0602:
 	inc l			;0614
 	inc (hl)			;0615
 L_0616:
-	ld hl,0c550h		;0616
+	ld hl,0c550h		;0616   ; el primero libre?
 	ld a,(hl)			;0619
 	and a			;061a
 	ret z			;061b
-	ld a,040h		;061c
+	ld a,040h		;061c   ; el segundo (0x40 mas alla)
 	add a,l			;061e
 	ld l,a			;061f
 	ld a,(hl)			;0620
@@ -645,17 +645,17 @@ L_0623:
 	ccf			;0623
 	ret			;0624
 L_0625:
-	call L_0709		;0625
-	call L_0728		;0628
-	ld a,(0c51ch)		;062b
+	call nuevo_rival		;0625   ; el rival a 0 con su tipo
+	call calcula_c521		;0628   ; 0xC521
+	ld a,(0c51ch)		;062b   ; 0xC51C?
 	and a			;062e
 	jr nz,L_0648		;062f
-	ld a,(0c51bh)		;0631
+	ld a,(0c51bh)		;0631   ; el tipo 0x80?
 	cp 080h		;0634
 	jr z,L_0654		;0636
 	call L_074F		;0638
-	call L_0772		;063b
-	call L_0783		;063e
+	call mira_c114		;063b
+	call pon_15		;063e
 	call L_079C		;0641
 	call L_07E8		;0644
 	ret			;0647
@@ -681,19 +681,19 @@ L_0665:
 	jr c,L_06C7		;066f
 	jr L_0691		;0671
 L_0673:
-	call L_069B		;0673
+	call entrada_ant		;0673
 	ld a,(0c525h)		;0676
 	and a			;0679
 	jr z,L_06E8		;067a
 	call L_074F		;067c
-	jp L_0772		;067f
+	jp mira_c114		;067f
 L_0682:
 	call L_06A3		;0682
 	ld a,(0c525h)		;0685
 	and a			;0688
 	jr nz,L_06E7		;0689
-	call L_074F		;068b
-	jp L_0772		;068e
+	call L_074F		;068b   ; la velocidad
+	jp mira_c114		;068e
 L_0691:
 	xor a			;0691
 	ld (hl),a			;0692
@@ -701,7 +701,7 @@ L_0691:
 	dec (hl)			;0696
 	ld (0c524h),a		;0697
 	ret			;069a
-L_069B:
+entrada_ant:		; la entrada (0xC53B - 1) mod 4
 	ld a,(0c53bh)		;069b
 	dec a			;069e
 	and 003h		;069f
@@ -712,20 +712,20 @@ L_06A3:
 L_06A8:
 	exx			;06a8
 	ld (0c526h),a		;06a9
-	ld hl,0c53dh		;06ac
-	add a,a			;06af
+	ld hl,0c53dh		;06ac   ; las entradas
+	add a,a			;06af   ; x 4
 	add a,a			;06b0
 	ld e,a			;06b1
 	ld d,000h		;06b2
 	add hl,de			;06b4
-	ld b,(hl)			;06b5
+	ld b,(hl)			;06b5   ; el primer byte
 	inc hl			;06b6
-	ld a,(hl)			;06b7
+	ld a,(hl)			;06b7   ; el segundo: la marca
 	ld (0c525h),a		;06b8
 	ld a,b			;06bb
 	exx			;06bc
-	ld (hl),a			;06bd
-	ld (0c51bh),a		;06be
+	ld (hl),a			;06bd   ; el primero a (HL)...
+	ld (0c51bh),a		;06be   ; ...y a 0xC51B
 	ret			;06c1
 L_06C2:
 	call L_06D7		;06c2
@@ -733,7 +733,7 @@ L_06C2:
 L_06C7:
 	call L_06DF		;06c7
 L_06CA:
-	call L_0783		;06ca
+	call pon_15		;06ca
 	call L_079C		;06cd
 	call L_07E8		;06d0
 	call L_06F5		;06d3
@@ -773,53 +773,53 @@ L_06F5:
 	ld a,(0c523h)		;0704
 	ld (hl),a			;0707
 	ret			;0708
-L_0709:
-	push hl			;0709
-	xor a			;070a
+nuevo_rival:		; borra los 64 bytes del rival HL, pone en +0 el tipo (0xC51B) y 0xFF en +0x23 y +0x2D
+	push hl			;0709   ; el rival
+	xor a			;070a   ; 64 bytes a 0
 	ld (hl),a			;070b
-	ld e,l			;070c
+	ld e,l			;070c   ; DE = HL + 1
 	ld d,h			;070d
-	ld bc,0003fh		;070e
+	ld bc,0003fh		;070e   ; 63 bytes mas
 	inc e			;0711
 	ldir		;0712
 	pop hl			;0714
-	ld a,(0c51bh)		;0715
+	ld a,(0c51bh)		;0715   ; +0 = 0xC51B
 	ld (hl),a			;0718
 	push hl			;0719
-	ld de,00023h		;071a
+	ld de,00023h		;071a   ; +0x23...
 	add hl,de			;071d
-	ld c,0ffh		;071e
+	ld c,0ffh		;071e   ; ...= 0xFF
 	ld (hl),c			;0720
-	ld de,0000ah		;0721
+	ld de,0000ah		;0721   ; +0x2D = 0xFF
 	add hl,de			;0724
-	ld (hl),c			;0725
+	ld (hl),c			;0725   ; +0x2D
 	pop hl			;0726
 	ret			;0727
-L_0728:
+calcula_c521:		; 0xC521 = 0 si 0xC51D y 0xC51E (5 bits) son 0; 1 si solo 0xC51E; 2 si 0xC51D; 0xC520 = 0
 	ld de,00000h		;0728
-	ld a,(0c51dh)		;072b
+	ld a,(0c51dh)		;072b   ; 0xC51D...
 	and 01fh		;072e
 	ld b,a			;0730
-	ld a,(0c51eh)		;0731
+	ld a,(0c51eh)		;0731   ; ...y 0xC51E
 	and 01fh		;0734
 	ld c,a			;0736
 	add a,b			;0737
 	and a			;0738
-	jr z,L_0744		;0739
-	inc d			;073b
+	jr z,L_0744		;0739   ; los dos 0: 0
+	inc d			;073b   ; 2...
 	inc d			;073c
 	ld a,b			;073d
 	ld e,b			;073e
 	and a			;073f
-	jr nz,L_0744		;0740
+	jr nz,L_0744		;0740   ; ...si 0xC51D no es 0
 	ld e,c			;0742
-	dec d			;0743
+	dec d			;0743   ; ...1 si no
 L_0744:
 	ld a,d			;0744
-	ld (0c521h),a		;0745
+	ld (0c521h),a		;0745   ; 0xC521
 	ld e,000h		;0748
 	ld a,e			;074a
-	ld (0c520h),a		;074b
+	ld (0c520h),a		;074b   ; 0xC520 = 0
 	ret			;074e
 L_074F:
 	push hl			;074f
@@ -841,10 +841,10 @@ L_074F:
 	ld (hl),d			;076f
 	pop hl			;0770
 	ret			;0771
-L_0772:
+mira_c114:		; 0xC523 = 0 si 0xC114 < DE (la posicion que dejo pon_13), 1 si no
 	push hl			;0772
-	ld hl,(0c114h)		;0773
-	call L_1373		;0776
+	ld hl,(0c114h)		;0773   ; 0xC114
+	call compara		;0776
 	ld a,000h		;0779
 	jr c,L_077E		;077b
 	inc a			;077d
@@ -852,18 +852,18 @@ L_077E:
 	ld (0c523h),a		;077e
 	pop hl			;0781
 	ret			;0782
-L_0783:
+pon_15:		; en el rival HL, +0x15..+0x18 = 4 bytes de 0xC535 (con 0xC523) o de 0xC110
 	push hl			;0783
-	ld de,00015h		;0784
+	ld de,00015h		;0784   ; +0x15
 	add hl,de			;0787
 	ex de,hl			;0788
-	ld a,(0c523h)		;0789
+	ld a,(0c523h)		;0789   ; 0xC523?
 	and a			;078c
 	ld hl,0c535h		;078d
 	jr nz,L_0795		;0790
 	ld hl,0c110h		;0792
 L_0795:
-	ld bc,00004h		;0795
+	ld bc,00004h		;0795   ; 4 bytes
 	ldir		;0798
 	pop hl			;079a
 	ret			;079b
@@ -886,13 +886,13 @@ L_07B3:
 	jr nz,L_07C0		;07bb
 	ld de,0ff80h		;07bd
 L_07C0:
-	ld (hl),e			;07c0
+	ld (hl),e			;07c0   ; +0x1A
 	inc l			;07c1
-	ld (hl),d			;07c2
+	ld (hl),d			;07c2   ; +0x1B
 	inc l			;07c3
-	ld a,(0c101h)		;07c4
+	ld a,(0c101h)		;07c4   ; las vueltas que quedan
 	inc l			;07c7
-	ld (hl),a			;07c8
+	ld (hl),a			;07c8   ; +0x1D
 	pop hl			;07c9
 	ret			;07ca
 L_07CB:
@@ -900,48 +900,48 @@ L_07CB:
 	and 0dfh		;07ce
 	ret z			;07d0
 	rla			;07d1
-	jr c,L_07DC		;07d2
+	jr c,prueba_c502b		;07d2
 	ld a,(0c502h)		;07d4
 	and 003h		;07d7
 	ret z			;07d9
 	scf			;07da
 	ret			;07db
-L_07DC:
-	ld a,(0c502h)		;07dc
+prueba_c502b:		; 0xC502 bits 6-7
+	ld a,(0c502h)		;07dc   ; 0xC502 bits 6-7
 	and 0c0h		;07df
-	ret z			;07e1
-	scf			;07e2
+	ret z			;07e1   ; sin ellos: sin acarreo
+	scf			;07e2   ; acarreo
 	ret			;07e3
 L_07E4:
 	pop hl			;07e4
 	jp L_0691		;07e5
 L_07E8:
-	ld a,(hl)			;07e8
+	ld a,(hl)			;07e8   ; el tipo
 	dec a			;07e9
-	ld de,0000ah		;07ea
+	ld de,0000ah		;07ea   ; +0x0A
 	add hl,de			;07ed
 	push hl			;07ee
 	ld hl,0379ch		;07ef
 	call 0806bh		;07f2   ; -> carg1 palabra_tabla
 	pop de			;07f5
-	ld bc,00008h		;07f6
+	ld bc,00008h		;07f6   ; 8 bytes
 	ldir		;07f9
 	ex de,hl			;07fb
 	ret			;07fc
 L_07FD:
-	ld hl,(0c110h)		;07fd
+	ld hl,(0c110h)		;07fd   ; copia de 0xC110...
 	ld (0c535h),hl		;0800
-	ld hl,(0c112h)		;0803
+	ld hl,(0c112h)		;0803   ; ...y 0xC112
 	ld (0c537h),hl		;0806
-	ld a,000h		;0809
-	call L_0A8B		;080b
-	ld (0c51dh),a		;080e
-	ld a,003h		;0811
-	call L_0A8B		;0813
-	ld (0c51eh),a		;0816
+	ld a,000h		;0809   ; A = 0...
+	call mira_pista_hl		;080b
+	ld (0c51dh),a		;080e   ; ...0xC51D
+	ld a,003h		;0811   ; A = 3...
+	call mira_pista_hl		;0813
+	ld (0c51eh),a		;0816   ; ...0xC51E
 	ld a,00dh		;0819
 	call 08074h		;081b   ; -> carg1 suma_hl
-	call L_0AD2		;081e
+	call dentro		;081e
 	ld a,000h		;0821
 	jr c,L_0826		;0823
 	inc a			;0825
@@ -967,53 +967,53 @@ L_0831:
 	call L_0840		;083c
 	ret			;083f
 L_0840:
-	inc (ix+028h)		;0840
-	ld a,(ix+000h)		;0843
+	inc (ix+028h)		;0840   ; + 1 cada cuadro
+	ld a,(ix+000h)		;0843   ; activo?
 	and a			;0846
 	ret z			;0847
-	call L_0E49		;0848
+	call pon_29		;0848
 	ld a,006h		;084b
-	call L_0A79		;084d
+	call mira_pista_rival		;084d
 	ld (ix+008h),a		;0850
 	ld b,a			;0853
 	ld a,000h		;0854
-	call L_0A79		;0856
+	call mira_pista_rival		;0856
 	ld (ix+02ch),a		;0859
 	call L_0889		;085c
-	call L_08A2		;085f
-	jr nz,L_0873		;0862
+	call baja_0d		;085f   ; +0x0D
+	jr nz,L_0873		;0862   ; aun no
 	or (ix+002h)		;0864
 	and 0c0h		;0867
 	jr z,L_0870		;0869
 	call L_08AB		;086b
 	jr L_0873		;086e
 L_0870:
-	call L_08C2		;0870
+	call L_08C2		;0870   ; y la hace
 L_0873:
-	call L_0B49		;0873
-	call L_0B2E		;0876
-	call L_0BC9		;0879
-	call L_0E56		;087c
-	call L_0F94		;087f
-	call L_11EC		;0882
-	call L_133A		;0885
+	call L_0B49		;0873   ; la aceleracion
+	call tope_9		;0876   ; lo torcido, con tope
+	call rival_mueve		;0879   ; se mueve
+	call L_0E56		;087c   ; los empujones
+	call L_0F94		;087f   ; lo de su tipo
+	call L_11EC		;0882   ; se ve?
+	call L_133A		;0885   ; adelanta o le adelantan
 	ret			;0888
 L_0889:
 	ld (0c51eh),a		;0889
 	ld a,b			;088c
 	ld (0c51dh),a		;088d
 	ex af,af'			;0890
-	call L_0728		;0891
+	call calcula_c521		;0891
 	ld a,(0c521h)		;0894
 	ld (ix+030h),a		;0897
 	ld a,(0c520h)		;089a
 	ld (ix+031h),a		;089d
 	ex af,af'			;08a0
 	ret			;08a1
-L_08A2:
-	ld a,(ix+00dh)		;08a2
-	dec a			;08a5
-	ret z			;08a6
+baja_0d:		; +0x0D - 1 sin bajar de 1 (Z cuando ya era 1)
+	ld a,(ix+00dh)		;08a2   ; +0x0D
+	dec a			;08a5   ; - 1
+	ret z			;08a6   ; a 1 se queda
 	ld (ix+00dh),a		;08a7
 	ret			;08aa
 L_08AB:
@@ -1152,49 +1152,49 @@ L_0949:
 	call L_09C3		;0949
 	jr L_09BF		;094c
 L_094E:
-	call L_0A0B		;094e
+	call mueve		;094e
 	ret nc			;0951
 	jr L_09BF		;0952
-L_0954:
-	call L_0A4D		;0954
-	ld a,003h		;0957
-	call L_0A79		;0959
-	and 0c0h		;095c
+paso_vuelve:		; 0x0A4D y, si 0x0A79 (A = 3) no tiene los bits 6-7, el otro lado y paso siguiente
+	call mueve2		;0954   ; hacia el lado
+	ld a,003h		;0957   ; la columna 3 de la pista
+	call mira_pista_rival		;0959
+	and 0c0h		;095c   ; libre?
 	ret nz			;095e
-	call L_09E7		;095f
+	call L_09E7		;095f   ; al otro lado
 	jr L_09BF		;0962
 L_0964:
-	call L_0A0B		;0964
+	call mueve		;0964
 	ret nc			;0967
 	jr L_09BF		;0968
 L_096A:
 	call L_09C3		;096a
 	jr L_09BF		;096d
-L_096F:
-	call L_0A57		;096f
-	ld a,002h		;0972
-	call L_0A79		;0974
-	and 020h		;0977
+paso_c68:		; 0x0A57 y, sin el bit 5 de 0x0A79 (A = 2), paso siguiente
+	call frena_y_mueve		;096f   ; frena y vuelve
+	ld a,002h		;0972   ; la columna 2
+	call mira_pista_rival		;0974
+	and 020h		;0977   ; bit 5?
 	ret nz			;0979
 	jr L_09BF		;097a
-L_097C:
-	call L_0A4D		;097c
-	ld a,000h		;097f
-	call L_0A79		;0981
-	and 020h		;0984
+paso_fin:		; 0x0A4D y, con el bit 5 de 0x0A79 (A = 0), se acaba la maniobra
+	call mueve2		;097c   ; hacia el lado
+	ld a,000h		;097f   ; la columna 0
+	call mira_pista_rival		;0981
+	and 020h		;0984   ; bit 5?
 	ret z			;0986
 	jr L_09B4		;0987
-L_0989:
+paso_c82:		; con +0x23 >= 0x58 se acaba; si no, paso siguiente
 	ld a,(ix+023h)		;0989
 	cp 058h		;098c
 	jp nc,L_09B4		;098e
 	jp L_09BF		;0991
 L_0994:
-	call L_0A61		;0994
+	call bit_azar		;0994
 	ld (ix+006h),a		;0997
 	jp L_09BF		;099a
 L_099D:
-	call L_0A0B		;099d
+	call mueve		;099d
 	ret nc			;09a0
 	jp L_09B4		;09a1
 L_09A4:
@@ -1202,30 +1202,30 @@ L_09A4:
 	ld (ix+006h),a		;09a7
 	jp L_09BF		;09aa
 L_09AD:
-	call L_0A0B		;09ad
+	call mueve		;09ad
 	ret nc			;09b0
 	jp L_09B4		;09b1
 L_09B4:
-	xor a			;09b4
-	ld (ix+001h),a		;09b5
-	ld (ix+002h),a		;09b8
-	ld (ix+006h),a		;09bb
+	xor a			;09b4   ; todo a 0
+	ld (ix+001h),a		;09b5   ; el paso
+	ld (ix+002h),a		;09b8   ; la maniobra
+	ld (ix+006h),a		;09bb   ; el lado objetivo
 	ret			;09be
 L_09BF:
 	inc (ix+001h)		;09bf
 	ret			;09c2
 L_09C3:
-	ld bc,0030ch		;09c3
+	ld bc,0030ch		;09c3   ; B = 0x03, C = 0x0C
 	ld d,007h		;09c6
-	ld a,(ix+008h)		;09c8
+	ld a,(ix+008h)		;09c8   ; +8
 	rla			;09cb
 	jr c,$+6		;09cc
-	ld bc,0c030h		;09ce
+	ld bc,0c030h		;09ce   ; B = 0xC0, C = 0x30
 	ld d,0e0h		;09d1
-	ld a,(ix+023h)		;09d3
+	ld a,(ix+023h)		;09d3   ; +0x23
 	cp 058h		;09d6
 	jr c,L_09E2		;09d8
-	ld a,(0c502h)		;09da
+	ld a,(0c502h)		;09da   ; 0xC502
 	and d			;09dd
 	and a			;09de
 	jr z,L_09E2		;09df
@@ -1235,55 +1235,55 @@ L_09E2:
 	ld (ix+006h),a		;09e3
 	ret			;09e6
 L_09E7:
-	ld bc,0c030h		;09e7
+	ld bc,0c030h		;09e7   ; B = 0xC0, C = 0x30
 	ld d,0e0h		;09ea
-	ld a,(ix+008h)		;09ec
+	ld a,(ix+008h)		;09ec   ; +8
 	rla			;09ef
 	jr c,$+6		;09f0
-	ld bc,0030ch		;09f2
+	ld bc,0030ch		;09f2   ; B = 0x03, C = 0x0C
 	ld d,007h		;09f5
-	ld a,(ix+023h)		;09f7
+	ld a,(ix+023h)		;09f7   ; +0x23
 	cp 058h		;09fa
 	jr c,L_0A06		;09fc
-	ld a,(0c502h)		;09fe
+	ld a,(0c502h)		;09fe   ; 0xC502
 	and d			;0a01
 	and a			;0a02
 	jr z,L_0A06		;0a03
-	ld b,c			;0a05
+	ld b,c			;0a05   ; el segundo
 L_0A06:
 	ld a,b			;0a06
 	ld (ix+006h),a		;0a07
 	ret			;0a0a
-L_0A0B:
-	ld a,(ix+006h)		;0a0b
+mueve:		; si +6 y +7 no tienen bits en comun, +9 += +0x0C (o -, segun cual es mayor) y sin acarreo; si los tienen, frena +9 (0x0A27)
+	ld a,(ix+006h)		;0a0b   ; el objetivo
 	ld b,a			;0a0e
-	and (ix+007h)		;0a0f
-	jr nz,L_0A27		;0a12
-L_0A14:
+	and (ix+007h)		;0a0f   ; ya alli?
+	jr nz,frena_9		;0a12
+acelera_9:		; +9 += +0x0C (o -= si +6 < +7)
 	ld a,b			;0a14
-	cp (ix+007h)		;0a15
-	ld a,(ix+00ch)		;0a18
+	cp (ix+007h)		;0a15   ; +6 < +7?
+	ld a,(ix+00ch)		;0a18   ; el paso
 	jr c,L_0A1F		;0a1b
 	neg		;0a1d
 L_0A1F:
-	add a,(ix+009h)		;0a1f
+	add a,(ix+009h)		;0a1f   ; + +9
 	ld (ix+009h),a		;0a22
 	or a			;0a25
 	ret			;0a26
-L_0A27:
-	ld a,(ix+009h)		;0a27
+frena_9:		; +9 hacia 0 en +0x0C; a 0, acarreo
+	ld a,(ix+009h)		;0a27   ; +9
 	ld b,a			;0a2a
 	and a			;0a2b
-	jr z,L_0A47		;0a2c
+	jr z,L_0A47		;0a2c   ; ya 0
 	ld c,000h		;0a2e
-	rl b		;0a30
+	rl b		;0a30   ; el signo
 	jr nc,L_0A37		;0a32
 	neg		;0a34
 	inc c			;0a36
 L_0A37:
-	sub (ix+00ch)		;0a37
-	jr c,L_0A47		;0a3a
-	srl c		;0a3c
+	sub (ix+00ch)		;0a37   ; menos el paso
+	jr c,L_0A47		;0a3a   ; pasa de 0
+	srl c		;0a3c   ; el signo otra vez
 	jr nc,L_0A42		;0a3e
 	neg		;0a40
 L_0A42:
@@ -1294,23 +1294,23 @@ L_0A47:
 	ld (ix+009h),000h		;0a47
 	scf			;0a4b
 	ret			;0a4c
-L_0A4D:
-	ld a,(ix+007h)		;0a4d
+mueve2:		; si +7 y +6 no tienen bits en comun, acelera_9
+	ld a,(ix+007h)		;0a4d   ; la franja de ahora
 	ld b,a			;0a50
-	and (ix+006h)		;0a51
+	and (ix+006h)		;0a51   ; ya en el objetivo?
 	ret nz			;0a54
-	jr L_0A14		;0a55
-L_0A57:
-	call L_0A27		;0a57
+	jr acelera_9		;0a55   ; si no, hacia el
+frena_y_mueve:		; frena_9 y acelera_9 hacia +6
+	call frena_9		;0a57
 	ld a,(ix+006h)		;0a5a
-	call L_0A14		;0a5d
+	call acelera_9		;0a5d
 	ret			;0a60
-L_0A61:
-	call L_0B2B		;0a61
-	and 007h		;0a64
-	jr z,L_0A6F		;0a66
+bit_azar:		; A = 1 << (R and 7) (0 = +7)
+	call L_0B2B		;0a61   ; R
+	and 007h		;0a64   ; de 0 a 7
+	jr z,L_0A6F		;0a66   ; 0: la franja de ahora
 	ld b,a			;0a68
-	ld a,001h		;0a69
+	ld a,001h		;0a69   ; desde 1
 L_0A6B:
 	rla			;0a6b
 	djnz L_0A6B		;0a6c
@@ -1322,22 +1322,22 @@ L_0A73:
 	call L_0B2B		;0a73
 	and 001h		;0a76
 	ret			;0a78
-L_0A79:
+mira_pista_rival:		; A = byte de la pista en la posicion del rival (+0x29) + la columna A
 	exx			;0a79
-	call L_0A99		;0a7a
-	ld l,(ix+029h)		;0a7d
+	call L_0A99		;0a7a   ; la columna
+	ld l,(ix+029h)		;0a7d   ; +0x29
 	ld h,(ix+02ah)		;0a80
 	call L_0AC5		;0a83
-	call L_0AA1		;0a86
+	call pista_bits		;0a86
 	exx			;0a89
 	ret			;0a8a
-L_0A8B:
+mira_pista_hl:		; A = byte de la pista en la posicion HL + la columna A
 	push hl			;0a8b
-	ex de,hl			;0a8c
-	call L_0A99		;0a8d
+	ex de,hl			;0a8c   ; HL = la columna
+	call L_0A99		;0a8d   ; columna
 	ex de,hl			;0a90
-	call L_0AC5		;0a91
-	call L_0AA1		;0a94
+	call L_0AC5		;0a91   ; el byte
+	call pista_bits		;0a94   ; sus bits
 	pop hl			;0a97
 	ret			;0a98
 L_0A99:
@@ -1345,10 +1345,10 @@ L_0A99:
 	call 08074h		;0a9c   ; -> carg1 suma_hl
 	ld a,(hl)			;0a9f
 	ret			;0aa0
-L_0AA1:
-	and 03fh		;0aa1
+pista_bits:		; los 6 bits de abajo del byte de la pista, con el signo de 0x0AB7
+	and 03fh		;0aa1   ; 6 bits
 	ld c,a			;0aa3
-	call L_0AB7		;0aa4
+	call pista_signo		;0aa4   ; el signo
 	cp c			;0aa7
 	jr z,L_0AAC		;0aa8
 	neg		;0aaa
@@ -1367,105 +1367,105 @@ DATA_0AB0:
 ; ======================================================================
 
 
-L_0AB7:
-	ld b,020h		;0ab7
+pista_signo:		; B = 0x20, 0x40 o 0x80 segun A
+	ld b,020h		;0ab7   ; 0x20
 	and a			;0ab9
-	ret z			;0aba
-	sla b		;0abb
-	bit 5,a		;0abd
+	ret z			;0aba   ; A = 0: ya
+	sla b		;0abb   ; 0x40
+	bit 5,a		;0abd   ; bit 5?
 	ret z			;0abf
-	or 0e0h		;0ac0
-	sla b		;0ac2
+	or 0e0h		;0ac0   ; negativo...
+	sla b		;0ac2   ; ...0x80
 	ret			;0ac4
 L_0AC5:
 	call 08074h		;0ac5   ; -> carg1 suma_hl
-	call L_0AD2		;0ac8
+	call dentro		;0ac8
 	ex de,hl			;0acb
 	ld hl,0cc02h		;0acc
 	add hl,de			;0acf
 	ld a,(hl)			;0ad0
 	ret			;0ad1
-L_0AD2:
+dentro:		; si HL >= la palabra de 0xCC00 (el largo de la pista), HL - ese largo
 	push de			;0ad2
-	ld de,(0cc00h)		;0ad3
-	call L_1373		;0ad7
+	ld de,(0cc00h)		;0ad3   ; el largo
+	call compara		;0ad7   ; por debajo: ya
 	jr c,L_0ADF		;0ada
 	and a			;0adc
-	sbc hl,de		;0add
+	sbc hl,de		;0add   ; menos el largo
 L_0ADF:
 	pop de			;0adf
 	ret			;0ae0
-L_0AE1:
-	call L_0B1F		;0ae1
-	call L_0AEB		;0ae4
+mira_c502:		; 0xC507 y 0xC502 (0x0AEB)
+	call mira_c112		;0ae1
+	call lado_c404		;0ae4
 	ld (0c502h),a		;0ae7
 	ret			;0aea
-L_0AEB:
+lado_c404:		; A = un bit segun 0xC404 - 0x80: de 16 en 16 hacia un lado u otro; desde 64, 0x80 o 0x01
 	ld c,000h		;0aeb
-	ld a,(0c404h)		;0aed
+	ld a,(0c404h)		;0aed   ; 0xC404 - 0x80
 	sub 080h		;0af0
 	ld d,a			;0af2
-	rla			;0af3
+	rla			;0af3   ; negativo?
 	ld a,d			;0af4
 	jr nc,L_0AF9		;0af5
 	neg		;0af7
 L_0AF9:
-	cp 040h		;0af9
-	jr nc,L_0B14		;0afb
-L_0AFD:
-	sub 010h		;0afd
-	inc c			;0aff
-	jr nc,L_0AFD		;0b00
-	ld b,c			;0b02
-	ld a,d			;0b03
+	cp 040h		;0af9   ; 64 o mas?
+	jr nc,extremo		;0afb
+cuenta16:		; cuantas veces 16
+	sub 010h		;0afd   ; - 16
+	inc c			;0aff   ; una mas
+	jr nc,cuenta16		;0b00
+	ld b,c			;0b02   ; B = cuantas
+	ld a,d			;0b03   ; el lado
 	and 080h		;0b04
-	jr nz,L_0B0E		;0b06
-	ld a,010h		;0b08
+	jr nz,rota_i		;0b06
+	ld a,010h		;0b08   ; desde 0x10
 L_0B0A:
 	rra			;0b0a
 	djnz L_0B0A		;0b0b
 	ret			;0b0d
-L_0B0E:
+rota_i:		; hacia la izquierda
 	ld a,008h		;0b0e
 L_0B10:
 	rlca			;0b10
 	djnz L_0B10		;0b11
 	ret			;0b13
-L_0B14:
-	ld c,080h		;0b14
+extremo:		; 0x80 o 0x01
+	ld c,080h		;0b14   ; 0x80...
 	ld a,d			;0b16
-	and 080h		;0b17
+	and 080h		;0b17   ; ...hacia un lado
 	jr nz,L_0B1D		;0b19
-	ld c,001h		;0b1b
+	ld c,001h		;0b1b   ; 0x01 hacia el otro
 L_0B1D:
 	ld a,c			;0b1d
 	ret			;0b1e
-L_0B1F:
-	ld a,000h		;0b1f
-	ld hl,(0c112h)		;0b21
-	call L_0A8B		;0b24
-	ld (0c507h),a		;0b27
+mira_c112:		; 0xC507 = byte de la pista en 0xC112
+	ld a,000h		;0b1f   ; columna 0
+	ld hl,(0c112h)		;0b21   ; el tramo del jugador
+	call mira_pista_hl		;0b24
+	ld (0c507h),a		;0b27   ; 0xC507
 	ret			;0b2a
 L_0B2B:
 	ld a,r		;0b2b
 	ret			;0b2d
-L_0B2E:
-	ld a,(ix+009h)		;0b2e
+tope_9:		; +9 entre -16 y 16
+	ld a,(ix+009h)		;0b2e   ; lo torcido
 	ld b,a			;0b31
-	and 080h		;0b32
+	and 080h		;0b32   ; el signo
 	ld c,a			;0b34
 	ld a,b			;0b35
-	jr z,L_0B3A		;0b36
-	neg		;0b38
-L_0B3A:
-	ld b,010h		;0b3a
+	jr z,tope16		;0b36
+	neg		;0b38   ; sin signo
+tope16:		; 16 como mucho
+	ld b,010h		;0b3a   ; 16
 	cp b			;0b3c
-	ret c			;0b3d
-	ld a,c			;0b3e
+	ret c			;0b3d   ; menos: ya
+	ld a,c			;0b3e   ; el signo
 	and a			;0b3f
 	ld a,b			;0b40
 	jr z,L_0B45		;0b41
-	neg		;0b43
+	neg		;0b43   ; negativo
 L_0B45:
 	ld (ix+009h),a		;0b45
 	ret			;0b48
@@ -1496,15 +1496,16 @@ L_0B71:
 	and a			;0b74
 	ld a,000h		;0b75
 	jr nz,L_0B90		;0b77
-	call L_0B94		;0b79
-	ld e,(ix+013h)		;0b7c
+mira_objetivo:		; calcula la velocidad objetivo (0x0B94) y +0x0F = 1 si la velocidad (+0x13) no la pasa, 0 si la pasa
+	call L_0B94		;0b79   ; el objetivo
+	ld e,(ix+013h)		;0b7c   ; la velocidad
 	ld d,(ix+014h)		;0b7f
-	ld l,(ix+02eh)		;0b82
+	ld l,(ix+02eh)		;0b82   ; el objetivo
 	ld h,(ix+02fh)		;0b85
-	call L_1373		;0b88
-	ld a,000h		;0b8b
+	call compara		;0b88   ; objetivo < velocidad?
+	ld a,000h		;0b8b   ; frenar
 	jr c,L_0B90		;0b8d
-	inc a			;0b8f
+	inc a			;0b8f   ; acelerar
 L_0B90:
 	ld (ix+00fh),a		;0b90
 	ret			;0b93
@@ -1516,127 +1517,127 @@ L_0B94:
 	ld a,c			;0ba0
 	dec a			;0ba1
 	call 0806bh		;0ba2   ; -> carg1 palabra_tabla
-	call L_0BB7		;0ba5
+	call de_31		;0ba5
 	add hl,de			;0ba8
 	ld e,(hl)			;0ba9
 	inc hl			;0baa
 	ld d,(hl)			;0bab
-	call L_0BBE		;0bac
+	call menos_1000		;0bac
 	add hl,de			;0baf
 	ld (ix+02eh),l		;0bb0
 	ld (ix+02fh),h		;0bb3
 	ret			;0bb6
-L_0BB7:
+de_31:		; DE = (+0x31) x 256
 	ld a,(ix+031h)		;0bb7
 	ld d,a			;0bba
 	ld e,000h		;0bbb
 	ret			;0bbd
-L_0BBE:
-	ld hl,00000h		;0bbe
-	ld a,(ix+03ah)		;0bc1
-	rra			;0bc4
+menos_1000:		; HL = 0xF000 (- 0x1000) si el bit 0 de +0x3A, 0 si no
+	ld hl,00000h		;0bbe   ; 0
+	ld a,(ix+03ah)		;0bc1   ; +0x3A
+	rra			;0bc4   ; bit 0?
 	ret nc			;0bc5
-	ld h,0f0h		;0bc6
+	ld h,0f0h		;0bc6   ; - 0x1000
 	ret			;0bc8
-L_0BC9:
-	call L_0BE5		;0bc9
-	call L_0C07		;0bcc
-	call L_0C15		;0bcf
-	call L_0C65		;0bd2
-	call L_0CDF		;0bd5
-	call L_0D4C		;0bd8
-	call L_0D8A		;0bdb
-	call L_0DAC		;0bde
-	call L_0F06		;0be1
+rival_mueve:		; velocidad, avance, lado, distancia al jugador, franja, linea de pantalla, x de pantalla y lo demas
+	call acelera		;0bc9   ; velocidad += aceleracion
+	call velocidad_x2		;0bcc   ; x 2 en +0x26
+	call L_0C15		;0bcf   ; avance por la pista
+	call L_0C65		;0bd2   ; movimiento de lado
+	call distancia		;0bd5   ; distancia al jugador
+	call pon_franja		;0bd8   ; la franja
+	call L_0D8A		;0bdb   ; la linea de pantalla
+	call L_0DAC		;0bde   ; la x de pantalla
+	call figura		;0be1
 	ret			;0be4
-L_0BE5:
+acelera:		; velocidad (+0x13/+0x14) += aceleracion (+0x10/+0x11); si pasa de 0xF000 (por debajo de 0), 0
 	ld a,(ix+000h)		;0be5
-	ld e,(ix+013h)		;0be8
+	ld e,(ix+013h)		;0be8   ; la velocidad
 	ld d,(ix+014h)		;0beb
-	ld l,(ix+010h)		;0bee
+	ld l,(ix+010h)		;0bee   ; la aceleracion
 	ld h,(ix+011h)		;0bf1
 	add hl,de			;0bf4
-	ld de,0f000h		;0bf5
-	call L_1373		;0bf8
+	ld de,0f000h		;0bf5   ; 0xF000 o mas...
+	call compara		;0bf8
 	jr c,L_0C00		;0bfb
-	ld hl,00000h		;0bfd
+	ld hl,00000h		;0bfd   ; ...es negativa: 0
 L_0C00:
 	ld (ix+013h),l		;0c00
 	ld (ix+014h),h		;0c03
 	ret			;0c06
-L_0C07:
-	ld l,(ix+013h)		;0c07
+velocidad_x2:		; +0x26/+0x27 = velocidad x 2
+	ld l,(ix+013h)		;0c07   ; la velocidad
 	ld h,(ix+014h)		;0c0a
-	add hl,hl			;0c0d
+	add hl,hl			;0c0d   ; x 2
 	ld (ix+026h),l		;0c0e
 	ld (ix+027h),h		;0c11
 	ret			;0c14
 L_0C15:
-	ld a,(ix+009h)		;0c15
-	call L_13EE		;0c18
+	ld a,(ix+009h)		;0c15   ; lo torcido (+9)...
+	call valor_abs		;0c18   ; ...sin signo
 	ld b,a			;0c1b
-	ld a,05ah		;0c1c
+	ld a,05ah		;0c1c   ; 0x5A - |+9|
 	sub b			;0c1e
-	call L_0CD7		;0c1f
-	ld e,(ix+026h)		;0c22
-	ld d,(ix+027h)		;0c25
+	call L_0CD7		;0c1f   ; el factor de la tabla 0x5335
+	ld e,(ix+026h)		;0c22   ; la velocidad x 2
+	ld d,(ix+027h)		;0c25   ; x el factor: A:H
 	call L_1389		;0c28
-	ld c,h			;0c2b
+	ld c,h			;0c2b   ; el avance en 4 bytes (0, H, A, 0)...
 	ld b,a			;0c2c
 	ld de,00000h		;0c2d
 	ld hl,0cf00h		;0c30
-	call L_1379		;0c33
+	call guarda4		;0c33
 	inc hl			;0c36
-	ld c,(ix+015h)		;0c37
+	ld c,(ix+015h)		;0c37   ; y la posicion del rival en 0xC5D4
 	ld b,(ix+016h)		;0c3a
 	ld e,(ix+017h)		;0c3d
 	ld d,(ix+018h)		;0c40
-	call L_1379		;0c43
-	call L_13A9		;0c46
+	call guarda4		;0c43
+	call L_13A9		;0c46   ; sumados
 	ld hl,0cf00h		;0c49
-	call L_1381		;0c4c
+	call lee4		;0c4c
 	ex de,hl			;0c4f
-	call L_0AD2		;0c50
-	jr c,L_0C58		;0c53
-	dec (ix+01dh)		;0c55
-L_0C58:
-	ld (ix+015h),c		;0c58
-	ld (ix+016h),b		;0c5b
-	ld (ix+017h),l		;0c5e
-	ld (ix+018h),h		;0c61
+	call dentro		;0c50   ; da la vuelta a la pista?
+	jr c,pon_posicion		;0c53
+	dec (ix+01dh)		;0c55   ; una vuelta menos
+pon_posicion:		; la posicion nueva en +0x15..+0x18
+	ld (ix+015h),c		;0c58   ; +0x15
+	ld (ix+016h),b		;0c5b   ; +0x16
+	ld (ix+017h),l		;0c5e   ; +0x17
+	ld (ix+018h),h		;0c61   ; +0x18
 	ret			;0c64
 L_0C65:
-	ld a,(ix+009h)		;0c65
+	ld a,(ix+009h)		;0c65   ; lo torcido
 	ld b,a			;0c68
 	ex af,af'			;0c69
 	ld a,b			;0c6a
-	and 080h		;0c6b
+	and 080h		;0c6b   ; el signo
 	ld a,b			;0c6d
 	jr z,L_0C72		;0c6e
 	neg		;0c70
 L_0C72:
-	call L_0CD7		;0c72
-	ld e,(ix+026h)		;0c75
+	call L_0CD7		;0c72   ; el factor
+	ld e,(ix+026h)		;0c75   ; la velocidad x 2
 	ld d,(ix+027h)		;0c78
-	call L_1389		;0c7b
-	ld l,h			;0c7e
+	call L_1389		;0c7b   ; x la velocidad x 2
+	ld l,h			;0c7e   ; A:H en HL
 	ld h,a			;0c7f
-	ex af,af'			;0c80
+	ex af,af'			;0c80   ; negativo?
 	and 080h		;0c81
 	ld b,000h		;0c83
 	ex af,af'			;0c85
-	call L_0CC0		;0c86
+	call L_0CC0		;0c86   ; (no hace nada)
 	ex af,af'			;0c89
 	jr z,L_0C91		;0c8a
-	ld b,0ffh		;0c8c
-	call L_13A1		;0c8e
+	ld b,0ffh		;0c8c   ; ...en negativo
+	call negativo		;0c8e
 L_0C91:
 	ld e,(ix+019h)		;0c91
 	ld d,(ix+01ah)		;0c94
 	ld c,(ix+01bh)		;0c97
-	call L_13D4		;0c9a
+	call suma24		;0c9a
 	call L_0CAA		;0c9d
-	ld (ix+019h),l		;0ca0
+	ld (ix+019h),l		;0ca0   ; la posicion lateral nueva
 	ld (ix+01ah),h		;0ca3
 	ld (ix+01bh),b		;0ca6
 	ret			;0ca9
@@ -1645,12 +1646,12 @@ L_0CAA:
 	ld de,0b000h		;0cab
 	rla			;0cae
 	jr c,L_0CB7		;0caf
-	call L_1373		;0cb1
+	call compara		;0cb1
 	ret c			;0cb4
 	jr L_0CBE		;0cb5
 L_0CB7:
 	ld de,05000h		;0cb7
-	call L_1373		;0cba
+	call compara		;0cba
 	ret nc			;0cbd
 L_0CBE:
 	ex de,hl			;0cbe
@@ -1674,30 +1675,30 @@ L_0CD7:
 	call 08074h		;0cda   ; -> carg1 suma_hl
 	ld c,(hl)			;0cdd
 	ret			;0cde
-L_0CDF:
-	ld a,(0c047h)		;0cdf
+distancia:		; +0x1F/+0x20 = lo que el rival va por delante del jugador (posicion del rival - 0xC110..0xC113, con las vueltas); en BATTLE, respecto a 0xC111/0xC112 y si va 8 o mas por delante se quita (tipo = 0)
+	ld a,(0c047h)		;0cdf   ; BATTLE?
 	cp 003h		;0ce2
-	jr nz,L_0D18		;0ce4
-	ld a,(0c111h)		;0ce6
+	jr nz,distancia2		;0ce4   ; fuera de BATTLE
+	ld a,(0c111h)		;0ce6   ; la posicion del otro (0xC111..)
 	ld c,a			;0ce9
-	ld de,(0c112h)		;0cea
-	ld a,(ix+016h)		;0cee
+	ld de,(0c112h)		;0cea   ; (0xC112)
+	ld a,(ix+016h)		;0cee   ; la del rival
 	ld l,(ix+017h)		;0cf1
 	ld h,(ix+018h)		;0cf4
-	sub c			;0cf7
+	sub c			;0cf7   ; la diferencia
 	ld c,a			;0cf8
-	sbc hl,de		;0cf9
-	ld b,l			;0cfb
+	sbc hl,de		;0cf9   ; la parte alta
+	ld b,l			;0cfb   ; B = la baja
 	ld a,h			;0cfc
 	and a			;0cfd
-	jr z,L_0D11		;0cfe
-	jp p,L_0D0F		;0d00
-	ld de,(0cc00h)		;0d03
+	jr z,L_0D11		;0cfe   ; menos de 256
+	jp p,L_0D0F		;0d00   ; negativa?
+	ld de,(0cc00h)		;0d03   ; + el largo de la pista
 	add hl,de			;0d07
 	ld a,h			;0d08
-	and a			;0d09
+	and a			;0d09   ; sigue lejos?
 	jr nz,L_0D0F		;0d0a
-	ld b,l			;0d0c
+	ld b,l			;0d0c   ; B
 	jr L_0D11		;0d0d
 L_0D0F:
 	ld b,0ffh		;0d0f
@@ -1705,63 +1706,63 @@ L_0D11:
 	ld (ix+01fh),c		;0d11
 	ld (ix+020h),b		;0d14
 	ret			;0d17
-L_0D18:
-	ld c,(ix+015h)		;0d18
+distancia2:		; fuera de BATTLE: la posicion del rival (con una vuelta mas si no va en la misma que el jugador) - la del jugador (0xC110..0xC113)
+	ld c,(ix+015h)		;0d18   ; la posicion del rival
 	ld b,(ix+016h)		;0d1b
 	ld e,(ix+017h)		;0d1e
 	ld d,(ix+018h)		;0d21
-	ld a,(0c101h)		;0d24
-	cp (ix+01dh)		;0d27
+	ld a,(0c101h)		;0d24   ; las vueltas que le quedan al jugador
+	cp (ix+01dh)		;0d27   ; las mismas?
 	jr z,L_0D31		;0d2a
-	ld hl,(0cc00h)		;0d2c
+	ld hl,(0cc00h)		;0d2c   ; si no, + el largo de la pista
 	add hl,de			;0d2f
 	ex de,hl			;0d30
 L_0D31:
 	ld hl,0cf00h		;0d31
-	call L_1379		;0d34
+	call guarda4		;0d34
 	ld bc,(0c110h)		;0d37
 	ld de,(0c112h)		;0d3b
 	ld hl,0cf00h		;0d3f
-	call L_13DE		;0d42
+	call resta4		;0d42
 	ld (ix+01fh),b		;0d45
 	ld (ix+020h),e		;0d48
 	ret			;0d4b
-L_0D4C:
-	ld l,(ix+01ah)		;0d4c
+pon_franja:		; +0x21/+0x22 = la posicion lateral y +7 = su franja
+	ld l,(ix+01ah)		;0d4c   ; la posicion lateral
 	ld h,(ix+01bh)		;0d4f
-	ld (ix+021h),l		;0d52
+	ld (ix+021h),l		;0d52   ; a +0x21/+0x22
 	ld (ix+022h),h		;0d55
-	call L_0D5F		;0d58
-	ld (ix+007h),c		;0d5b
+	call franja		;0d58   ; su franja
+	ld (ix+007h),c		;0d5b   ; a +7
 	ret			;0d5e
-L_0D5F:
-	ld a,h			;0d5f
+franja:		; C = un bit por franja de 0x30 de la posicion lateral HL: hacia un lado 0x08, 0x04, 0x02, 0x01; hacia el otro 0x10, 0x20, 0x40, 0x80
+	ld a,h			;0d5f   ; negativa?
 	rla			;0d60
 	ld a,l			;0d61
 	jr nc,L_0D66		;0d62
-	neg		;0d64
+	neg		;0d64   ; sin signo
 L_0D66:
-	ld e,000h		;0d66
-	ld b,003h		;0d68
+	ld e,000h		;0d66   ; cuantas franjas de 0x30...
+	ld b,003h		;0d68   ; ...hasta 3
 L_0D6A:
 	sub 040h		;0d6a
-	jr c,L_0D71		;0d6c
+	jr c,elige_bit		;0d6c
 	inc e			;0d6e
 	djnz L_0D6A		;0d6f
-L_0D71:
-	ld b,e			;0d71
-	ld a,h			;0d72
+elige_bit:		; el bit
+	ld b,e			;0d71   ; B = cuantas
+	ld a,h			;0d72   ; el signo
 	rla			;0d73
-	jr c,L_0D80		;0d74
-	ld c,008h		;0d76
-	ld a,e			;0d78
+	jr c,bit_arriba		;0d74
+	ld c,008h		;0d76   ; positiva: desde 0x08 hacia abajo
+	ld a,e			;0d78   ; ninguna: 0x08
 	and a			;0d79
 	ret z			;0d7a
 L_0D7B:
 	srl c		;0d7b
 	djnz L_0D7B		;0d7d
 	ret			;0d7f
-L_0D80:
+bit_arriba:		; negativa: desde 0x10 hacia arriba
 	ld c,010h		;0d80
 	ld a,e			;0d82
 	and a			;0d83
@@ -1771,89 +1772,89 @@ L_0D85:
 	djnz L_0D85		;0d87
 	ret			;0d89
 L_0D8A:
-	ld a,(ix+023h)		;0d8a
+	ld a,(ix+023h)		;0d8a   ; la de antes
 	ld (ix+02dh),a		;0d8d
-	ld e,(ix+01fh)		;0d90
+	ld e,(ix+01fh)		;0d90   ; la distancia
 	ld d,(ix+020h)		;0d93
 	ld hl,001f4h		;0d96
 	add hl,de			;0d99
 	ld b,h			;0d9a
 	ld c,l			;0d9b
 	ld de,08ca0h		;0d9c
-	call L_13BA		;0d9f
-	ld a,e			;0da2
+	call L_13BA		;0d9f   ; ...entre eso
+	ld a,e			;0da2   ; + 0x38
 	add a,038h		;0da3
-	exx			;0da5
+	exx			;0da5   ; tambien en D de reserva
 	ld d,a			;0da6
 	exx			;0da7
 	ld (ix+023h),a		;0da8
 	ret			;0dab
 L_0DAC:
-	call L_0DF7		;0dac
-	ld l,(ix+021h)		;0daf
+	call L_0DF7		;0dac   ; la escala de la linea
+	ld l,(ix+021h)		;0daf   ; la posicion lateral
 	ld h,(ix+022h)		;0db2
-	ld a,h			;0db5
+	ld a,h			;0db5   ; el signo
 	and 080h		;0db6
 	push af			;0db8
-	call nz,L_13A1		;0db9
-	ld c,e			;0dbc
+	call nz,negativo		;0db9   ; sin signo
+	ld c,e			;0dbc   ; C = la escala
 	ex de,hl			;0dbd
-	call L_1389		;0dbe
-	ld d,a			;0dc1
+	call L_1389		;0dbe   ; x la escala
+	ld d,a			;0dc1   ; DE = el resultado / 256
 	ld e,h			;0dc2
-	ld c,075h		;0dc3
+	ld c,075h		;0dc3   ; x 0x75
 	call L_1389		;0dc5
-	ld l,h			;0dc8
+	ld l,h			;0dc8   ; / 256
 	ld h,000h		;0dc9
 	pop af			;0dcb
-	call nz,L_13A1		;0dcc
+	call nz,negativo		;0dcc   ; con su signo
 	push hl			;0dcf
-	ld hl,0d820h		;0dd0
+	ld hl,0d820h		;0dd0   ; la tabla de la carretera (una palabra por linea)
 	exx			;0dd3
-	ld a,d			;0dd4
+	ld a,d			;0dd4   ; la linea (de reserva)
 	exx			;0dd5
-	sub 040h		;0dd6
+	sub 040h		;0dd6   ; la linea - 0x40
 	call 0806bh		;0dd8   ; -> carg1 palabra_tabla
-	ld a,h			;0ddb
+	ld a,h			;0ddb   ; su desplazamiento x 2...
 	add hl,hl			;0ddc
 	and 080h		;0ddd
 	ld l,h			;0ddf
 	ld h,000h		;0de0
-	jr z,L_0DE6		;0de2
+	jr z,L_0DE6		;0de2   ; ...con signo
 	ld h,0ffh		;0de4
 L_0DE6:
 	pop de			;0de6
 	add hl,de			;0de7
 	ld de,00080h		;0de8
 	add hl,de			;0deb
-	ld (ix+024h),l		;0dec
+	ld (ix+024h),l		;0dec   ; la x de pantalla
 	ld (ix+025h),h		;0def
 	xor a			;0df2
 	ld (0c506h),a		;0df3
 	ret			;0df6
 L_0DF7:
-	exx			;0df7
+	exx			;0df7   ; la linea
 	ld a,d			;0df8
 	exx			;0df9
-	sub 040h		;0dfa
-	ld b,a			;0dfc
-	ld a,(0c190h)		;0dfd
+	sub 040h		;0dfa   ; - 0x40
+	ld b,a			;0dfc   ; B = la fila de la tabla
+	ld a,(0c190h)		;0dfd   ; 0xC190
 	and a			;0e00
 	jr z,L_0E1B		;0e01
-	cp 00fh		;0e03
+	cp 00fh		;0e03   ; 14 o menos?
 	jr nc,L_0E1B		;0e05
-	ld d,a			;0e07
+	ld d,a			;0e07   ; D = 0xC190
 	dec a			;0e08
-	ld hl,00e3bh		;0e09
+	ld hl,00e3bh		;0e09   ; hasta que linea
 	call 08074h		;0e0c   ; -> carg1 suma_hl
-	ld c,(hl)			;0e0f
+	ld c,(hl)			;0e0f   ; la ultima linea
 	inc c			;0e10
-	call L_0E24		;0e11
+	call L_0E24		;0e11   ; la tabla
 	ld a,b			;0e14
-	cp c			;0e15
+	cp c			;0e15   ; por debajo?
 	jr nc,L_0E1B		;0e16
 	ld b,a			;0e18
-	jr L_0E1E		;0e19
+	jr L_0E1E		;0e19   ; su escala
 L_0E1B:
 	ld hl,0418ah		;0e1b
 L_0E1E:
@@ -1885,10 +1886,10 @@ DATA_0E3B:
 ; ======================================================================
 
 
-L_0E49:
-	ld l,(ix+017h)		;0e49
+pon_29:		; +0x29/+0x2A = la posicion en la pista (+0x17/+0x18), la que mira mira_pista_rival
+	ld l,(ix+017h)		;0e49   ; la posicion
 	ld h,(ix+018h)		;0e4c
-	ld (ix+029h),l		;0e4f
+	ld (ix+029h),l		;0e4f   ; a +0x29/+0x2A
 	ld (ix+02ah),h		;0e52
 	ret			;0e55
 L_0E56:
@@ -1965,13 +1966,13 @@ L_0EC1:
 	ret			;0ece
 L_0ECF:
 	ld de,00020h		;0ecf
-	jr L_0ED7		;0ed2
+	jr suma_16		;0ed2
 L_0ED4:
 	ld de,0ffd0h		;0ed4
-L_0ED7:
-	ld l,(ix+016h)		;0ed7
+suma_16:		; +0x16/+0x17 += DE
+	ld l,(ix+016h)		;0ed7   ; la posicion
 	ld h,(ix+017h)		;0eda
-	add hl,de			;0edd
+	add hl,de			;0edd   ; + DE
 	ld (ix+016h),l		;0ede
 	ld (ix+017h),h		;0ee1
 	ret			;0ee4
@@ -1983,55 +1984,55 @@ L_0EEC:
 	ld c,040h		;0eec
 	ld de,0ffc0h		;0eee
 L_0EF1:
-	ld l,(ix+01ah)		;0ef1
+	ld l,(ix+01ah)		;0ef1   ; el lado
 	ld h,(ix+01bh)		;0ef4
-	add hl,de			;0ef7
+	add hl,de			;0ef7   ; + DE
 	ld (ix+01ah),l		;0ef8
 	ld (ix+01bh),h		;0efb
-	ld a,(ix+004h)		;0efe
-	or c			;0f01
+	ld a,(ix+004h)		;0efe   ; la figura...
+	or c			;0f01   ; ...con el bit de C
 	ld (ix+004h),a		;0f02
 	ret			;0f05
-L_0F06:
-	call L_0F17		;0f06
-	ld (ix+004h),b		;0f09
-	call L_0F4E		;0f0c
+figura:		; +4 = el tamano segun la linea (0x0F17) + el giro (0x0F4E)
+	call tamano		;0f06
+	ld (ix+004h),b		;0f09   ; el tamano
+	call L_0F4E		;0f0c   ; el giro
 	ld a,(ix+004h)		;0f0f
 	add a,c			;0f12
 	ld (ix+004h),a		;0f13
 	ret			;0f16
-L_0F17:
-	ld a,(0c190h)		;0f17
+tamano:		; B = 0 (linea >= 0x70), 1 (>= 0x60), 2 (>= 0x54), 3 (>= 0x48) o 4: mas pequeno cuanto mas lejos; con 0xC190 entre 4 y 14, solo hasta 2
+	ld a,(0c190h)		;0f17   ; 0xC190
 	cp 004h		;0f1a
-	jr c,L_0F22		;0f1c
+	jr c,tamano5		;0f1c
 	cp 00fh		;0f1e
-	jr c,L_0F3C		;0f20
-L_0F22:
-	ld a,(ix+023h)		;0f22
+	jr c,tamano3		;0f20
+tamano5:		; B de 0 a 4 por la linea
+	ld a,(ix+023h)		;0f22   ; la linea de pantalla
 	ld b,000h		;0f25
-	cp 070h		;0f27
+	cp 070h		;0f27   ; muy abajo: 0
 	ret nc			;0f29
 	ld b,001h		;0f2a
-	cp 060h		;0f2c
+	cp 060h		;0f2c   ; 1
 	ret nc			;0f2e
 	ld b,002h		;0f2f
-	cp 054h		;0f31
+	cp 054h		;0f31   ; 2
 	ret nc			;0f33
 	ld b,003h		;0f34
-	cp 048h		;0f36
+	cp 048h		;0f36   ; 3
 	ret nc			;0f38
-	ld b,004h		;0f39
+	ld b,004h		;0f39   ; 4: el mas pequeno
 	ret			;0f3b
-L_0F3C:
-	ld a,(ix+023h)		;0f3c
+tamano3:		; solo 0, 1 o 2
+	ld a,(ix+023h)		;0f3c   ; la linea
 	ld b,000h		;0f3f
-	cp 070h		;0f41
+	cp 070h		;0f41   ; 0
 	ret nc			;0f43
 	ld b,001h		;0f44
-	cp 060h		;0f46
+	cp 060h		;0f46   ; 1
 	ret nc			;0f48
 	ld b,002h		;0f49
-	cp 054h		;0f4b
+	cp 054h		;0f4b   ; 2 como mucho
 	ret			;0f4d
 L_0F4E:
 	ld c,000h		;0f4e
@@ -2041,13 +2042,13 @@ L_0F4E:
 	ld a,(ix+02ch)		;0f55
 	ld b,a			;0f58
 	and 0c0h		;0f59
-	jr nz,L_0F84		;0f5b
+	jr nz,giro_fuerte		;0f5b
 	ld a,(0c507h)		;0f5d
 	ld b,a			;0f60
 	and 0c0h		;0f61
-	jr nz,L_0F7D		;0f63
-	ld a,(0c408h)		;0f65
-	ld d,(ix+024h)		;0f68
+	jr nz,giro_curva		;0f63
+	ld a,(0c408h)		;0f65   ; la x del jugador
+	ld d,(ix+024h)		;0f68   ; la del rival
 	cp d			;0f6b
 	jr nc,L_0F71		;0f6c
 	ld b,a			;0f6e
@@ -2055,7 +2056,7 @@ L_0F4E:
 	ld d,b			;0f70
 L_0F71:
 	sub d			;0f71
-	cp 018h		;0f72
+	cp 018h		;0f72   ; menos de 24: de frente
 	ret c			;0f74
 	set 4,c		;0f75
 	ld a,b			;0f77
@@ -2063,19 +2064,19 @@ L_0F71:
 	ret c			;0f79
 	sla c		;0f7a
 	ret			;0f7c
-L_0F7D:
-	set 4,c		;0f7d
-	rla			;0f7f
+giro_curva:		; 0x10 o 0x20 segun el bit 7 de A
+	set 4,c		;0f7d   ; 0x10
+	rla			;0f7f   ; el bit 7 de A
 	ret c			;0f80
-	sla c		;0f81
+	sla c		;0f81   ; 0x20
 	ret			;0f83
-L_0F84:
-	call L_0F7D		;0f84
-	ld a,b			;0f87
+giro_fuerte:		; con mucha curva (5 bits >= 7), 0x20 mas
+	call giro_curva		;0f84   ; hacia un lado
+	ld a,b			;0f87   ; cuanta curva
 	and 01fh		;0f88
-	cp 007h		;0f8a
+	cp 007h		;0f8a   ; 7 o mas?
 	ret c			;0f8c
-	ld a,c			;0f8d
+	ld a,c			;0f8d   ; + 0x20
 	add a,010h		;0f8e
 	add a,010h		;0f90
 	ld c,a			;0f92
@@ -2097,44 +2098,44 @@ DATA_0F9E:
 ; ======================================================================
 
 
-L_0FA6:
-	ld a,(0c407h)		;0fa6
-	sub (ix+023h)		;0fa9
+tipo_1:		; si esta a menos de 32 lineas del jugador (0xC407) 48 cuadros seguidos, +0x3A = 3 (va mas despacio); lejos 16 cuadros, vuelve a 0
+	ld a,(0c407h)		;0fa6   ; la linea del jugador
+	sub (ix+023h)		;0fa9   ; menos la del rival
 	bit 7,a		;0fac
 	jr z,L_0FB2		;0fae
 	neg		;0fb0
 L_0FB2:
-	cp 020h		;0fb2
-	jr c,L_0FC9		;0fb4
-	ld a,(ix+038h)		;0fb6
+	cp 020h		;0fb2   ; cerca?
+	jr c,cerca		;0fb4
+	ld a,(ix+038h)		;0fb6   ; lejos: un cuadro mas
 	inc a			;0fb9
 	cp 010h		;0fba
 	jr c,L_0FC5		;0fbc
-	xor a			;0fbe
+	xor a			;0fbe   ; 16: se olvida
 	ld (ix+039h),a		;0fbf
 	ld (ix+03ah),a		;0fc2
 L_0FC5:
 	ld (ix+038h),a		;0fc5
 	ret			;0fc8
-L_0FC9:
-	ld a,(ix+039h)		;0fc9
+cerca:		; un cuadro mas cerca; a 48, +0x3A = 3
+	ld a,(ix+039h)		;0fc9   ; la cuenta
 	inc a			;0fcc
-	cp 030h		;0fcd
-	jr c,L_0FD7		;0fcf
-	ld a,003h		;0fd1
+	cp 030h		;0fcd   ; 48?
+	jr c,pon_39		;0fcf
+	ld a,003h		;0fd1   ; +0x3A = 3
 	ld (ix+03ah),a		;0fd3
 	xor a			;0fd6
-L_0FD7:
+pon_39:		; +0x39 y +0x38 = 0
 	ld (ix+039h),a		;0fd7
 	xor a			;0fda
 	ld (ix+038h),a		;0fdb
 	ret			;0fde
-L_0FDF:
+tipo_2:		; +0x3A = 1 (va mas despacio) si hay dos rivales y el otro esta mas arriba en la pantalla
 	ld c,000h		;0fdf
-	ld a,(0c512h)		;0fe1
+	ld a,(0c512h)		;0fe1   ; un solo rival?
 	cp 001h		;0fe4
 	jr z,L_1000		;0fe6
-	ld hl,0c590h		;0fe8
+	ld hl,0c590h		;0fe8   ; el otro
 	ld a,(0c550h)		;0feb
 	cp 002h		;0fee
 	jr nz,L_0FF5		;0ff0
@@ -2142,7 +2143,7 @@ L_0FDF:
 L_0FF5:
 	ld de,00023h		;0ff5
 	add hl,de			;0ff8
-	ld a,(hl)			;0ff9
+	ld a,(hl)			;0ff9   ; su linea
 	cp (ix+023h)		;0ffa
 	jr nc,L_1000		;0ffd
 	inc c			;0fff
@@ -2156,7 +2157,7 @@ L_1005:
 L_1006:
 	ld a,(0c047h)		;1006
 	cp 003h		;1009
-	jr nz,L_1060		;100b
+	jr nz,dibuja_rivales		;100b
 	ld a,(0c1e1h)		;100d
 	ld hl,(0c1e2h)		;1010
 	add a,040h		;1013
@@ -2180,10 +2181,10 @@ L_1028:
 	ld ix,0c550h		;1030
 	ld a,(0c104h)		;1034
 	ld (ix+000h),a		;1037
-	call L_0CDF		;103a
+	call distancia		;103a
 	call L_0D8A		;103d
 	call L_0DAC		;1040
-	call L_0F17		;1043
+	call tamano		;1043
 	ld a,(0c1e5h)		;1046
 	ld hl,l1057h		;1049
 	call 08074h		;104c   ; -> carg1 suma_hl
@@ -2197,65 +2198,65 @@ L_1057:
 	jr nc,$+66		;105a
 	jr nc,L_109E		;105c
 	jr nc,L_10A0		;105e
-L_1060:
+dibuja_rivales:		; los dibujos de los dos rivales (0xC505 = 0 y 1)
 	ld ix,0c550h		;1060
 	ld b,000h		;1064
-	call L_106F		;1066
+	call dibuja_rival		;1066
 	ld ix,0c590h		;1069
 	ld b,001h		;106d
-L_106F:
-	ld hl,0c505h		;106f
+dibuja_rival:		; la figura, su dibujo si ha cambiado y sus sprites
+	ld hl,0c505h		;106f   ; 0xC505 = cual
 	ld (hl),b			;1072
-	call L_107D		;1073
-	call L_109A		;1076
-	call L_110C		;1079
+	call num_figura		;1073
+	call cambia_dibujo		;1076
+	call pon_sprites		;1079
 	ret			;107c
-L_107D:
-	ld a,(ix+004h)		;107d
+num_figura:		; +5 = la figura de antes; +0x2B = (+4 and 15) x 5 + (+4 / 16): la de ahora
+	ld a,(ix+004h)		;107d   ; +4: tamano (bits 0-3) y giro (bits 4-7)
 	ld b,a			;1080
-	and 00fh		;1081
+	and 00fh		;1081   ; el tamano...
 	ld c,a			;1083
-	add a,a			;1084
+	add a,a			;1084   ; ...x 5
 	add a,a			;1085
 	add a,c			;1086
 	ld c,a			;1087
-	ld a,b			;1088
+	ld a,b			;1088   ; el giro...
 	rra			;1089
 	rra			;108a
 	rra			;108b
 	rra			;108c
 	and 00fh		;108d
-	add a,c			;108f
-	ld c,(ix+02bh)		;1090
-	ld (ix+005h),c		;1093
-	ld (ix+02bh),a		;1096
+	add a,c			;108f   ; ...+
+	ld c,(ix+02bh)		;1090   ; la de antes
+	ld (ix+005h),c		;1093   ; a +5
+	ld (ix+02bh),a		;1096   ; la de ahora
 	ret			;1099
-L_109A:
-	ld a,(ix+000h)		;109a
+cambia_dibujo:		; si la figura ha cambiado, pinta sus dos partes (tiras de 64 x 1 y de 32 x 1 de las tablas de su tipo) donde van los dibujos de este rival
+	ld a,(ix+000h)		;109a   ; activo?
 	and a			;109d
 L_109E:
 	ret z			;109e
-	dec a			;109f
+	dec a			;109f   ; el tipo - 1
 L_10A0:
 	ld c,a			;10a0
-	ld a,(ix+005h)		;10a1
-	cp (ix+02bh)		;10a4
+	ld a,(ix+005h)		;10a1   ; la de antes
+	cp (ix+02bh)		;10a4   ; la misma: nada
 	ret z			;10a7
-	call L_10DC		;10a8
+	call L_10DC		;10a8   ; donde (0x48C9[0xC505])
 	push hl			;10ab
 	ld a,c			;10ac
-	call L_10C6		;10ad
+	call L_10C6		;10ad   ; la lista de la parte grande
 	pop de			;10b0
-	call L_1133		;10b1
-	ld a,(ix+000h)		;10b4
+	call L_1133		;10b1   ; tiras de 64 x 1
+	ld a,(ix+000h)		;10b4   ; el tipo - 1
 	dec a			;10b7
 	ld c,a			;10b8
-	call L_10E4		;10b9
+	call L_10E4		;10b9   ; donde la otra (0x48CD[0xC505])
 	push hl			;10bc
 	ld a,c			;10bd
-	call L_10D1		;10be
+	call L_10D1		;10be   ; la lista de la parte pequena
 	pop de			;10c1
-	call L_118E		;10c2
+	call L_118E		;10c2   ; tiras de 32 x 1
 	ret			;10c5
 L_10C6:
 	ld hl,038aeh		;10c6
@@ -2276,11 +2277,11 @@ L_10E4:
 	ld hl,038a6h		;10e7
 	jr L_1103		;10ea
 L_10EC:
-	ld a,(ix+000h)		;10ec
+	ld a,(ix+000h)		;10ec   ; el tipo
 	dec a			;10ef
 	ld hl,038ceh		;10f0
 	call L_1103		;10f3
-	ld a,(ix+02bh)		;10f6
+	ld a,(ix+02bh)		;10f6   ; la figura
 	jr L_1103		;10f9
 L_10FB:
 	ld a,(0c505h)		;10fb
@@ -2294,89 +2295,89 @@ L_1103:
 	ld d,(hl)			;1109
 	ex de,hl			;110a
 	ret			;110b
-L_110C:
-	ld a,(ix+000h)		;110c
+pon_sprites:		; si se ve (+3), sus sprites: (dy, dx) de la lista + (linea, x) del rival en la tabla de atributos de 4 en 4
+	ld a,(ix+000h)		;110c   ; activo?
 	and a			;110f
 	ret z			;1110
-	ld a,(ix+003h)		;1111
+	ld a,(ix+003h)		;1111   ; se ve?
 	and a			;1114
 	ret z			;1115
-	call L_10EC		;1116
-	ld b,(hl)			;1119
+	call L_10EC		;1116   ; la lista
+	ld b,(hl)			;1119   ; cuantos
 	inc hl			;111a
 	push hl			;111b
-	call L_10FB		;111c
+	call L_10FB		;111c   ; la tabla de atributos
 	pop de			;111f
-L_1120:
-	ld a,(de)			;1120
-	add a,(ix+023h)		;1121
-	ld (hl),a			;1124
+sprite_sig:		; uno: Y = dy + linea, X = dx + x
+	ld a,(de)			;1120   ; dy
+	add a,(ix+023h)		;1121   ; + la linea
+	ld (hl),a			;1124   ; Y
 	inc hl			;1125
 	inc de			;1126
-	ld a,(de)			;1127
-	add a,(ix+024h)		;1128
-	ld (hl),a			;112b
+	ld a,(de)			;1127   ; dx
+	add a,(ix+024h)		;1128   ; + la x
+	ld (hl),a			;112b   ; X
 	inc hl			;112c
-	inc hl			;112d
+	inc hl			;112d   ; 4 bytes por sprite
 	inc hl			;112e
 	inc de			;112f
-	djnz L_1120		;1130
+	djnz sprite_sig		;1130
 	ret			;1132
 L_1133:
-	ld a,(hl)			;1133
-	rrca			;1134
+	ld a,(hl)			;1133   ; la cabecera
+	rrca			;1134   ; bits 4-7...
 	rrca			;1135
 	rrca			;1136
 	rrca			;1137
 	ld c,a			;1138
-	and 003h		;1139
+	and 003h		;1139   ; ...pagina (bits 4-5)
 	or 004h		;113b
-	ld (0c081h),a		;113d
-	ld a,c			;1140
+	ld (0c081h),a		;113d   ; 0xC081 = 4 + pagina
+	ld a,c			;1140   ; bits 6-7...
 	rrca			;1141
 	rrca			;1142
-	and 003h		;1143
+	and 003h		;1143   ; ...la base
 	exx			;1145
-	ld hl,01186h		;1146
+	ld hl,01186h		;1146   ; la base de origen
 	call L_1103		;1149
-	ex de,hl			;114c
+	ex de,hl			;114c   ; DE = la base
 	exx			;114d
-	ld a,(hl)			;114e
+	ld a,(hl)			;114e   ; bits 0-3...
 	and 00fh		;114f
-	ld (0c503h),a		;1151
+	ld (0c503h),a		;1151   ; n tiras
 	ld b,a			;1154
 L_1155:
-	inc hl			;1155
+	inc hl			;1155   ; la siguiente
 	push bc			;1156
 	push hl			;1157
 	push de			;1158
-	ld a,(hl)			;1159
+	ld a,(hl)			;1159   ; la fila de origen
 	exx			;115a
-	call L_117A		;115b
+	call fila_64		;115b   ; la fila de origen
 	add hl,de			;115e
 	push hl			;115f
 	exx			;1160
-	ld a,(0c503h)		;1161
+	ld a,(0c503h)		;1161   ; la de destino: n - las que faltan
 	sub b			;1164
-	call L_117A		;1165
+	call fila_64		;1165   ; la de destino
 	add hl,de			;1168
 	ex de,hl			;1169
 	pop hl			;116a
-	ld a,(0c081h)		;116b
-	ld bc,04001h		;116e
+	ld a,(0c081h)		;116b   ; las paginas
+	ld bc,04001h		;116e   ; 64 x 1
 	call 082ceh		;1171   ; -> carg1 copia
 	pop de			;1174
 	pop hl			;1175
 	pop bc			;1176
-	djnz L_1155		;1177
+	djnz L_1155		;1177   ; las n
 	ret			;1179
-L_117A:
-	ld c,a			;117a
-	rrca			;117b
+fila_64:		; HL = posicion de la fila A en 64 de ancho
+	ld c,a			;117a   ; la fila...
+	rrca			;117b   ; ...los bits 0-1 x 64
 	rrca			;117c
 	and 0c0h		;117d
 	ld h,a			;117f
-	ld l,c			;1180
+	ld l,c			;1180   ; la fila / 4
 	srl l		;1181
 	srl l		;1183
 	ret			;1185
@@ -2392,66 +2393,66 @@ DATA_1186:
 
 
 L_118E:
-	ld a,(hl)			;118e
-	rrca			;118f
+	ld a,(hl)			;118e   ; la cabecera
+	rrca			;118f   ; bits 4-7...
 	rrca			;1190
 	rrca			;1191
 	rrca			;1192
 	ld c,a			;1193
-	and 003h		;1194
+	and 003h		;1194   ; ...pagina (bits 4-5)
 	or 004h		;1196
-	ld (0c081h),a		;1198
-	ld a,c			;119b
+	ld (0c081h),a		;1198   ; 0xC081 = 4 + pagina
+	ld a,c			;119b   ; bits 6-7...
 	rrca			;119c
 	rrca			;119d
-	and 003h		;119e
+	and 003h		;119e   ; ...la base
 	exx			;11a0
-	ld hl,011e4h		;11a1
+	ld hl,011e4h		;11a1   ; la base de origen
 	call L_1103		;11a4
-	ex de,hl			;11a7
+	ex de,hl			;11a7   ; DE = la base
 	exx			;11a8
-	ld a,(hl)			;11a9
+	ld a,(hl)			;11a9   ; bits 0-3...
 	and 00fh		;11aa
-	ld (0c503h),a		;11ac
+	ld (0c503h),a		;11ac   ; n tiras
 	ld b,a			;11af
 L_11B0:
-	inc hl			;11b0
+	inc hl			;11b0   ; la siguiente
 	push bc			;11b1
 	push hl			;11b2
 	push de			;11b3
-	ld a,(hl)			;11b4
-	exx			;11b5
-	call L_11D5		;11b6
-	add hl,de			;11b9
+	ld a,(hl)			;11b4   ; la fila de origen
+	exx			;11b5   ; la base de origen
+	call fila_32		;11b6   ; su posicion
+	add hl,de			;11b9   ; + la base
 	push hl			;11ba
 	exx			;11bb
-	ld a,(0c503h)		;11bc
+	ld a,(0c503h)		;11bc   ; la de destino: n - las que faltan
 	sub b			;11bf
-	call L_11D5		;11c0
-	add hl,de			;11c3
+	call fila_32		;11c0   ; su posicion
+	add hl,de			;11c3   ; + la base de destino
 	ex de,hl			;11c4
-	pop hl			;11c5
-	ld a,(0c081h)		;11c6
-	ld bc,02001h		;11c9
+	pop hl			;11c5   ; HL = origen, DE = destino
+	ld a,(0c081h)		;11c6   ; las paginas
+	ld bc,02001h		;11c9   ; 32 x 1
 	call 082ceh		;11cc   ; -> carg1 copia
 	pop de			;11cf
 	pop hl			;11d0
 	pop bc			;11d1
-	djnz L_11B0		;11d2
+	djnz L_11B0		;11d2   ; las n
 	ret			;11d4
-L_11D5:
-	ld l,a			;11d5
-	rrca			;11d6
+fila_32:		; HL = posicion de la fila A en 32 de ancho
+	ld l,a			;11d5   ; la fila
+	rrca			;11d6   ; los bits 0-2 x 32
 	rrca			;11d7
 	rrca			;11d8
 	and 0e0h		;11d9
-	ld h,a			;11db
-	ld a,l			;11dc
+	ld h,a			;11db   ; H
+	ld a,l			;11dc   ; la fila / 8
 	rra			;11dd
 	rra			;11de
 	rra			;11df
 	and 01fh		;11e0
-	ld l,a			;11e2
+	ld l,a			;11e2   ; L
 	ret			;11e3
 
 ; ----------------------------------------------------------------------
@@ -2465,70 +2466,70 @@ DATA_11E4:
 
 
 L_11EC:
-	ld a,(0c190h)		;11ec
+	ld a,(0c190h)		;11ec   ; 0xC190
 	ld d,a			;11ef
 	and a			;11f0
-	jp z,L_1290		;11f1
+	jp z,por_linea		;11f1   ; sin evento: solo la linea
 	cp 01fh		;11f4
-	jp z,L_1290		;11f6
-	cp 00fh		;11f9
-	jp z,L_1290		;11fb
-	jr c,L_1241		;11fe
-	cp 017h		;1200
+	jp z,por_linea		;11f6
+	cp 00fh		;11f9   ; 15?
+	jp z,por_linea		;11fb
+	jr c,L_1241		;11fe   ; 1-14
+	cp 017h		;1200   ; 23 o mas?
 	jr c,L_1206		;1202
-	jr L_1217		;1204
+	jr L_1217		;1204   ; 23-27
 L_1206:
-	call L_1290		;1206
-	ret nc			;1209
-	ld a,d			;120a
+	call por_linea		;1206   ; por la linea
+	ret nc			;1209   ; no se ve
+	ld a,d			;120a   ; 0xC190 - 16
 	sub 010h		;120b
-	ld hl,01323h		;120d
+	ld hl,01323h		;120d   ; la tabla de lineas
 	call 08074h		;1210   ; -> carg1 suma_hl
-	ld a,(hl)			;1213
+	ld a,(hl)			;1213   ; la linea que tapa
 	jp L_1287		;1214
 L_1217:
-	call L_1290		;1217
-	ret nc			;121a
-	ld a,d			;121b
+	call por_linea		;1217   ; por la linea
+	ret nc			;121a   ; no se ve
+	ld a,d			;121b   ; 0xC190 - 23
 	sub 017h		;121c
-	ld hl,0132ah		;121e
+	ld hl,0132ah		;121e   ; la tabla de parejas
 	add a,a			;1221
 	call 08074h		;1222   ; -> carg1 suma_hl
-	ld c,(hl)			;1225
+	ld c,(hl)			;1225   ; C
 	inc hl			;1226
-	ld b,(hl)			;1227
+	ld b,(hl)			;1227   ; B
 	ld a,c			;1228
-	cp 0ffh		;1229
+	cp 0ffh		;1229   ; 0xFF: nada
 	ret z			;122b
-	call L_1287		;122c
+	call L_1287		;122c   ; por encima?
 	ret c			;122f
-	ld a,b			;1230
+	ld a,b			;1230   ; B contra la linea
 	ld e,(ix+023h)		;1231
 	cp e			;1234
 	jr c,$+86		;1235
-	ld a,c			;1237
+	ld a,c			;1237   ; la linea sube C - B
 	sub b			;1238
 	add a,e			;1239
 	ld (ix+023h),a		;123a
-	ld a,001h		;123d
+	ld a,001h		;123d   ; se ve
 	jr $+77		;123f
 L_1241:
-	ld a,d			;1241
+	ld a,d			;1241   ; 0xC190
 	add a,a			;1242
-	ld hl,01307h		;1243
+	ld hl,01307h		;1243   ; la tabla de parejas
 	call 08074h		;1246   ; -> carg1 suma_hl
-	ld c,(hl)			;1249
+	ld c,(hl)			;1249   ; C
 	inc hl			;124a
-	ld b,(hl)			;124b
+	ld b,(hl)			;124b   ; B
 	ld a,c			;124c
-	call L_1287		;124d
+	call L_1287		;124d   ; por encima?
 	jr c,$+64		;1250
-	ld a,001h		;1252
+	ld a,001h		;1252   ; se ve
 	ld (ix+003h),a		;1254
-	ld a,(ix+023h)		;1257
+	ld a,(ix+023h)		;1257   ; la linea...
 	ld (0c527h),a		;125a
 	ld e,a			;125d
-	sub c			;125e
+	sub c			;125e   ; - C
 	jr $+49		;125f
 
 ; ----------------------------------------------------------------------
@@ -2551,28 +2552,28 @@ L_128B:
 L_128C:
 	ld (ix+003h),a		;128c
 	ret			;128f
-L_1290:
-	ld c,001h		;1290
+por_linea:		; por la linea: por encima de 0x41 se ha ido por delante; desde 0x80 ha pasado por detras (efecto 0x19); en los dos casos el rival se quita; si no, se ve si su x esta en pantalla
+	ld c,001h		;1290   ; C = 1 si la x esta en pantalla
 	ld a,(ix+025h)		;1292
 	and a			;1295
 	jr z,L_1299		;1296
 	dec c			;1298
 L_1299:
-	ld a,(ix+023h)		;1299
+	ld a,(ix+023h)		;1299   ; la linea
 	ld b,001h		;129c
-	cp 042h		;129e
+	cp 042h		;129e   ; por encima de 0x42?
 	jr c,L_12AF		;12a0
-	cp 080h		;12a2
+	cp 080h		;12a2   ; por debajo de 0x80?
 	jr c,L_12AD		;12a4
-	ld a,019h		;12a6
+	ld a,019h		;12a6   ; efecto 0x19 de la musica
 	call 09003h		;12a8   ; -> son1 L_9003
 	jr L_12B5		;12ab
 L_12AD:
-	jr L_12D1		;12ad
+	jr pon_visible		;12ad
 L_12AF:
 	cp 041h		;12af
 	ld b,000h		;12b1
-	jr nc,L_12D1		;12b3
+	jr nc,pon_visible		;12b3
 L_12B5:
 	ld d,000h		;12b5
 	jr c,L_12BA		;12b7
@@ -2581,15 +2582,15 @@ L_12BA:
 	ld a,(ix+000h)		;12ba
 	cp 005h		;12bd
 	ld a,000h		;12bf
-	jr nc,L_12C9		;12c1
+	jr nc,quita2		;12c1
 	ld (0c524h),a		;12c3
 	call L_12D8		;12c6
-L_12C9:
+quita2:		; tipo = 0 y un rival menos
 	xor a			;12c9
 	ld (ix+000h),a		;12ca
 	ld hl,0c512h		;12cd
 	dec (hl)			;12d0
-L_12D1:
+pon_visible:		; +3 = B and C; acarreo si se ve
 	ld a,b			;12d1
 	and c			;12d2
 	ld (ix+003h),a		;12d3
@@ -2631,7 +2632,7 @@ DATA_12EC:
 
 
 L_12F7:
-	ld a,(ix+037h)		;12f7
+	ld a,(ix+037h)		;12f7   ; +0x37
 	and a			;12fa
 	jr z,$+4		;12fb
 	ret			;12fd
@@ -2647,7 +2648,7 @@ DATA_12FE:
 
 
 L_12FF:
-	ld a,(0c53bh)		;12ff
+	ld a,(0c53bh)		;12ff   ; 0xC53B - 1
 	dec a			;1302
 	ld (0c53bh),a		;1303
 	ret			;1306
@@ -2666,19 +2667,19 @@ DATA_1307:
 
 
 L_133A:
-	call L_135F		;133a
+	call L_135F		;133a   ; sin linea de antes, nada
 	ret c			;133d
-	ld a,(0c402h)		;133e
+	ld a,(0c402h)		;133e   ; la linea de arriba
 	ld d,a			;1341
-	ld a,(0c407h)		;1342
+	ld a,(0c407h)		;1342   ; la de abajo
 	ld e,a			;1345
-	ld a,(ix+023h)		;1346
+	ld a,(ix+023h)		;1346   ; ahora...
 	cp d			;1349
 	jr c,L_1356		;134a
-	ld a,(ix+02dh)		;134c
+	ld a,(ix+02dh)		;134c   ; ...y antes
 	cp e			;134f
 	ret nc			;1350
-	ld a,001h		;1351
+	ld a,001h		;1351   ; el jugador adelanta: puesto - 1
 	jp 0482dh		;1353   ; -> demo1b L_482D
 L_1356:
 	ld a,(ix+02dh)		;1356
@@ -2687,140 +2688,141 @@ L_1356:
 	xor a			;135b
 	jp 0482dh		;135c   ; -> demo1b L_482D
 L_135F:
-	ld a,(ix+02dh)		;135f
+	ld a,(ix+02dh)		;135f   ; sin linea de antes (0xFF)
 	add a,001h		;1362
 	ret c			;1364
-	ld c,000h		;1365
-	ld a,(ix+000h)		;1367
+	ld c,000h		;1365   ; C = 0
+	ld a,(ix+000h)		;1367   ; el tipo
 	and a			;136a
 	jr z,L_1371		;136b
-	cp 005h		;136d
+	cp 005h		;136d   ; 5 o mas
 	ret nc			;136f
 	ld c,a			;1370
 L_1371:
 	ccf			;1371
 	ret			;1372
-L_1373:
-	ld a,h			;1373
+compara:		; compara HL con DE: acarreo si HL < DE, Z si son iguales
+	ld a,h			;1373   ; la parte alta
 	cp d			;1374
-	ret nz			;1375
-	ld a,l			;1376
+	ret nz			;1375   ; distinta: ya esta
+	ld a,l			;1376   ; la baja
 	cp e			;1377
 	ret			;1378
-L_1379:
-	ld (hl),c			;1379
+guarda4:		; (HL..HL+3) = C, B, E, D
+	ld (hl),c			;1379   ; C
 	inc hl			;137a
-	ld (hl),b			;137b
+	ld (hl),b			;137b   ; B
 	inc hl			;137c
-	ld (hl),e			;137d
+	ld (hl),e			;137d   ; E
 	inc hl			;137e
-	ld (hl),d			;137f
+	ld (hl),d			;137f   ; D
 	ret			;1380
-L_1381:
-	ld c,(hl)			;1381
+lee4:		; C, B, E, D = (HL..HL+3)
+	ld c,(hl)			;1381   ; C
 	inc hl			;1382
-	ld b,(hl)			;1383
+	ld b,(hl)			;1383   ; B
 	inc hl			;1384
-	ld e,(hl)			;1385
+	ld e,(hl)			;1385   ; E
 	inc hl			;1386
-	ld d,(hl)			;1387
+	ld d,(hl)			;1387   ; D
 	ret			;1388
 L_1389:
-	ld hl,00000h		;1389
+	ld hl,00000h		;1389   ; 0
 	xor a			;138c
 	ld b,a			;138d
-L_138E:
-	inc c			;138e
+mult_bit:		; un bit de C
+	inc c			;138e   ; C = 0: acabado
 	dec c			;138f
 	jr z,L_13A0		;1390
-	srl c		;1392
-	jr nc,L_1398		;1394
-	add hl,de			;1396
+	srl c		;1392   ; el bit de abajo
+	jr nc,mult_dobla		;1394
+	add hl,de			;1396   ; + DE (y B arriba)
 	adc a,b			;1397
-L_1398:
+mult_dobla:		; DE x 2
 	sla e		;1398
 	rl d		;139a
 	rl b		;139c
-	jr L_138E		;139e
+	jr mult_bit		;139e
 L_13A0:
 	ret			;13a0
-L_13A1:
-	ld a,l			;13a1
-	cpl			;13a2
+negativo:		; HL = -HL
+	ld a,l			;13a1   ; complemento a 1...
+	cpl			;13a2   ; complemento...
 	ld l,a			;13a3
 	ld a,h			;13a4
 	cpl			;13a5
 	ld h,a			;13a6
-	inc hl			;13a7
+	inc hl			;13a7   ; ...+ 1
 	ret			;13a8
 L_13A9:
 	ld hl,0cf00h		;13a9
 	ld de,0cf04h		;13ac
 	ld b,004h		;13af
 	or a			;13b1
-L_13B2:
-	ld a,(de)			;13b2
+suma4_byte:		; uno con el acarreo
+	ld a,(de)			;13b2   ; el sumando
 	inc de			;13b3
-	adc a,(hl)			;13b4
+	adc a,(hl)			;13b4   ; + con acarreo
+llena_e0:		; uno
 	ld (hl),a			;13b5
 	inc hl			;13b6
-	djnz L_13B2		;13b7
+	djnz suma4_byte		;13b7   ; los 4
 	ret			;13b9
 L_13BA:
 	ld hl,00000h		;13ba
 	exx			;13bd
-	ld b,010h		;13be
-L_13C0:
-	exx			;13c0
-	sla e		;13c1
+	ld b,010h		;13be   ; 16 bits
+div_bit:		; un bit
+	exx			;13c0   ; los normales
+	sla e		;13c1   ; DE x 2...
 	rl d		;13c3
-	adc hl,hl		;13c5
-	sbc hl,bc		;13c7
-	jr c,L_13CE		;13c9
-	inc e			;13cb
+	adc hl,hl		;13c5   ; ...al resto
+	sbc hl,bc		;13c7   ; cabe?
+	jr c,L_13CE		;13c9   ; no cabe
+	inc e			;13cb   ; si: 1
 	jr L_13CF		;13cc
 L_13CE:
 	add hl,bc			;13ce
 L_13CF:
 	exx			;13cf
-	djnz L_13C0		;13d0
+	djnz div_bit		;13d0
 	exx			;13d2
 	ret			;13d3
-L_13D4:
-	ld a,l			;13d4
+suma24:		; B:H:L += C:D:E
+	ld a,l			;13d4   ; L + E
 	add a,e			;13d5
 	ld l,a			;13d6
-	ld a,h			;13d7
+	ld a,h			;13d7   ; H + D + acarreo
 	adc a,d			;13d8
 	ld h,a			;13d9
-	ld a,b			;13da
+	ld a,b			;13da   ; B + C + acarreo
 	adc a,c			;13db
 	ld b,a			;13dc
 	ret			;13dd
-L_13DE:
-	ld a,(hl)			;13de
-	sub c			;13df
+resta4:		; C, B, E, D = (HL..HL+3) - C, B, E, D (32 bits)
+	ld a,(hl)			;13de   ; byte 0
+	sub c			;13df   ; - C
 	ld c,a			;13e0
 	inc hl			;13e1
-	ld a,(hl)			;13e2
-	sbc a,b			;13e3
+	ld a,(hl)			;13e2   ; byte 1, con el acarreo
+	sbc a,b			;13e3   ; - B
 	ld b,a			;13e4
 	inc hl			;13e5
-	ld a,(hl)			;13e6
-	sbc a,e			;13e7
+	ld a,(hl)			;13e6   ; byte 2
+	sbc a,e			;13e7   ; - E
 	ld e,a			;13e8
 	inc hl			;13e9
-	ld a,(hl)			;13ea
-	sbc a,d			;13eb
+	ld a,(hl)			;13ea   ; byte 3
+	sbc a,d			;13eb   ; - D
 	ld d,a			;13ec
 	ret			;13ed
-L_13EE:
-	ld b,a			;13ee
-	rla			;13ef
+valor_abs:		; A = |A|; acarreo si era negativo
+	ld b,a			;13ee   ; A en B
+	rla			;13ef   ; el signo al acarreo
 	ld a,b			;13f0
 	jr nc,L_13F6		;13f1
-	scf			;13f3
-	neg		;13f4
+	scf			;13f3   ; negativo: acarreo...
+	neg		;13f4   ; ...y sin signo
 L_13F6:
 	ret			;13f6
 L_13F7:
@@ -2857,153 +2859,153 @@ DATA_1424:
 
 
 L_144C:
-	xor a			;144c
+	xor a			;144c   ; bit 16 a 0
 	ld (0faf6h),a		;144d
-	ld de,0f600h		;1450
-	ld hl,0c780h		;1453
-	ld bc,00080h		;1456
+	ld de,0f600h		;1450   ; a la VRAM 0xF600...
+	ld hl,0c780h		;1453   ; ...desde 0xC780...
+	ld bc,00080h		;1456   ; ...128 bytes
 	call 08bdeh		;1459   ; -> carg1 ldirvm
 	ret			;145c
 L_145D:
 	ld c,000h		;145d
 	ld b,01dh		;145f
 	ld hl,0c780h		;1461
-L_1464:
+sprite_limpio:		; uno
 	ld d,000h		;1464
-	ld a,0d5h		;1466
-	ld (hl),a			;1468
+	ld a,0d5h		;1466   ; Y = 0xD5
+	ld (hl),a			;1468   ; Y
 	inc hl			;1469
-	inc hl			;146a
-	ld a,c			;146b
+	inc hl			;146a   ; el patron
+	ld a,c			;146b   ; patron 32 o mas?
 	cp 020h		;146c
-	jr c,L_147E		;146e
-	ld d,020h		;1470
-	cp 040h		;1472
-	jr c,L_147E		;1474
-	ld d,040h		;1476
-	cp 060h		;1478
-	jr c,L_147E		;147a
-	ld d,060h		;147c
-L_147E:
+	jr c,pon_patron		;146e
+	ld d,020h		;1470   ; + 0x20
+	cp 040h		;1472   ; 64 o mas?
+	jr c,pon_patron		;1474
+	ld d,040h		;1476   ; + 0x40
+	cp 060h		;1478   ; 96 o mas?
+	jr c,pon_patron		;147a
+	ld d,060h		;147c   ; + 0x60
+pon_patron:		; el patron + el salto
 	add a,d			;147e
 	ld (hl),a			;147f
-	ld a,004h		;1480
+	ld a,004h		;1480   ; el siguiente: + 4
 	add a,c			;1482
 	ld c,a			;1483
-	inc hl			;1484
+	inc hl			;1484   ; 4 bytes por sprite
 	inc hl			;1485
-	djnz L_1464		;1486
+	djnz sprite_limpio		;1486
 	ret			;1488
-L_1489:
-	ld a,(0c550h)		;1489
+rota_lineas:		; salvo con un rival cerca (linea >= 0x58), 0xCA0B a 0; luego, segun 0xCA0B (que va de 0 a 1), copia tres lineas de la pagina 1 (224-226) a 232-234 en un orden u otro y cambia de sitio bloques de 32 bytes en 0xC780
+	ld a,(0c550h)		;1489   ; el primero
 	and a			;148c
 	jr z,L_1496		;148d
-	ld a,(0c573h)		;148f
-	cp 058h		;1492
+	ld a,(0c573h)		;148f   ; su linea
+	cp 058h		;1492   ; cerca?
 	jr nc,L_14A8		;1494
 L_1496:
-	ld a,(0c590h)		;1496
+	ld a,(0c590h)		;1496   ; el segundo
 	and a			;1499
 	jr z,L_14A3		;149a
-	ld a,(0c5b3h)		;149c
+	ld a,(0c5b3h)		;149c   ; su linea
 	cp 058h		;149f
 	jr nc,L_14A8		;14a1
 L_14A3:
 	ld a,000h		;14a3
 	call L_151A		;14a5
 L_14A8:
-	call L_150F		;14a8
-	ld hl,01529h		;14ab
+	call cuenta_ca0b		;14a8   ; 0xCA0B + 1 (de 0 a 1)
+	ld hl,01529h		;14ab   ; orden 0
 	and a			;14ae
 	push af			;14af
 	jr z,L_14BB		;14b0
-	ld hl,01535h		;14b2
+	ld hl,01535h		;14b2   ; orden 1
 	dec a			;14b5
 	jr nz,L_14BB		;14b6
-	ld hl,01541h		;14b8
+	ld hl,01541h		;14b8   ; orden 2
 L_14BB:
 	exx			;14bb
 	ld b,003h		;14bc
 L_14BE:
 	exx			;14be
 	push hl			;14bf
-	call L_151F		;14c0
-	ld a,005h		;14c3
+	call lee_copia		;14c0   ; SY y DY
+	ld a,005h		;14c3   ; de la pagina 1 a la 1
 	call 08363h		;14c5   ; -> carg1 copia_lineas
 	pop hl			;14c8
-	ld de,00004h		;14c9
+	ld de,00004h		;14c9   ; 4 bytes por copia
 	add hl,de			;14cc
 	exx			;14cd
 	djnz L_14BE		;14ce
 	exx			;14d0
-	pop af			;14d1
+	pop af			;14d1   ; orden 0: nada mas
 	ret z			;14d2
-	ld hl,0154dh		;14d3
+	ld hl,0154dh		;14d3   ; orden 1
 	dec a			;14d6
 	jr nz,L_14DC		;14d7
-	ld hl,01555h		;14d9
+	ld hl,01555h		;14d9   ; orden 2
 L_14DC:
 	exx			;14dc
 	ld b,004h		;14dd
-L_14DF:
+rota_bloque:		; uno
 	exx			;14df
-	push hl			;14e0
-	call L_14F1		;14e1
-	ld bc,00020h		;14e4
-	ldir		;14e7
+	push hl			;14e0   ; la lista
+	call dos_sitios		;14e1   ; desde y a donde
+	ld bc,00020h		;14e4   ; 32 bytes
+	ldir		;14e7   ; copia
 	pop hl			;14e9
-	inc hl			;14ea
+	inc hl			;14ea   ; la pareja siguiente
 	inc hl			;14eb
 	exx			;14ec
-	djnz L_14DF		;14ed
+	djnz rota_bloque		;14ed   ; los 4
 	exx			;14ef
 	ret			;14f0
-L_14F1:
-	ld a,(hl)			;14f1
-	call L_14FD		;14f2
+dos_sitios:		; HL y DE de la pareja de bytes: 0xC780 + n (0xFF = 0xD000)
+	ld a,(hl)			;14f1   ; el primero: origen
+	call sitio		;14f2
 	inc hl			;14f5
-	ld a,(hl)			;14f6
+	ld a,(hl)			;14f6   ; el segundo: destino
 	push de			;14f7
-	call L_14FD		;14f8
+	call sitio		;14f8
 	pop hl			;14fb
 	ret			;14fc
-L_14FD:
+sitio:		; DE = 0xC780 + A (0xFF: 0xD000)
 	push hl			;14fd
 	ld hl,0c780h		;14fe
-	ld de,00880h		;1501
+	ld de,00880h		;1501   ; 0xFF: + 0x880
 	inc a			;1504
-	jr z,L_150B		;1505
+	jr z,pon_sitio		;1505   ; 0xFF?
 	dec a			;1507
-	ld e,a			;1508
+	ld e,a			;1508   ; n
 	ld d,000h		;1509
-L_150B:
+pon_sitio:		; el sitio
 	add hl,de			;150b
 	ex de,hl			;150c
 	pop hl			;150d
 	ret			;150e
-L_150F:
-	ld hl,0ca0bh		;150f
+cuenta_ca0b:		; 0xCA0B + 1, de 0 a 1
+	ld hl,0ca0bh		;150f   ; 0xCA0B + 1
 	inc (hl)			;1512
 	ld a,(hl)			;1513
-	ld b,002h		;1514
+	ld b,002h		;1514   ; de 0 a 1
 	cp b			;1516
 	jr c,L_151E		;1517
-	sub b			;1519
+	sub b			;1519   ; vuelve a 0
 L_151A:
 	ld hl,0ca0bh		;151a
 	ld (hl),a			;151d
 L_151E:
 	ret			;151e
-L_151F:
-	ld e,(hl)			;151f
+lee_copia:		; HL = la primera palabra (H = x, L = SY), DE = la segunda (D = lineas, E = DY)
+	ld e,(hl)			;151f   ; E, D
 	inc hl			;1520
 	ld d,(hl)			;1521
 	inc hl			;1522
-	ld a,(hl)			;1523
+	ld a,(hl)			;1523   ; L, H
 	inc hl			;1524
 	ld h,(hl)			;1525
 	ld l,a			;1526
-	ex de,hl			;1527
+	ex de,hl			;1527   ; HL la primera, DE la segunda
 	ret			;1528
 
 ; ----------------------------------------------------------------------
@@ -3131,30 +3133,31 @@ L_165D:
 	ld a,(0c405h)		;165d
 	ld hl,0168ah		;1660
 	call 0806bh		;1663   ; -> carg1 palabra_tabla
-	ld a,(0c115h)		;1666
+sprites_alterna:		; los dos bytes que tocan
+	ld a,(0c115h)		;1666   ; la velocidad
 	cp 00ah		;1669
-	ld a,(0c003h)		;166b
+	ld a,(0c003h)		;166b   ; el contador de cuadros
 	ld c,001h		;166e
-	jr nc,L_1677		;1670
-	ld a,(0c111h)		;1672
+	jr nc,sprites_par		;1670
+	ld a,(0c111h)		;1672   ; o la posicion
 	ld c,010h		;1675
-L_1677:
+sprites_par:		; el par siguiente si toca
 	and c			;1677
-	jr z,L_167C		;1678
+	jr z,pon_patrones		;1678
 	inc hl			;167a
 	inc hl			;167b
-L_167C:
-	ld de,0c782h		;167c
-	ex de,hl			;167f
+pon_patrones:		; en la tabla de sprites de 0xC780: el patron del primero (0xC782) y el del segundo (0xC786)
+	ld de,0c782h		;167c   ; el patron del primero
+	ex de,hl			;167f   ; HL = la tabla, DE = los patrones
 	ld a,(de)			;1680
 	ld (hl),a			;1681
-	inc l			;1682
+	inc l			;1682   ; 4 bytes por sprite
 	inc l			;1683
 	inc l			;1684
 	inc l			;1685
 	inc de			;1686
-	ld a,(de)			;1687
-	ld (hl),a			;1688
+	ld a,(de)			;1687   ; el del segundo
+	ld (hl),a			;1688   ; a su sitio
 	ret			;1689
 
 ; ----------------------------------------------------------------------
@@ -3210,60 +3213,60 @@ L_177E:
 	ld bc,04830h		;179d
 	ld a,000h		;17a0
 	jp 082ceh		;17a2   ; -> carg1 copia
-L_17A5:
-	ld hl,01805h		;17a5
-	ld de,004d0h		;17a8
-	ld b,006h		;17ab
+lee_cabina:		; los dibujos fijos del marcador: 6 tandas de 2 sectores desde el 600 y 6 desde el 616 (rectangulos de 128 x 16 con HMMC, lista 0x1805) y 4 desde el 632 (32 bloques de 8 x 8 cada una a la VRAM 0xC000, 0xC400, 0xC800 y 0xCC00)
+	ld hl,01805h		;17a5   ; la lista
+	ld de,004d0h		;17a8   ; desde el 600...
+	ld b,006h		;17ab   ; ...6 tandas
 	call L_17DD		;17ad
-	ld de,004e0h		;17b0
+	ld de,004e0h		;17b0   ; desde el 616
 	ld b,006h		;17b3
 	call L_17DD		;17b5
-	ld hl,0c000h		;17b8
-	ld de,004f0h		;17bb
-	ld b,004h		;17be
+	ld hl,0c000h		;17b8   ; a la VRAM 0xC000
+	ld de,004f0h		;17bb   ; desde el 632...
+	ld b,004h		;17be   ; ...4 tandas
 L_17C0:
-	push de			;17c0
+	push de			;17c0   ; el sector, el contador y la VRAM
 	push bc			;17c1
 	push hl			;17c2
 	call 08996h		;17c3   ; -> carg1 lee_d000_2
 	pop hl			;17c6
-	push hl			;17c7
-	ex de,hl			;17c8
-	ld hl,0d000h		;17c9
-	ld b,020h		;17cc
+	push hl			;17c7   ; HL = la VRAM
+	ex de,hl			;17c8   ; DE = la VRAM
+	ld hl,0d000h		;17c9   ; desde lo leido
+	ld b,020h		;17cc   ; 32 bloques
 	call 08456h		;17ce   ; -> carg1 copia_bloques
 	pop hl			;17d1
-	ld a,h			;17d2
+	ld a,h			;17d2   ; HL + 0x400
 	add a,004h		;17d3
 	ld h,a			;17d5
 	pop bc			;17d6
 	pop de			;17d7
-	inc de			;17d8
+	inc de			;17d8   ; el sector siguiente (de 2 en 2)
 	inc de			;17d9
 	djnz L_17C0		;17da
 	ret			;17dc
 L_17DD:
-	push de			;17dd
+	push de			;17dd   ; el sector, el contador y la lista
 	push bc			;17de
 	push hl			;17df
 	call 08996h		;17e0   ; -> carg1 lee_d000_2
 	pop hl			;17e3
-	call L_17F3		;17e4
+	call L_17F3		;17e4   ; posicion y alto
 	push hl			;17e7
-	call L_17FE		;17e8
+	call L_17FE		;17e8   ; a la pagina 0
 	pop hl			;17eb
-	pop bc			;17ec
+	pop bc			;17ec   ; el sector siguiente
 	pop de			;17ed
-	inc de			;17ee
+	inc de			;17ee   ; de 2 en 2
 	inc de			;17ef
-	djnz L_17DD		;17f0
+	djnz L_17DD		;17f0   ; las B tandas
 	ret			;17f2
 L_17F3:
-	ld e,(hl)			;17f3
+	ld e,(hl)			;17f3   ; E = x
 	inc hl			;17f4
-	ld d,(hl)			;17f5
+	ld d,(hl)			;17f5   ; D = y
 	inc hl			;17f6
-	ld c,(hl)			;17f7
+	ld c,(hl)			;17f7   ; C = alto
 	inc hl			;17f8
 	ld b,(hl)			;17f9
 	inc hl			;17fa
@@ -3289,236 +3292,236 @@ DATA_1805:
 
 
 L_1841:
-	call L_17A5		;1841
+	call lee_cabina		;1841
 	call L_177E		;1844
-	call L_20F6		;1847
+	call prepara_pista		;1847
 	call L_184E		;184a
 	ret			;184d
 L_184E:
-	call L_187E		;184e
+	call velocidad		;184e   ; la velocidad
 	call L_3356		;1851
-	call L_18AF		;1854
-	call L_18D7		;1857
-	call L_19B5		;185a
-	call L_1A3A		;185d
-	call L_1AAB		;1860
+	call L_18AF		;1854   ; la marcha
+	call testigos_a_0		;1857   ; los testigos a 0
+	call L_19B5		;185a   ; el punto en el plano
+	call L_1A3A		;185d   ; el indicador de 0xC41B
+	call L_1AAB		;1860   ; la vuelta
 	ret			;1863
-L_1864:
-	ld a,(0c003h)		;1864
-	and 003h		;1867
+marcadores:		; uno de cuatro cada cuadro: 0 = marcha y punto del plano, 1 = testigos, 2 = 0x3375, 3 = la velocidad
+	ld a,(0c003h)		;1864   ; el contador de cuadros...
+	and 003h		;1867   ; ...de 0 a 3
 	cp 003h		;1869
-	jr z,L_187E		;186b
+	jr z,velocidad		;186b
 	cp 001h		;186d
-	jp z,L_18E5		;186f
+	jp z,testigos		;186f
 	cp 002h		;1872
-	jp z,L_3375		;1874
-	call L_18B7		;1877
-	call L_19CC		;187a
+	jp z,aguja		;1874
+	call marcha		;1877   ; la marcha
+	call L_19CC		;187a   ; el punto del plano
 	ret			;187d
-L_187E:
+velocidad:		; los km/h: 0xC114 x 8 / 256 en BCD, tres cifras en (0x6D, 0x88)
 	xor a			;187e
-	ld hl,(0c114h)		;187f
-	add hl,hl			;1882
+	ld hl,(0c114h)		;187f   ; 0xC114...
+	add hl,hl			;1882   ; ...x 8...
 	adc a,a			;1883
 	add hl,hl			;1884
 	adc a,a			;1885
 	add hl,hl			;1886
 	adc a,a			;1887
-	ld l,h			;1888
+	ld l,h			;1888   ; .../ 256
 	ld h,a			;1889
-	call L_189E		;188a
-	ld (0d000h),de		;188d
-	ld hl,0d001h		;1891
-	ld b,003h		;1894
-	ld de,06d88h		;1896
-	ld a,050h		;1899
+	call L_189E		;188a   ; a BCD
+	ld (0d000h),de		;188d   ; en 0xD000
+	ld hl,0d001h		;1891   ; la cifra mas alta
+	ld b,003h		;1894   ; 3 cifras
+	ld de,06d88h		;1896   ; en (0x6D, 0x88)
+	ld a,050h		;1899   ; caracteres desde el 0x50
 	jp L_1AE9		;189b
 L_189E:
-	ld b,010h		;189e
+	ld b,010h		;189e   ; 16 bits
 	ld de,00000h		;18a0
-L_18A3:
-	add hl,hl			;18a3
+bcd_bit:		; uno: DE x 2 + el bit, en decimal
+	add hl,hl			;18a3   ; el bit de arriba de HL...
 	ld a,e			;18a4
-	adc a,a			;18a5
+	adc a,a			;18a5   ; ...entra en E, en decimal
 	daa			;18a6
 	ld e,a			;18a7
 	ld a,d			;18a8
-	adc a,a			;18a9
+	adc a,a			;18a9   ; ...y en D
 	daa			;18aa
 	ld d,a			;18ab
-	djnz L_18A3		;18ac
+	djnz bcd_bit		;18ac   ; los 16
 	ret			;18ae
 L_18AF:
 	ld a,(0c11eh)		;18af
 	ld (0c370h),a		;18b2
 	jr L_18CE		;18b5
-L_18B7:
-	ld a,(0c11eh)		;18b7
-	ld hl,0c370h		;18ba
-	cp (hl)			;18bd
+marcha:		; si la marcha (0xC11E) ha cambiado, borra la de antes (0x1BA6) y pinta la nueva (0x1BB5)
+	ld a,(0c11eh)		;18b7   ; la marcha
+	ld hl,0c370h		;18ba   ; la de antes
+	cp (hl)			;18bd   ; la misma: nada
 	ret z			;18be
 	ld b,a			;18bf
 	ld a,(hl)			;18c0
-	ld (hl),b			;18c1
-	ld hl,01ba6h		;18c2
+	ld (hl),b			;18c1   ; se guarda
+	ld hl,01ba6h		;18c2   ; la de antes...
 	call L_1B64		;18c5
-	call L_1B4F		;18c8
+	call L_1B4F		;18c8   ; ...en blanco
 	ld a,(0c370h)		;18cb
 L_18CE:
 	ld hl,01bb5h		;18ce
 	call L_1B64		;18d1
 	jp L_1B4F		;18d4
-L_18D7:
-	ld hl,0c376h		;18d7
+testigos_a_0:		; 0xC376-0xC37F a 0
+	ld hl,0c376h		;18d7   ; desde 0xC376
 	ld de,0c377h		;18da
-	ld bc,00009h		;18dd
+	ld bc,00009h		;18dd   ; 10 bytes
 	xor a			;18e0
 	ld (hl),a			;18e1
 	ldir		;18e2
 	ret			;18e4
-L_18E5:
-	call L_1911		;18e5
-	ld hl,0c139h		;18e8
-	ld de,0c37dh		;18eb
-	call L_1904		;18ee
-	ld hl,0c13ch		;18f1
-	ld de,0c37eh		;18f4
-	ld c,016h		;18f7
-	call L_1986		;18f9
-	ld hl,0c13dh		;18fc
+testigos:		; los testigos de la cabina: los de 0xC135-0xC13E (0x1911) y tres sueltos (0xC139, 0xC13C, 0xC13D) que se encienden una vez
+	call testigos_pares		;18e5
+	ld hl,0c139h		;18e8   ; 0xC139
+	ld de,0c37dh		;18eb   ; su marca
+	call testigo_una_vez		;18ee
+	ld hl,0c13ch		;18f1   ; 0xC13C
+	ld de,0c37eh		;18f4   ; su marca
+	ld c,016h		;18f7   ; el dibujo 0x16
+	call testigo_una_vez6		;18f9
+	ld hl,0c13dh		;18fc   ; 0xC13D
 	ld de,0c37fh		;18ff
-	ld c,017h		;1902
-L_1904:
-	ld a,(hl)			;1904
+	ld c,017h		;1902   ; el dibujo 0x17
+testigo_una_vez:		; si (HL) no es 0 y su marca (DE) aun no, se marca y se pinta el dibujo C
+	ld a,(hl)			;1904   ; encendido?
 	and a			;1905
 	ret z			;1906
 	ex de,hl			;1907
-	ld a,(hl)			;1908
+	ld a,(hl)			;1908   ; ya pintado?
 	and a			;1909
 	ret nz			;190a
-	ld (hl),001h		;190b
+	ld (hl),001h		;190b   ; se marca
 	ld a,c			;190d
-	jp L_196E		;190e
-L_1911:
-	ld ix,0c376h		;1911
-	ld hl,0c135h		;1915
-	ld de,0c13bh		;1918
-	ld c,000h		;191b
-	ld b,004h		;191d
-	call L_193B		;191f
-	ld a,(0c13eh)		;1922
+	jp pinta_dibujo		;190e
+testigos_pares:		; cada testigo de 0xC376 (IX) segun dos variables (0xC135 con 0xC13B, ...): 4 + 1 + 2 pares
+	ld ix,0c376h		;1911   ; los estados
+	ld hl,0c135h		;1915   ; las primeras...
+	ld de,0c13bh		;1918   ; ...y las segundas
+	ld c,000h		;191b   ; dibujo 0
+	ld b,004h		;191d   ; 4 pares
+	call testigo_par		;191f
+	ld a,(0c13eh)		;1922   ; 0xC13E - 5...
 	sub 005h		;1925
-	ld de,0d000h		;1927
+	ld de,0d000h		;1927   ; ...en 0xD000 como segunda
 	ld (de),a			;192a
-	ld hl,0c13ah		;192b
+	ld hl,0c13ah		;192b   ; 0xC13A
 	ld b,001h		;192e
-	call L_193B		;1930
-	ld hl,0c137h		;1933
+	call testigo_par		;1930
+	ld hl,0c137h		;1933   ; 0xC137 con 0xC139
 	ld de,0c139h		;1936
 	ld b,002h		;1939
-L_193B:
+testigo_par:		; uno y el siguiente (dibujo + 3)
 	push hl			;193b
 	push de			;193c
 	push bc			;193d
-	ld b,c			;193e
-	call L_194F		;193f
+	ld b,c			;193e   ; B = el dibujo
+	call testigo		;193f   ; testigo
 	pop bc			;1942
 	pop de			;1943
 	pop hl			;1944
-	ld a,c			;1945
+	ld a,c			;1945   ; el dibujo + 3
 	add a,003h		;1946
 	ld c,a			;1948
-	inc ix		;1949
-	inc hl			;194b
-	djnz L_193B		;194c
+	inc ix		;1949   ; el estado siguiente
+	inc hl			;194b   ; la variable siguiente
+	djnz testigo_par		;194c   ; los B
 	ret			;194e
-L_194F:
-	ld c,000h		;194f
+testigo:		; C = 1 (la primera) + 2 (la segunda); si cambia y el estado no es ya 3, se suma y se pinta su dibujo
+	ld c,000h		;194f   ; la primera?
 	ld a,(hl)			;1951
 	and a			;1952
 	jr z,L_1956		;1953
 	inc c			;1955
 L_1956:
-	ex de,hl			;1956
+	ex de,hl			;1956   ; la segunda?
 	ld a,(hl)			;1957
 	and a			;1958
 	jr z,L_195D		;1959
 	set 1,c		;195b
 L_195D:
-	ld a,c			;195d
+	ld a,c			;195d   ; ninguna: nada
 	and a			;195e
 	ret z			;195f
-	ld a,(ix+000h)		;1960
-	cp 003h		;1963
+	ld a,(ix+000h)		;1960   ; el estado
+	cp 003h		;1963   ; 3: ya todo
 	ret z			;1965
 	cp c			;1966
 	ret z			;1967
-	or c			;1968
+	or c			;1968   ; se suma
 	ld (ix+000h),a		;1969
-	dec a			;196c
+	dec a			;196c   ; el dibujo: estado - 1 + B
 	add a,b			;196d
-L_196E:
-	ld hl,01bc4h		;196e
-	call L_1B6A		;1971
+pinta_dibujo:		; el dibujo A de la tabla 0x1BC4: n piezas de 8 x 8 (caracter, x, y)
+	ld hl,01bc4h		;196e   ; la tabla de dibujos
+	call L_1B6A		;1971   ; su lista
 	ex de,hl			;1974
-	ld b,(hl)			;1975
+	ld b,(hl)			;1975   ; n
 	ld a,b			;1976
-	and a			;1977
+	and a			;1977   ; 0: nada
 	ret z			;1978
 	inc hl			;1979
 L_197A:
-	ld a,(hl)			;197a
+	ld a,(hl)			;197a   ; el caracter
 	inc hl			;197b
-	ld e,(hl)			;197c
+	ld e,(hl)			;197c   ; x
 	inc hl			;197d
-	ld d,(hl)			;197e
+	ld d,(hl)			;197e   ; y
 	inc hl			;197f
-	call L_1B72		;1980
-	djnz L_197A		;1983
+	call L_1B72		;1980   ; 8 x 8
+	djnz L_197A		;1983   ; las n
 	ret			;1985
-L_1986:
-	ld a,(hl)			;1986
+testigo_una_vez6:		; como testigo_una_vez con piezas de 6 x 6
+	ld a,(hl)			;1986   ; encendido?
 	and a			;1987
 	ret z			;1988
 	ex de,hl			;1989
-	ld a,(hl)			;198a
+	ld a,(hl)			;198a   ; ya pintado?
 	and a			;198b
 	ret nz			;198c
-	ld (hl),001h		;198d
+	ld (hl),001h		;198d   ; se marca
 	ld a,c			;198f
-	ld hl,01bc4h		;1990
+	ld hl,01bc4h		;1990   ; la tabla
 	call L_1B6A		;1993
 	ex de,hl			;1996
-	ld b,(hl)			;1997
+	ld b,(hl)			;1997   ; n piezas
 	inc hl			;1998
 L_1999:
-	ld a,(hl)			;1999
+	ld a,(hl)			;1999   ; el caracter
 	inc hl			;199a
-	ld e,(hl)			;199b
+	ld e,(hl)			;199b   ; x
 	inc hl			;199c
-	ld d,(hl)			;199d
+	ld d,(hl)			;199d   ; y
 	inc hl			;199e
-	call L_1B84		;199f
+	call L_1B84		;199f   ; 6 x 6
 	djnz L_1999		;19a2
 	ret			;19a4
 L_19A5:
-	call L_19AE		;19a5
-	call L_18D7		;19a8
-	jp L_18E5		;19ab
-L_19AE:
+	call dibujo_214c		;19a5
+	call testigos_a_0		;19a8
+	jp testigos		;19ab
+dibujo_214c:		; las piezas de 0x1C74
 	ld hl,01c74h		;19ae
 	ld b,(hl)			;19b1
 	inc hl			;19b2
 	jr L_197A		;19b3
 L_19B5:
-	ld hl,(0cc00h)		;19b5
-	ld de,0cc12h		;19b8
+	ld hl,(0cc00h)		;19b5   ; el largo de la pista
+	ld de,0cc12h		;19b8   ; + 0xCC12
 	add hl,de			;19bb
 	ld a,(hl)			;19bc
-	ld (0c374h),a		;19bd
+	ld (0c374h),a		;19bd   ; 0xC374
 	inc hl			;19c0
-	ld (0c044h),hl		;19c1
-	call L_19FD		;19c4
+	ld (0c044h),hl		;19c1   ; la tabla de puntos
+	call L_19FD		;19c4   ; los sprites del plano
 	ld a,0ffh		;19c7
 	ld (0c371h),a		;19c9
 L_19CC:
@@ -3605,13 +3608,13 @@ DATA_1A57:
 
 
 L_1A5B:
-	ld a,(0c41bh)		;1a5b
-	rlca			;1a5e
+	ld a,(0c41bh)		;1a5b   ; 0xC41B...
+	rlca			;1a5e   ; ...los 3 bits altos
 	rlca			;1a5f
 	rlca			;1a60
 	and 007h		;1a61
 	ld hl,0c372h		;1a63
-	cp (hl)			;1a66
+	cp (hl)			;1a66   ; el mismo: nada
 	ret z			;1a67
 L_1A68:
 	ld (hl),a			;1a68
@@ -3657,7 +3660,7 @@ L_1AAB:
 	ld (hl),a			;1ab1
 	inc (hl)			;1ab2
 	ld de,018c8h		;1ab3
-	jp L_1B31		;1ab6
+	jp dos_cifras_b		;1ab6
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x1ab9..0x1ac9  (16 bytes)
@@ -3682,10 +3685,10 @@ L_1AC9:
 	call L_1B1C		;1adf
 	inc hl			;1ae2
 	ld de,038c8h		;1ae3
-	jp L_1B31		;1ae6
+	jp dos_cifras_b		;1ae6
 L_1AE9:
 	ld c,000h		;1ae9
-	jp L_1AFD		;1aeb
+	jp cifra_baja		;1aeb
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x1aee..0x1af0  (2 bytes)
@@ -3697,34 +3700,34 @@ DATA_1AEE:
 ; ======================================================================
 
 
-L_1AF0:
-	dec b			;1af0
+cifras_par:		; las dos de un byte
+	dec b			;1af0   ; la ultima?
 	jr nz,L_1AF5		;1af1
-	ld c,0ffh		;1af3
+	ld c,0ffh		;1af3   ; ...el 0 se pinta
 L_1AF5:
 	ld a,(hl)			;1af5
-	rra			;1af6
+	rra			;1af6   ; la alta
 	rra			;1af7
 	rra			;1af8
 	rra			;1af9
 	call L_1B0B		;1afa
-L_1AFD:
+cifra_baja:		; la baja
 	ld a,(hl)			;1afd
 	dec b			;1afe
-	jr nz,L_1B03		;1aff
+	jr nz,cifra_baja2		;1aff
 	ld c,0ffh		;1b01
-L_1B03:
+cifra_baja2:		; sigue
 	inc b			;1b03
 	call L_1B0B		;1b04
-	dec hl			;1b07
-	djnz L_1AF0		;1b08
+	dec hl			;1b07   ; el byte anterior
+	djnz cifras_par		;1b08
 	ret			;1b0a
 L_1B0B:
 	and 00fh		;1b0b
-	jr z,L_1B11		;1b0d
-	ld c,0ffh		;1b0f
-L_1B11:
-	add a,050h		;1b11
+	jr z,cifra_car		;1b0d   ; una cifra distinta de 0...
+	ld c,0ffh		;1b0f   ; ...las de detras se pintan
+cifra_car:		; el caracter 0x50 + cifra
+	add a,050h		;1b11   ; el caracter
 	and c			;1b13
 	call L_1B72		;1b14
 	ld a,d			;1b17
@@ -3733,44 +3736,44 @@ L_1B11:
 	ret			;1b1b
 L_1B1C:
 	ld a,(hl)			;1b1c
-	rra			;1b1d
+	rra			;1b1d   ; la alta
 	rra			;1b1e
 	rra			;1b1f
 	rra			;1b20
-	call L_1B25		;1b21
-	ld a,(hl)			;1b24
-L_1B25:
-	and 00fh		;1b25
-	add a,040h		;1b27
-	call L_1B72		;1b29
-	ld a,d			;1b2c
+	call cifra40		;1b21
+	ld a,(hl)			;1b24   ; la baja
+cifra40:		; el caracter 0x40 + cifra y avanza 8
+	and 00fh		;1b25   ; la cifra
+	add a,040h		;1b27   ; + 0x40
+	call L_1B72		;1b29   ; pinta_car
+	ld a,d			;1b2c   ; 8 a la derecha
 	add a,008h		;1b2d
 	ld d,a			;1b2f
 	ret			;1b30
-L_1B31:
-	ld c,000h		;1b31
-	ld a,(hl)			;1b33
+dos_cifras_b:		; igual, con la alta en blanco si es 0
+	ld c,000h		;1b31   ; C = 0: aun en blanco
+	ld a,(hl)			;1b33   ; la cifra alta
 	rra			;1b34
 	rra			;1b35
 	rra			;1b36
 	rra			;1b37
 	and 00fh		;1b38
-	jr z,L_1B3E		;1b3a
-	ld c,0ffh		;1b3c
+	jr z,L_1B3E		;1b3a   ; la alta 0: en blanco
+	ld c,0ffh		;1b3c   ; C = 0xFF
 L_1B3E:
-	call L_1B44		;1b3e
+	call cifra40c		;1b3e
 	ld a,(hl)			;1b41
 	ld c,0ffh		;1b42
-L_1B44:
-	add a,040h		;1b44
-	and c			;1b46
-	call L_1B72		;1b47
-	ld a,d			;1b4a
+cifra40c:		; el caracter, en blanco si C = 0
+	add a,040h		;1b44   ; + 0x40
+	and c			;1b46   ; en blanco si C = 0
+	call L_1B72		;1b47   ; pinta_car
+	ld a,d			;1b4a   ; 8 a la derecha
 	add a,008h		;1b4b
 	ld d,a			;1b4d
 	ret			;1b4e
 L_1B4F:
-	call L_1B5D		;1b4f
+	call lee_pieza		;1b4f
 	call L_1B72		;1b52
 	ret			;1b55
 
@@ -3784,12 +3787,12 @@ DATA_1B56:
 ; ======================================================================
 
 
-L_1B5D:
-	ld a,(hl)			;1b5d
+lee_pieza:		; A = caracter, DE = (x, y)
+	ld a,(hl)			;1b5d   ; el caracter
 	inc hl			;1b5e
-	ld e,(hl)			;1b5f
+	ld e,(hl)			;1b5f   ; x
 	inc hl			;1b60
-	ld d,(hl)			;1b61
+	ld d,(hl)			;1b61   ; y
 	inc hl			;1b62
 	ret			;1b63
 L_1B64:
@@ -3808,9 +3811,9 @@ L_1B72:
 	push bc			;1b72
 	push hl			;1b73
 	push de			;1b74
-	call L_1B96		;1b75
-	ld bc,00808h		;1b78
-	ld a,001h		;1b7b
+	call en_fuente_m		;1b75   ; en la fuente
+	ld bc,00808h		;1b78   ; 8 x 8
+	ld a,001h		;1b7b   ; de la pagina 1 a la 0
 	call 082ceh		;1b7d   ; -> carg1 copia
 	pop de			;1b80
 	pop hl			;1b81
@@ -3820,27 +3823,27 @@ L_1B84:
 	push bc			;1b84
 	push hl			;1b85
 	push de			;1b86
-	call L_1B96		;1b87
-	ld bc,00606h		;1b8a
-	ld a,001h		;1b8d
+	call en_fuente_m		;1b87   ; donde esta en la fuente
+	ld bc,00606h		;1b8a   ; 6 x 6
+	ld a,001h		;1b8d   ; de la pagina 1 a la 0
 	call 082ceh		;1b8f   ; -> carg1 copia
 	pop de			;1b92
 	pop hl			;1b93
 	pop bc			;1b94
 	ret			;1b95
-L_1B96:
+en_fuente_m:		; H, L = el caracter A en la fuente del marcador: (A mod 32) x 8, 0x80 + (A / 32) x 8
 	ld b,a			;1b96
-	and 01fh		;1b97
-	add a,a			;1b99
+	and 01fh		;1b97   ; columna
+	add a,a			;1b99   ; x 8
 	add a,a			;1b9a
 	add a,a			;1b9b
-	ld h,a			;1b9c
+	ld h,a			;1b9c   ; H = x
 	ld a,b			;1b9d
-	and 0e0h		;1b9e
-	rrca			;1ba0
+	and 0e0h		;1b9e   ; fila
+	rrca			;1ba0   ; / 4: x 8 por fila
 	rrca			;1ba1
-	add a,080h		;1ba2
-	ld l,a			;1ba4
+	add a,080h		;1ba2   ; + 0x80
+	ld l,a			;1ba4   ; L = y
 	ret			;1ba5
 
 ; ----------------------------------------------------------------------
@@ -4014,44 +4017,44 @@ L_1DF3:
 	call L_1E69		;1df6
 	ret			;1df9
 L_1DFA:
-	ld hl,(0c116h)		;1dfa
-	ld de,0ffeeh		;1dfd
+	ld hl,(0c116h)		;1dfa   ; el largo de la pista...
+	ld de,0ffeeh		;1dfd   ; ...- 18
 	add hl,de			;1e00
 	ld (0c121h),hl		;1e01
-	ld de,0000fh		;1e04
+	ld de,0000fh		;1e04   ; + 15
 	add hl,de			;1e07
 	ld (0c429h),hl		;1e08
 	call L_25EC		;1e0b
-	ld hl,001c0h		;1e0e
+	ld hl,001c0h		;1e0e   ; 0xC427 = 0x1C0
 	ld (0c427h),hl		;1e11
-	ld a,001h		;1e14
+	ld a,001h		;1e14   ; 0xC423 = 1
 	ld (0c423h),a		;1e16
-	ld a,038h		;1e19
+	ld a,038h		;1e19   ; 0xC425 = 0x38
 	ld (0c425h),a		;1e1b
-	ld hl,00800h		;1e1e
+	ld hl,00800h		;1e1e   ; 0xC421 = 0x800
 	ld (0c421h),hl		;1e21
 	ld hl,00000h		;1e24
 	ld d,h			;1e27
 	ld e,l			;1e28
-	ld ix,0c4feh		;1e29
+	ld ix,0c4feh		;1e29   ; la tabla de detras a delante
 	ld bc,0000ch		;1e2d
 	exx			;1e30
-	ld b,050h		;1e31
-L_1E33:
+	ld b,050h		;1e31   ; 80 palabras
+parrilla_sig:		; una palabra
 	exx			;1e33
-	ld a,c			;1e34
+	ld a,c			;1e34   ; el paso += 8
 	add a,e			;1e35
 	ld e,a			;1e36
 	ld a,b			;1e37
 	adc a,d			;1e38
 	ld d,a			;1e39
-	add hl,de			;1e3a
-	ld (ix+000h),l		;1e3b
+	add hl,de			;1e3a   ; la curva += paso
+	ld (ix+000h),l		;1e3b   ; a la tabla
 	ld (ix+001h),h		;1e3e
-	dec ix		;1e41
+	dec ix		;1e41   ; la palabra de antes
 	dec ix		;1e43
 	exx			;1e45
-	djnz L_1E33		;1e46
+	djnz parrilla_sig		;1e46   ; las 80
 	ret			;1e48
 L_1E49:
 	call 081a6h		;1e49   ; -> carg1 espera_vdp
@@ -4059,15 +4062,15 @@ L_1E49:
 	ld hl,01e5fh		;1e4e
 L_1E51:
 	push bc			;1e51
-	ld c,(hl)			;1e52
+	ld c,(hl)			;1e52   ; C = registro
 	inc hl			;1e53
-	ld b,(hl)			;1e54
+	ld b,(hl)			;1e54   ; B = valor
 	inc hl			;1e55
 	push hl			;1e56
 	call 08c6bh		;1e57   ; -> carg1 escribe_reg
 	pop hl			;1e5a
 	pop bc			;1e5b
-	djnz L_1E51		;1e5c
+	djnz L_1E51		;1e5c   ; los 5
 	ret			;1e5e
 
 ; ----------------------------------------------------------------------
@@ -4153,7 +4156,7 @@ L_1EFD:
 	call L_2104		;1f09
 	call L_292F		;1f0c
 	call L_2147		;1f0f
-	call L_20C5		;1f12
+	call pinta_c19f		;1f12
 	call L_13F7		;1f15
 	call L_1F31		;1f18
 	call 089f7h		;1f1b   ; -> carg1 lee_demo
@@ -4164,7 +4167,7 @@ L_1F25:
 	call L_1F55		;1f25
 	call L_2104		;1f28
 	call L_292F		;1f2b
-	jp L_20C5		;1f2e
+	jp pinta_c19f		;1f2e
 L_1F31:
 	ld de,003d0h		;1f31
 	ld hl,01000h		;1f34
@@ -4219,68 +4222,68 @@ DATA_1F67:
 ; ======================================================================
 
 
-L_20C5:
-	ld hl,0c19fh		;20c5
+pinta_c19f:		; dos copias de 128 x 32 segun 0xC19F y 0xC1A0 a (0, 0x10) y (0x80, 0x10)
+	ld hl,0c19fh		;20c5   ; 0xC19F
 	ld c,000h		;20c8
-	ld de,00010h		;20ca
+	ld de,00010h		;20ca   ; a (0, 0x10)
 	call L_20D9		;20cd
 	ld c,000h		;20d0
-	ld de,08010h		;20d2
+	ld de,08010h		;20d2   ; a (0x80, 0x10)
 	call L_20D9		;20d5
 	ret			;20d8
 L_20D9:
-	ld a,(hl)			;20d9
+	ld a,(hl)			;20d9   ; el valor
 	push hl			;20da
 	ld h,000h		;20db
-	bit 0,a		;20dd
+	bit 0,a		;20dd   ; bit 0: x = 128
 	jr z,L_20E3		;20df
 	ld h,080h		;20e1
 L_20E3:
-	and 006h		;20e3
+	and 006h		;20e3   ; bits 1-2...
 	add a,a			;20e5
 	add a,a			;20e6
 	add a,a			;20e7
 	add a,a			;20e8
-	ld l,a			;20e9
-	ld a,c			;20ea
+	ld l,a			;20e9   ; ...la y
+	ld a,c			;20ea   ; de la pagina 3
 	or 003h		;20eb
-	ld bc,08020h		;20ed
+	ld bc,08020h		;20ed   ; 128 x 32
 	call 082ceh		;20f0   ; -> carg1 copia
 	pop hl			;20f3
 	inc hl			;20f4
 	ret			;20f5
-L_20F6:
-	call L_15CE		;20f6
-	ld hl,0cc00h		;20f9
+prepara_pista:		; lee la pista (0xCC00) y su largo (la primera palabra) en 0xC116
+	call L_15CE		;20f6   ; lee_pista
+	ld hl,0cc00h		;20f9   ; el largo
 	ld c,(hl)			;20fc
 	inc hl			;20fd
 	ld b,(hl)			;20fe
 	ld (0c116h),bc		;20ff
 	ret			;2103
 L_2104:
-	ld hl,00000h		;2104
-	ld bc,00030h		;2107
-	ld a,044h		;210a
-	ld d,000h		;210c
+	ld hl,00000h		;2104   ; desde (0, 0)...
+	ld bc,00030h		;2107   ; ...48 lineas...
+	ld a,044h		;210a   ; ...color 0x44...
+	ld d,000h		;210c   ; ...pagina 0
 	call 08292h		;210e   ; -> carg1 rellena
-	ld hl,000d4h		;2111
+	ld hl,000d4h		;2111   ; desde (0, 0xD4), 44 lineas
 	ld bc,0002ch		;2114
-	ld a,044h		;2117
+	ld a,044h		;2117   ; color 0x44
 	ld d,000h		;2119
 	call 08292h		;211b   ; -> carg1 rellena
-	ld hl,00030h		;211e
+	ld hl,00030h		;211e   ; desde (0, 0x30), 80 lineas, color 0x88
 	ld bc,00050h		;2121
-	ld a,088h		;2124
+	ld a,088h		;2124   ; color 0x88
 	ld d,000h		;2126
 	call 08292h		;2128   ; -> carg1 rellena
-	ld hl,00000h		;212b
+	ld hl,00000h		;212b   ; pagina 1, 128 lineas
 	ld bc,00080h		;212e
-	ld a,088h		;2131
+	ld a,088h		;2131   ; color 0x88
 	ld d,001h		;2133
 	call 08292h		;2135   ; -> carg1 rellena
-	ld hl,000a0h		;2138
+	ld hl,000a0h		;2138   ; pagina 1, desde 0xA0, 64 lineas
 	ld bc,00040h		;213b
-	ld a,088h		;213e
+	ld a,088h		;213e   ; color 0x88
 	ld d,001h		;2140
 	call 08292h		;2142   ; -> carg1 rellena
 	ret			;2145
@@ -4296,35 +4299,35 @@ L_2147:
 	call 08a1eh		;2156   ; -> carg1 lee_32
 	ld b,010h		;2159
 	ld hl,04000h		;215b
-L_215E:
-	ld a,010h		;215e
+paisaje_pieza:		; una: en la VRAM 0x18000 + (n / 4) x 0x1000 + (n mod 4) x 0x20, es decir x = (n mod 4) x 64, y = (n / 4) x 32 de la pagina 3
+	ld a,010h		;215e   ; n
 	sub b			;2160
-	and 003h		;2161
-	rrca			;2163
+	and 003h		;2161   ; la columna (n mod 4)...
+	rrca			;2163   ; ...x 0x20
 	rrca			;2164
 	rrca			;2165
 	ld e,a			;2166
-	ld a,010h		;2167
+	ld a,010h		;2167   ; la fila
 	sub b			;2169
-	and 0fch		;216a
-	add a,a			;216c
+	and 0fch		;216a   ; la fila (n / 4)...
+	add a,a			;216c   ; ...x 0x10...
 	add a,a			;216d
-	add a,080h		;216e
+	add a,080h		;216e   ; ...+ 0x80
 	ld d,a			;2170
-	ld (0c452h),de		;2171
+	ld (0c452h),de		;2171   ; la direccion de VRAM
 	push bc			;2175
-	call L_217D		;2176
+	call L_217D		;2176   ; la pieza
 	pop bc			;2179
-	djnz L_215E		;217a
+	djnz paisaje_pieza		;217a   ; las 16
 	ret			;217c
 L_217D:
-	ld b,020h		;217d
+	ld b,020h		;217d   ; 32 filas
 L_217F:
 	push bc			;217f
-	ld bc,00020h		;2180
+	ld bc,00020h		;2180   ; 32 bytes
 	call 08bdeh		;2183   ; -> carg1 ldirvm
 	ex de,hl			;2186
-	ld bc,00080h		;2187
+	ld bc,00080h		;2187   ; la fila siguiente de la VRAM
 	add hl,bc			;218a
 	ex de,hl			;218b
 	pop bc			;218c
@@ -4344,27 +4347,27 @@ DATA_2190:
 
 L_21B0:
 	ld hl,0c180h		;21b0
-	call L_21B9		;21b3
+	call cronometro		;21b3
 	ld hl,0c183h		;21b6
-L_21B9:
-	ld a,006h		;21b9
+cronometro:		; el primer byte + 6 en BCD; al pasar de 99, el segundo + 1 (de 0 a 59); al pasar de 59, el tercero + 1 (sin pasar de 99)
+	ld a,006h		;21b9   ; + 6...
 	add a,(hl)			;21bb
-	daa			;21bc
+	daa			;21bc   ; ...en BCD
 	ld (hl),a			;21bd
-	ret nc			;21be
-	inc l			;21bf
+	ret nc			;21be   ; sin pasar de 99: ya esta
+	inc l			;21bf   ; el segundo + 1
 	ld a,(hl)			;21c0
 	add a,001h		;21c1
 	daa			;21c3
 	ld (hl),a			;21c4
-	cp 060h		;21c5
+	cp 060h		;21c5   ; 60?
 	ret c			;21c7
-	ld (hl),000h		;21c8
-	inc l			;21ca
+	ld (hl),000h		;21c8   ; a 0...
+	inc l			;21ca   ; ...y el tercero + 1
 	ld a,(hl)			;21cb
 	add a,001h		;21cc
 	daa			;21ce
-	ret c			;21cf
+	ret c			;21cf   ; 99: se queda
 	ld (hl),a			;21d0
 	ret			;21d1
 L_21D2:
@@ -4373,28 +4376,28 @@ L_21D2:
 	and a			;21d8
 	ret nz			;21d9
 	call L_21EA		;21da
-	call L_237C		;21dd
+	call carretera_pista		;21dd
 	call L_2AFD		;21e0
 	call L_2231		;21e3
 	call L_2577		;21e6
 	ret			;21e9
 L_21EA:
-	ld a,(0c047h)		;21ea
+	ld a,(0c047h)		;21ea   ; BATTLE: no hay boxes
 	cp 003h		;21ed
 	ret z			;21ef
-	ld hl,(0c112h)		;21f0
-	ld de,(0c121h)		;21f3
+	ld hl,(0c112h)		;21f0   ; el tramo del jugador
+	ld de,(0c121h)		;21f3   ; el de la entrada
 	and a			;21f7
 	sbc hl,de		;21f8
 	ld de,0000eh		;21fa
-	call L_1373		;21fd
+	call compara		;21fd
 	jr nc,L_220F		;2200
-	ld hl,0c40fh		;2202
+	ld hl,0c40fh		;2202   ; ya marcado?
 	ld a,(hl)			;2205
 	and a			;2206
 	ret nz			;2207
-	ld (hl),001h		;2208
-	xor a			;220a
+	ld (hl),001h		;2208   ; 0xC40F = 1
+	xor a			;220a   ; 0xC123 = 0
 	ld (0c123h),a		;220b
 	ret			;220e
 L_220F:
@@ -4413,18 +4416,18 @@ DATA_2210:
 
 
 L_2231:
-	ld a,(0c039h)		;2231
-	ld hl,02256h		;2234
+	ld a,(0c039h)		;2231   ; el circuito
+	ld hl,02256h		;2234   ; sus listas
 	call 0806bh		;2237   ; -> carg1 palabra_tabla
-	ld a,(0c111h)		;223a
+	ld a,(0c111h)		;223a   ; dentro del tramo
 	and 07fh		;223d
-	ld de,00014h		;223f
+	ld de,00014h		;223f   ; la tercera
 	cp 02ah		;2242
 	jp c,L_2252		;2244
-	ld de,0000ah		;2247
+	ld de,0000ah		;2247   ; la segunda
 	cp 054h		;224a
 	jp c,L_2252		;224c
-	ld de,00000h		;224f
+	ld de,00000h		;224f   ; la primera
 L_2252:
 	add hl,de			;2252
 	jp 08198h		;2253   ; -> carg1 paleta_lista
@@ -4463,7 +4466,7 @@ L_232A:
 	inc hl			;233a
 	ld (0c112h),hl		;233b
 	ld de,(0c116h)		;233e
-	call L_1373		;2342
+	call compara		;2342
 	ret c			;2345
 	ld hl,0c432h		;2346
 	ld a,(hl)			;2349
@@ -4491,147 +4494,147 @@ L_234F:
 	ld a,002h		;2376
 	ld (0c19ah),a		;2378
 	ret			;237b
-L_237C:
-	ld a,(0c40fh)		;237c
+carretera_pista:		; las curvas de los 15 tramos de delante a 0xD002
+	ld a,(0c40fh)		;237c   ; en el carril de boxes?
 	and a			;237f
 	jp nz,L_24C2		;2380
-	ld hl,(0c112h)		;2383
-	ld de,0cc02h		;2386
+	ld hl,(0c112h)		;2383   ; el tramo
+	ld de,0cc02h		;2386   ; + la pista
 	add hl,de			;2389
-	ld de,0d002h		;238a
-	ld bc,0000fh		;238d
+	ld de,0d002h		;238a   ; a 0xD002
+	ld bc,0000fh		;238d   ; 15 tramos
 	ldir		;2390
-	xor a			;2392
+	xor a			;2392   ; 0xD040 = 0
 	ld (0d040h),a		;2393
-	ld ix,0d002h		;2396
-	ld iy,0d89fh		;239a
-	ld a,(0c111h)		;239e
+	ld ix,0d002h		;2396   ; las curvas
+	ld iy,0d89fh		;239a   ; la tabla, desde abajo
+	ld a,(0c111h)		;239e   ; el punto dentro del tramo...
 	rra			;23a1
 	rra			;23a2
 	rra			;23a3
-	and 01fh		;23a4
-	ld hl,02462h		;23a6
+	and 01fh		;23a4   ; ...en 32 partes
+	ld hl,02462h		;23a6   ; la linea donde empieza el siguiente
 	call 08074h		;23a9   ; -> carg1 suma_hl
 	ld a,(hl)			;23ac
 	ld (ix-002h),a		;23ad
-	ld hl,00000h		;23b0
+	ld hl,00000h		;23b0   ; a 0
 	ld e,l			;23b3
 	ld d,l			;23b4
 	ld c,l			;23b5
 	ld b,l			;23b6
-	ld a,(ix+000h)		;23b7
-	and 03fh		;23ba
+	ld a,(ix+000h)		;23b7   ; la curva del tramo
+	and 03fh		;23ba   ; 6 bits
 	ld (ix-001h),a		;23bc
-	bit 5,a		;23bf
+	bit 5,a		;23bf   ; negativa?
 	jr z,L_23C6		;23c1
-	or 0c0h		;23c3
+	or 0c0h		;23c3   ; con signo
 	dec b			;23c5
 L_23C6:
 	ld c,a			;23c6
 	exx			;23c7
-	call L_2446		;23c8
+	call paso_perspectiva		;23c8   ; el paso de perspectiva
 	exx			;23cb
-	ld a,04eh		;23cc
-L_23CE:
+	ld a,04eh		;23cc   ; 78 lineas
+carretera_linea:		; una linea: la pendiente += curva; el desplazamiento += pendiente; a la tabla
 	ex af,af'			;23ce
-	ld a,c			;23cf
+	ld a,c			;23cf   ; pendiente...
 	add a,e			;23d0
-	ld e,a			;23d1
+	ld e,a			;23d1   ; E
 	ld a,b			;23d2
 	adc a,d			;23d3
-	ld d,a			;23d4
-	add hl,de			;23d5
+	ld d,a			;23d4   ; D
+	add hl,de			;23d5   ; ...desplazamiento
 	exx			;23d6
-	ld a,h			;23d7
+	ld a,h			;23d7   ; la parte alta de la curva de la parrilla (registros de reserva)
 	exx			;23d8
-	add a,l			;23d9
-	ld (iy-001h),a		;23da
+	add a,l			;23d9   ; + la baja
+	ld (iy-001h),a		;23da   ; la parte baja
 	exx			;23dd
-	ld a,h			;23de
-	add hl,bc			;23df
+	ld a,h			;23de   ; su parte alta
+	add hl,bc			;23df   ; la curva de reserva += su paso
 	exx			;23e0
-	add a,h			;23e1
-	ld (iy+000h),a		;23e2
-	dec iy		;23e5
+	add a,h			;23e1   ; + la alta
+	ld (iy+000h),a		;23e2   ; la alta
+	dec iy		;23e5   ; la linea de arriba
 	dec iy		;23e7
-	ex af,af'			;23e9
-	cp (ix-002h)		;23ea
+	ex af,af'			;23e9   ; el contador de lineas
+	cp (ix-002h)		;23ea   ; empieza otro tramo aqui?
 	jr nz,L_2436		;23ed
-	ex af,af'			;23ef
+	ex af,af'			;23ef   ; se guarda
 	push hl			;23f0
 	push de			;23f1
-	ld hl,0d040h		;23f2
+	ld hl,0d040h		;23f2   ; cuantos tramos
 	ld a,(hl)			;23f5
-	cp 005h		;23f6
-	jr c,L_2407		;23f8
-	cp 00fh		;23fa
+	cp 005h		;23f6   ; los 5 primeros: de la tabla 0x245A
+	jr c,linea_tramo		;23f8
+	cp 00fh		;23fa   ; del 5 al 14: la linea del siguiente
 	jr nc,L_2404		;23fc
-	ex af,af'			;23fe
+	ex af,af'			;23fe   ; la linea de este tramo...
 	ld e,a			;23ff
 	ex af,af'			;2400
-	ld a,e			;2401
-	jr L_2423		;2402
+	ld a,e			;2401   ; ...= la de ahora
+	jr tramo_sig		;2402
 L_2404:
 	ex af,af'			;2404
 	jr L_2436		;2405
-L_2407:
-	inc (hl)			;2407
-	add a,a			;2408
+linea_tramo:		; la linea del siguiente cambio: de 0x245A[n] + 0xC111 / 16
+	inc (hl)			;2407   ; uno mas
+	add a,a			;2408   ; x 2
 	ld e,a			;2409
 	ld d,000h		;240a
-	ld hl,0245ah		;240c
+	ld hl,0245ah		;240c   ; la tabla de 0x245A
 	add hl,de			;240f
-	ld e,(hl)			;2410
+	ld e,(hl)			;2410   ; la tabla de ese tramo
 	inc hl			;2411
 	ld d,(hl)			;2412
-	ld a,(0c111h)		;2413
-	rra			;2416
+	ld a,(0c111h)		;2413   ; el punto dentro del tramo
+	rra			;2416   ; / 16
 	rra			;2417
 	rra			;2418
 	rra			;2419
 	and 00fh		;241a
-	add a,e			;241c
+	add a,e			;241c   ; + la tabla
 	ld e,a			;241d
 	jr nc,L_2421		;241e
 	inc d			;2420
 L_2421:
 	ld a,(de)			;2421
 	inc hl			;2422
-L_2423:
-	inc ix		;2423
-	ld (ix-002h),a		;2425
+tramo_sig:		; el tramo siguiente; si su curva es otra, se pone
+	inc ix		;2423   ; la curva siguiente
+	ld (ix-002h),a		;2425   ; la linea donde cambia
 	pop de			;2428
 	pop hl			;2429
-	ld a,(ix+000h)		;242a
+	ld a,(ix+000h)		;242a   ; la curva del tramo
 	and 03fh		;242d
-	cp (ix-001h)		;242f
-	call nz,L_243B		;2432
+	cp (ix-001h)		;242f   ; otra?
+	call nz,curva_signo		;2432
 	ex af,af'			;2435
 L_2436:
 	dec a			;2436
-	jp nz,L_23CE		;2437
+	jp nz,carretera_linea		;2437
 	ret			;243a
-L_243B:
-	ld c,a			;243b
+curva_signo:		; BC = la curva A con signo
+	ld c,a			;243b   ; positiva
 	ld b,000h		;243c
-	bit 5,a		;243e
+	bit 5,a		;243e   ; negativa?
 	ret z			;2440
-	dec b			;2441
-	or 0c0h		;2442
+	dec b			;2441   ; B = 0xFF
+	or 0c0h		;2442   ; C con el signo
 	ld c,a			;2444
 	ret			;2445
-L_2446:
-	ld bc,(0c118h)		;2446
-	ld h,b			;244a
+paso_perspectiva:		; BC = -0xC118 (lo que la carretera se aparta del coche, que pone la camara), HL = 0xC118 x 64: la carretera se corre linea a linea en perspectiva
+	ld bc,(0c118h)		;2446   ; 0xC118
+	ld h,b			;244a   ; HL = 0xC118
 	ld l,c			;244b
-	ld a,b			;244c
-	cpl			;244d
+	ld a,b			;244c   ; negativo
+	cpl			;244d   ; complemento...
 	ld b,a			;244e
 	ld a,c			;244f
-	cpl			;2450
+	cpl			;2450   ; ...de las dos partes
 	ld c,a			;2451
-	inc bc			;2452
-	add hl,hl			;2453
+	inc bc			;2452   ; BC = -0xC118
+	add hl,hl			;2453   ; x 64
 	add hl,hl			;2454
 	add hl,hl			;2455
 	add hl,hl			;2456
@@ -4656,80 +4659,80 @@ DATA_245A:
 
 
 L_24C2:
-	call L_2446		;24c2
-	ld de,0d89fh		;24c5
-	ld a,04eh		;24c8
+	call paso_perspectiva		;24c2   ; el paso
+	ld de,0d89fh		;24c5   ; la tabla
+	ld a,04eh		;24c8   ; 78 lineas
 L_24CA:
-	ex de,hl			;24ca
-	ld (hl),d			;24cb
+	ex de,hl			;24ca   ; a la tabla...
+	ld (hl),d			;24cb   ; ...la parte alta
 	dec l			;24cc
-	ld (hl),e			;24cd
+	ld (hl),e			;24cd   ; ...la baja
 	dec l			;24ce
 	ex de,hl			;24cf
-	add hl,bc			;24d0
-	dec a			;24d1
+	add hl,bc			;24d0   ; + el paso
+	dec a			;24d1   ; las 78
 	jr nz,L_24CA		;24d2
-	ld a,(0c121h)		;24d4
+	ld a,(0c121h)		;24d4   ; el tramo de la entrada
 	ld d,a			;24d7
 	ld e,000h		;24d8
-	ld hl,(0c111h)		;24da
+	ld hl,(0c111h)		;24da   ; lo que se ha avanzado desde ella...
 	and a			;24dd
 	sbc hl,de		;24de
-	add hl,hl			;24e0
+	add hl,hl			;24e0   ; ...x 16
 	add hl,hl			;24e1
 	add hl,hl			;24e2
 	add hl,hl			;24e3
-	ld c,h			;24e4
-	ld hl,0c123h		;24e5
+	ld c,h			;24e4   ; C = la linea a la que se ha llegado
+	ld hl,0c123h		;24e5   ; la linea de 0xC123
 	ld a,(hl)			;24e8
-	ld de,02537h		;24e9
+	ld de,02537h		;24e9   ; la tabla de lineas
 	call 08079h		;24ec   ; -> carg1 suma_de
-L_24EF:
-	ld a,(hl)			;24ef
-	cp 050h		;24f0
+boxes_linea:		; sube 0xC123 mientras la tabla lo pida (hasta 0x50)
+	ld a,(hl)			;24ef   ; la linea de 0xC123
+	cp 050h		;24f0   ; al final: se acabo el carril
 	jr nc,L_24FC		;24f2
-	ld a,(de)			;24f4
-	cp c			;24f5
-	jr nc,L_2501		;24f6
-	inc (hl)			;24f8
+	ld a,(de)			;24f4   ; la de la tabla
+	cp c			;24f5   ; aun por debajo?
+	jr nc,boxes_tabla		;24f6
+	inc (hl)			;24f8   ; una mas
 	inc de			;24f9
-	jr L_24EF		;24fa
+	jr boxes_linea		;24fa
 L_24FC:
 	xor a			;24fc
 	ld (0c40fh),a		;24fd
 	ret			;2500
-L_2501:
-	ld a,(hl)			;2501
-	ld hl,0d89fh		;2502
-	ld de,0c69fh		;2505
-	sub 050h		;2508
-	jr z,L_2514		;250a
-	neg		;250c
-	add a,a			;250e
+boxes_tabla:		; la segunda tabla: copia de la primera y, desde la linea 0xC123, + la curva de 0xC4FE
+	ld a,(hl)			;2501   ; la linea a la que se llega
+	ld hl,0d89fh		;2502   ; la primera tabla
+	ld de,0c69fh		;2505   ; la segunda tabla
+	sub 050h		;2508   ; desde la linea 0x50...
+	jr z,boxes_suma		;250a
+	neg		;250c   ; ...hacia atras: las que se copian
+	add a,a			;250e   ; x 2 bytes
 	ld c,a			;250f
 	ld b,000h		;2510
-	lddr		;2512
-L_2514:
-	ld a,(0c123h)		;2514
+	lddr		;2512   ; copia
+boxes_suma:		; 0xC123 lineas con la curva sumada
+	ld a,(0c123h)		;2514   ; lineas con la curva sumada
 	and a			;2517
-	ret z			;2518
-	ld bc,0c4feh		;2519
-	dec e			;251c
+	ret z			;2518   ; ninguna
+	ld bc,0c4feh		;2519   ; la curva
+	dec e			;251c   ; la palabra de arriba
 	dec l			;251d
 	exx			;251e
-	ld b,a			;251f
-L_2520:
-	exx			;2520
-	ld a,(bc)			;2521
-	add a,(hl)			;2522
-	ld (de),a			;2523
-	inc c			;2524
+	ld b,a			;251f   ; B = las lineas
+boxes_suma1:		; una linea (16 bits)
+	exx			;2520   ; BC = 0xC4FE, HL = la primera tabla, DE = la segunda
+	ld a,(bc)			;2521   ; la curva de 0xC4FE...
+	add a,(hl)			;2522   ; ...+ la de la carretera...
+	ld (de),a			;2523   ; ...a la segunda tabla
+	inc c			;2524   ; el byte alto
 	inc l			;2525
 	inc e			;2526
-	ld a,(bc)			;2527
+	ld a,(bc)			;2527   ; la parte alta
 	adc a,(hl)			;2528
 	ld (de),a			;2529
-	dec c			;252a
+	dec c			;252a   ; la palabra de antes
 	dec c			;252b
 	dec c			;252c
 	dec l			;252d
@@ -4739,7 +4742,7 @@ L_2520:
 	dec e			;2531
 	dec e			;2532
 	exx			;2533
-	djnz L_2520		;2534
+	djnz boxes_suma1		;2534   ; las lineas
 	ret			;2536
 
 ; ----------------------------------------------------------------------
@@ -4756,55 +4759,55 @@ DATA_2537:
 
 
 L_2577:
-	ld hl,(0c022h)		;2577
-	ld (0d001h),hl		;257a
-	call L_271A		;257d
-	ld hl,(0c022h)		;2580
+	ld hl,(0c022h)		;2577   ; el de antes
+	ld (0d001h),hl		;257a   ; se guarda
+	call L_271A		;257d   ; se mueve
+	ld hl,(0c022h)		;2580   ; el de ahora
 	ld de,(0d001h)		;2583
 	and a			;2587
-	sbc hl,de		;2588
-	ld (0c436h),hl		;258a
-	ld a,(0c023h)		;258d
+	sbc hl,de		;2588   ; - el de antes
+	ld (0c436h),hl		;258a   ; 0xC436
+	ld a,(0c023h)		;258d   ; la columna de antes...
 	ld c,a			;2590
-	ld a,(0d002h)		;2591
-	xor c			;2594
+	ld a,(0d002h)		;2591   ; ...y la de ahora
+	xor c			;2594   ; hacia el otro lado?
 	jp m,L_25B4		;2595
-	call L_2607		;2598
-	ld a,b			;259b
-	dec a			;259c
+	call piezas_cuantas		;2598
+	ld a,b			;259b   ; cuantas
+	dec a			;259c   ; una sola columna: nada
 	ret z			;259d
-	call L_261B		;259e
-	call L_2630		;25a1
-	call L_2639		;25a4
-	call L_2654		;25a7
-	ld e,010h		;25aa
+	call L_261B		;259e   ; la pieza del borde
+	call pieza_y		;25a1   ; su fila
+	call pieza_x		;25a4   ; la x de origen
+	call pieza_dx		;25a7   ; la de destino
+	ld e,010h		;25aa   ; a la fila 0x10, 32 de alto...
 	ld c,020h		;25ac
-	ld a,003h		;25ae
+	ld a,003h		;25ae   ; ...de la pagina 3 a la 0
 	call 082ceh		;25b0   ; -> carg1 copia
 	ret			;25b3
 L_25B4:
-	call L_2664		;25b4
+	call piezas_borde		;25b4   ; cuanto falta
 	ld a,b			;25b7
-	dec a			;25b8
+	dec a			;25b8   ; una sola?
 	jr z,L_25D0		;25b9
-	call L_261B		;25bb
-	call L_2630		;25be
-	call L_2679		;25c1
-	call L_268B		;25c4
-	ld e,010h		;25c7
+	call L_261B		;25bb   ; la pieza del borde
+	call pieza_y		;25be   ; su fila
+	call pieza_x3		;25c1   ; la x de origen
+	call pieza_dx3		;25c4   ; la de destino
+	ld e,010h		;25c7   ; a la fila 16, 32 de alto
 	ld c,020h		;25c9
-	ld a,003h		;25cb
+	ld a,003h		;25cb   ; de la pagina 3 a la 0
 	call 082ceh		;25cd   ; -> carg1 copia
 L_25D0:
-	call L_2699		;25d0
-	call L_26E5		;25d3
-	call L_261B		;25d6
-	call L_2630		;25d9
-	call L_26FA		;25dc
-	call L_270C		;25df
-	ld e,010h		;25e2
+	call L_2699		;25d0   ; la pieza nueva
+	call borde3		;25d3   ; cuanto
+	call L_261B		;25d6   ; la del borde
+	call pieza_y		;25d9   ; su fila
+	call pieza_x4		;25dc   ; la x de origen
+	call pieza_dx4		;25df   ; la de destino
+	ld e,010h		;25e2   ; a la fila 16, 32 de alto
 	ld c,020h		;25e4
-	ld a,003h		;25e6
+	ld a,003h		;25e6   ; de la pagina 3 a la 0
 	call 082ceh		;25e8   ; -> carg1 copia
 	ret			;25eb
 L_25EC:
@@ -4819,79 +4822,79 @@ L_25EC:
 	ld bc,00003h		;2601
 	ldir		;2604
 	ret			;2606
-L_2607:
-	ld a,(0c023h)		;2607
-	ld hl,0d002h		;260a
+piezas_cuantas:		; B = las columnas que se ha movido el paisaje + 1 (+ 1 mas hacia la derecha)
+	ld a,(0c023h)		;2607   ; la columna de ahora
+	ld hl,0d002h		;260a   ; menos la de antes
 	sub (hl)			;260d
 	jr nc,L_2612		;260e
-	neg		;2610
+	neg		;2610   ; sin signo
 L_2612:
 	inc a			;2612
 	ld b,a			;2613
-	ld a,(0d000h)		;2614
+	ld a,(0d000h)		;2614   ; hacia que lado (0xD000)
 	and a			;2617
 	ret z			;2618
 	inc b			;2619
 	ret			;261a
 L_261B:
-	ld a,(0d000h)		;261b
+	ld a,(0d000h)		;261b   ; el lado
 	and a			;261e
-	ld a,(0c19dh)		;261f
+	ld a,(0c19dh)		;261f   ; el giro
 	jr nz,L_2626		;2622
-	add a,002h		;2624
+	add a,002h		;2624   ; el otro borde
 L_2626:
 	and 003h		;2626
-	ld hl,0c19fh		;2628
+	ld hl,0c19fh		;2628   ; las piezas
 	call 08074h		;262b   ; -> carg1 suma_hl
 	ld c,(hl)			;262e
 	ret			;262f
-L_2630:
-	ld a,c			;2630
-	and 006h		;2631
-	add a,a			;2633
+pieza_y:		; L = (bits 1-2 de la pieza) x 32: la fila en la pagina 3
+	ld a,c			;2630   ; la pieza
+	and 006h		;2631   ; bits 1-2
+	add a,a			;2633   ; x 32
 	add a,a			;2634
 	add a,a			;2635
 	add a,a			;2636
 	ld l,a			;2637
 	ret			;2638
-L_2639:
-	ld a,c			;2639
+pieza_x:		; H = la x de origen: la columna (de antes o de ahora, segun el lado) + 128 si la pieza tiene el bit 0
+	ld a,c			;2639   ; bit 0 de la pieza: 128
 	and 001h		;263a
-	rrca			;263c
+	rrca			;263c   ; x 128
 	ld e,a			;263d
-	ld a,(0d000h)		;263e
+	ld a,(0d000h)		;263e   ; el lado
 	and a			;2641
-	jr nz,L_264C		;2642
-	ld a,(0d002h)		;2644
+	jr nz,pieza_x2		;2642
+	ld a,(0d002h)		;2644   ; la columna de antes
 	and 07fh		;2647
-	add a,e			;2649
-	ld h,a			;264a
+	add a,e			;2649   ; + el bit
+	ld h,a			;264a   ; H
 	ret			;264b
-L_264C:
+pieza_x2:		; la de ahora
 	ld a,(0c023h)		;264c
 	and 07fh		;264f
 	add a,e			;2651
 	ld h,a			;2652
 	ret			;2653
-L_2654:
-	ld a,(0d000h)		;2654
+pieza_dx:		; D = la x de destino: la columna de antes (o la de ahora)
+	ld a,(0d000h)		;2654   ; el lado
 	and a			;2657
 	jr nz,L_265F		;2658
-	ld a,(0d002h)		;265a
+	ld a,(0d002h)		;265a   ; la de antes
 	ld d,a			;265d
 	ret			;265e
 L_265F:
 	ld a,(0c023h)		;265f
 	ld d,a			;2662
 	ret			;2663
-L_2664:
-	ld a,(0d002h)		;2664
+piezas_borde:		; B = lo que falta hasta el borde de la pieza (hacia un lado u otro)
+	ld a,(0d002h)		;2664   ; la columna de antes
 	and 07fh		;2667
 	ld b,a			;2669
-	ld a,(0d000h)		;266a
+	ld a,(0d000h)		;266a   ; el lado
 	and a			;266d
 	jr nz,L_2676		;266e
-	ld a,080h		;2670
+	ld a,080h		;2670   ; hasta 128
 	sub b			;2672
 	inc a			;2673
 	ld b,a			;2674
@@ -4900,26 +4903,26 @@ L_2676:
 	inc b			;2676
 	inc b			;2677
 	ret			;2678
-L_2679:
-	ld a,c			;2679
+pieza_x3:		; la x de origen para la segunda copia
+	ld a,c			;2679   ; bit 0 de la pieza: 128
 	and 001h		;267a
-	rrca			;267c
+	rrca			;267c   ; x 128
 	ld h,a			;267d
-	ld a,(0d000h)		;267e
+	ld a,(0d000h)		;267e   ; el lado
 	and a			;2681
 	ret nz			;2682
-	ld a,(0d002h)		;2683
+	ld a,(0d002h)		;2683   ; la columna de antes
 	and 07fh		;2686
 	add a,h			;2688
-	ld h,a			;2689
+	ld h,a			;2689   ; H
 	ret			;268a
-L_268B:
-	ld a,(0d002h)		;268b
+pieza_dx3:		; la x de destino para la segunda copia
+	ld a,(0d002h)		;268b   ; la de antes
 	ld d,a			;268e
-	ld a,(0d000h)		;268f
+	ld a,(0d000h)		;268f   ; el lado
 	and a			;2692
 	ret z			;2693
-	ld a,d			;2694
+	ld a,d			;2694   ; solo el bit 7
 	and 080h		;2695
 	ld d,a			;2697
 	ret			;2698
@@ -4948,7 +4951,7 @@ L_26A3:
 	add hl,de			;26be
 	ld a,(hl)			;26bf
 	cp 0ffh		;26c0
-	jr nz,L_26D1		;26c2
+	jr nz,pieza_pon		;26c2
 	ld a,001h		;26c4
 	ld (0c435h),a		;26c6
 	ld (0c19eh),a		;26c9
@@ -4956,55 +4959,55 @@ L_26A3:
 	sbc hl,de		;26cd
 	inc hl			;26cf
 	ld a,(hl)			;26d0
-L_26D1:
-	ld b,a			;26d1
-	ld a,(0d000h)		;26d2
+pieza_pon:		; en el hueco del borde
+	ld b,a			;26d1   ; B = la pieza
+	ld a,(0d000h)		;26d2   ; el lado
 	and a			;26d5
 	ld a,c			;26d6
 	jr nz,L_26DB		;26d7
-	add a,002h		;26d9
+	add a,002h		;26d9   ; el otro borde
 L_26DB:
 	and 003h		;26db
 	ld hl,0c19fh		;26dd
 	call 08074h		;26e0   ; -> carg1 suma_hl
 	ld (hl),b			;26e3
 	ret			;26e4
-L_26E5:
-	ld a,(0c023h)		;26e5
+borde3:		; B = lo que falta hasta el borde (la columna de ahora)
+	ld a,(0c023h)		;26e5   ; la columna de ahora
 	and 07fh		;26e8
 	ld b,a			;26ea
-	ld a,(0d000h)		;26eb
+	ld a,(0d000h)		;26eb   ; el lado
 	and a			;26ee
-	jr nz,L_26F4		;26ef
-	inc b			;26f1
+	jr nz,borde4		;26ef
+	inc b			;26f1   ; + 2
 	inc b			;26f2
 	ret			;26f3
-L_26F4:
+borde4:		; hacia el otro lado
 	ld a,080h		;26f4
 	sub b			;26f6
 	ld b,a			;26f7
 	inc b			;26f8
 	ret			;26f9
-L_26FA:
-	ld a,c			;26fa
+pieza_x4:		; la x de origen de la pieza nueva
+	ld a,c			;26fa   ; bit 0 de la pieza: 128
 	and 001h		;26fb
-	rrca			;26fd
+	rrca			;26fd   ; x 128
 	ld h,a			;26fe
-	ld a,(0d000h)		;26ff
+	ld a,(0d000h)		;26ff   ; el lado
 	and a			;2702
 	ret z			;2703
-	ld a,(0c023h)		;2704
+	ld a,(0c023h)		;2704   ; la columna de ahora
 	and 07fh		;2707
 	add a,h			;2709
-	ld h,a			;270a
+	ld h,a			;270a   ; H
 	ret			;270b
-L_270C:
-	ld a,(0c023h)		;270c
+pieza_dx4:		; la x de destino de la pieza nueva
+	ld a,(0c023h)		;270c   ; la de ahora
 	ld d,a			;270f
-	ld a,(0d000h)		;2710
+	ld a,(0d000h)		;2710   ; el lado
 	and a			;2713
 	ret nz			;2714
-	ld a,d			;2715
+	ld a,d			;2715   ; solo el bit 7
 	and 080h		;2716
 	ld d,a			;2718
 	ret			;2719
@@ -5125,23 +5128,23 @@ DATA_27A7:
 
 
 L_292F:
-	ld hl,0d010h		;292f
-	ld b,040h		;2932
-L_2934:
+	ld hl,0d010h		;292f   ; los colores
+	ld b,040h		;2932   ; 64 lineas
+color_6:		; uno
 	ld (hl),006h		;2934
 	inc hl			;2936
-	djnz L_2934		;2937
-	ld b,010h		;2939
-	ld hl,0294ch		;293b
-L_293E:
+	djnz color_6		;2937
+	ld b,010h		;2939   ; 16 trozos
+	ld hl,0294ch		;293b   ; sus listas
+trozo_sig:		; uno
 	push bc			;293e
 	push hl			;293f
-	call L_2A1C		;2940
+	call trozo		;2940   ; un trozo
 	pop hl			;2943
-	ld de,0000dh		;2944
+	ld de,0000dh		;2944   ; 13 bytes por trozo
 	add hl,de			;2947
 	pop bc			;2948
-	djnz L_293E		;2949
+	djnz trozo_sig		;2949   ; los 16
 	ret			;294b
 
 ; ----------------------------------------------------------------------
@@ -5166,37 +5169,37 @@ DATA_294C:
 ; ======================================================================
 
 
-L_2A1C:
-	ld de,0d000h		;2a1c
+trozo:		; un trozo: sus 13 bytes a 0xD000 y una raya por linea; la x y el ancho crecen con su paso cada linea
+	ld de,0d000h		;2a1c   ; a 0xD000
 	ld bc,0000dh		;2a1f
 	ldir		;2a22
-	ld de,(0d008h)		;2a24
-	ld bc,(0d00bh)		;2a28
+	ld de,(0d008h)		;2a24   ; los colores de cada linea
+	ld bc,(0d00bh)		;2a28   ; B = lineas, C = la primera
 L_2A2C:
-	push bc			;2a2c
-	ld l,c			;2a2d
-	ld a,(0d001h)		;2a2e
+	push bc			;2a2c   ; las lineas
+	ld l,c			;2a2d   ; L = la linea
+	ld a,(0d001h)		;2a2e   ; H = la x
 	ld h,a			;2a31
-	ld a,(0d005h)		;2a32
+	ld a,(0d005h)		;2a32   ; B = el ancho
 	ld b,a			;2a35
-	ld a,(de)			;2a36
+	ld a,(de)			;2a36   ; C = el color
 	ld c,a			;2a37
 	push de			;2a38
-	ld a,(0d00ah)		;2a39
+	ld a,(0d00ah)		;2a39   ; E = la pagina
 	ld e,a			;2a3c
 	call 081d2h		;2a3d   ; -> carg1 raya_h_pag
-	ld hl,(0d000h)		;2a40
+	ld hl,(0d000h)		;2a40   ; x += su paso
 	ld de,(0d002h)		;2a43
 	add hl,de			;2a47
 	ld (0d000h),hl		;2a48
-	ld hl,(0d004h)		;2a4b
+	ld hl,(0d004h)		;2a4b   ; ancho += su paso
 	ld de,(0d006h)		;2a4e
 	add hl,de			;2a52
 	ld (0d004h),hl		;2a53
 	pop de			;2a56
-	inc de			;2a57
+	inc de			;2a57   ; el color de la linea siguiente
 	pop bc			;2a58
-	inc c			;2a59
+	inc c			;2a59   ; la linea siguiente
 	djnz L_2A2C		;2a5a
 	ret			;2a5c
 
@@ -5220,8 +5223,8 @@ DATA_2A5D:
 
 
 L_2AFD:
-	call L_2B04		;2afd
-	call L_2C82		;2b00
+	call L_2B04		;2afd   ; el paso del evento
+	call L_2C82		;2b00   ; su dibujo
 	ret			;2b03
 L_2B04:
 	ld a,(0c196h)		;2b04
@@ -5237,96 +5240,96 @@ DATA_2B0A:
 ; ======================================================================
 
 
-L_2B1A:
+evento_espera:		; 0xC190 = 0; si el tramo de delante tiene el bit 6, al paso 1; con el bit 7, al 4; las cuentas a 0
 	xor a			;2b1a
 	ld (0c190h),a		;2b1b
-	call L_2C26		;2b1e
-	ret z			;2b21
-	ld hl,00000h		;2b22
+	call tramo_marca		;2b1e   ; el tramo + 6
+	ret z			;2b21   ; nada
+	ld hl,00000h		;2b22   ; las cuentas a 0
 	ld (0c193h),hl		;2b25
 	ld (0c194h),hl		;2b28
-	and 040h		;2b2b
+	and 040h		;2b2b   ; el bit 6?
 	ld a,001h		;2b2d
 	jr nz,L_2B33		;2b2f
-	ld a,004h		;2b31
+	ld a,004h		;2b31   ; el bit 7: paso 4
 L_2B33:
 	ld (0c196h),a		;2b33
 	ret			;2b36
-L_2B37:
-	call L_2C3A		;2b37
-	call L_2BFB		;2b3a
-	ld a,(0c190h)		;2b3d
+evento_1:		; avanza la animacion (tabla 0x2C5C) y cada 4 cuadros baja el desplazamiento vertical; desde el paso 9 de la animacion, al paso 2
+	call L_2C3A		;2b37   ; la animacion
+	call L_2BFB		;2b3a   ; el desplazamiento
+	ld a,(0c190h)		;2b3d   ; 9 o mas?
 	cp 009h		;2b40
 	ret c			;2b42
 L_2B43:
 	ld hl,0c196h		;2b43
 	inc (hl)			;2b46
 	ret			;2b47
-L_2B48:
-	call L_2C01		;2b48
-	call L_2C26		;2b4b
+evento_2:		; baja el desplazamiento vertical mientras el tramo siga marcado; al acabar, al paso 3
+	call desplaz_baja		;2b48   ; baja
+	call tramo_marca		;2b4b   ; marcado?
 	ret nz			;2b4e
 	jr L_2B43		;2b4f
-L_2B51:
-	call L_2C01		;2b51
+evento_3:		; baja, avanza la animacion y las lineas tapadas; a los 15 pasos, vuelta a esperar
+	call desplaz_baja		;2b51
 	call L_2C3A		;2b54
-	call L_2BA5		;2b57
-	ld a,(0c190h)		;2b5a
+	call lineas_tapadas		;2b57
+	ld a,(0c190h)		;2b5a   ; 15?
 	cp 00fh		;2b5d
 	ret c			;2b5f
-	xor a			;2b60
+	xor a			;2b60   ; vuelta a esperar
 	ld (0c196h),a		;2b61
 	ret			;2b64
-L_2B65:
-	call L_2C35		;2b65
-	ld a,(0c190h)		;2b68
+evento_4:		; avanza la animacion (tabla 0x2C6F): hasta el paso 23, las lineas tapadas; desde el 23, el desplazamiento vertical en negativo; a los 29, paso 5
+	call L_2C35		;2b65   ; la animacion
+	ld a,(0c190h)		;2b68   ; 23?
 	cp 017h		;2b6b
 	push af			;2b6d
-	call c,L_2BA5		;2b6e
+	call c,lineas_tapadas		;2b6e
 	pop af			;2b71
-	call nc,L_2B9B		;2b72
-	ld a,(0c190h)		;2b75
+	call nc,desplaz_neg		;2b72
+	ld a,(0c190h)		;2b75   ; 29?
 	cp 01dh		;2b78
 	ret c			;2b7a
 	jr L_2B43		;2b7b
-L_2B7D:
-	call L_2BCE		;2b7d
+evento_5:		; sube el desplazamiento vertical (hasta 13); a 13, paso 6
+	call desplaz_sube		;2b7d
 	ld a,(0c029h)		;2b80
 	cp 00dh		;2b83
 	ret c			;2b85
 	jr L_2B43		;2b86
 L_2B88:
-	call L_2C26		;2b88
+	call tramo_marca		;2b88
 	ret nz			;2b8b
 	jr L_2B43		;2b8c
-L_2B8E:
-	call L_2BDB		;2b8e
-	ld a,(0c029h)		;2b91
+evento_7:		; baja el desplazamiento vertical hasta 0 y vuelta a esperar
+	call desplaz_baja0		;2b8e   ; baja
+	ld a,(0c029h)		;2b91   ; 0 ya?
 	and a			;2b94
 	ret nz			;2b95
-	xor a			;2b96
+	xor a			;2b96   ; vuelta a esperar
 	ld (0c196h),a		;2b97
 	ret			;2b9a
-L_2B9B:
-	call L_2BA5		;2b9b
+desplaz_neg:		; si las lineas tapadas no cambian, el desplazamiento vertical = - lo de la tabla
+	call lineas_tapadas		;2b9b
 	ret c			;2b9e
 	neg		;2b9f
 	ld (0c029h),a		;2ba1
 	ret			;2ba4
-L_2BA5:
-	ld a,(0c190h)		;2ba5
-	sub 010h		;2ba8
+lineas_tapadas:		; con la animacion en el paso 16 o mas: 0xC03A = 0x2BBE[paso - 16] si es mayor que - desplazamiento; acarreo si no
+	ld a,(0c190h)		;2ba5   ; el paso
+	sub 010h		;2ba8   ; menos de 16: nada
 	ret c			;2baa
-	ld hl,02bbeh		;2bab
+	ld hl,02bbeh		;2bab   ; la tabla
 	ld e,a			;2bae
 	ld d,000h		;2baf
 	add hl,de			;2bb1
-	ld a,(0c029h)		;2bb2
+	ld a,(0c029h)		;2bb2   ; - el desplazamiento
 	neg		;2bb5
 	cp (hl)			;2bb7
-	ret c			;2bb8
+	ret c			;2bb8   ; por debajo: nada
 	ld a,(hl)			;2bb9
-	ld (0c03ah),a		;2bba
+	ld (0c03ah),a		;2bba   ; las lineas tapadas
 	ret			;2bbd
 
 ; ----------------------------------------------------------------------
@@ -5339,23 +5342,23 @@ DATA_2BBE:
 ; ======================================================================
 
 
-L_2BCE:
-	call L_2C0F		;2bce
+desplaz_sube:		; cuando toca (0x2C0F), el desplazamiento vertical + 1 hasta 13
+	call toca		;2bce   ; toca?
 	ret nc			;2bd1
-	ld hl,0c029h		;2bd2
+	ld hl,0c029h		;2bd2   ; el desplazamiento vertical
 	ld a,(hl)			;2bd5
-	cp 00dh		;2bd6
+	cp 00dh		;2bd6   ; 13?
 	ret nc			;2bd8
-	inc (hl)			;2bd9
+	inc (hl)			;2bd9   ; + 1
 	ret			;2bda
-L_2BDB:
-	call L_2C0F		;2bdb
+desplaz_baja0:		; cuando toca, - 1 hasta 0
+	call toca		;2bdb   ; toca?
 	ret nc			;2bde
-	ld hl,0c029h		;2bdf
+	ld hl,0c029h		;2bdf   ; el desplazamiento vertical
 	ld a,(hl)			;2be2
 	and a			;2be3
-	ret z			;2be4
-	dec (hl)			;2be5
+	ret z			;2be4   ; 0: ya
+	dec (hl)			;2be5   ; - 1
 	ret			;2be6
 
 ; ----------------------------------------------------------------------
@@ -5373,60 +5376,60 @@ L_2BFB:
 	ld a,(0c003h)		;2bfb
 	and 003h		;2bfe
 	ret nz			;2c00
-L_2C01:
-	call L_2C0F		;2c01
+desplaz_baja:		; cuando toca, - 1 sin bajar de -24
+	call toca		;2c01   ; toca?
 	ret nc			;2c04
-	ld hl,0c029h		;2c05
+	ld hl,0c029h		;2c05   ; el desplazamiento vertical
 	ld a,(hl)			;2c08
-	dec a			;2c09
-	cp 0e8h		;2c0a
+	dec a			;2c09   ; - 1
+	cp 0e8h		;2c0a   ; -24?
 	ret c			;2c0c
 	ld (hl),a			;2c0d
 	ret			;2c0e
-L_2C0F:
-	ld hl,(0c114h)		;2c0f
-	ld de,(0c197h)		;2c12
-	add hl,hl			;2c16
+toca:		; 0xC197 += velocidad x 8; acarreo al pasar de 65535 (cada cierto camino recorrido)
+	ld hl,(0c114h)		;2c0f   ; la velocidad
+	ld de,(0c197h)		;2c12   ; lo acumulado
+	add hl,hl			;2c16   ; x 8
 	add hl,hl			;2c17
 	add hl,hl			;2c18
-	jr c,L_2C20		;2c19
+	jr c,toca_si		;2c19
 	add hl,de			;2c1b
 	ld (0c197h),hl		;2c1c
 	ret			;2c1f
-L_2C20:
+toca_si:		; acarreo
 	add hl,de			;2c20
 	ld (0c197h),hl		;2c21
 	scf			;2c24
 	ret			;2c25
-L_2C26:
-	ld hl,(0c112h)		;2c26
+tramo_marca:		; A = bits 6-7 del byte del tramo + 6 (Z si no hay marca)
+	ld hl,(0c112h)		;2c26   ; el tramo del jugador
 	ld de,0cc02h		;2c29
 	add hl,de			;2c2c
-	ld de,00006h		;2c2d
+	ld de,00006h		;2c2d   ; + 6
 	add hl,de			;2c30
 	ld a,(hl)			;2c31
 	and 0c0h		;2c32
 	ret			;2c34
 L_2C35:
 	ld bc,02c6fh		;2c35
-	jr L_2C3D		;2c38
+	jr anima		;2c38
 L_2C3A:
 	ld bc,02c5ch		;2c3a
-L_2C3D:
-	ld hl,(0c114h)		;2c3d
-	ld de,(0c193h)		;2c40
+anima:		; 0xC193-0xC195 += velocidad; 0xC190 = el byte de la tabla por lo recorrido (0xC194 x 2 / 256)
+	ld hl,(0c114h)		;2c3d   ; la velocidad
+	ld de,(0c193h)		;2c40   ; lo recorrido
 	add hl,de			;2c44
 	ld (0c193h),hl		;2c45
 	ld hl,0c195h		;2c48
 	ld a,(hl)			;2c4b
 	adc a,000h		;2c4c
 	ld (hl),a			;2c4e
-	ld hl,(0c194h)		;2c4f
+	ld hl,(0c194h)		;2c4f   ; lo recorrido...
 	add hl,hl			;2c52
-	ld l,h			;2c53
+	ld l,h			;2c53   ; .../ 128
 	ld h,000h		;2c54
 	add hl,bc			;2c56
-	ld a,(hl)			;2c57
+	ld a,(hl)			;2c57   ; el paso
 	ld (0c190h),a		;2c58
 	ret			;2c5b
 
@@ -5443,33 +5446,33 @@ DATA_2C5C:
 
 
 L_2C82:
-	ld hl,(0c190h)		;2c82
+	ld hl,(0c190h)		;2c82   ; el paso y el de antes
 	ld a,l			;2c85
 	and a			;2c86
-	ret z			;2c87
-	cp h			;2c88
+	ret z			;2c87   ; 0: nada
+	cp h			;2c88   ; el mismo: nada
 	ret z			;2c89
 	dec a			;2c8a
 	ret m			;2c8b
-	ld hl,02cbch		;2c8c
+	ld hl,02cbch		;2c8c   ; la lista
 	call 0806bh		;2c8f   ; -> carg1 palabra_tabla
-	ld b,(hl)			;2c92
+	ld b,(hl)			;2c92   ; n
 	inc hl			;2c93
 	push hl			;2c94
 	pop ix		;2c95
 L_2C97:
 	push bc			;2c97
-	ld h,(ix+000h)		;2c98
-	ld l,(ix+001h)		;2c9b
-	ld d,(ix+002h)		;2c9e
-	ld e,(ix+003h)		;2ca1
-	ld b,(ix+004h)		;2ca4
-	ld c,(ix+005h)		;2ca7
-	ld a,001h		;2caa
+	ld h,(ix+000h)		;2c98   ; SX
+	ld l,(ix+001h)		;2c9b   ; SY
+	ld d,(ix+002h)		;2c9e   ; DX
+	ld e,(ix+003h)		;2ca1   ; DY
+	ld b,(ix+004h)		;2ca4   ; ancho
+	ld c,(ix+005h)		;2ca7   ; alto
+	ld a,001h		;2caa   ; de la pagina 1 a la 0
 	push ix		;2cac
 	call 082ceh		;2cae   ; -> carg1 copia
 	pop ix		;2cb1
-	ld de,00006h		;2cb3
+	ld de,00006h		;2cb3   ; 6 bytes
 	add ix,de		;2cb6
 	pop bc			;2cb8
 	djnz L_2C97		;2cb9
@@ -5514,7 +5517,7 @@ DATA_2CBC:
 L_2E69:
 	ret			;2e69
 L_2E6A:
-	call L_2EB2		;2e6a
+	call coche_dibujo2		;2e6a
 	call L_2E71		;2e6d
 	ret			;2e70
 L_2E71:
@@ -5537,43 +5540,43 @@ L_2E71:
 	ld de,0c780h		;2e8a
 	exx			;2e8d
 	ld b,a			;2e8e
-L_2E8F:
-	exx			;2e8f
-	ld a,(hl)			;2e90
+coche_sprite:		; uno
+	exx			;2e8f   ; HL = la lista
+	ld a,(hl)			;2e90   ; Y = linea + dy
 	inc hl			;2e91
 	add a,c			;2e92
-	ld (de),a			;2e93
+	ld (de),a			;2e93   ; a la tabla
 	inc e			;2e94
-	ld a,(hl)			;2e95
+	ld a,(hl)			;2e95   ; X = x + dx
 	inc hl			;2e96
 	add a,b			;2e97
-	ld (de),a			;2e98
-	inc e			;2e99
+	ld (de),a			;2e98   ; a la tabla
+	inc e			;2e99   ; 4 bytes por sprite
 	inc e			;2e9a
 	inc e			;2e9b
 	exx			;2e9c
-	djnz L_2E8F		;2e9d
+	djnz coche_sprite		;2e9d   ; las n
 	exx			;2e9f
-	pop af			;2ea0
-	sub 008h		;2ea1
+	pop af			;2ea0   ; n
+	sub 008h		;2ea1   ; los que faltan hasta 8
 	neg		;2ea3
 	and a			;2ea5
 	ret z			;2ea6
-	ld b,a			;2ea7
-	ld a,0e0h		;2ea8
-L_2EAA:
-	ld (de),a			;2eaa
-	inc e			;2eab
+	ld b,a			;2ea7   ; B = cuantos
+	ld a,0e0h		;2ea8   ; Y = 0xE0
+esconde4:		; Y = 0xE0
+	ld (de),a			;2eaa   ; Y = 0xE0
+	inc e			;2eab   ; 4 bytes por sprite
 	inc e			;2eac
 	inc e			;2ead
 	inc e			;2eae
-	djnz L_2EAA		;2eaf
+	djnz esconde4		;2eaf
 	ret			;2eb1
-L_2EB2:
-	ld hl,0c405h		;2eb2
-	ld a,(hl)			;2eb5
+coche_dibujo2:		; si la postura (0xC405) ha cambiado (0xC406): las tiras de 64 x 1 (0x2EE2[postura]: en la demo no cuentan los ajustes) a la fila 0xF0 y las de 32 x 1 (0x2F12) a la 0xE0
+	ld hl,0c405h		;2eb2   ; la postura
+	ld a,(hl)			;2eb5   ; la de antes
 	inc l			;2eb6
-	cp (hl)			;2eb7
+	cp (hl)			;2eb7   ; la misma: nada
 	ret z			;2eb8
 	ld (hl),a			;2eb9
 	ld l,a			;2eba
@@ -5666,37 +5669,37 @@ L_3117:
 	inc (hl)			;311a
 	ret			;311b
 L_311C:
-	call L_31C0		;311c
-	ld hl,0c02dh		;311f
+	call semaforo_sprites		;311c   ; sus sprites
+	ld hl,0c02dh		;311f   ; la cuenta
 	dec (hl)			;3122
 	ret nz			;3123
-	call L_3195		;3124
-	ld a,01eh		;3127
+	call L_3195		;3124   ; los colores
+	ld a,01eh		;3127   ; el pitido
 	call 09003h		;3129   ; -> son1 L_9003
 	jr L_3117		;312c
 L_312E:
-	call L_31C0		;312e
+	call semaforo_sprites		;312e
 	ld hl,0c02dh		;3131
 	dec (hl)			;3134
 	ret nz			;3135
-	call L_319C		;3136
-	ld a,01eh		;3139
+	call L_319C		;3136   ; los colores
+	ld a,01eh		;3139   ; el pitido
 	call 09003h		;313b   ; -> son1 L_9003
 	jr L_3117		;313e
-L_3140:
-	call L_31C0		;3140
+semaforo_3:		; 60 cuadros; los colores de 0x3256, el efecto 0x1F y la carrera en marcha (0xC02C = 1, 0xC19A = 1)
+	call semaforo_sprites		;3140
 	ld hl,0c02dh		;3143
 	dec (hl)			;3146
 	ret nz			;3147
-	call L_31A3		;3148
-	ld a,01fh		;314b
+	call L_31A3		;3148   ; los colores
+	ld a,01fh		;314b   ; el pitido de salida
 	call 09003h		;314d   ; -> son1 L_9003
-	ld a,001h		;3150
+	ld a,001h		;3150   ; 0xC02C = 1: en marcha
 	ld (0c02ch),a		;3152
 	ld (0c19ah),a		;3155
 	jr L_3117		;3158
 L_315A:
-	call L_31C0		;315a
+	call semaforo_sprites		;315a
 	ld hl,0c02dh		;315d
 	dec (hl)			;3160
 	ret nz			;3161
@@ -5705,24 +5708,24 @@ L_315A:
 	ld hl,0c7d8h		;3167
 	ld a,0e0h		;316a
 	ld b,006h		;316c
-L_316E:
-	ld (hl),a			;316e
-	inc hl			;316f
+quita_uno:		; uno
+	ld (hl),a			;316e   ; Y = 0xE0
+	inc hl			;316f   ; 4 bytes por sprite
 	inc hl			;3170
 	inc hl			;3171
 	inc hl			;3172
-	djnz L_316E		;3173
-	ld a,001h		;3175
+	djnz quita_uno		;3173   ; los 6
+	ld a,001h		;3175   ; 0xC043 = 1: se acabo
 	ld (0c043h),a		;3177
 	ret			;317a
 L_317B:
-	ld a,03ch		;317b
+	ld a,03ch		;317b   ; 60 cuadros
 	ld (0c02dh),a		;317d
-	xor a			;3180
+	xor a			;3180   ; bit 16 a 0
 	ld (0faf6h),a		;3181
-	ld hl,0f160h		;3184
+	ld hl,0f160h		;3184   ; los colores...
 	ld bc,00020h		;3187
-	ld a,00eh		;318a
+	ld a,00eh		;318a   ; ...0x0E
 	call 08bf1h		;318c   ; -> carg1 rellena_vram
 	ld a,001h		;318f
 	ld (0faf6h),a		;3191
@@ -5739,18 +5742,18 @@ L_31A3:
 	ld a,01eh		;31a3
 	ld hl,03256h		;31a5
 L_31A8:
-	ld (0c02dh),a		;31a8
-	xor a			;31ab
+	ld (0c02dh),a		;31a8   ; la cuenta
+	xor a			;31ab   ; bit 16 a 0
 	ld (0faf6h),a		;31ac
 	push hl			;31af
-	ld de,0f160h		;31b0
-	ld bc,00020h		;31b3
+	ld de,0f160h		;31b0   ; a 0xF160
+	ld bc,00020h		;31b3   ; 32 bytes
 	call 08bdeh		;31b6   ; -> carg1 ldirvm
 	pop hl			;31b9
-	ld a,001h		;31ba
+	ld a,001h		;31ba   ; 0xFAF6 = 1
 	ld (0faf6h),a		;31bc
 	ret			;31bf
-L_31C0:
+semaforo_sprites:		; los 6 sprites (24 bytes de 0x320E) a 0xC7D8
 	ld hl,0320eh		;31c0
 	ld de,0c7d8h		;31c3
 	ld bc,00018h		;31c6
@@ -5775,11 +5778,12 @@ L_31CC:
 	ld bc,00020h		;31f4
 	ld hl,0f5a0h		;31f7
 	call 08bf1h		;31fa   ; -> carg1 rellena_vram
-	ld hl,0320eh		;31fd
-	ld de,0c7d8h		;3200
-	ld bc,00018h		;3203
+semaforo_copia:		; a 0xC7D8
+	ld hl,0320eh		;31fd   ; los 6 sprites...
+	ld de,0c7d8h		;3200   ; ...a 0xC7D8...
+	ld bc,00018h		;3203   ; ...24 bytes
 	ldir		;3206
-	ld a,001h		;3208
+	ld a,001h		;3208   ; 0xFAF6 = 1
 	ld (0faf6h),a		;320a
 	ret			;320d
 
@@ -5836,20 +5840,20 @@ DATA_3371:
 ; ======================================================================
 
 
-L_3375:
-	ld a,(0c11bh)		;3375
+aguja:		; si las revoluciones (0xC11B) han cambiado (0xC375), la posicion de la aguja
+	ld a,(0c11bh)		;3375   ; 0xC11B
 	ld hl,0c375h		;3378
-	cp (hl)			;337b
+	cp (hl)			;337b   ; la misma: nada
 	ret z			;337c
 	ld (hl),a			;337d
-	call L_3385		;337e
-	call L_33BF		;3381
+	call aguja_punto		;337e   ; el punto
+	call L_33BF		;3381   ; el sprite
 	ret			;3384
-L_3385:
+aguja_punto:		; 0xD000 = 0x339C[min(0xC11B / 2, 0x22)]
 	ld a,(0c11bh)		;3385
-	rra			;3388
+	rra			;3388   ; / 2
 	and 07fh		;3389
-	cp 022h		;338b
+	cp 022h		;338b   ; hasta 0x22
 	jr c,L_3391		;338d
 	ld a,022h		;338f
 L_3391:

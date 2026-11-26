@@ -43,11 +43,15 @@ def main():
     cambia("tools/contenido_web.py", [(r"(?m)^RUTINAS = \d+", "RUTINAS = %d" % r),
                                       (r"(?m)^INSTRUCCIONES = \d+", "INSTRUCCIONES = %d" % i),
                                       (r"(?m)^COMENTARIOS = \d+", "COMENTARIOS = %d" % c)])
-    cambia("README.md", [(r"\d+\.\d% of the listing commented", en + "% of the listing commented")])
-    cambia("README.es.md", [(r"el \d+,\d % del listado comentado", "el %s %% del listado comentado" % es)])
-    cambia("docs/UNDER-THE-HOOD.md", [(r"[\d,]+ comments \(\d+\.\d%\)", "{:,} comments ({}%)".format(c, en))])
-    cambia("docs/es/POR-DENTRO.md", [(r"[\d.]+ comentarios \(\d+,\d %\)",
-                                      "{} comentarios ({} %)".format("{:,}".format(c).replace(",", "."), es))])
+    for f, pat, nuevo in (("README.md", r"\d+\.\d% of the listing commented", en + "% of the listing commented"),
+                          ("README.es.md", r"el \d+,\d % del listado comentado", "el %s %% del listado comentado" % es)):
+        if os.path.exists(os.path.join(RAIZ, f)):
+            cambia(f, [(pat, nuevo)])
+    cambia("docs/UNDER-THE-HOOD.md", [(r"[\d,]+ routines and [\d,]+ instructions, with [\d,]+ comments \(\d+\.\d%\)",
+                                       "{:,} routines and {:,} instructions, with {:,} comments ({}%)".format(r, i, c, en))])
+    cambia("docs/es/POR-DENTRO.md", [(r"[\d.]+ rutinas y [\d.]+ instrucciones, con [\d.]+ comentarios \(\d+,\d %\)",
+                                      "{} rutinas y {} instrucciones, con {} comentarios ({} %)".format(
+                                          *("{:,}".format(x).replace(",", ".") for x in (r, i, c)), es))])
     print("rutinas %d, instrucciones %d, comentarios %d (%s %%)" % (r, i, c, en))
 
 

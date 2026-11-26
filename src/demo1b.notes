@@ -1,0 +1,1136 @@
+L 0x4372 choque_2  el segundo
+C 0x4372 ya empujado?
+C 0x4375 sin el: nada
+C 0x4377 0xD000 = 1
+C 0x4379 0xD000 = 1
+C 0x437C el jugador
+C 0x4380 la linea y la x del segundo
+C 0x4383 activo?
+L 0x43D5 contacto_bit  rota hasta el bit
+C 0x43D5 rota
+C 0x43D8 el bit
+C 0x43DA sin contacto
+C 0x43DC con contacto
+L 0x4402 caso_a  los casos 0, 1, 4 y 5 segun los signos de dx y dy
+C 0x4402 dx negativo?
+C 0x4406 dy negativo?
+L 0x4412 caso_b  los casos 8 a 11
+C 0x4412 dy negativo?
+C 0x4416 dx negativo?
+L 0x445C caso_haz  el empujon del rival y las averias
+C 0x445D el empujon y el jugador
+C 0x4461 las averias
+L 0x44BE negativo2  HL = -HL
+C 0x44BF complemento...
+C 0x44C4 ...+ 1
+L 0x44D7 empuje_lado  0xC434 = 6 y 0xC413 = velocidad x 64 hacia el lado de dx
+C 0x44D7 6 cuadros
+C 0x44DC la velocidad...
+C 0x44E2 ...x 64
+C 0x44E8 dx positivo: en negativo
+C 0x44ED 0xC413
+L 0x4524 averias  con el trompo (casos 0-8), al azar (R): de 0 a 3 la suspension (0xC13C, una vez), de 4 a 6 el 0xC13B, la 7 el 0xC13D, la 8 el 0xC13E; casos 9-11, la mitad de las veces el aleron (0xC139, una vez)
+C 0x4524 9 o mas?
+C 0x4529 trompo?
+C 0x452E R
+C 0x4532 0-3
+C 0x4536 4-6
+C 0x453A 7
+C 0x453E 8
+L 0x454D averia_sube  + 1 hasta 3
+C 0x454D la averia
+C 0x454F 4?
+C 0x4552 + 1
+L 0x455D averia_c13e  0xC13E - 1 sin bajar de 3
+C 0x455D las marchas que funcionan
+C 0x4561 3: no baja mas
+C 0x4564 una menos
+L 0x456E trompo_cuadro  el trompo de cada cuadro (0xC412 = 1): tras 0xC434 cuadros, empuje de lado, frena, gira la postura, gasta neumaticos y chirria; parado y de frente, se acaba. El rebote (2): el empuje de lado hasta que el jugador gira
+C 0x456E 0xC412
+C 0x4573 el rebote
+C 0x4576 la espera
+L 0x45CC gira  cada 0xC415 cuadros, la postura siguiente de la tabla de un sentido u otro (0xC418); cada 8 giros, mas lento
+C 0x45CC la cuenta
+C 0x45D1 la fuerza
+C 0x45D5 la cuenta otra vez
+C 0x45D6 0xC43A
+C 0x45DB cada 8
+C 0x45DF mas lento
+C 0x45E0 + 1...
+C 0x45E5 ...+ 2
+L 0x45E7 gira_tabla  la postura siguiente
+C 0x45E7 un sentido
+C 0x45F0 el otro
+L 0x45F3 gira_postura  la postura
+C 0x45F3 la postura
+C 0x45F7 12 o mas?
+C 0x45FB 0
+L 0x4612 frena  la velocidad (0xC114) - 0x80, sin bajar de 0
+C 0x4612 la velocidad
+C 0x4619 - 0x80
+C 0x461D a 0
+L 0x4624 rebote_cuadro  el empuje de lado hasta que se gira hacia el o se acaba
+C 0x4624 gira contra?
+C 0x4627 se acaba
+C 0x4629 de 0x80 en 0x80
+C 0x462C empuja
+L 0x4635 gira_contra  acarreo si el jugador gira contra el empuje (bit 2 o 3 recien pulsado, segun el signo de 0xC414)
+C 0x4635 lo recien pulsado
+C 0x4639 el sentido del empuje
+C 0x4640 la izquierda...
+C 0x4645 la derecha: acarreo
+L 0x464B gira_contra2  al reves
+C 0x464B lo recien pulsado: derecha?
+C 0x4650 izquierda?
+C 0x4654 acarreo
+L 0x465B empuja  el empuje de lado (0xC413) se gasta en DE y se suma al lado del jugador (0xC403/0xC404), entre 0 y 0xFF00; acarreo cuando se acaba
+C 0x465B el empuje
+C 0x4661 0: acarreo
+C 0x4662 negativo?
+C 0x4666 + DE
+C 0x466C el lado
+C 0x4671 por debajo de 0: 0
+L 0x467B empuje_fin  0 y acarreo
+L 0x4683 empuja_pos  positivo: - DE
+C 0x4683 positivo
+C 0x4684 - DE
+C 0x4686 se acabo
+C 0x4688 lo que queda
+C 0x468B el lado
+C 0x468F +
+C 0x4690 por encima: 0xFF00
+C 0x4692 0xFF00
+L 0x46E6 tira  con los neumaticos de un lado gastados (0xC135, 0xC136) y a 13 o mas, el coche tira hacia ese lado (al azar); con los dos, 0xC199 = el disparo 1
+C 0x46E6 0xC199 = 0
+C 0x46EA la velocidad
+C 0x46F2 un lado
+C 0x46F9 el otro
+L 0x4701 tira_cual  0: nada, 1: hacia un lado, 2: al otro, 3: los dos
+C 0x4701 nada
+C 0x4704 1
+C 0x4707 2
+C 0x470A los dos: el disparo 1...
+C 0x4711 0xC199
+C 0x4714 ...y un lado al azar
+L 0x4720 tira_izq  hacia un lado
+C 0x4720 el desgaste de ese lado
+C 0x4724 0: nada
+C 0x4725 cuanto
+C 0x4728 -
+C 0x472B el lado
+L 0x472F tira_dch  hacia el otro
+C 0x472F el del otro lado
+C 0x4734 cuanto
+C 0x4737 +
+C 0x4739 el lado
+L 0x47C3 desgaste_suma  + C a cada uno; al pasar, su desgaste
+C 0x47C3 + C
+C 0x47C7 con acarreo
+C 0x47CA desgaste
+C 0x47CF los B
+L 0x47D2 desgaste_mas  su desgaste + 1 (hasta 3) y el neumatico vuelve a la cuenta de su dureza
+C 0x47D2 el desgaste
+C 0x47D3 3?
+C 0x47D6 + 1
+L 0x4820 desgaste_uno  + A; al pasar, su desgaste
+C 0x4820 + A
+C 0x4823 con el acarreo
+C 0x4827 desgaste + 1
+L 0x4DB0 tamano_coche  la postura (0xC405) = 8-11 segun la linea (0xC402): mas pequeno mas arriba
+C 0x4DB0 la linea
+C 0x4DB3 el tamano
+C 0x4DB7 la postura
+L 0x4DBB tamano_linea  B = nada (>= 0x70), 8 (>= 0x60), 9 (>= 0x54), 10 (>= 0x48) u 11
+C 0x4DBB muy abajo: nada
+C 0x4DBE 8
+C 0x4DC3 9
+C 0x4DC8 10
+C 0x4DCD 11
+L 0x4DD0 linea_salida  la raya de salida: se acerca y se pinta; al llegar a 59, se acaba
+C 0x4DD0 se acerca
+C 0x4DD3 se pinta
+C 0x4DD6 59?
+C 0x4DDC se acabo
+L 0x4DE4 salida_acerca  con la raya en marcha (0xC423): 0xC426-0xC428 += velocidad; 0xC425 = (0xC427 x 32) / 256, hasta 59. Si no, empieza al llegar al tramo 0xC429
+C 0x4DE4 en marcha?
+C 0x4DEA la velocidad
+C 0x4DED + lo recorrido
+C 0x4DFB lo recorrido...
+C 0x4DFE ...x 32
+C 0x4E04 59 como mucho
+L 0x4E0E salida_empieza  en el tramo 0xC429: en marcha, desde 0x48 + 0xC111
+C 0x4E0E el tramo de la raya
+C 0x4E11 el del jugador
+C 0x4E19 en marcha
+C 0x4E22 el punto del tramo
+C 0x4E27 + 0x48
+L 0x4E2F salida_pinta  si 0xC425 ha cambiado: borra la de antes (color 6) y pinta la nueva (color 11) con rayas de la tabla 0x4E7B
+C 0x4E2F el paso
+C 0x4E34 el de antes
+C 0x4E3A se guarda
+C 0x4E3B borra la de antes
+C 0x4E41 59: no se pinta
+C 0x4E44 color 11
+L 0x4E48 salida_borra  color 6 (si habia una)
+L 0x4F73 rival_cerca  0xC051/0xC052 = lo que los rivales estan de lado respecto al jugador (0x80 sin rival); 0xC053 = el del mas cercano y 0xC054 = lo que ha cambiado
+C 0x4F73 el primero
+C 0x4F7C el segundo
+C 0x4F85 los dos
+C 0x4F88 |el primero|
+C 0x4F90 |el segundo|
+C 0x4F98 cual es menor
+C 0x4F9E el primero
+L 0x4FA1 pon_cerca  0xC053 = A y 0xC054 = A - el de antes
+C 0x4FA1 el de antes
+C 0x4FA5 el nuevo
+C 0x4FA6 la diferencia
+L 0x4FAA rival_lado  con el rival, (su +0x1F x 8) / 256 - 4; sin el, 0x80
+C 0x4FAD +0x1F
+C 0x4FB0 x 8
+C 0x4FB4 - 4
+L 0x5013 vacio  con el disparo 1 (o sin mando, de 32 en 32 cuadros) las revoluciones (0xC11A) suben 0x190 hasta 0x32C8; si no, bajan hasta 0x320
+C 0x5013 las revoluciones
+C 0x5016 el paso
+C 0x5019 sin mando (la demostracion)?
+C 0x501F 20 de cada 32 cuadros acelera
+L 0x504A ruido_pista  el turbo y, fuera de la pista (0xC055), el ruido 0x1A o 0x1B cada tanto camino recorrido
+C 0x504A el turbo
+C 0x504D fuera de la pista?
+C 0x5052 la velocidad x 16 (sin pasar de 0xFFFF)
+C 0x5063 lo acumulado
+C 0x506C cuanto fuera
+C 0x5071 0x1A...
+C 0x5075 ...o 0x1B
+L 0x44DC susp16  0xC131 += velocidad x 16
+C 0x44DC la velocidad
+C 0x44E2 x 16
+L 0x51BE cuanto_fuera  C = 0 en el centro (0x58-0xA6), 1-6 hacia los bordes (0x4D, 0x34 por un lado; 0xA7, 0xB6, 0xD1 por el otro)
+C 0x51BE 6: muy fuera por la derecha
+C 0x51C0 el lado
+C 0x51C3 0xD1 o mas
+C 0x51C6 4
+C 0x51CB 2
+C 0x51D0 0: en la pista
+C 0x51D5 1
+C 0x51DA 3
+C 0x51DF 5: muy fuera por la izquierda
+L 0x51E2 curva_tramo  0xC450 de la velocidad; la curva del tramo (0xC417, con signo) y su byte (0xC42B); la del tramo de antes (0xC41C); el lado de antes (0xC430)
+C 0x51E2 la velocidad
+C 0x51E5 a coma flotante
+C 0x51EA al cuadrado
+C 0x51EE 0xC450
+C 0x51F1 el tramo
+C 0x51F8 su byte
+C 0x51FA 0xC42B
+C 0x51FD la curva
+C 0x5203 con signo
+L 0x5205 pon_curva  0xC417 y la del tramo de antes
+C 0x5205 la curva
+C 0x5208 el de antes
+C 0x5209 tramo -1?
+C 0x5210 el byte de antes
+C 0x5212 6 bits
+C 0x5218 con signo
+L 0x521A pon_curva_antes  0xC41C y el lado a 0xC430
+L 0x5242 empuje  segun la curva de antes (0xC41C), el lado (0xC403) se mueve la cantidad de la tabla (0x529D) x la velocidad, sin pasarse del borde
+C 0x5242 la curva
+C 0x5247 hacia un lado
+C 0x524A sin signo
+L 0x5256 pon_borde  0 o 0xFF00 en el borde
+C 0x5256 da la vuelta?
+C 0x525A hacia donde
+C 0x5261 0xFF00
+L 0x5269 empuje_resta  - la cantidad
+L 0x52DD freno  el freno (disparo 2): 0xC42C sube hasta 15; la frenada = tabla 0x5383[0xC42C / 8 + 4 - frenos x 2 - averia 0xC13B] menos el desgaste de los neumaticos; la velocidad baja eso
+C 0x52DD en trompo, nada
+C 0x52E2 el disparo 2
+C 0x52E9 sin freno: 0xC42C = 0
+L 0x52EE frena_ya  el chirrido y la frenada
+C 0x52EE el chirrido
+C 0x52F1 cuanto tiempo frenando
+C 0x52F5 15 como mucho
+L 0x5339 c410_3  0xC410 = 0xC411 = 3
+L 0x5342 menos_desgaste  E = E - tabla 0x536B[desgaste]: 0xC137 y 0xC138 cuentan 2 cada uno y el 0xC135 se mira dos veces (el 0xC136 no cuenta)
+C 0x5344 trasero
+C 0x534C el otro trasero
+C 0x5354 delantero
+C 0x535B el mismo otra vez
+L 0x5372 chirrido_freno  a 2 o mas de velocidad, 3 de cada 4 cuadros el efecto 0x13
+C 0x5372 la velocidad
+C 0x5375 menos de 2: nada
+C 0x5378 el contador de cuadros
+C 0x537D uno de cada 4 no
+C 0x537E el efecto 0x13
+L 0x538B volante  el volante (0xC40B, 8 = recto, 0-7 izquierda, 9-15 derecha): con izquierda o derecha se mueve un paso hacia ese lado (al cambiar de lado, va directo al 8); suelto, vuelve al 8 de dos en dos; y el coche se mueve de lado (0x53E2)
+C 0x538B en trompo, nada
+C 0x5390 izquierda y derecha (0xC008)
+C 0x5395 ninguna: vuelve
+C 0x5397 las dos: nada nuevo
+C 0x539B derecha?
+C 0x539F izquierda: el volante
+C 0x53A3 a la derecha?
+C 0x53A7 directo al 8
+L 0x53AB vol_izq  un paso a la izquierda (sin bajar de 0)
+L 0x53B1 vol_dch  derecha
+C 0x53B5 a la izquierda?
+L 0x53C5 vol_suelto  suelto: hacia el 8 de dos en dos
+C 0x53C9 ya recto
+C 0x53CC izquierda?
+C 0x53CE - 2
+C 0x53D4 directo al 8
+L 0x53D8 vol_suelto2  desde la izquierda
+C 0x53D8 + 2
+C 0x53DA 8?
+C 0x53DE directo al 8
+L 0x541E cuanto_entero  a entero
+L 0x544A curva_lado2  (distancia / 4) en coma flotante restado
+C 0x544A / 4
+C 0x544B / 4
+C 0x544C 6 bits
+C 0x544F en H
+C 0x5450 L = 0
+C 0x5452 a coma flotante
+C 0x5455 el exponente
+C 0x5458 el exponente
+C 0x5459 restado
+C 0x545C el resultado
+L 0x545E curva_lado3  desde el otro borde
+L 0x54A0 cero_f  DE = B = 0
+L 0x552D camara  la linea del coche (0xC407 = 0xC402) y su x en pantalla (0xC408): en el centro de la pista (0xC404 de 0x40 a 0xBF) el coche se queda en el centro (0x80) y se mueve la carretera (0xC118 = (0x80 - lado) x 4); en los bordes la carretera se queda (0xC118 = 0x100 o -0x100) y se mueve el coche
+C 0x552D la linea
+C 0x5533 el lado
+C 0x5537 borde izquierdo?
+C 0x553B borde derecho?
+C 0x553F 0x80 - lado...
+C 0x554A ...x 4
+C 0x554C la carretera se mueve
+C 0x554F el coche en el centro
+L 0x5555 camara_izq  el coche en lado + 0x40
+C 0x5555 + 0x40
+C 0x5557 la x del coche
+C 0x555A 0x100
+L 0x5561 camara_dch  el coche en lado - 0x40
+C 0x5561 - 0x40
+C 0x5563 la x del coche
+C 0x5566 -0x100
+L 0x574D marcha_cambia  0xC035 = A (1 subir, 2 bajar), 0xC036 = 0 y, sin trompo, las revoluciones
+C 0x574D 1 o 2
+C 0x5750 la cuenta a 0
+C 0x5754 en trompo, nada mas
+L 0x5759 revoluciones  si 0xC410 es 0 y la marcha funciona: revoluciones (0xC11A) = velocidad x (relacion de la marcha + 8) x una constante
+C 0x5759 0xC410
+C 0x575E las que funcionan
+C 0x5766 la relacion
+C 0x5769 + 8
+C 0x576E la velocidad...
+C 0x5771 ...en coma flotante
+C 0x5776 x la relacion
+C 0x5779 x la constante
+C 0x5780 a entero
+C 0x5783 las revoluciones
+L 0x5792 aguja_suave  despues de un cambio (0xC035), la aguja (0xC031) va a las revoluciones poco a poco (0xC033 = el paso)
+C 0x5792 1: subida
+C 0x5798 2: bajada
+L 0x579B aguja_igual  0xC031 = las revoluciones y 0xC033 = lo que han cambiado
+C 0x579B las revoluciones
+C 0x57A2 la aguja
+C 0x57A6 lo cambiado
+L 0x57AC aguja_sube  subida: 2 cuadros + 100, luego de un cuarto en un cuarto hasta el 5
+C 0x57AC la cuenta
+L 0x57B9 aguja_cuarto  un cuarto de lo que falta
+C 0x57B9 las revoluciones
+C 0x57BC menos la aguja
+C 0x57C3 / 4
+C 0x57CB el paso
+C 0x57CF la aguja + el paso
+L 0x57DD aguja_100  + 100
+C 0x57DD la aguja
+C 0x57E0 + 100
+C 0x57E7 el paso
+L 0x57EC aguja_baja  bajada: de un cuarto en un cuarto hasta el 5
+C 0x57EC la cuenta
+C 0x57F1 5?
+L 0x58FE rev_resta  las revoluciones - DE, sin bajar de 0
+C 0x58FE las revoluciones
+C 0x5902 - DE
+C 0x5906 a 0
+L 0x5912 velocidad_j  la velocidad (0xC114) = revoluciones x 0x80 (exp 0xFFD3) / la relacion, con el retoque de la salida (0x5946)
+C 0x5912 en trompo, nada
+C 0x5917 las revoluciones
+C 0x591D + 8 al exponente
+C 0x5921 0xD3 / 0xFF
+C 0x5927 el retoque
+C 0x592C x
+C 0x5931 la relacion
+C 0x5938 /
+C 0x593C 0xC11C
+C 0x593F a entero
+C 0x5942 la velocidad
+L 0x5946 retoque  en la salida (0xC433), 0x5967; si no, con 0xC410 el exponente baja 1 o 2; con 0xC199 (los dos neumaticos de un lado), la mantisa - 3
+C 0x5946 en la salida?
+C 0x594C 0xC410
+C 0x5952 0xC199
+C 0x5957 - 3
+L 0x595C retoque_410  segun 0xC410: el exponente - 1 o - 2 (con 3, a 0)
+C 0x595C exponente - 1
+C 0x595D 1: ya
+C 0x595F - 2
+C 0x5962 3: a 0
+L 0x5967 salida_retoque  en marcha y con 0xC433 (que cuenta): de 0x1400 revoluciones arriba, se dividen entre 2 con el efecto 0x13 (patina) y el exponente - 3; luego - 2, - 1 y se acaba
+C 0x5967 en marcha?
+C 0x596A en marcha?
+C 0x596C la cuenta
+C 0x596F la cuenta
+C 0x5971 0: nada
+C 0x5972 + 1
+C 0x5973 1: patina
+C 0x5976 / 2
+C 0x5978 2-3
+C 0x597B 4-5
+C 0x597E 6-7
+C 0x597F 4: se acaba
+L 0x5981 patina  las revoluciones a la mitad, el chirrido y el exponente - 3
+C 0x5981 las revoluciones
+C 0x5985 0x14xx: ya
+C 0x5989 / 2
+C 0x5990 el chirrido
+L 0x59A3 resistencia  la resistencia: 0xC450 x el aleron (0xC36C), + 0x80 (exp 8) y otro tanto girando, + o - 0x80 (exp 0x0A) en los eventos de la pista (cuesta), x la relacion, x 0xD0 (exp 0xFB)
+C 0x59A3 0xC450
+C 0x59A7 el aleron
+C 0x59AC x
+C 0x59AF + 0x80 (exp 8)
+C 0x59B6 girando?
+C 0x59BD + otro
+L 0x59DB resistencia3  x la relacion y x 0xD0 (exp 0xFB)
+C 0x59DB el exponente en L
+C 0x59DD la relacion
+C 0x59E0 la relacion
+C 0x59E4 x
+C 0x59E7 0xD0...
+C 0x59E9 ...exp 0xFB
+C 0x59EB x
+C 0x59EE vuelve
+L 0x59EF a_entero  el numero en coma flotante (H mantisa, C exponente) a entero en HL: H x 2^(C - 7); con C de 15 o mas, 0xFFFF; negativo, 0
+C 0x59EF la mantisa
+C 0x59F2 el exponente
+C 0x59F4 negativo: 0
+C 0x59F7 - 7
+C 0x59F9 7: tal cual
+C 0x59FA menos de 7: hacia la derecha
+C 0x59FC 15 o mas: 0xFFFF
+L 0x5A09 a_ent_der1  uno
+C 0x5A09 / 2
+C 0x5A0E L
+L 0x5A1A normaliza  hasta el bit 15
+C 0x5A1A 0?
+C 0x5A1E C = 0
+L 0x5A20 normaliza1  uno
+C 0x5A20 bit 15?
+C 0x5A23 x 2...
+C 0x5A24 ...y el exponente - 1
+L 0x5A27 multiplica_f  (H, C) x (D, B): exponentes sumados y mantisas multiplicadas (8 x 8)
+C 0x5A27 los exponentes
+C 0x5A2A 8 bits
+L 0x5A34 multf_sig  sigue
+C 0x5A36 + 1 al exponente
+C 0x5A37 normaliza
+L 0x5A3B divide_f  (H, C) / (D, B); entre 0, lo mas grande (H = 0xFF, C = 0x7F); 0 entre algo, 0
+C 0x5A3B entre 0?
+C 0x5A3F 0?
+L 0x5A45 divf  los exponentes restados y las mantisas divididas
+C 0x5A45 los exponentes
+C 0x5A4A H < D?
+C 0x5A4E uno menos
+L 0x5A4F divf_prep  la division
+C 0x5A4F L = H
+C 0x5A51 E = D
+L 0x5A54 divf_bit  cabe?
+C 0x5A59 1
+L 0x5A5A divf_sig  el siguiente
+C 0x5A5D hasta llenar la mantisa
+C 0x5A60 la mantisa
+C 0x5A61 el exponente
+L 0x5A6D suma_f  (H, C) + (D, B): igualados los exponentes, las mantisas sumadas
+C 0x5A6D iguala
+C 0x5A70 suma
+C 0x5A72 sin pasarse
+C 0x5A74 se corre y el exponente + 1
+L 0x5A7D resta_f  (H, C) - (D, B); acarreo si da negativo (y se da su valor absoluto)
+C 0x5A7D iguala
+C 0x5A82 resta
+C 0x5A84 positiva
+C 0x5A86 negativa: su valor
+L 0x5A97 iguala  corre a la derecha la mantisa del menor exponente; C = el mayor
+C 0x5A97 la diferencia
+C 0x5A99 iguales
+C 0x5A9A el de C es mayor
+C 0x5A9D C = B
+C 0x5AA0 8 o mas: H = 0
+L 0x5AAD iguala_d  D corrido (8 o mas: 0)
+L 0x5B52 boxes_fin  la carrera al paso 6 (se vuelve a leer)
+L 0x5B63 espera_40  0xCB59 = 0x40
+L 0x5BB4 gp_fin  0xCB62 = 0 y acarreo
+L 0x5BE9 lee_color  A, E, D de la lista
+C 0x5BE9 el color
+C 0x5BEB rojo-azul
+C 0x5BED verde
+L 0x5C05 opcion0  una
+L 0x5C24 cuenta_a_0  0xCB69 y 0xCB80-0xCB83 a 0
+C 0x5C24 0
+C 0x5C25 la opcion 0
+C 0x5C28 el reloj a 0
+C 0x5C2B b0
+C 0x5C2D b1
+C 0x5C2F b2
+C 0x5C31 b3
+L 0x5C64 boxes_menu_cuadro  el cursor, sus dibujos y la tecla pulsada; Z si nada
+C 0x5C64 el cursor
+C 0x5C67 las opciones
+C 0x5C6A la tecla
+C 0x5C6D nada
+C 0x5C6E la accion
+C 0x5C72 el submenu
+L 0x5C84 tecla  HL = 0xCB57, C = lo recien pulsado (0xC007), Z si nada
+C 0x5C84 el cursor
+C 0x5C87 lo recien pulsado
+C 0x5C8B Z si nada
+L 0x5CB4 menu_pon  0xCB57
+L 0x5CBA vuelta8  A entre 0 y 7
+C 0x5CBB 8 opciones
+C 0x5CBD negativo?
+C 0x5CC1 + 8
+L 0x5CD1 menu_neum  en la opcion 6 marcada, el submenu del neumatico (0xCB5A, cursor 8)
+C 0x5CD1 la opcion 6?
+C 0x5CD5 marcada?
+C 0x5CD9 al submenu
+C 0x5CDC cursor 8
+L 0x5CF0 neum_elige  0xCB7F = B
+C 0x5CF1 0xCB7F
+L 0x5D33 dibujos_1_2  los 1 y 2
+C 0x5D33 el 1
+C 0x5D38 el 2
+L 0x5D3E dibujos_7_8  los 7 y 8
+C 0x5D3E el 7
+C 0x5D43 el 8
+L 0x5D55 dibujos_9_10  sprites limpios, los 9 y 10 y 0xCB54 = 0
+C 0x5D58 el 9
+C 0x5D5D el 10
+C 0x5D62 paso 0
+L 0x5D90 entra_boxes  el coche entra en boxes: el fondo se desplaza (0xCB63) y frena al llegar (paso 5 de 0xCB54); acarreo al pararse
+C 0x5D90 los sprites
+C 0x5D93 0xCB67
+C 0x5D96 el paso
+C 0x5D9A 5: frenando
+C 0x5D9E avanza
+L 0x5DA5 cb67  0xCB67 (si no es 0) + 0x80 y a 0xCB65
+C 0x5DA8 0xCB67
+C 0x5DAD 0: nada
+C 0x5DAE + 0x80
+L 0x5DB6 avanza_boxes  0xCB63 += 0xCB55; al pasar de 256, el paso (0xCB54) + 1; B = el paso
+C 0x5DB6 el paso
+C 0x5DBA + lo avanzado
+C 0x5DC1 la parte alta
+L 0x5DCD desplaza_boxes  el desplazamiento horizontal de arriba (0xC023) = - 0xCB63 / 256
+C 0x5DCD lo avanzado
+C 0x5DD1 en negativo
+C 0x5DD3 el desplazamiento de arriba
+L 0x5DD8 frena_boxes  frena (las revoluciones bajan de marcha), el paso 0xCB55 baja 16 hasta 0x100; al pararse, revoluciones 0 y acarreo
+C 0x5DD8 freno
+C 0x5DDB - 16
+C 0x5DE6 0x100 como poco
+L 0x5E81 texto_sig  uno: en blanco y con 0xCA10 = 2
+C 0x5E81 la cuenta
+C 0x5E82 el texto
+C 0x5E86 su posicion
+C 0x5E8A sin sumar nada
+C 0x5E8C fuente 2
+C 0x5E91 se escribe
+C 0x5E94 el siguiente
+L 0x5EC9 menu_opcion  una
+C 0x5EC9 su color
+C 0x5ECC su texto
+C 0x5ECF se escribe
+C 0x5ED2 la siguiente
+C 0x5ED7 las 10
+L 0x5F07 neum_tipo  0xCB78/0xCB79 = (0, 2) o (2, 0) segun el neumatico elegido (0xCB7F)
+L 0x5F28 texto_dos  uno
+C 0x5F28 color 0x80
+C 0x5F2A los dos textos
+C 0x5F30 se escribe
+C 0x5F38 los 2
+L 0x5F77 dibujo_entrada  HL = 0x6523 + n x 8
+C 0x5F7A x 8
+C 0x5F7E + la tabla
+L 0x5F83 dibujo_lee  A = paginas, C, B, E, D, H, L de la entrada
+C 0x5F83 A = paginas
+C 0x5F86 C, B: alto y ancho
+C 0x5F88 B = ancho
+C 0x5F8A E, D: destino
+C 0x5F8C D
+C 0x5F8F L, H: origen
+C 0x5F91 H
+C 0x5F92 L
+L 0x5F9D tiempo_cifra  una
+C 0x5F9D fuente 2
+C 0x5FA2 la cifra
+C 0x5FA3 + 0x40
+C 0x5FA8 8 a la derecha...
+C 0x5FAF ...o 16
+L 0x5FB1 tiempo_sig  la siguiente posicion
+C 0x5FB4 la anterior
+L 0x5FB8 anima_mecanicos  la animacion de los mecanicos: cuando se acaba la espera (0xCB5B), los sprites a 0 y el paso siguiente del guion; al final del guion, acarreo
+C 0x5FB8 la espera
+C 0x5FBC los sprites
+C 0x5FBF el paso siguiente
+L 0x5FC5 espera_cb5b  0xCB5B - 1; NZ si aun no habia llegado a 0
+L 0x5FCC guion_sig  el paso 0xCB5C (+ 1) del guion 0x65B9[0xCB69]: su espera y su lista de dibujos (0x666C[n]); 0xFF fin (acarreo); 0x80 o mas, un codigo
+C 0x5FCC el paso
+L 0x5FFF lista_dibujos  la lista: (figura, x, y)... hasta 0xFF: cada figura en su sitio
+C 0x5FFF 0xFF: fin
+C 0x6005 x
+C 0x6007 y
+C 0x6008 la figura
+C 0x600B la posicion
+C 0x6011 la figura
+L 0x6026 sprites_cero  los 32 sprites con Y = 0xE0 y el patron n x 4
+C 0x6026 la tabla
+C 0x602A 32
+C 0x602C Y = 0xE0
+L 0x602E sprite_cero  uno
+C 0x602E Y
+C 0x6031 el patron
+C 0x6034 el siguiente
+L 0x6064 figura_sprite  uno
+C 0x6064 dy
+C 0x6066 + y
+C 0x606A Y
+C 0x606D dx
+C 0x606F + x
+C 0x6073 X
+C 0x6076 el patron
+C 0x6077 en su sitio
+C 0x607A los n
+L 0x60F2 coche_boxes3  los 8 sprites
+C 0x60FA 0xCB68
+C 0x60FE 8
+L 0x6103 coche_boxes_y  Y - 0xCB68
+C 0x6103 Y
+C 0x6104 - 0xCB68
+C 0x6106 4 bytes por sprite
+L 0x614B boxes_sprite0  4 bytes de 0x6157 a 0xC780
+L 0x6196 arreglo_fin  la siguiente opcion y acarreo
+C 0x6196 la siguiente
+C 0x619C paso 0
+C 0x619F acarreo
+L 0x61B3 arr_sig  0xCB62 + 1
+L 0x61B9 arr_opcion  0xCB69 + 1 y paso 0
+L 0x61C2 guion_borra  0xCB5B-0xCB61 a 0
+C 0x61C2 desde 0xCB5B
+C 0x61C8 7 bytes
+L 0x62EF texto_b  escribe la lista HL (x, y, letras..., 0xFE otra posicion, 0xFF fin) con los caracteres + C, de la fuente que diga 0xCA10
+C 0x62EF la letra
+C 0x62F2 0xFF: fin
+C 0x62F5 0xFE: otra posicion
+C 0x62F8 + C
+C 0x62F9 la pinta
+C 0x62FC 8 a la derecha
+L 0x6319 en_fuente_b  H, L del caracter A: la fuente 0 (y desde 0), 1 (desde 0x40) o 2 (desde 0x80) segun 0xCA10
+C 0x631D cual
+C 0x6325 la 1
+C 0x632A la 2
+L 0x632D fuente_pos  x = (A mod 32) x 8, y = base + (A / 32) x 8
+C 0x632D la columna...
+C 0x632E ...x 8...
+C 0x6331 ...+ la base
+C 0x6333 la fila...
+C 0x6336 ...x 8
+C 0x6338 + la base
+L 0x6465 testigos_apaga  las opciones arregladas apagan sus testigos: las 3 primeras ponen a 0 0xC139-0xC13B (la del aleron lo recalcula), la 4 la suspension, la 5 el motor y la 6 las marchas (5); la 7, los neumaticos
+C 0x6465 opcion 0
+C 0x646B los testigos
+C 0x646E las opciones
+L 0x64AD arregla_motor  0xC13D = 0 y 0xC133 = 0
+C 0x64AE en los de reserva
+C 0x64B2 0xC133 = 0
+L 0x64D5 opciones_iniciales  el estado inicial de las opciones: la 6 (neumaticos) a 1 si alguno esta gastado; las 5 primeras + 1 si su testigo esta encendido (0xC139-0xC13D); la de las marchas + 1 si faltan
+C 0x64D5 el desgaste de los cuatro
+C 0x64D8 el primero...
+C 0x64DE ...los cuatro
+C 0x64E0 1 si hay
+C 0x64E4 0 si no
+C 0x64E5 0xCB76
+C 0x64E8 los testigos
+C 0x64EE 5
+L 0x64F0 opcion_ini  una
+L 0x64F5 opcion_ini2  la siguiente
+C 0x64F9 las marchas (0xC13E)
+C 0x64FA menos de 5?
+L 0x6507 tiempo_cifra2  una cifra + 1
+C 0x650A la primera...
+C 0x6510 ...cuenta doble
+L 0x6511 tope_cifra  si llega al tope, 0 y la siguiente
+C 0x6513 por debajo: ya
+C 0x6515 a 0
+L 0x6517 pon_cifra2  la cifra y, si no llego al tope, se acaba
+C 0x6517 la cifra
+C 0x6518 sin tope: ya
+C 0x6519 la siguiente
+L 0x6897 fin_lista  0xFF: fin
+L 0x68B6 mueve_o2  el segundo
+C 0x68B6 el segundo
+C 0x68B9 con objeto?
+C 0x68BE a IX
+C 0x68C1 los calculos
+C 0x68C5 de vuelta
+L 0x68C8 mueve_o3  el tercero
+C 0x68C8 el tercero
+C 0x68CB con objeto?
+C 0x68CF a IX
+C 0x68D2 los calculos
+C 0x68D6 de vuelta
+L 0x68DA objeto_lee  el objeto (HL) a IX: tipo, posicion y lado
+C 0x68DA el tipo
+C 0x68DB 0xCAB0
+C 0x68DF la posicion
+C 0x68E1 b1
+C 0x68E5 b3
+C 0x68E6 en 0xCAC5-0xCAC8
+C 0x68EA b2-b3
+C 0x68EF el lado
+C 0x68F1 b1
+C 0x68F2 en 0xCAD1
+L 0x690E objeto_guarda  de IX al hueco
+C 0x690E desde el byte 1
+C 0x6912 la posicion...
+C 0x691A ...4 bytes
+C 0x691B b1
+C 0x691E b2
+C 0x6920 b3
+C 0x6924 0xCAD3
+C 0x6927 a su sitio
+C 0x6929 0xCAD4
+C 0x692D 2 bytes
+C 0x6931 el tamano
+C 0x6934 a su sitio
+C 0x6936 0xCACF
+C 0x693A 2 bytes
+L 0x69C3 dibuja_objeto  el objeto B (HL)
+C 0x69C3 se ve?
+C 0x69C7 su lista de sprites
+C 0x69CA sus sprites
+L 0x6A6A quita_o2  el segundo
+C 0x6A6A el segundo
+C 0x6A71 su linea
+C 0x6A78 fuera
+L 0x6A7D quita_o3  el tercero
+C 0x6A7D el tercero
+C 0x6A83 su linea
+C 0x6A86 por debajo de 0x79?
+C 0x6A89 fuera
+C 0x6A8B su +7 y +8 a 0
+L 0x487B marca_1  si (IX+0x35) no es 0, pone a 1 el segundo byte de su entrada de 0xC53D
+C 0x487B la entrada (desde 1)
+C 0x4880 su entrada
+C 0x4883 la marca
+C 0x4884 a 1
+L 0x4888 marca_0  si (IX+0x35) no es 0, pone a 0 el segundo byte de su entrada de 0xC53D
+C 0x4888 la entrada (desde 1)
+C 0x488D su entrada
+C 0x4890 la marca
+C 0x4891 a 0
+L 0x4894 entrada_c53d  HL = 0xC53D + (A - 1) x 4
+C 0x4894 la tabla de 4 bytes por entrada
+C 0x4897 desde 0
+C 0x489B x 4
+L 0x4FEE rival_mueve  velocidad, avance, lado, distancia al jugador, franja, linea de pantalla, x de pantalla y lo demas
+C 0x4FEE velocidad += aceleracion
+C 0x4FF1 x 2 en +0x26
+C 0x4FF4 avance por la pista
+C 0x4FF7 movimiento de lado
+C 0x4FFA distancia al jugador
+C 0x4FFD la franja
+C 0x5000 la linea de pantalla
+C 0x5003 la x de pantalla
+C 0x44BE complemento a 1...
+C 0x4388 dx
+C 0x438B dy - 8
+C 0x4390 a menos de 8?
+C 0x4395 a menos de 28?
+C 0x439B la velocidad
+C 0x43A0 0x14...
+C 0x43A4 ...o 0x15 a 18 o mas
+C 0x43A6 el golpe
+C 0x43A9 de frente (dx entre -4 y 4)?
+C 0x43B0 dy = 0?
+C 0x43B4 |dy| x 4
+C 0x43BB |dy| x 4
+C 0x43BC |dx| / 8
+C 0x43C3 / 8
+C 0x43C8 +
+C 0x43C9 la tabla de contacto
+C 0x43CF el bit de dx and 7
+C 0x43D4 el byte
+C 0x4499 la velocidad
+C 0x44A0 31 como mucho
+C 0x44A2 32 - ...
+C 0x44A6 ... / 4
+C 0x44AA + 1
+C 0x44AC 0xC416
+C 0x44B1 0xC415 = 1
+C 0x44B6 0xC412 = 1: trompo
+C 0x44B9 el chirrido
+C 0x4581 de 0x30 en 0x30
+C 0x4584 el empuje de lado
+C 0x4587 frena
+C 0x458A gira
+C 0x458D gasta neumaticos
+C 0x4590 parado?
+C 0x4595 de frente?
+C 0x459B se acabo
+C 0x45A8 4
+C 0x47D8 HL = el neumatico
+C 0x47E3 la parte alta
+C 0x47E4 la parte alta
+C 0x47E6 la baja
+C 0x47E7 la baja
+C 0x4D95 la posicion...
+C 0x4D98 ...x 4
+C 0x4D9A lo que queda
+C 0x4D9D pasada
+C 0x4D9F la tabla
+C 0x4DA6 + 0x40
+C 0x4DA8 la linea
+C 0x4DAB el tamano
+C 0x4E4D n - 1
+C 0x4E4E la tabla
+C 0x4E54 B = cuantas, E = desde
+C 0x4E55 E = desde
+C 0x4E59 las x
+C 0x4E5C + desde
+C 0x4E5E en IX
+C 0x4E60 la linea...
+C 0x4E61 la linea
+C 0x4E63 ...+ 0x40
+C 0x4E66 la x
+C 0x4E69 el largo
+C 0x4E76 la linea siguiente
+C 0x4FBA acabada?
+C 0x4FC1 en marcha?
+C 0x4FC7 las revoluciones de antes (0xC11A a 0xC037)
+C 0x4FCD la curva del tramo
+C 0x4FD0 el agarre
+C 0x4FD3 el desgaste que tira de lado
+C 0x4FD6 la gasolina
+C 0x4FDC el trompo
+C 0x4FE2 el freno
+C 0x4FE8 la curva empuja hacia fuera
+C 0x4FEB fuera de la pista
+C 0x502A 0xC008
+C 0x5032 el tope
+C 0x503F - 0x190
+C 0x5041 0x320
+C 0x5047 por encima: ya
+C 0x50A3 las revoluciones
+C 0x50B3 pasado del tope
+C 0x50B5 cada 4 cuadros
+C 0x50BB la cuenta
+C 0x50BF aun no da la vuelta
+C 0x50C2 la averia del motor
+C 0x50C8 3: ya
+C 0x50C9 + 1
+C 0x50D5 en trompo, nada
+C 0x50DA el volante
+C 0x50DD la tabla
+C 0x50E3 la postura
+C 0x50E7 recto?
+C 0x50E9 el evento
+C 0x50EC 2-3?
+C 0x50F2 5-7?
+C 0x50F7 0x0D
+C 0x5113 0xC410
+C 0x5118 0: nada
+C 0x5119 el disparo 1
+C 0x5120 0xC411 - 1
+C 0x5123 otra vez 3...
+C 0x5126 ...y 0xC410 - 1
+C 0x5128 las revoluciones
+C 0x5137 en trompo, nada
+C 0x513C cuanto fuera
+C 0x513F / 2
+C 0x5143 0xC055
+C 0x5147 la velocidad
+C 0x514D fuera de verdad?
+C 0x5151 mucho?
+C 0x5155 neumaticos de ese lado
+C 0x5158 frena 0x30
+C 0x515B DE
+C 0x515C la velocidad
+C 0x515F 0x300
+C 0x5166 ya por debajo: nada
+C 0x5167 - DE
+C 0x516B a 0
+C 0x519A todos
+C 0x519D frena 0x50
+C 0x5270 la tabla
+C 0x5277 la velocidad
+C 0x527D la tabla
+C 0x527F x la velocidad
+C 0x5282 a entero
+C 0x5285 la curva
+C 0x5289 hacia donde se movio
+C 0x528C lados distintos?
+C 0x5291 menos lo movido
+C 0x5318 el desgaste
+C 0x531B la velocidad
+C 0x531F - la frenada
+C 0x53FA la tabla del volante
+C 0x5400 con la curva
+C 0x5404 la velocidad...
+C 0x5407 ...en coma flotante
+C 0x540C x
+C 0x5411 lo de la curva
+C 0x5416 restado
+C 0x5419 negativo: 0
+C 0x5426 la curva
+C 0x542E sin signo
+C 0x5431 la tabla de la curva
+C 0x543B +
+C 0x543F de que lado
+C 0x5443 el lado del coche
+C 0x5448 a cuanto del borde
+C 0x5465 la curva
+C 0x5468 el volante...
+C 0x546B ...hacia el mismo lado?
+C 0x5472 sin curva
+C 0x5479 sin signo
+C 0x547B curva - 1
+C 0x547C la tabla
+C 0x5482 la palabra
+C 0x5484 0xC450
+C 0x5487 la mantisa
+C 0x5488 x
+C 0x548B el resultado
+C 0x548D el agarre
+C 0x5490 el agarre
+C 0x5491 comparado
+C 0x5494 por debajo: 0
+C 0x549D el resultado
+C 0x5730 bits 0 y 1
+C 0x5732 las dos o ninguna: nada
+C 0x5787 la marcha
+C 0x578A la tabla del cambio
+C 0x5790 C = su relacion
+C 0x57F7 en trompo
+C 0x57FA en trompo?
+C 0x57FE sin gasolina
+C 0x5801 0: sin gasolina
+C 0x5805 frenando?
+C 0x5808 bit 5: freno
+C 0x580D el disparo 1?
+C 0x580F sin acelerar
+C 0x5812 las que funcionan
+C 0x5815 la marcha
+C 0x5818 rota?
+C 0x581C las revoluciones...
+C 0x581F .../ 128...
+C 0x5820 .../ 128
+C 0x5823 ...en la curva de par
+C 0x5827 el par
+C 0x582A en coma flotante
+C 0x582D se guarda
+C 0x582E la averia del motor
+C 0x5831 su factor
+C 0x5834 x 2
+C 0x5839 la mantisa
+C 0x583B el exponente
+C 0x583D x
+C 0x5840 el exponente en L
+C 0x5841 en 0xD000
+C 0x5844 la relacion
+C 0x5847 el par
+C 0x584C x
+C 0x584F el exponente en L
+C 0x5850 en 0xD002
+C 0x5853 el resultado
+C 0x5857 0xC36A (el aleron)
+C 0x585B B
+C 0x585C /
+C 0x585F el exponente en L
+C 0x5860 0xC11C
+C 0x5863 la resistencia
+C 0x5866 la resistencia
+C 0x5868 0xC11C
+C 0x586C comparado
+C 0x5870 a entero
+C 0x5873 DE = la diferencia
+C 0x5874 las revoluciones
+C 0x5878 la resistencia gana
+C 0x587A suben
+C 0x587B hasta 0x3A98
+C 0x5881 por debajo
+C 0x5883 el tope
+C 0x58A4 + 0x20
+C 0x58AE las revoluciones
+C 0x58B1 la velocidad...
+C 0x58B6 .../ 8
+C 0x58C1 menos eso
+C 0x58C6 vuelve
+C 0x58CC la resistencia
+C 0x58D3 la relacion
+C 0x58D8 las revoluciones
+C 0x58E0 x la relacion
+C 0x58EF + la resistencia
+C 0x58F7 / 0xC36A
+C 0x58FA a entero
+C 0x5A18 exponente 7
+C 0x5AF9 entra
+C 0x5B00 sprites limpios
+C 0x5B03 los dibujos de los mecanicos
+C 0x5B1E el menu
+C 0x5B22 los dibujos
+C 0x5B28 los textos
+C 0x5B8D el dibujo 13
+C 0x5B90 los textos
+C 0x5B93 cursor 10
+C 0x5BBB los colores
+C 0x5BBE sprites limpios
+C 0x5BC1 las opciones a 0
+C 0x5BC4 su estado inicial
+C 0x5BC7 las variables
+C 0x5BCA el reloj
+C 0x5BCD los rivales
+C 0x5BDC un color
+C 0x5BE6 los 6
+C 0x5BF7 Y
+C 0x5BF9 4 bytes
+C 0x5C34 el coche al centro
+C 0x5C44 0xC410 = 0
+C 0x5C48 0xCA0B = 0
+C 0x5C77 la opcion
+C 0x5C7A la tabla de posiciones
+C 0x5C80 Y y X del cursor
+C 0x5D74 3
+C 0x5D7B a 64 de alto...
+C 0x5D7E ...origen y destino
+C 0x5D7F 64 x 64
+C 0x5D82 pagina 0
+C 0x5D87 la siguiente
+C 0x5D89 64 a la derecha
+C 0x5D8D las 3
+C 0x5DFD el freno
+C 0x5E03 0x1388
+C 0x5E0A baja una marcha
+C 0x5EB2 la tabla de posiciones
+C 0x5EB9 el texto n...
+C 0x5EBC ...x 8 lineas
+C 0x5EF3 su estado
+C 0x5EFA 0: 0x80
+C 0x5EFF 1: 0xA0
+C 0x5F04 2: 0xC0
+C 0x5F3E el codigo - 0x80
+C 0x5F40 la tabla de rutinas
+C 0x5F46 a su rutina
+C 0x5F49 el paso siguiente del guion
+C 0x5FD2 el guion
+C 0x5FD5 2 bytes por paso
+C 0x5FDC 0xFF: fin
+C 0x5FE0 la espera
+C 0x5FE4 el dibujo
+C 0x5FE5 un codigo?
+C 0x5FEA la lista del dibujo
+C 0x6040 la tabla
+C 0x6043 la figura
+C 0x6049 cuantos sprites
+C 0x604C 0xCB60
+C 0x6051 los usados
+C 0x6053 + estos
+C 0x6058 x 4 bytes
+C 0x605A + la tabla
+C 0x6084 la tabla
+C 0x6087 la figura
+C 0x608E las filas usadas...
+C 0x6093 ...menos
+C 0x6095 x 64
+C 0x609B / 4
+C 0x60A0 + 0xF0
+C 0x60A3 DE = la fila
+C 0x60AE la tabla
+C 0x60B1 la figura
+C 0x60B8 las filas usadas...
+C 0x60BD ...menos las de la figura
+C 0x60BF x 32: la parte alta
+C 0x60C6 / 8: la baja
+C 0x60CC + 0xE8
+C 0x60CF DE = la fila
+C 0x630A donde esta
+C 0x630D 8 x 8
+C 0x6310 de la pagina 1 a la 0
+C 0x6471 su estado
+C 0x6472 marcada?
+C 0x6477 la siguiente
+C 0x6478 el testigo siguiente
+C 0x6479 0xCB58 + 1
+C 0x6480 las 3?
+C 0x6484 la 4
+C 0x6485 la 4
+C 0x648B el testigo
+C 0x648C la 5
+C 0x648D la 5
+C 0x6493 el testigo
+C 0x6494 la 6
+C 0x6495 la 6
+C 0x6497 la 6: las marchas
+C 0x649B la 7
+C 0x649C la 7
+C 0x64BB a 0
+C 0x64BC los neumaticos...
+C 0x64C2 ...8 bytes a 0
+C 0x64C8 el desgaste a 0
+C 0x64CB el desgaste...
+C 0x64CE ...4 bytes a 0
+C 0x64FF el reloj
+C 0x6502 los topes
+C 0x6505 6 cifras
+C 0x6828 todo a 0
+C 0x69B5 la del tercero
+C 0x69F4 +7: linea y x
+C 0x69FD el tamano
+C 0x6A0A +9
+C 0x6A0E si es 0, linea >= 9?
+C 0x6AA0 la de antes
+C 0x6AA3 la distancia
+C 0x6AA9 + 0x1F4
+C 0x6AAD BC
+C 0x6AAF 0x3000 / eso
+C 0x6AB6 + 0x38
+C 0x6ABB la linea
+C 0x482D 0xC102: espera; 0xC103: el puesto
+C 0x4830 A = 0: hacia arriba
+C 0x4833 C = 0: un paso
+C 0x4837 esperando: nada
+C 0x483B ya por delante de C?
+C 0x483E el puesto = C
+C 0x483F la marca de 0xC53D a 0
+C 0x4845 espera?
+C 0x484A puesto < 6: nada
+C 0x484E puesto - 1 en BCD
+C 0x4858 C = 0: un paso
+C 0x485D ya por detras de C?
+C 0x4860 puesto + 1
+C 0x4861 la marca de 0xC53D a 1
+C 0x4868 30 o mas...
+C 0x486D menos de 5: nada
+C 0x4871 puesto + 1 en BCD
+C 0x5006 adelanta o le adelantan
+C 0x5BBB la velocidad
+C 0x5BC1 la marcha
+C 0x5BC4 los testigos a 0
+C 0x5BC7 el punto en el plano
+C 0x5BCA el indicador de 0xC41B
+C 0x5BCD la vuelta
+C 0x601C la paleta
+C 0x601F los rellenos
+C 0x6022 los dibujos de 864
+C 0x6130 el paisaje
+C 0x7A7C el byte
+C 0x7A7D los 4 bits altos
