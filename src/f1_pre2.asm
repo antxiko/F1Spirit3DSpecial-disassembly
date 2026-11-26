@@ -24,7 +24,7 @@ l4040h:	equ 0x04040
 
 L_4000:
 	ld a,(0c00fh)		;4000
-	call 08075h		;4003   ; -> carg2 L_8075
+	call 08075h		;4003   ; -> carg2 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x4006..0x400c  (6 bytes)
@@ -60,40 +60,40 @@ L_4022:
 L_402C:
 	xor a			;402c
 	ld (0cf02h),a		;402d
-	call 08116h		;4030   ; -> carg2 L_8116
-	call 08159h		;4033   ; -> carg2 L_8159
+	call 08116h		;4030   ; -> carg2 apaga_pantalla
+	call 08159h		;4033   ; -> carg2 paleta_inicial
 	ld hl,04098h		;4036
-	call 0818dh		;4039   ; -> carg2 L_818D
+	call 0818dh		;4039   ; -> carg2 paleta_lista
 	ld b,00fh		;403c
 	ld c,007h		;403e
 L_4040:
-	call 08d95h		;4040   ; -> carg2 L_8D95
+	call 08d95h		;4040   ; -> carg2 escribe_reg
 	ld hl,00000h		;4043
 	ld bc,00000h		;4046
 	xor a			;4049
 	ld (0faf6h),a		;404a
-	call 08d1bh		;404d   ; -> carg2 L_8D1B
+	call 08d1bh		;404d   ; -> carg2 rellena_vram
 	ld hl,02840h		;4050
 	ld bc,0a848h		;4053
 	xor a			;4056
 	ld d,001h		;4057
-	call 08273h		;4059   ; -> carg2 L_8273
+	call 08273h		;4059   ; -> carg2 rellena
 	ld hl,0412ch		;405c
 	ld de,008d4h		;405f
 	ld bc,00d01h		;4062
-	call 083d2h		;4065   ; -> carg2 L_83D2
+	call 083d2h		;4065   ; -> carg2 pinta_letras
 	ld hl,04194h		;4068
 	ld de,070d4h		;406b
 	ld bc,00d02h		;406e
-	call 083d2h		;4071   ; -> carg2 L_83D2
+	call 083d2h		;4071   ; -> carg2 pinta_letras
 	ld hl,041fch		;4074
 	ld de,0d8d4h		;4077
 	ld bc,01a03h		;407a
-	call 083d2h		;407d   ; -> carg2 L_83D2
+	call 083d2h		;407d   ; -> carg2 pinta_letras
 	ld de,l4040h		;4080
 	ld hl,040ebh		;4083
 	call L_40CB		;4086
-	call 08109h		;4089   ; -> carg2 L_8109
+	call 08109h		;4089   ; -> carg2 enciende_pantalla
 	ld hl,0cf00h		;408c
 	ld (hl),03ch		;408f
 	inc hl			;4091
@@ -132,7 +132,7 @@ L_40BA:
 	ld hl,02840h		;40c0
 	ld de,02840h		;40c3
 	ld a,001h		;40c6
-	jp 082afh		;40c8   ; -> carg2 L_82AF
+	jp 082afh		;40c8   ; -> carg2 copia
 L_40CB:
 	push de			;40cb
 L_40CC:
@@ -154,8 +154,8 @@ L_40CC:
 	jr L_40CB		;40de
 L_40E0:
 	ld a,c			;40e0
-	call 084ceh		;40e1   ; -> carg2 L_84CE
-	call 084f0h		;40e4   ; -> carg2 L_84F0
+	call 084ceh		;40e1   ; -> carg2 pinta_caracter_p1
+	call 084f0h		;40e4   ; -> carg2 avanza_letra
 	jr L_40CC		;40e7
 L_40E9:
 	pop de			;40e9

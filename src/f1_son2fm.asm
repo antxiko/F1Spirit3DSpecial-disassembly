@@ -41,7 +41,7 @@ L_9026:
 	ld (0becbh),a		;9028
 	ld e,a			;902b
 	ld a,007h		;902c
-	call 08028h		;902e   ; -> carg2 L_8028
+	call 08028h		;902e   ; -> carg2 escribe_psg
 	ld a,(0c062h)		;9031
 	cp 001h		;9034
 	jr z,L_905C		;9036
@@ -1299,12 +1299,12 @@ L_9C6E:
 L_9C81:
 	ld e,(hl)			;9c81
 	ld a,b			;9c82
-	call 08028h		;9c83   ; -> carg2 L_8028
+	call 08028h		;9c83   ; -> carg2 escribe_psg
 	inc hl			;9c86
 	inc b			;9c87
 	ld e,(hl)			;9c88
 	ld a,b			;9c89
-	call 08028h		;9c8a   ; -> carg2 L_8028
+	call 08028h		;9c8a   ; -> carg2 escribe_psg
 	inc hl			;9c8d
 	ld e,(hl)			;9c8e
 	ld a,c			;9c8f
@@ -1313,7 +1313,7 @@ L_9C81:
 	inc hl			;9c92
 	bit 3,(hl)		;9c93
 	ret nz			;9c95
-	call 08028h		;9c96   ; -> carg2 L_8028
+	call 08028h		;9c96   ; -> carg2 escribe_psg
 	bit 2,(hl)		;9c99
 	ret z			;9c9b
 	set 3,(hl)		;9c9c
@@ -1327,7 +1327,7 @@ L_9C9F:
 	ld a,(0becdh)		;9caa
 	ld e,a			;9cad
 	ld a,006h		;9cae
-	call 08028h		;9cb0   ; -> carg2 L_8028
+	call 08028h		;9cb0   ; -> carg2 escribe_psg
 	ret			;9cb3
 L_9CB4:
 	bit 1,(hl)		;9cb4
@@ -1339,7 +1339,7 @@ L_9CB4:
 	ld a,(0beceh)		;9cbe
 	ld e,a			;9cc1
 	ld a,006h		;9cc2
-	call 08028h		;9cc4   ; -> carg2 L_8028
+	call 08028h		;9cc4   ; -> carg2 escribe_psg
 	ret			;9cc7
 L_9CC8:
 	ld hl,0becfh		;9cc8
@@ -1349,21 +1349,21 @@ L_9CC8:
 	ld a,(0bed1h)		;9cd0
 	ld e,a			;9cd3
 	ld a,00bh		;9cd4
-	call 08028h		;9cd6   ; -> carg2 L_8028
+	call 08028h		;9cd6   ; -> carg2 escribe_psg
 	bit 6,(hl)		;9cd9
 	ret z			;9cdb
 	res 6,(hl)		;9cdc
 	ld a,(0bed2h)		;9cde
 	ld e,a			;9ce1
 	ld a,00ch		;9ce2
-	call 08028h		;9ce4   ; -> carg2 L_8028
+	call 08028h		;9ce4   ; -> carg2 escribe_psg
 	bit 5,(hl)		;9ce7
 	ret z			;9ce9
 	res 5,(hl)		;9cea
 	ld a,(0bed0h)		;9cec
 	ld e,a			;9cef
 	ld a,00dh		;9cf0
-	call 08028h		;9cf2   ; -> carg2 L_8028
+	call 08028h		;9cf2   ; -> carg2 escribe_psg
 	ret			;9cf5
 L_9CF6:
 	ld hl,0bd0dh		;9cf6
@@ -1387,7 +1387,7 @@ L_9D19:
 	ld e,a			;9d19
 	ld (0becbh),a		;9d1a
 	ld a,007h		;9d1d
-	call 08028h		;9d1f   ; -> carg2 L_8028
+	call 08028h		;9d1f   ; -> carg2 escribe_psg
 	ret			;9d22
 L_9D23:
 	and 003h		;9d23

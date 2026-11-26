@@ -52,7 +52,7 @@ espera_espacio:		; espera el espacio y comprueba que el disco puesto es el A; si
 	ld h,040h		;c062
 	call 00024h		;c064   ; BIOS ENASLT - Switches to specified slot and page definitively
 	call lee_cargador		;c067   ; los sectores 4 a 11 DEL DISCO A en 0x8000: su cargador
-	jp 08000h		;c06a   ; -> carg2 L_8000 | al cargador del disco A
+	jp 08000h		;c06a   ; -> carg2 inicio | al cargador del disco A
 
 ; ----------------------------------------------------------------------
 ; DATOS textos: "PLEASE SET DISK A" (17) y "AND PUSH SPACE KEY" (18); al

@@ -47,7 +47,7 @@ L_9026:
 	ld (0be17h),a		;9035
 	ld e,a			;9038
 	ld a,007h		;9039
-	jp 08028h		;903b   ; -> carg2 L_8028
+	jp 08028h		;903b   ; -> carg2 escribe_psg
 L_903E:
 	push hl			;903e
 	push bc			;903f
@@ -1942,12 +1942,12 @@ L_9E89:
 L_9E90:
 	ld e,(hl)			;9e90
 	ld a,b			;9e91
-	call 08028h		;9e92   ; -> carg2 L_8028
+	call 08028h		;9e92   ; -> carg2 escribe_psg
 	inc hl			;9e95
 	inc b			;9e96
 	ld e,(hl)			;9e97
 	ld a,b			;9e98
-	call 08028h		;9e99   ; -> carg2 L_8028
+	call 08028h		;9e99   ; -> carg2 escribe_psg
 	inc hl			;9e9c
 	ld e,(hl)			;9e9d
 	ld a,c			;9e9e
@@ -1956,7 +1956,7 @@ L_9E90:
 	inc hl			;9ea1
 	bit 3,(hl)		;9ea2
 	ret nz			;9ea4
-	call 08028h		;9ea5   ; -> carg2 L_8028
+	call 08028h		;9ea5   ; -> carg2 escribe_psg
 	bit 2,(hl)		;9ea8
 	ret z			;9eaa
 	set 3,(hl)		;9eab
@@ -1970,7 +1970,7 @@ L_9EAE:
 	ld a,(0be19h)		;9eba
 	ld e,a			;9ebd
 	ld a,006h		;9ebe
-	call 08028h		;9ec0   ; -> carg2 L_8028
+	call 08028h		;9ec0   ; -> carg2 escribe_psg
 	ret			;9ec3
 L_9EC4:
 	bit 1,(hl)		;9ec4
@@ -1982,7 +1982,7 @@ L_9EC4:
 	ld a,(0be1ah)		;9ece
 	ld e,a			;9ed1
 	ld a,006h		;9ed2
-	call 08028h		;9ed4   ; -> carg2 L_8028
+	call 08028h		;9ed4   ; -> carg2 escribe_psg
 	ret			;9ed7
 L_9ED8:
 	ld hl,0be1bh		;9ed8
@@ -1992,21 +1992,21 @@ L_9ED8:
 	ld a,(0be1dh)		;9ee0
 	ld e,a			;9ee3
 	ld a,00bh		;9ee4
-	call 08028h		;9ee6   ; -> carg2 L_8028
+	call 08028h		;9ee6   ; -> carg2 escribe_psg
 	bit 6,(hl)		;9ee9
 	ret z			;9eeb
 	res 6,(hl)		;9eec
 	ld a,(0be1eh)		;9eee
 	ld e,a			;9ef1
 	ld a,00ch		;9ef2
-	call 08028h		;9ef4   ; -> carg2 L_8028
+	call 08028h		;9ef4   ; -> carg2 escribe_psg
 	bit 5,(hl)		;9ef7
 	ret z			;9ef9
 	res 5,(hl)		;9efa
 	ld a,(0be1ch)		;9efc
 	ld e,a			;9eff
 	ld a,00dh		;9f00
-	call 08028h		;9f02   ; -> carg2 L_8028
+	call 08028h		;9f02   ; -> carg2 escribe_psg
 	ret			;9f05
 L_9F06:
 	ld hl,0bd0dh		;9f06
@@ -2040,7 +2040,7 @@ L_9F3F:
 	ld e,a			;9f3f
 	ld (0be17h),a		;9f40
 	ld a,007h		;9f43
-	call 08028h		;9f45   ; -> carg2 L_8028
+	call 08028h		;9f45   ; -> carg2 escribe_psg
 	ret			;9f48
 L_9F49:
 	and 003h		;9f49

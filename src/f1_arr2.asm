@@ -30,7 +30,7 @@ arranque:		; la BIOS del disco lee el sector 0 en 0xC000 y llama aqui
 	di			;c022   ; sin interrupciones mientras se cambia el slot y se lee
 	call ram_en_pagina1		;c023   ; la RAM en la pagina 1
 	call lee_cargador		;c026   ; los sectores 4 a 11 en 0x8000
-	jp 08000h		;c029   ; -> carg2 L_8000 | al cargador
+	jp 08000h		;c029   ; -> carg2 inicio | al cargador
 lee_cargador:		; lee los 8 sectores del cargador (4 a 11) en 0x8000 por la BDOS
 	ld de,08000h		;c02c   ; donde dejara los sectores la BDOS
 	ld c,01ah		;c02f   ; BDOS 0x1A: fija esa direccion

@@ -22,7 +22,7 @@ L_0200:
 	push hl			;0209
 L_020A:
 	ld a,(0c00fh)		;020a
-	call 08075h		;020d   ; -> carg2 L_8075
+	call 08075h		;020d   ; -> carg2 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0210..0x0220  (16 bytes)
@@ -35,9 +35,9 @@ DATA_0210:
 
 
 L_0220:
-	call 08b50h		;0220   ; -> carg2 L_8B50
+	call 08b50h		;0220   ; -> carg2 lee_mando
 	ld hl,0c00ch		;0223
-	call 08afbh		;0226   ; -> carg2 L_8AFB
+	call 08afbh		;0226   ; -> carg2 flancos
 	or a			;0229
 	ret z			;022a
 	ld hl,0c004h		;022b
@@ -48,13 +48,13 @@ L_0220:
 	cp 003h		;0237
 	jr z,L_0247		;0239
 L_023B:
-	call 08116h		;023b   ; -> carg2 L_8116
+	call 08116h		;023b   ; -> carg2 apaga_pantalla
 	call L_0396		;023e
 	ld a,002h		;0241
 	ld (0c00fh),a		;0243
 	ret			;0246
 L_0247:
-	call 08116h		;0247   ; -> carg2 L_8116
+	call 08116h		;0247   ; -> carg2 apaga_pantalla
 	call L_0396		;024a
 	ld a,040h		;024d
 	ld (0c002h),a		;024f
@@ -62,13 +62,13 @@ L_0247:
 	ld (0c000h),hl		;0255
 	ret			;0258
 L_0259:
-	call 08116h		;0259   ; -> carg2 L_8116
-	call 08c3bh		;025c   ; -> carg2 L_8C3B
+	call 08116h		;0259   ; -> carg2 apaga_pantalla
+	call 08c3bh		;025c   ; -> carg2 mira_disco
 	jp c,0f380h		;025f   ; BIOS RDPRIM - Routine that reads from a primary slot
 	call L_02E2		;0262
 	call L_03D4		;0265
 	ld a,002h		;0268
-	call 0897dh		;026a   ; -> carg2 L_897D
+	call 0897dh		;026a   ; -> carg2 lee_extra
 	ld a,0c3h		;026d
 	ld (09003h),a		;026f
 L_0272:
@@ -80,9 +80,9 @@ L_0277:
 	call 09003h		;0279   ; -> son2fm L_9003 o son2 L_9003
 	jr L_0272		;027c
 L_027E:
-	call 08116h		;027e   ; -> carg2 L_8116
+	call 08116h		;027e   ; -> carg2 apaga_pantalla
 	call L_0309		;0281
-	call 08109h		;0284   ; -> carg2 L_8109
+	call 08109h		;0284   ; -> carg2 enciende_pantalla
 	xor a			;0287
 	ld (0c004h),a		;0288
 	jr L_0272		;028b
@@ -107,7 +107,7 @@ L_02A0:
 	jr L_0272		;02aa
 L_02AC:
 	call L_0309		;02ac
-	call 08109h		;02af   ; -> carg2 L_8109
+	call 08109h		;02af   ; -> carg2 enciende_pantalla
 	xor a			;02b2
 	ld (0c004h),a		;02b3
 	jr L_0272		;02b6
@@ -136,40 +136,40 @@ L_02CB:
 	ld (0c00fh),a		;02de
 	ret			;02e1
 L_02E2:
-	call 0812bh		;02e2   ; -> carg2 L_812B
+	call 0812bh		;02e2   ; -> carg2 apaga_sprites
 	ld a,002h		;02e5
 	ld (0faf6h),a		;02e7
 	ld hl,00000h		;02ea
 	ld bc,00000h		;02ed
 	xor a			;02f0
-	call 08d1bh		;02f1   ; -> carg2 L_8D1B
+	call 08d1bh		;02f1   ; -> carg2 rellena_vram
 	ld hl,00000h		;02f4
 	ld bc,00000h		;02f7
 	xor a			;02fa
 	ld (0faf6h),a		;02fb
-	call 08d1bh		;02fe   ; -> carg2 L_8D1B
+	call 08d1bh		;02fe   ; -> carg2 rellena_vram
 	xor a			;0301
 	ld (0f3ebh),a		;0302
-	call 08020h		;0305   ; -> carg2 L_8020
+	call 08020h		;0305   ; -> carg2 chgclr
 	ret			;0308
 L_0309:
 	ld hl,00334h		;0309
-	call 0818dh		;030c   ; -> carg2 L_818D
+	call 0818dh		;030c   ; -> carg2 paleta_lista
 	ld a,(0f3dfh)		;030f
 	res 3,a		;0312
 	or 006h		;0314
 	ld b,a			;0316
 	ld c,000h		;0317
-	call 08d95h		;0319   ; -> carg2 L_8D95
+	call 08d95h		;0319   ; -> carg2 escribe_reg
 	ld a,(0f3e0h)		;031c
 	and 023h		;031f
 	ld b,a			;0321
 	ld c,001h		;0322
-	call 08d95h		;0324   ; -> carg2 L_8D95
+	call 08d95h		;0324   ; -> carg2 escribe_reg
 	ld bc,00219h		;0327
-	call 08d95h		;032a   ; -> carg2 L_8D95
+	call 08d95h		;032a   ; -> carg2 escribe_reg
 	ld bc,07f02h		;032d
-	call 08d95h		;0330   ; -> carg2 L_8D95
+	call 08d95h		;0330   ; -> carg2 escribe_reg
 	ret			;0333
 
 ; ----------------------------------------------------------------------
@@ -191,27 +191,27 @@ L_0365:
 	or 00eh		;036a
 	ld b,a			;036c
 	ld c,000h		;036d
-	call 08d95h		;036f   ; -> carg2 L_8D95
+	call 08d95h		;036f   ; -> carg2 escribe_reg
 	ld a,(0f3e0h)		;0372
 	and 063h		;0375
 	ld b,a			;0377
 	ld c,001h		;0378
-	call 08d95h		;037a   ; -> carg2 L_8D95
+	call 08d95h		;037a   ; -> carg2 escribe_reg
 	ld bc,00a19h		;037d
-	call 08d95h		;0380   ; -> carg2 L_8D95
+	call 08d95h		;0380   ; -> carg2 escribe_reg
 	ld bc,01f02h		;0383
-	call 08d95h		;0386   ; -> carg2 L_8D95
-	call 0812bh		;0389   ; -> carg2 L_812B
+	call 08d95h		;0386   ; -> carg2 escribe_reg
+	call 0812bh		;0389   ; -> carg2 apaga_sprites
 	ret			;038c
 L_038D:
 	ld hl,003a3h		;038d
-	call 0818dh		;0390   ; -> carg2 L_818D
+	call 0818dh		;0390   ; -> carg2 paleta_lista
 	jp L_069B		;0393
 L_0396:
 	ld hl,00000h		;0396
 	ld (0c022h),hl		;0399
-	call 087d2h		;039c   ; -> carg2 L_87D2
-	call 08643h		;039f   ; -> carg2 L_8643
+	call 087d2h		;039c   ; -> carg2 scroll_a_0
+	call 08643h		;039f   ; -> carg2 modo_normal
 	ret			;03a2
 
 ; ----------------------------------------------------------------------
@@ -231,7 +231,7 @@ L_03D4:
 	call L_0579		;03d4
 	call L_0407		;03d7
 	call L_047E		;03da
-	call 08e7ah		;03dd   ; -> carg2 L_8E7A
+	call 08e7ah		;03dd   ; -> carg2 fuente_11
 	ld hl,003e7h		;03e0
 	call L_04BC		;03e3
 	ret			;03e6
@@ -255,68 +255,68 @@ L_0407:
 	or 00eh		;0410
 	ld b,a			;0412
 	ld c,000h		;0413
-	call 08d95h		;0415   ; -> carg2 L_8D95
+	call 08d95h		;0415   ; -> carg2 escribe_reg
 	ld a,(0f3e0h)		;0418
 	and 063h		;041b
 	ld b,a			;041d
 	ld c,001h		;041e
-	call 08d95h		;0420   ; -> carg2 L_8D95
+	call 08d95h		;0420   ; -> carg2 escribe_reg
 	ld bc,00a19h		;0423
-	call 08d95h		;0426   ; -> carg2 L_8D95
+	call 08d95h		;0426   ; -> carg2 escribe_reg
 	ld hl,02000h		;0429
 	ld de,00383h		;042c
-	call 0893dh		;042f   ; -> carg2 L_893D
+	call 0893dh		;042f   ; -> carg2 lee_4000
 	ld hl,04000h		;0432
 	ld de,00000h		;0435
 	ld bc,04000h		;0438
-	call 08d08h		;043b   ; -> carg2 L_8D08
+	call 08d08h		;043b   ; -> carg2 ldirvm
 	ld hl,02000h		;043e
 	ld de,003a3h		;0441
-	call 0893dh		;0444   ; -> carg2 L_893D
+	call 0893dh		;0444   ; -> carg2 lee_4000
 	ld hl,04000h		;0447
 	ld de,04000h		;044a
 	ld bc,04000h		;044d
-	call 08d08h		;0450   ; -> carg2 L_8D08
+	call 08d08h		;0450   ; -> carg2 ldirvm
 	ld hl,02000h		;0453
 	ld de,003c3h		;0456
-	call 0893dh		;0459   ; -> carg2 L_893D
+	call 0893dh		;0459   ; -> carg2 lee_4000
 	ld hl,04000h		;045c
 	ld de,08000h		;045f
 	ld bc,04000h		;0462
-	call 08d08h		;0465   ; -> carg2 L_8D08
+	call 08d08h		;0465   ; -> carg2 ldirvm
 	ld hl,00b00h		;0468
 	ld de,003e3h		;046b
-	call 0893dh		;046e   ; -> carg2 L_893D
+	call 0893dh		;046e   ; -> carg2 lee_4000
 	ld hl,04000h		;0471
 	ld de,0c000h		;0474
 	ld bc,01400h		;0477
-	call 08d08h		;047a   ; -> carg2 L_8D08
+	call 08d08h		;047a   ; -> carg2 ldirvm
 	ret			;047d
 L_047E:
 	ld bc,00219h		;047e
-	call 08d95h		;0481   ; -> carg2 L_8D95
+	call 08d95h		;0481   ; -> carg2 escribe_reg
 	ld a,(0f3dfh)		;0484
 	res 3,a		;0487
 	or 006h		;0489
 	ld b,a			;048b
 	ld c,000h		;048c
-	call 08d95h		;048e   ; -> carg2 L_8D95
+	call 08d95h		;048e   ; -> carg2 escribe_reg
 	ld a,(0f3e0h)		;0491
 	and 063h		;0494
 	ld b,a			;0496
 	ld c,001h		;0497
-	call 08d95h		;0499   ; -> carg2 L_8D95
+	call 08d95h		;0499   ; -> carg2 escribe_reg
 	ld bc,05f02h		;049c
-	call 08d95h		;049f   ; -> carg2 L_8D95
+	call 08d95h		;049f   ; -> carg2 escribe_reg
 	ld hl,01000h		;04a2
 	ld de,00403h		;04a5
-	call 0893dh		;04a8   ; -> carg2 L_893D
+	call 0893dh		;04a8   ; -> carg2 lee_4000
 	ld a,003h		;04ab
 	ld (0faf6h),a		;04ad
 	ld hl,04000h		;04b0
 	ld de,08800h		;04b3
 	ld b,000h		;04b6
-	call 08437h		;04b8   ; -> carg2 L_8437
+	call 08437h		;04b8   ; -> carg2 copia_bloques
 	ret			;04bb
 L_04BC:
 	ld c,0ffh		;04bc
@@ -359,10 +359,10 @@ L_04DE:
 	push bc			;04de
 	push hl			;04df
 	push de			;04e0
-	call 084e0h		;04e1   ; -> carg2 L_84E0
+	call 084e0h		;04e1   ; -> carg2 en_fuente
 	ld bc,00808h		;04e4
 	ld a,00dh		;04e7
-	call 082afh		;04e9   ; -> carg2 L_82AF
+	call 082afh		;04e9   ; -> carg2 copia
 	pop de			;04ec
 	pop hl			;04ed
 	pop bc			;04ee
@@ -386,7 +386,7 @@ L_0500:
 	rra			;0509
 	and 003h		;050a
 	ld hl,00519h		;050c
-	call 08062h		;050f   ; -> carg2 L_8062
+	call 08062h		;050f   ; -> carg2 palabra_tabla
 	push hl			;0512
 	pop ix		;0513
 	call L_05FE		;0515
@@ -410,51 +410,51 @@ DATA_0519:
 L_0579:
 	ld hl,01300h		;0579
 	ld de,00413h		;057c
-	call 0893dh		;057f   ; -> carg2 L_893D
+	call 0893dh		;057f   ; -> carg2 lee_4000
 	ld hl,04000h		;0582
 	ld de,03474h		;0585
 	ld bc,04050h		;0588
 	ld a,001h		;058b
-	call 082f3h		;058d   ; -> carg2 L_82F3
+	call 082f3h		;058d   ; -> carg2 manda_bytes
 	ld hl,04a00h		;0590
 	ld de,07474h		;0593
 	ld bc,04050h		;0596
 	ld a,001h		;0599
-	call 082f3h		;059b   ; -> carg2 L_82F3
+	call 082f3h		;059b   ; -> carg2 manda_bytes
 	ld hl,05400h		;059e
 	ld de,0b474h		;05a1
 	ld bc,02050h		;05a4
 	ld a,001h		;05a7
-	call 082f3h		;05a9   ; -> carg2 L_82F3
+	call 082f3h		;05a9   ; -> carg2 manda_bytes
 	ld a,003h		;05ac
 	ld (0faf6h),a		;05ae
 	ld hl,05900h		;05b1
 	ld de,0f000h		;05b4
 	ld b,060h		;05b7
-	call 08437h		;05b9   ; -> carg2 L_8437
+	call 08437h		;05b9   ; -> carg2 copia_bloques
 	ld hl,01500h		;05bc
 	ld de,00425h		;05bf
-	call 0893dh		;05c2   ; -> carg2 L_893D
+	call 0893dh		;05c2   ; -> carg2 lee_4000
 	ld hl,04100h		;05c5
 	ld de,00010h		;05c8
 	ld bc,04050h		;05cb
 	ld a,001h		;05ce
-	call 082f3h		;05d0   ; -> carg2 L_82F3
+	call 082f3h		;05d0   ; -> carg2 manda_bytes
 	ld hl,04b00h		;05d3
 	ld de,04010h		;05d6
 	ld bc,04050h		;05d9
 	ld a,001h		;05dc
-	call 082f3h		;05de   ; -> carg2 L_82F3
+	call 082f3h		;05de   ; -> carg2 manda_bytes
 	ld hl,05500h		;05e1
 	ld de,08010h		;05e4
 	ld bc,04050h		;05e7
 	ld a,001h		;05ea
-	call 082f3h		;05ec   ; -> carg2 L_82F3
+	call 082f3h		;05ec   ; -> carg2 manda_bytes
 	ld hl,05f00h		;05ef
 	ld de,0c010h		;05f2
 	ld bc,04050h		;05f5
 	ld a,001h		;05f8
-	call 082f3h		;05fa   ; -> carg2 L_82F3
+	call 082f3h		;05fa   ; -> carg2 manda_bytes
 	ret			;05fd
 L_05FE:
 	ld b,(ix+000h)		;05fe
@@ -469,7 +469,7 @@ L_0603:
 	ld c,(ix+004h)		;0612
 	ld b,(ix+005h)		;0615
 	ld a,(ix+006h)		;0618
-	call 082afh		;061b   ; -> carg2 L_82AF
+	call 082afh		;061b   ; -> carg2 copia
 	pop bc			;061e
 	pop ix		;061f
 	ld de,00007h		;0621

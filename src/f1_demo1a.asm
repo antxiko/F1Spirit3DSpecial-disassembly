@@ -33,7 +33,7 @@ l1057h:	equ 0x01057
 
 L_0200:
 	ld a,(0c00fh)		;0200
-	call 0807eh		;0203   ; -> carg1 L_807E
+	call 0807eh		;0203   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0206..0x0216  (16 bytes)
@@ -51,10 +51,10 @@ L_0216:
 	call 0489fh		;021c   ; -> demo1b L_489F
 	call L_04D5		;021f
 	call 06808h		;0222   ; -> demo1b L_6808
-	call 0813fh		;0225   ; -> carg1 L_813F
+	call 0813fh		;0225   ; -> carg1 enciende_sprites
 	jr L_0244		;0228
 L_022A:
-	call 08685h		;022a   ; -> carg1 L_8685
+	call 08685h		;022a   ; -> carg1 modo_carretera
 	jr L_0244		;022d
 L_022F:
 	xor a			;022f
@@ -64,7 +64,7 @@ L_022F:
 	call 07108h		;0239   ; -> demo1b L_7108
 	ld a,001h		;023c
 	ld (0c042h),a		;023e
-	call 08112h		;0241   ; -> carg1 L_8112
+	call 08112h		;0241   ; -> carg1 enciende_pantalla
 L_0244:
 	ld hl,0c00fh		;0244
 	inc (hl)			;0247
@@ -151,7 +151,7 @@ L_02E5:
 	ld a,001h		;02f5
 	call 09003h		;02f7   ; -> son1 L_9003
 	call 09000h		;02fa   ; -> son1 L_9000
-	jp 0863bh		;02fd   ; -> carg1 L_863B
+	jp 0863bh		;02fd   ; -> carg1 modo_normal
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0300..0x0312  (18 bytes)
@@ -202,8 +202,8 @@ L_0343:
 	call L_19FD		;0350
 	jp L_0244		;0353
 L_0356:
-	call 08685h		;0356   ; -> carg1 L_8685
-	call 08112h		;0359   ; -> carg1 L_8112
+	call 08685h		;0356   ; -> carg1 modo_carretera
+	call 08112h		;0359   ; -> carg1 enciende_pantalla
 	ld a,003h		;035c
 	ld (0c00fh),a		;035e
 	xor a			;0361
@@ -214,7 +214,7 @@ L_0356:
 L_036A:
 	call L_0374		;036a
 	call L_0381		;036d
-	call 089f7h		;0370   ; -> carg1 L_89F7
+	call 089f7h		;0370   ; -> carg1 lee_demo
 	ret			;0373
 L_0374:
 	ld hl,00397h		;0374
@@ -225,7 +225,7 @@ L_0374:
 L_0381:
 	ld a,(0c40ah)		;0381
 	ld hl,003a3h		;0384
-	call 0806bh		;0387   ; -> carg1 L_806B
+	call 0806bh		;0387   ; -> carg1 palabra_tabla
 	push hl			;038a
 	call L_157D		;038b
 	pop hl			;038e
@@ -331,14 +331,14 @@ L_0420:
 	add a,b			;0429
 	add a,a			;042a
 	ld hl,00210h		;042b
-	call 08074h		;042e   ; -> carg1 L_8074
+	call 08074h		;042e   ; -> carg1 suma_hl
 	ex de,hl			;0431
-	call 08996h		;0432   ; -> carg1 L_8996
+	call 08996h		;0432   ; -> carg1 lee_d000_2
 	ld hl,0d000h		;0435
 	ld de,00080h		;0438
 	ld bc,05018h		;043b
 	ld a,002h		;043e
-	call 08312h		;0440   ; -> carg1 L_8312
+	call 08312h		;0440   ; -> carg1 manda_bytes
 	ret			;0443
 L_0444:
 	ld e,(hl)			;0444
@@ -347,10 +347,10 @@ L_0444:
 	inc hl			;0447
 	push hl			;0448
 	ld hl,01000h		;0449
-	call 08913h		;044c   ; -> carg1 L_8913
+	call 08913h		;044c   ; -> carg1 lee_4000
 	pop hl			;044f
 	call L_0457		;0450
-	call 089f7h		;0453   ; -> carg1 L_89F7
+	call 089f7h		;0453   ; -> carg1 lee_demo
 	ret			;0456
 L_0457:
 	ld e,(hl)			;0457
@@ -381,7 +381,7 @@ L_047E:
 	push de			;047f
 	push hl			;0480
 	ld bc,04040h		;0481
-	call 08312h		;0484   ; -> carg1 L_8312
+	call 08312h		;0484   ; -> carg1 manda_bytes
 	pop hl			;0487
 	ld a,h			;0488
 	add a,080h		;0489
@@ -396,7 +396,7 @@ L_048F:
 	inc hl			;0492
 	push hl			;0493
 	ld hl,02000h		;0494
-	call 08913h		;0497   ; -> carg1 L_8913
+	call 08913h		;0497   ; -> carg1 lee_4000
 	pop hl			;049a
 	push hl			;049b
 	call L_04AC		;049c
@@ -408,7 +408,7 @@ L_048F:
 	inc hl			;04a4
 	inc a			;04a5
 	jr nz,L_048F		;04a6
-	call 089f7h		;04a8   ; -> carg1 L_89F7
+	call 089f7h		;04a8   ; -> carg1 lee_demo
 	ret			;04ab
 L_04AC:
 	ld e,(hl)			;04ac
@@ -424,7 +424,7 @@ L_04B6:
 	push hl			;04b8
 	push de			;04b9
 	ld bc,04040h		;04ba
-	call 08312h		;04bd   ; -> carg1 L_8312
+	call 08312h		;04bd   ; -> carg1 manda_bytes
 	pop de			;04c0
 	ld a,d			;04c1
 	add a,040h		;04c2
@@ -512,13 +512,13 @@ L_054D:
 L_0557:
 	ld a,(0c039h)		;0557
 	ld hl,03558h		;055a
-	call 0806bh		;055d   ; -> carg1 L_806B
+	call 0806bh		;055d   ; -> carg1 palabra_tabla
 	ld a,(0c101h)		;0560
 	cp 008h		;0563
 	jr c,L_0569		;0565
 	sub 008h		;0567
 L_0569:
-	call 08074h		;0569   ; -> carg1 L_8074
+	call 08074h		;0569   ; -> carg1 suma_hl
 	ld a,(hl)			;056c
 	ld (0c516h),a		;056d
 	ret			;0570
@@ -540,7 +540,7 @@ L_0571:
 L_0588:
 	ld hl,03544h		;0588
 	ld a,(0c516h)		;058b
-	call 0806bh		;058e   ; -> carg1 L_806B
+	call 0806bh		;058e   ; -> carg1 palabra_tabla
 	ld de,0c515h		;0591
 	ld a,(de)			;0594
 	inc a			;0595
@@ -549,7 +549,7 @@ L_0588:
 	ld b,a			;0598
 	add a,a			;0599
 	add a,b			;059a
-	call 08074h		;059b   ; -> carg1 L_8074
+	call 08074h		;059b   ; -> carg1 suma_hl
 	ld c,(hl)			;059e
 	inc hl			;059f
 	ld b,(hl)			;05a0
@@ -593,7 +593,7 @@ L_05CE:
 L_05DA:
 	ld a,(0c517h)		;05da
 	ld hl,03532h		;05dd
-	call 0806bh		;05e0   ; -> carg1 L_806B
+	call 0806bh		;05e0   ; -> carg1 palabra_tabla
 L_05E3:
 	ld de,0c514h		;05e3
 	ld a,(de)			;05e6
@@ -603,7 +603,7 @@ L_05E3:
 	ld b,a			;05ea
 	add a,a			;05eb
 	add a,b			;05ec
-	call 08074h		;05ed   ; -> carg1 L_8074
+	call 08074h		;05ed   ; -> carg1 suma_hl
 	ld c,(hl)			;05f0
 	inc hl			;05f1
 	ld b,(hl)			;05f2
@@ -828,12 +828,12 @@ L_074F:
 	push hl			;0754
 	ld hl,037ech		;0755
 	ld a,(0c521h)		;0758
-	call 0806bh		;075b   ; -> carg1 L_806B
+	call 0806bh		;075b   ; -> carg1 palabra_tabla
 	ld a,(0c51bh)		;075e
 	dec a			;0761
-	call 0806bh		;0762   ; -> carg1 L_806B
+	call 0806bh		;0762   ; -> carg1 palabra_tabla
 	ld a,(0c520h)		;0765
-	call 0806bh		;0768   ; -> carg1 L_806B
+	call 0806bh		;0768   ; -> carg1 palabra_tabla
 	ex de,hl			;076b
 	pop hl			;076c
 	ld (hl),e			;076d
@@ -922,7 +922,7 @@ L_07E8:
 	add hl,de			;07ed
 	push hl			;07ee
 	ld hl,0379ch		;07ef
-	call 0806bh		;07f2   ; -> carg1 L_806B
+	call 0806bh		;07f2   ; -> carg1 palabra_tabla
 	pop de			;07f5
 	ld bc,00008h		;07f6
 	ldir		;07f9
@@ -940,7 +940,7 @@ L_07FD:
 	call L_0A8B		;0813
 	ld (0c51eh),a		;0816
 	ld a,00dh		;0819
-	call 08074h		;081b   ; -> carg1 L_8074
+	call 08074h		;081b   ; -> carg1 suma_hl
 	call L_0AD2		;081e
 	ld a,000h		;0821
 	jr c,L_0826		;0823
@@ -1023,7 +1023,7 @@ L_08AB:
 	jr c,L_08B9		;08b4
 	ld (0c52ah),a		;08b6
 L_08B9:
-	call 0807eh		;08b9   ; -> carg1 L_807E
+	call 0807eh		;08b9   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x08bc..0x08c2  (6 bytes)
@@ -1042,7 +1042,7 @@ L_08C2:
 	jr c,L_08D0		;08cb
 	ld (0c52ah),a		;08cd
 L_08D0:
-	call 0807eh		;08d0   ; -> carg1 L_807E
+	call 0807eh		;08d0   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x08d3..0x08d9  (6 bytes)
@@ -1060,7 +1060,7 @@ L_08D9:
 	jr c,L_08E3		;08de
 	ld (0c52ah),a		;08e0
 L_08E3:
-	call 0807eh		;08e3   ; -> carg1 L_807E
+	call 0807eh		;08e3   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x08e6..0x08f4  (14 bytes)
@@ -1078,7 +1078,7 @@ L_08F4:
 	jr c,L_08FE		;08f9
 	ld (0c52ah),a		;08fb
 L_08FE:
-	call 0807eh		;08fe   ; -> carg1 L_807E
+	call 0807eh		;08fe   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0901..0x090b  (10 bytes)
@@ -1096,7 +1096,7 @@ L_090B:
 	jr c,L_0915		;0910
 	ld (0c52ah),a		;0912
 L_0915:
-	call 0807eh		;0915   ; -> carg1 L_807E
+	call 0807eh		;0915   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0918..0x091e  (6 bytes)
@@ -1118,7 +1118,7 @@ L_091F:
 	jr c,L_092D		;0928
 	ld (0c52ah),a		;092a
 L_092D:
-	call 0807eh		;092d   ; -> carg1 L_807E
+	call 0807eh		;092d   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0930..0x0936  (6 bytes)
@@ -1136,7 +1136,7 @@ L_0936:
 	jr c,L_0940		;093b
 	ld (0c52ah),a		;093d
 L_0940:
-	call 0807eh		;0940   ; -> carg1 L_807E
+	call 0807eh		;0940   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0943..0x0949  (6 bytes)
@@ -1342,7 +1342,7 @@ L_0A8B:
 	ret			;0a98
 L_0A99:
 	ld hl,00ab0h		;0a99
-	call 08074h		;0a9c   ; -> carg1 L_8074
+	call 08074h		;0a9c   ; -> carg1 suma_hl
 	ld a,(hl)			;0a9f
 	ret			;0aa0
 L_0AA1:
@@ -1378,7 +1378,7 @@ L_0AB7:
 	sla b		;0ac2
 	ret			;0ac4
 L_0AC5:
-	call 08074h		;0ac5   ; -> carg1 L_8074
+	call 08074h		;0ac5   ; -> carg1 suma_hl
 	call L_0AD2		;0ac8
 	ex de,hl			;0acb
 	ld hl,0cc02h		;0acc
@@ -1481,12 +1481,12 @@ L_0B50:
 	jr z,L_0B63		;0b58
 	ld a,c			;0b5a
 	ld hl,0428fh		;0b5b
-	call 0806bh		;0b5e   ; -> carg1 L_806B
+	call 0806bh		;0b5e   ; -> carg1 palabra_tabla
 	jr L_0B6A		;0b61
 L_0B63:
 	ld a,c			;0b63
 	ld hl,0429fh		;0b64
-	call 0806bh		;0b67   ; -> carg1 L_806B
+	call 0806bh		;0b67   ; -> carg1 palabra_tabla
 L_0B6A:
 	ld (ix+010h),l		;0b6a
 	ld (ix+011h),h		;0b6d
@@ -1512,10 +1512,10 @@ L_0B94:
 	ld c,(ix+000h)		;0b94
 	ld a,(ix+030h)		;0b97
 	ld hl,037ech		;0b9a
-	call 0806bh		;0b9d   ; -> carg1 L_806B
+	call 0806bh		;0b9d   ; -> carg1 palabra_tabla
 	ld a,c			;0ba0
 	dec a			;0ba1
-	call 0806bh		;0ba2   ; -> carg1 L_806B
+	call 0806bh		;0ba2   ; -> carg1 palabra_tabla
 	call L_0BB7		;0ba5
 	add hl,de			;0ba8
 	ld e,(hl)			;0ba9
@@ -1671,7 +1671,7 @@ DATA_0CC1:
 
 L_0CD7:
 	ld hl,0412fh		;0cd7
-	call 08074h		;0cda   ; -> carg1 L_8074
+	call 08074h		;0cda   ; -> carg1 suma_hl
 	ld c,(hl)			;0cdd
 	ret			;0cde
 L_0CDF:
@@ -1813,7 +1813,7 @@ L_0DAC:
 	ld a,d			;0dd4
 	exx			;0dd5
 	sub 040h		;0dd6
-	call 0806bh		;0dd8   ; -> carg1 L_806B
+	call 0806bh		;0dd8   ; -> carg1 palabra_tabla
 	ld a,h			;0ddb
 	add hl,hl			;0ddc
 	and 080h		;0ddd
@@ -1845,7 +1845,7 @@ L_0DF7:
 	ld d,a			;0e07
 	dec a			;0e08
 	ld hl,00e3bh		;0e09
-	call 08074h		;0e0c   ; -> carg1 L_8074
+	call 08074h		;0e0c   ; -> carg1 suma_hl
 	ld c,(hl)			;0e0f
 	inc c			;0e10
 	call L_0E24		;0e11
@@ -1858,7 +1858,7 @@ L_0E1B:
 	ld hl,0418ah		;0e1b
 L_0E1E:
 	ld a,b			;0e1e
-	call 08074h		;0e1f   ; -> carg1 L_8074
+	call 08074h		;0e1f   ; -> carg1 suma_hl
 	ld e,(hl)			;0e22
 	ret			;0e23
 L_0E24:
@@ -1908,7 +1908,7 @@ L_0E68:
 	ret			;0e70
 L_0E71:
 	dec a			;0e71
-	call 0807eh		;0e72   ; -> carg1 L_807E
+	call 0807eh		;0e72   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0e75..0x0e8f  (26 bytes)
@@ -2085,7 +2085,7 @@ L_0F94:
 	cp 005h		;0f97
 	ret nc			;0f99
 	dec a			;0f9a
-	call 0807eh		;0f9b   ; -> carg1 L_807E
+	call 0807eh		;0f9b   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x0f9e..0x0fa6  (8 bytes)
@@ -2186,7 +2186,7 @@ L_1028:
 	call L_0F17		;1043
 	ld a,(0c1e5h)		;1046
 	ld hl,l1057h		;1049
-	call 08074h		;104c   ; -> carg1 L_8074
+	call 08074h		;104c   ; -> carg1 suma_hl
 	ld a,(hl)			;104f
 	or b			;1050
 	ld (ix+004h),a		;1051
@@ -2288,7 +2288,7 @@ L_10FB:
 	jr L_1103		;1101
 L_1103:
 	add a,a			;1103
-	call 08074h		;1104   ; -> carg1 L_8074
+	call 08074h		;1104   ; -> carg1 suma_hl
 	ld e,(hl)			;1107
 	inc hl			;1108
 	ld d,(hl)			;1109
@@ -2364,7 +2364,7 @@ L_1155:
 	pop hl			;116a
 	ld a,(0c081h)		;116b
 	ld bc,04001h		;116e
-	call 082ceh		;1171   ; -> carg1 L_82CE
+	call 082ceh		;1171   ; -> carg1 copia
 	pop de			;1174
 	pop hl			;1175
 	pop bc			;1176
@@ -2433,7 +2433,7 @@ L_11B0:
 	pop hl			;11c5
 	ld a,(0c081h)		;11c6
 	ld bc,02001h		;11c9
-	call 082ceh		;11cc   ; -> carg1 L_82CE
+	call 082ceh		;11cc   ; -> carg1 copia
 	pop de			;11cf
 	pop hl			;11d0
 	pop bc			;11d1
@@ -2483,7 +2483,7 @@ L_1206:
 	ld a,d			;120a
 	sub 010h		;120b
 	ld hl,01323h		;120d
-	call 08074h		;1210   ; -> carg1 L_8074
+	call 08074h		;1210   ; -> carg1 suma_hl
 	ld a,(hl)			;1213
 	jp L_1287		;1214
 L_1217:
@@ -2493,7 +2493,7 @@ L_1217:
 	sub 017h		;121c
 	ld hl,0132ah		;121e
 	add a,a			;1221
-	call 08074h		;1222   ; -> carg1 L_8074
+	call 08074h		;1222   ; -> carg1 suma_hl
 	ld c,(hl)			;1225
 	inc hl			;1226
 	ld b,(hl)			;1227
@@ -2516,7 +2516,7 @@ L_1241:
 	ld a,d			;1241
 	add a,a			;1242
 	ld hl,01307h		;1243
-	call 08074h		;1246   ; -> carg1 L_8074
+	call 08074h		;1246   ; -> carg1 suma_hl
 	ld c,(hl)			;1249
 	inc hl			;124a
 	ld b,(hl)			;124b
@@ -2830,11 +2830,11 @@ L_13F7:
 L_13FE:
 	ld a,(0c40ah)		;13fe
 	ld hl,01424h		;1401
-	call 0806bh		;1404   ; -> carg1 L_806B
+	call 0806bh		;1404   ; -> carg1 palabra_tabla
 	call L_155D		;1407
 	ld a,(0c40ah)		;140a
 	ld hl,0142ch		;140d
-	call 0806bh		;1410   ; -> carg1 L_806B
+	call 0806bh		;1410   ; -> carg1 palabra_tabla
 	call L_155D		;1413
 	ret			;1416
 L_1417:
@@ -2862,7 +2862,7 @@ L_144C:
 	ld de,0f600h		;1450
 	ld hl,0c780h		;1453
 	ld bc,00080h		;1456
-	call 08bdeh		;1459   ; -> carg1 L_8BDE
+	call 08bdeh		;1459   ; -> carg1 ldirvm
 	ret			;145c
 L_145D:
 	ld c,000h		;145d
@@ -2929,7 +2929,7 @@ L_14BE:
 	push hl			;14bf
 	call L_151F		;14c0
 	ld a,005h		;14c3
-	call 08363h		;14c5   ; -> carg1 L_8363
+	call 08363h		;14c5   ; -> carg1 copia_lineas
 	pop hl			;14c8
 	ld de,00004h		;14c9
 	add hl,de			;14cc
@@ -3026,7 +3026,7 @@ L_155D:
 	ld h,a			;1564
 	ld l,000h		;1565
 	push hl			;1567
-	call 08913h		;1568   ; -> carg1 L_8913
+	call 08913h		;1568   ; -> carg1 lee_4000
 	pop hl			;156b
 	add hl,hl			;156c
 	ld c,l			;156d
@@ -3035,7 +3035,7 @@ L_155D:
 	ld (0faf6h),a		;1572
 	pop de			;1575
 	ld hl,04000h		;1576
-	call 08bdeh		;1579   ; -> carg1 L_8BDE
+	call 08bdeh		;1579   ; -> carg1 ldirvm
 	ret			;157c
 L_157D:
 	call L_15AC		;157d
@@ -3043,7 +3043,7 @@ L_157D:
 	ld a,(0c080h)		;1581
 	ld h,a			;1584
 	ld l,000h		;1585
-	call 08913h		;1587   ; -> carg1 L_8913
+	call 08913h		;1587   ; -> carg1 lee_4000
 	pop de			;158a
 	ld a,(0c080h)		;158b
 	srl a		;158e
@@ -3055,7 +3055,7 @@ L_1594:
 	push hl			;1596
 	ld a,(0c081h)		;1597
 	ld bc,04020h		;159a
-	call 08312h		;159d   ; -> carg1 L_8312
+	call 08312h		;159d   ; -> carg1 manda_bytes
 	pop hl			;15a0
 	call L_15BF		;15a1
 	pop de			;15a4
@@ -3096,9 +3096,9 @@ L_15CE:
 	ld a,(0c039h)		;15ce
 	add a,a			;15d1
 	ld hl,002f0h		;15d2
-	call 08074h		;15d5   ; -> carg1 L_8074
+	call 08074h		;15d5   ; -> carg1 suma_hl
 	ex de,hl			;15d8
-	call 08a31h		;15d9   ; -> carg1 L_8A31
+	call 08a31h		;15d9   ; -> carg1 lee_cc00
 	ret			;15dc
 L_15DD:
 	ld a,(0c405h)		;15dd
@@ -3130,7 +3130,7 @@ DATA_15EB:
 L_165D:
 	ld a,(0c405h)		;165d
 	ld hl,0168ah		;1660
-	call 0806bh		;1663   ; -> carg1 L_806B
+	call 0806bh		;1663   ; -> carg1 palabra_tabla
 	ld a,(0c115h)		;1666
 	cp 00ah		;1669
 	ld a,(0c003h)		;166b
@@ -3198,18 +3198,18 @@ L_177E:
 	ld a,(0c039h)		;177e
 	add a,a			;1781
 	ld hl,00450h		;1782
-	call 08074h		;1785   ; -> carg1 L_8074
+	call 08074h		;1785   ; -> carg1 suma_hl
 	ex de,hl			;1788
-	call 08996h		;1789   ; -> carg1 L_8996
+	call 08996h		;1789   ; -> carg1 lee_d000_2
 	ld de,0d000h		;178c
 	ld hl,00000h		;178f
 	ld a,040h		;1792
-	call 08d09h		;1794   ; -> carg1 L_8D09
+	call 08d09h		;1794   ; -> carg1 rle_caja
 	ld hl,00000h		;1797
 	ld de,00e88h		;179a
 	ld bc,04830h		;179d
 	ld a,000h		;17a0
-	jp 082ceh		;17a2   ; -> carg1 L_82CE
+	jp 082ceh		;17a2   ; -> carg1 copia
 L_17A5:
 	ld hl,01805h		;17a5
 	ld de,004d0h		;17a8
@@ -3225,13 +3225,13 @@ L_17C0:
 	push de			;17c0
 	push bc			;17c1
 	push hl			;17c2
-	call 08996h		;17c3   ; -> carg1 L_8996
+	call 08996h		;17c3   ; -> carg1 lee_d000_2
 	pop hl			;17c6
 	push hl			;17c7
 	ex de,hl			;17c8
 	ld hl,0d000h		;17c9
 	ld b,020h		;17cc
-	call 08456h		;17ce   ; -> carg1 L_8456
+	call 08456h		;17ce   ; -> carg1 copia_bloques
 	pop hl			;17d1
 	ld a,h			;17d2
 	add a,004h		;17d3
@@ -3246,7 +3246,7 @@ L_17DD:
 	push de			;17dd
 	push bc			;17de
 	push hl			;17df
-	call 08996h		;17e0   ; -> carg1 L_8996
+	call 08996h		;17e0   ; -> carg1 lee_d000_2
 	pop hl			;17e3
 	call L_17F3		;17e4
 	push hl			;17e7
@@ -3272,7 +3272,7 @@ L_17F3:
 	ret			;17fd
 L_17FE:
 	ld hl,0d000h		;17fe
-	call 08312h		;1801   ; -> carg1 L_8312
+	call 08312h		;1801   ; -> carg1 manda_bytes
 	ret			;1804
 
 ; ----------------------------------------------------------------------
@@ -3563,11 +3563,11 @@ L_19FD:
 	ld hl,01a1ah		;1a02
 	ld de,0ffe0h		;1a05
 	ld bc,00020h		;1a08
-	call 08bdeh		;1a0b   ; -> carg1 L_8BDE
+	call 08bdeh		;1a0b   ; -> carg1 ldirvm
 	ld hl,0f5f0h		;1a0e
 	ld bc,00010h		;1a11
 	ld a,00bh		;1a14
-	call 08bf1h		;1a16   ; -> carg1 L_8BF1
+	call 08bf1h		;1a16   ; -> carg1 rellena_vram
 	ret			;1a19
 
 ; ----------------------------------------------------------------------
@@ -3589,7 +3589,7 @@ L_1A3A:
 	ld hl,0f5d0h		;1a45
 	ld bc,00010h		;1a48
 	ld a,007h		;1a4b
-	call 08bf1h		;1a4d   ; -> carg1 L_8BF1
+	call 08bf1h		;1a4d   ; -> carg1 rellena_vram
 	ld a,007h		;1a50
 	ld hl,0c372h		;1a52
 	jr $+19		;1a55
@@ -3616,7 +3616,7 @@ L_1A5B:
 L_1A68:
 	ld (hl),a			;1a68
 	ld hl,01a8ah		;1a69
-	call 0806bh		;1a6c   ; -> carg1 L_806B
+	call 0806bh		;1a6c   ; -> carg1 palabra_tabla
 	ld (0c7f4h),hl		;1a6f
 	ld a,(0c372h)		;1a72
 	ld l,a			;1a75
@@ -3630,7 +3630,7 @@ L_1A68:
 	add hl,de			;1a80
 	ld de,0ffa0h		;1a81
 	ld bc,00020h		;1a84
-	jp 08bdeh		;1a87   ; -> carg1 L_8BDE
+	jp 08bdeh		;1a87   ; -> carg1 ldirvm
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x1a8a..0x1a9a  (16 bytes)
@@ -3796,10 +3796,10 @@ L_1B64:
 	ld b,a			;1b64
 	add a,a			;1b65
 	add a,b			;1b66
-	jp 08074h		;1b67   ; -> carg1 L_8074
+	jp 08074h		;1b67   ; -> carg1 suma_hl
 L_1B6A:
 	add a,a			;1b6a
-	call 08074h		;1b6b   ; -> carg1 L_8074
+	call 08074h		;1b6b   ; -> carg1 suma_hl
 	ld e,(hl)			;1b6e
 	inc hl			;1b6f
 	ld d,(hl)			;1b70
@@ -3811,7 +3811,7 @@ L_1B72:
 	call L_1B96		;1b75
 	ld bc,00808h		;1b78
 	ld a,001h		;1b7b
-	call 082ceh		;1b7d   ; -> carg1 L_82CE
+	call 082ceh		;1b7d   ; -> carg1 copia
 	pop de			;1b80
 	pop hl			;1b81
 	pop bc			;1b82
@@ -3823,7 +3823,7 @@ L_1B84:
 	call L_1B96		;1b87
 	ld bc,00606h		;1b8a
 	ld a,001h		;1b8d
-	call 082ceh		;1b8f   ; -> carg1 L_82CE
+	call 082ceh		;1b8f   ; -> carg1 copia
 	pop de			;1b92
 	pop hl			;1b93
 	pop bc			;1b94
@@ -3931,11 +3931,11 @@ L_1D1D:
 L_1D3A:
 	ld a,(0c353h)		;1d3a
 	ld hl,01d68h		;1d3d
-	call 0806bh		;1d40   ; -> carg1 L_806B
+	call 0806bh		;1d40   ; -> carg1 palabra_tabla
 	ex de,hl			;1d43
 	ld a,(0c355h)		;1d44
 	ld hl,01d7ch		;1d47
-	call 0806bh		;1d4a   ; -> carg1 L_806B
+	call 0806bh		;1d4a   ; -> carg1 palabra_tabla
 	ex de,hl			;1d4d
 	ld c,l			;1d4e
 	ld b,e			;1d4f
@@ -3943,7 +3943,7 @@ L_1D3A:
 	ex de,hl			;1d53
 	ld a,(0c357h)		;1d54
 	ld hl,01d8ch		;1d57
-	call 0806bh		;1d5a   ; -> carg1 L_806B
+	call 0806bh		;1d5a   ; -> carg1 palabra_tabla
 	ex de,hl			;1d5d
 	ld c,l			;1d5e
 	ld b,e			;1d5f
@@ -3968,7 +3968,7 @@ DATA_1D68:
 L_1D9C:
 	ld a,(0c357h)		;1d9c
 	ld hl,01da9h		;1d9f
-	call 0806bh		;1da2   ; -> carg1 L_806B
+	call 0806bh		;1da2   ; -> carg1 palabra_tabla
 	ld (0c36ch),hl		;1da5
 	ret			;1da8
 
@@ -3992,7 +3992,7 @@ L_1DB9:
 	add a,c			;1dc4
 	add a,a			;1dc5
 	ld hl,01dd5h		;1dc6
-	call 08074h		;1dc9   ; -> carg1 L_8074
+	call 08074h		;1dc9   ; -> carg1 suma_hl
 	ld de,0c360h		;1dcc
 	ld bc,0000ah		;1dcf
 	ldir		;1dd2
@@ -4054,7 +4054,7 @@ L_1E33:
 	djnz L_1E33		;1e46
 	ret			;1e48
 L_1E49:
-	call 081a6h		;1e49   ; -> carg1 L_81A6
+	call 081a6h		;1e49   ; -> carg1 espera_vdp
 	ld b,005h		;1e4c
 	ld hl,01e5fh		;1e4e
 L_1E51:
@@ -4064,7 +4064,7 @@ L_1E51:
 	ld b,(hl)			;1e54
 	inc hl			;1e55
 	push hl			;1e56
-	call 08c6bh		;1e57   ; -> carg1 L_8C6B
+	call 08c6bh		;1e57   ; -> carg1 escribe_reg
 	pop hl			;1e5a
 	pop bc			;1e5b
 	djnz L_1E51		;1e5c
@@ -4103,7 +4103,7 @@ L_1E69:
 	ld (0c101h),a		;1e98
 	ld a,(0c36fh)		;1e9b
 	ld hl,01ec4h		;1e9e
-	call 0806bh		;1ea1   ; -> carg1 L_806B
+	call 0806bh		;1ea1   ; -> carg1 palabra_tabla
 	ld (0c129h),hl		;1ea4
 	ld (0c12bh),hl		;1ea7
 	ld (0c12dh),hl		;1eaa
@@ -4146,7 +4146,7 @@ DATA_1EF6:
 
 
 L_1EFD:
-	call 0811fh		;1efd   ; -> carg1 L_811F
+	call 0811fh		;1efd   ; -> carg1 apaga_pantalla
 	call L_1F55		;1f00
 	call L_1841		;1f03
 	call L_1DFA		;1f06
@@ -4156,9 +4156,9 @@ L_1EFD:
 	call L_20C5		;1f12
 	call L_13F7		;1f15
 	call L_1F31		;1f18
-	call 089f7h		;1f1b   ; -> carg1 L_89F7
+	call 089f7h		;1f1b   ; -> carg1 lee_demo
 	call L_2146		;1f1e
-	call 08112h		;1f21   ; -> carg1 L_8112
+	call 08112h		;1f21   ; -> carg1 enciende_pantalla
 	ret			;1f24
 L_1F25:
 	call L_1F55		;1f25
@@ -4168,25 +4168,25 @@ L_1F25:
 L_1F31:
 	ld de,003d0h		;1f31
 	ld hl,01000h		;1f34
-	call 08913h		;1f37   ; -> carg1 L_8913
+	call 08913h		;1f37   ; -> carg1 lee_4000
 	xor a			;1f3a
 	ld (0faf6h),a		;1f3b
 	ld hl,04000h		;1f3e
 	ld de,06800h		;1f41
 	ld b,0c0h		;1f44
-	call 08456h		;1f46   ; -> carg1 L_8456
+	call 08456h		;1f46   ; -> carg1 copia_bloques
 	ld hl,05800h		;1f49
 	ld de,00000h		;1f4c
 	ld b,040h		;1f4f
-	call 08456h		;1f51   ; -> carg1 L_8456
+	call 08456h		;1f51   ; -> carg1 copia_bloques
 	ret			;1f54
 L_1F55:
 	ld hl,01f67h		;1f55
-	call 08198h		;1f58   ; -> carg1 L_8198
+	call 08198h		;1f58   ; -> carg1 paleta_lista
 	ld a,(0c039h)		;1f5b
 	ld hl,01f83h		;1f5e
-	call 0806bh		;1f61   ; -> carg1 L_806B
-	jp 08198h		;1f64   ; -> carg1 L_8198
+	call 0806bh		;1f61   ; -> carg1 palabra_tabla
+	jp 08198h		;1f64   ; -> carg1 paleta_lista
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x1f67..0x20c5  (350 bytes)
@@ -4245,7 +4245,7 @@ L_20E3:
 	ld a,c			;20ea
 	or 003h		;20eb
 	ld bc,08020h		;20ed
-	call 082ceh		;20f0   ; -> carg1 L_82CE
+	call 082ceh		;20f0   ; -> carg1 copia
 	pop hl			;20f3
 	inc hl			;20f4
 	ret			;20f5
@@ -4262,27 +4262,27 @@ L_2104:
 	ld bc,00030h		;2107
 	ld a,044h		;210a
 	ld d,000h		;210c
-	call 08292h		;210e   ; -> carg1 L_8292
+	call 08292h		;210e   ; -> carg1 rellena
 	ld hl,000d4h		;2111
 	ld bc,0002ch		;2114
 	ld a,044h		;2117
 	ld d,000h		;2119
-	call 08292h		;211b   ; -> carg1 L_8292
+	call 08292h		;211b   ; -> carg1 rellena
 	ld hl,00030h		;211e
 	ld bc,00050h		;2121
 	ld a,088h		;2124
 	ld d,000h		;2126
-	call 08292h		;2128   ; -> carg1 L_8292
+	call 08292h		;2128   ; -> carg1 rellena
 	ld hl,00000h		;212b
 	ld bc,00080h		;212e
 	ld a,088h		;2131
 	ld d,001h		;2133
-	call 08292h		;2135   ; -> carg1 L_8292
+	call 08292h		;2135   ; -> carg1 rellena
 	ld hl,000a0h		;2138
 	ld bc,00040h		;213b
 	ld a,088h		;213e
 	ld d,001h		;2140
-	call 08292h		;2142   ; -> carg1 L_8292
+	call 08292h		;2142   ; -> carg1 rellena
 	ret			;2145
 L_2146:
 	ret			;2146
@@ -4291,9 +4291,9 @@ L_2147:
 	ld (0faf6h),a		;2149
 	ld a,(0c039h)		;214c
 	ld hl,02190h		;214f
-	call 0806bh		;2152   ; -> carg1 L_806B
+	call 0806bh		;2152   ; -> carg1 palabra_tabla
 	ex de,hl			;2155
-	call 08a1eh		;2156   ; -> carg1 L_8A1E
+	call 08a1eh		;2156   ; -> carg1 lee_32
 	ld b,010h		;2159
 	ld hl,04000h		;215b
 L_215E:
@@ -4322,7 +4322,7 @@ L_217D:
 L_217F:
 	push bc			;217f
 	ld bc,00020h		;2180
-	call 08bdeh		;2183   ; -> carg1 L_8BDE
+	call 08bdeh		;2183   ; -> carg1 ldirvm
 	ex de,hl			;2186
 	ld bc,00080h		;2187
 	add hl,bc			;218a
@@ -4415,7 +4415,7 @@ DATA_2210:
 L_2231:
 	ld a,(0c039h)		;2231
 	ld hl,02256h		;2234
-	call 0806bh		;2237   ; -> carg1 L_806B
+	call 0806bh		;2237   ; -> carg1 palabra_tabla
 	ld a,(0c111h)		;223a
 	and 07fh		;223d
 	ld de,00014h		;223f
@@ -4427,7 +4427,7 @@ L_2231:
 	ld de,00000h		;224f
 L_2252:
 	add hl,de			;2252
-	jp 08198h		;2253   ; -> carg1 L_8198
+	jp 08198h		;2253   ; -> carg1 paleta_lista
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x2256..0x232a  (212 bytes)
@@ -4511,7 +4511,7 @@ L_237C:
 	rra			;23a3
 	and 01fh		;23a4
 	ld hl,02462h		;23a6
-	call 08074h		;23a9   ; -> carg1 L_8074
+	call 08074h		;23a9   ; -> carg1 suma_hl
 	ld a,(hl)			;23ac
 	ld (ix-002h),a		;23ad
 	ld hl,00000h		;23b0
@@ -4683,7 +4683,7 @@ L_24CA:
 	ld hl,0c123h		;24e5
 	ld a,(hl)			;24e8
 	ld de,02537h		;24e9
-	call 08079h		;24ec   ; -> carg1 L_8079
+	call 08079h		;24ec   ; -> carg1 suma_de
 L_24EF:
 	ld a,(hl)			;24ef
 	cp 050h		;24f0
@@ -4780,7 +4780,7 @@ L_2577:
 	ld e,010h		;25aa
 	ld c,020h		;25ac
 	ld a,003h		;25ae
-	call 082ceh		;25b0   ; -> carg1 L_82CE
+	call 082ceh		;25b0   ; -> carg1 copia
 	ret			;25b3
 L_25B4:
 	call L_2664		;25b4
@@ -4794,7 +4794,7 @@ L_25B4:
 	ld e,010h		;25c7
 	ld c,020h		;25c9
 	ld a,003h		;25cb
-	call 082ceh		;25cd   ; -> carg1 L_82CE
+	call 082ceh		;25cd   ; -> carg1 copia
 L_25D0:
 	call L_2699		;25d0
 	call L_26E5		;25d3
@@ -4805,7 +4805,7 @@ L_25D0:
 	ld e,010h		;25e2
 	ld c,020h		;25e4
 	ld a,003h		;25e6
-	call 082ceh		;25e8   ; -> carg1 L_82CE
+	call 082ceh		;25e8   ; -> carg1 copia
 	ret			;25eb
 L_25EC:
 	ld a,002h		;25ec
@@ -4814,7 +4814,7 @@ L_25EC:
 	ld (0c19dh),a		;25f2
 	ld a,(0c039h)		;25f5
 	ld hl,027e7h		;25f8
-	call 0806bh		;25fb   ; -> carg1 L_806B
+	call 0806bh		;25fb   ; -> carg1 palabra_tabla
 	ld de,0c19fh		;25fe
 	ld bc,00003h		;2601
 	ldir		;2604
@@ -4842,7 +4842,7 @@ L_261B:
 L_2626:
 	and 003h		;2626
 	ld hl,0c19fh		;2628
-	call 08074h		;262b   ; -> carg1 L_8074
+	call 08074h		;262b   ; -> carg1 suma_hl
 	ld c,(hl)			;262e
 	ret			;262f
 L_2630:
@@ -4943,7 +4943,7 @@ L_26A3:
 	ld hl,027e7h		;26b3
 	ld a,(0c039h)		;26b6
 	push de			;26b9
-	call 0806bh		;26ba   ; -> carg1 L_806B
+	call 0806bh		;26ba   ; -> carg1 palabra_tabla
 	pop de			;26bd
 	add hl,de			;26be
 	ld a,(hl)			;26bf
@@ -4966,7 +4966,7 @@ L_26D1:
 L_26DB:
 	and 003h		;26db
 	ld hl,0c19fh		;26dd
-	call 08074h		;26e0   ; -> carg1 L_8074
+	call 08074h		;26e0   ; -> carg1 suma_hl
 	ld (hl),b			;26e3
 	ret			;26e4
 L_26E5:
@@ -5043,7 +5043,7 @@ L_2745:
 L_2752:
 	dec a			;2752
 	ld hl,027a7h		;2753
-	call 0806bh		;2756   ; -> carg1 L_806B
+	call 0806bh		;2756   ; -> carg1 palabra_tabla
 	push hl			;2759
 	ld hl,(0c114h)		;275a
 	call 05a18h		;275d   ; -> demo1b L_5A18
@@ -5184,7 +5184,7 @@ L_2A2C:
 	push de			;2a38
 	ld a,(0d00ah)		;2a39
 	ld e,a			;2a3c
-	call 081d2h		;2a3d   ; -> carg1 L_81D2
+	call 081d2h		;2a3d   ; -> carg1 raya_h_pag
 	ld hl,(0d000h)		;2a40
 	ld de,(0d002h)		;2a43
 	add hl,de			;2a47
@@ -5225,7 +5225,7 @@ L_2AFD:
 	ret			;2b03
 L_2B04:
 	ld a,(0c196h)		;2b04
-	call 0807eh		;2b07   ; -> carg1 L_807E
+	call 0807eh		;2b07   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x2b0a..0x2b1a  (16 bytes)
@@ -5452,7 +5452,7 @@ L_2C82:
 	dec a			;2c8a
 	ret m			;2c8b
 	ld hl,02cbch		;2c8c
-	call 0806bh		;2c8f   ; -> carg1 L_806B
+	call 0806bh		;2c8f   ; -> carg1 palabra_tabla
 	ld b,(hl)			;2c92
 	inc hl			;2c93
 	push hl			;2c94
@@ -5467,7 +5467,7 @@ L_2C97:
 	ld c,(ix+005h)		;2ca7
 	ld a,001h		;2caa
 	push ix		;2cac
-	call 082ceh		;2cae   ; -> carg1 L_82CE
+	call 082ceh		;2cae   ; -> carg1 copia
 	pop ix		;2cb1
 	ld de,00006h		;2cb3
 	add ix,de		;2cb6
@@ -5646,7 +5646,7 @@ DATA_2EE2:
 
 L_3101:
 	ld a,(0c02bh)		;3101
-	call 0807eh		;3104   ; -> carg1 L_807E
+	call 0807eh		;3104   ; -> carg1 despacha
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x3107..0x3111  (10 bytes)
@@ -5723,7 +5723,7 @@ L_317B:
 	ld hl,0f160h		;3184
 	ld bc,00020h		;3187
 	ld a,00eh		;318a
-	call 08bf1h		;318c   ; -> carg1 L_8BF1
+	call 08bf1h		;318c   ; -> carg1 rellena_vram
 	ld a,001h		;318f
 	ld (0faf6h),a		;3191
 	ret			;3194
@@ -5745,7 +5745,7 @@ L_31A8:
 	push hl			;31af
 	ld de,0f160h		;31b0
 	ld bc,00020h		;31b3
-	call 08bdeh		;31b6   ; -> carg1 L_8BDE
+	call 08bdeh		;31b6   ; -> carg1 ldirvm
 	pop hl			;31b9
 	ld a,001h		;31ba
 	ld (0faf6h),a		;31bc
@@ -5762,19 +5762,19 @@ L_31CC:
 	ld de,0fe00h		;31d0
 	ld bc,000c0h		;31d3
 	ld hl,03296h		;31d6
-	call 08bdeh		;31d9   ; -> carg1 L_8BDE
+	call 08bdeh		;31d9   ; -> carg1 ldirvm
 	ld a,00eh		;31dc
 	ld bc,00020h		;31de
 	ld hl,0f160h		;31e1
-	call 08bf1h		;31e4   ; -> carg1 L_8BF1
+	call 08bf1h		;31e4   ; -> carg1 rellena_vram
 	ld a,00fh		;31e7
 	ld bc,00020h		;31e9
 	ld hl,0f580h		;31ec
-	call 08bf1h		;31ef   ; -> carg1 L_8BF1
+	call 08bf1h		;31ef   ; -> carg1 rellena_vram
 	ld a,006h		;31f2
 	ld bc,00020h		;31f4
 	ld hl,0f5a0h		;31f7
-	call 08bf1h		;31fa   ; -> carg1 L_8BF1
+	call 08bf1h		;31fa   ; -> carg1 rellena_vram
 	ld hl,0320eh		;31fd
 	ld de,0c7d8h		;3200
 	ld bc,00018h		;3203
@@ -5821,7 +5821,7 @@ L_3356:
 	ld hl,0f5e0h		;3361
 	ld bc,00010h		;3364
 	ld a,007h		;3367
-	call 08bf1h		;3369   ; -> carg1 L_8BF1
+	call 08bf1h		;3369   ; -> carg1 rellena_vram
 	xor a			;336c
 	ld (0c375h),a		;336d
 	ret			;3370
@@ -5854,7 +5854,7 @@ L_3385:
 	ld a,022h		;338f
 L_3391:
 	ld hl,0339ch		;3391
-	call 08074h		;3394   ; -> carg1 L_8074
+	call 08074h		;3394   ; -> carg1 suma_hl
 	ld a,(hl)			;3397
 	ld (0d000h),a		;3398
 	ret			;339b
@@ -5877,7 +5877,7 @@ L_33BF:
 	add a,a			;33c3
 	add a,b			;33c4
 	ld hl,033e9h		;33c5
-	call 08074h		;33c8   ; -> carg1 L_8074
+	call 08074h		;33c8   ; -> carg1 suma_hl
 	ld a,(hl)			;33cb
 	inc hl			;33cc
 	ld e,(hl)			;33cd
@@ -5896,7 +5896,7 @@ L_33BF:
 	add hl,de			;33df
 	ld de,0ffc0h		;33e0
 	ld bc,00020h		;33e3
-	jp 08bdeh		;33e6   ; -> carg1 L_8BDE
+	jp 08bdeh		;33e6   ; -> carg1 ldirvm
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x33e9..0x343a  (81 bytes)
@@ -5946,7 +5946,7 @@ L_3461:
 	ld a,00bh		;3468
 L_346A:
 	ld hl,034d4h		;346a
-	call 0806bh		;346d   ; -> carg1 L_806B
+	call 0806bh		;346d   ; -> carg1 palabra_tabla
 	ld bc,00006h		;3470
 	ld de,0cb9bh		;3473
 	ldir		;3476

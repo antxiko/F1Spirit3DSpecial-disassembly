@@ -1,0 +1,1351 @@
+L 0x8032 lee_psg  A = registro A del PSG
+C 0x8033 el registro
+C 0x8035 su valor
+L 0x8046 llama_bios  llama a la rutina IX de la BIOS principal (0xFCC0 = su slot) con 0xC050 = 1 mientras dura; deshace el push ix de quien la usa
+C 0x8048 IY alto = slot de la BIOS
+C 0x804C A tambien
+C 0x804D marca: dentro de la BIOS
+C 0x8053 CALSLT
+C 0x8057 fuera de la BIOS
+C 0x805B lo que devolvio la BIOS
+C 0x805E el IX que guardo chgmod o chgclr
+C 0x8060 con interrupciones
+L 0x8062 palabra_tabla  HL = palabra A de la tabla HL
+C 0x8062 dos bytes por entrada
+C 0x8063 HL + 2A
+C 0x8066 la palabra
+C 0x8069 en HL
+L 0x806B suma_hl  HL += A
+C 0x806B parte baja
+C 0x806D sin acarreo, hecho
+C 0x806E con acarreo, la alta
+L 0x8070 suma_de  DE += A
+C 0x8070 parte baja
+C 0x8072 sin acarreo, hecho
+C 0x8073 con acarreo, la alta
+L 0x8075 despacha  salta a la entrada A de la tabla de palabras que va justo detras del call
+C 0x8075 la tabla es la direccion de vuelta
+C 0x8076 dos bytes por entrada
+C 0x8077 HL + 2A
+C 0x807A la palabra...
+C 0x807D ...en HL
+C 0x807E a la entrada, sin volver aqui
+L 0x807F prepara_video  pone en marcha la musica, el borde a 15 y sigue en borra_pantallas
+C 0x807F la puesta en marcha del modulo de musica
+C 0x8082 color del borde = 15...
+C 0x8087 ...CHGCLR
+L 0x808A borra_pantallas  SCREEN 5, borra las paginas 0 y 1 a color 0, escribe 5 registros del VDP, la paleta, y apaga los sprites
+C 0x808A SCREEN 5
+C 0x808C CHGMOD
+C 0x808F desde (0,0), 256 x 256, color 0...
+C 0x8094 ...en la pagina 0
+C 0x8095 rellena
+C 0x8098 y lo mismo en la pagina 1
+C 0x809D pagina 1
+C 0x809F rellena
+C 0x80A2 espera a que acabe
+C 0x80A5 5 registros (registro, valor): R#1 = 0x62, R#5 = 0xEF, R#6 = 0x0F, R#11 = 0, R#25 = 3
+C 0x80A7 la tabla de registros
+L 0x80AA bucle_registros  escribe un registro del VDP de la tabla y pasa al siguiente
+C 0x80AB C = registro
+C 0x80AD B = valor
+C 0x80AF la tabla, para el siguiente
+C 0x80B0 escribe_reg
+C 0x80B5 los 5
+C 0x80B7 la paleta de 0x8178
+C 0x80BA y los sprites apagados
+L 0x80C9 bcd_par  las dos cifras de un byte
+C 0x80CA la cifra alta...
+C 0x80CE ...a pantalla
+C 0x80D1 en la ultima cifra...
+C 0x80D4 ...el 0 se pinta siempre
+C 0x80D6 (deshace el dec)
+C 0x80D7 la cifra baja
+C 0x80D8 a pantalla
+C 0x80DB el byte anterior
+C 0x80DC todas las cifras
+L 0x80DF pinta_cifra  pinta la cifra A en (D, E) y avanza D 8 puntos; un 0 delante de las demas cifras sale en blanco
+C 0x80DF una cifra distinta de 0...
+C 0x80E3 ...hace que se pinten las siguientes
+C 0x80E5 las cifras son los caracteres 0x10-0x19; con C = 0, el 0 (blanco)
+C 0x80E8 al dibujo
+C 0x80EB 8 puntos a la derecha
+L 0x8109 enciende_pantalla  R#1 con el bit 6 (pantalla visible) puesto; y enciende los sprites
+C 0x8109 la copia de R#1 que guarda la BIOS
+C 0x810C BL: pantalla visible
+C 0x810E B = R#1 nuevo
+C 0x810F C = 1
+C 0x8111 escribe_reg (y la copia)
+C 0x8114 y los sprites
+L 0x8116 apaga_pantalla  R#1 sin el bit 6: pantalla negra; y apaga los sprites
+C 0x8116 la copia de R#1 que guarda la BIOS
+C 0x8119 sin BL: pantalla negra
+C 0x811B B = R#1 nuevo
+C 0x811C C = 1
+C 0x811E escribe_reg
+C 0x8121 y los sprites fuera
+L 0x812B apaga_sprites  R#8 con el bit 1 (SPD) puesto: el VDP no pinta sprites
+C 0x812B la copia de R#8 que guarda la BIOS
+C 0x812E SPD
+C 0x8130 B = R#8 nuevo
+C 0x8131 C = 8
+C 0x8133 escribe_reg
+L 0x8136 enciende_sprites  R#8 sin el bit 1: el VDP vuelve a pintar sprites
+C 0x8136 la copia de R#8 que guarda la BIOS
+C 0x8139 sin SPD
+C 0x813B B = R#8 nuevo
+C 0x813C C = 8
+C 0x813E escribe_reg
+L 0x8160 bucle_paleta  un color de la tabla y el siguiente
+C 0x8160 rojo y azul
+C 0x8162 verde
+C 0x8165 pon_color
+C 0x8169 el color siguiente
+C 0x816A los 16
+L 0x818D paleta_lista  pone los colores de la lista HL: (color, rojo-azul, verde) hasta un 0xFF
+C 0x818D el numero del color
+C 0x818F 0xFF: se acabo
+C 0x8192 rojo y azul
+C 0x8194 verde
+C 0x8196 pon_color
+C 0x8199 el siguiente de la lista
+L 0x819B espera_vdp  espera a que el VDP acabe la orden que este haciendo (bit CE de S#2)
+C 0x819B S#2
+C 0x819D lee_estado
+C 0x81A0 CE al acarreo: 1 mientras trabaja
+C 0x81A1 trabajando: otra vez
+L 0x81C7 raya_h_pag  la misma raya en la pagina E
+C 0x81C8 espera a que el VDP este libre
+C 0x81CD el puerto de registros
+C 0x81D2 R#17 = 36: desde DX, con avance
+C 0x81D4 sin interrupciones mientras
+C 0x81D5 R#17...
+C 0x81DB el puerto de registros indirectos
+C 0x81DD DX = H
+C 0x81DF DX alto = 0
+C 0x81E2 DY = L, en la pagina E
+C 0x81E6 H = largo, L = color
+C 0x81E7 largo...
+C 0x81E9 ...0 es 256
+C 0x81EB B distinto de 0...
+C 0x81ED ...0 es 256
+C 0x81EE NX alto
+C 0x81F0 el lado corto a 0
+C 0x81F5 color
+C 0x81F7 ARG = 0: el lado largo es el horizontal
+C 0x81F9 LINE
+C 0x81FD con interrupciones
+L 0x81FF raya_v  orden LINE del VDP en la pagina 0: raya vertical de B puntos (0 = 256) desde (H, L), color C
+C 0x81FF pagina 0
+C 0x8202 espera a que el VDP este libre
+C 0x820C R#17 = 36: desde DX, con avance
+C 0x820E sin interrupciones mientras
+C 0x820F R#17...
+C 0x8217 DX = H
+C 0x8219 DX alto = 0
+C 0x821C DY = L, en la pagina E
+C 0x8220 H = largo, L = color
+C 0x8221 largo...
+C 0x8223 ...0 es 256
+C 0x8225 B distinto de 0...
+C 0x8227 ...0 es 256
+C 0x8228 NX alto
+C 0x822A el lado corto a 0
+C 0x822F color
+C 0x8231 ARG = 1: el lado largo es el vertical
+C 0x8234 LINE
+C 0x8238 con interrupciones
+L 0x8273 rellena  orden HMMV del VDP: rellena el rectangulo de B x C (0 = 256) desde (H, L) en la pagina D con el byte A (dos puntos)
+C 0x8273 A, para luego
+C 0x8274 espera a que el VDP este libre
+C 0x8278 el puerto de registros
+C 0x827D R#17 = 36: desde DX, con avance
+C 0x827F sin interrupciones mientras
+C 0x8280 R#17...
+C 0x8288 DX = H
+C 0x828A DX alto = 0
+C 0x828D DY = L...
+C 0x828F ...pagina D
+C 0x8291 H = ancho, L = alto
+C 0x8292 NX = ancho...
+C 0x8294 ...0 es 256
+C 0x8295 ancho distinto de 0...
+C 0x8297 ...0 es 256
+C 0x8298 NX alto
+C 0x829B NY = alto...
+C 0x829D ...0 es 256
+C 0x829E alto distinto de 0...
+C 0x82A0 ...0 es 256
+C 0x82A1 NY alto
+C 0x82A3 el byte de relleno
+C 0x82A6 ARG = 0
+C 0x82A9 HMMV
+C 0x82AD con interrupciones
+L 0x82AF copia  orden HMMM del VDP: copia B x C puntos de (H, L) a (D, E); A = pagina de destino x 4 + pagina de origen
+C 0x82AF las paginas, para luego
+C 0x82B0 espera a que el VDP este libre
+C 0x82B4 el puerto de registros
+C 0x82B9 R#17 = 32: desde SX, con avance
+C 0x82BB sin interrupciones mientras
+C 0x82BC R#17...
+C 0x82C4 SX = H
+C 0x82C6 SX alto = 0
+C 0x82C9 SY = L...
+C 0x82CB las paginas
+C 0x82CD ...en la pagina de origen (bits 0-1 de A)
+C 0x82D1 DX = D
+C 0x82D3 DX alto = 0
+C 0x82D6 DY = E...
+C 0x82D8 ...en la pagina de destino (bits 2-3 de A)
+C 0x82DF H = ancho, L = alto
+C 0x82E0 NX
+C 0x82E2 NX alto = 0
+C 0x82E5 NY
+C 0x82E7 ARG y lo demas a 0
+C 0x82ED HMMM
+C 0x82F1 con interrupciones
+L 0x82F3 manda_bytes  orden HMMC del VDP: el rectangulo de B x C puntos en (D, E) de la pagina A se llena con los bytes de HL, uno cada vez que el VDP lo pide
+C 0x82F3 la pagina, para luego
+C 0x82F4 espera a que el VDP este libre
+C 0x82F8 el puerto de registros
+C 0x82FD R#17 = 36: desde DX, con avance
+C 0x82FF sin interrupciones mientras
+C 0x8300 R#17...
+C 0x8308 DX = D
+C 0x830A DX alto = 0
+C 0x830D DY = E...
+C 0x8310 ...pagina A
+C 0x8312 D = ancho, E = alto
+C 0x8313 NX
+C 0x8316 NX alto = 0
+C 0x8318 NY
+C 0x831A NY alto = 0
+C 0x831C el primer byte va con la orden
+C 0x8320 ARG = 0
+C 0x8323 HMMC
+C 0x8329 R#17 = 44 sin avance: todo lo que se mande ira al registro de color
+C 0x832B R#17...
+C 0x8331 el puerto de registros indirectos
+L 0x8333 bucle_bytes  manda el siguiente byte cuando el VDP lo pide (TR) hasta que acaba (CE)
+C 0x8333 S#2
+C 0x8338 CE al acarreo
+C 0x8339 ha acabado
+C 0x833A TR...
+C 0x833B ...al acarreo
+C 0x833C aun no quiere otro
+C 0x833E el siguiente byte
+C 0x8340 al VDP
+L 0x8344 copia_lineas  orden YMMM del VDP: copia D lineas (0 = 256) de la fila L a la E, desde la columna H hasta el borde; A = pagina de destino x 4 + de origen
+C 0x8344 las paginas, para luego
+C 0x8345 espera a que el VDP este libre
+C 0x8348 el puerto de registros
+C 0x834D R#17 = 34: desde SY, con avance
+C 0x834F sin interrupciones mientras
+C 0x8350 R#17...
+C 0x8358 SY = L...
+C 0x835A las paginas
+C 0x835E ...pagina de origen
+C 0x8360 DX = H
+C 0x8362 DX alto = 0
+C 0x8365 DY = E...
+C 0x836C ...pagina de destino
+C 0x836E NX no cuenta
+C 0x8373 NY = D...
+C 0x8375 ...0 es 256
+C 0x8378 ...0 es 256
+C 0x8379 NY alto
+C 0x837B ARG = 0
+C 0x8380 YMMM
+C 0x8384 con interrupciones
+L 0x8386 copia_logica  orden LMMM del VDP: copia B x C puntos de (H, L) a (D, E) con operacion logica; A = pagina de origen x 64 + de destino x 16 + operacion
+C 0x8386 las paginas y la operacion, para luego
+C 0x8387 espera a que el VDP este libre
+C 0x838B el puerto de registros
+C 0x8390 R#17 = 32: desde SX, con avance
+C 0x8392 sin interrupciones mientras
+C 0x8393 R#17...
+C 0x839B SX = H
+C 0x839D SX alto = 0
+C 0x83A0 SY = L...
+C 0x83A3 ...pagina de origen (bits 6-7 de A)
+C 0x83AA DX = D
+C 0x83AC DX alto = 0
+C 0x83AF DY = E...
+C 0x83B1 ...pagina de destino (bits 4-5 de A)
+C 0x83B9 H = ancho, L = alto
+C 0x83BA NX
+C 0x83BC NX alto = 0
+C 0x83BF NY
+C 0x83C1 NY alto = 0
+C 0x83C3 color y ARG a 0
+C 0x83C7 la operacion (bits 0-3 de A)...
+C 0x83CC ...con LMMM
+C 0x83D0 con interrupciones
+L 0x83D2 pinta_letras  pinta B caracteres de 1 bit por punto (8 bytes cada uno, en HL) en la pagina 1 desde (D, E), en el color C
+C 0x83D2 uno
+C 0x83D5 8 puntos a la derecha (o a la fila siguiente)
+C 0x83D8 B caracteres
+L 0x83E0 expande_fila  una fila del caracter: 8 puntos en 4 bytes
+C 0x83E0 las filas que faltan
+C 0x83E1 el caracter
+C 0x83E2 DE = caracter, HL = bufer
+C 0x83E3 los 8 puntos de la fila
+C 0x83E5 4 bytes de dos puntos
+L 0x83E7 expande_par  dos puntos: 4 bits cada uno, entran por la derecha con rld
+C 0x83E7 color si el bit esta...
+C 0x83EC ...0 si no
+C 0x83ED al byte del bufer
+C 0x83F0 el bit siguiente
+C 0x83F7 el byte siguiente
+C 0x83FA HL = caracter, DE = bufer
+C 0x83FC la fila siguiente del caracter
+C 0x83FE las 8
+L 0x8401 pinta_letra  pinta un caracter de 1 bit por punto (HL) en (D, E) de la pagina 1, color C; HL queda en el siguiente
+C 0x8401 guarda todo
+C 0x8405 al bufer
+C 0x8409 cambia D y E: D = fila, E = columna
+C 0x840C (fila x 256 + columna) / 2...
+C 0x8410 ...+ 0x8000: la direccion en la pagina 1
+C 0x8414 desde el bufer
+C 0x8417 8 filas de 4 bytes
+C 0x841B el caracter siguiente
+L 0x8422 copia_bloque  copia 8 filas de 4 bytes (8 x 8 puntos de SCREEN 5) de HL a la VRAM DE, 128 bytes (una fila de pantalla) entre una y otra
+C 0x8422 la direccion de VRAM
+C 0x8423 8 filas
+C 0x8425 las filas que faltan
+C 0x8426 4 bytes
+C 0x8429 a la VRAM
+C 0x842D la fila siguiente de la pantalla
+C 0x8432 una menos
+C 0x8433 las 8
+L 0x8437 copia_bloques  copia B bloques de 8 x 8 puntos (32 bytes cada uno, seguidos en HL) a la VRAM desde DE, uno al lado del otro en una pagina de 256 puntos
+C 0x8437 los que faltan
+C 0x8438 un bloque
+C 0x843B 8 puntos a la derecha...
+C 0x843E ...hasta el borde de la pagina...
+C 0x8442 ...y entonces 8 filas abajo, columna 0
+C 0x8444 8 filas abajo
+C 0x8447 la columna
+C 0x8449 los B
+L 0x8480 bucle_texto  una letra y la siguiente
+C 0x8480 la letra
+C 0x8483 0xFF: fin
+C 0x8485 0xFE: otra posicion
+C 0x8488 las letras desde el 0 (0x30) van 0x20 mas abajo...
+C 0x848A por debajo del 0, tal cual
+C 0x848C la A (0x41) es el 0x21
+C 0x848E ...en blanco si C = 0
+C 0x848F pinta_caracter
+C 0x8492 8 puntos a la derecha
+C 0x8496 la siguiente
+L 0x84CE pinta_caracter_p1  pinta el caracter A (8 x 8) de la fuente en (D, E) de la pagina 1
+C 0x84CE guarda BC, HL y DE
+C 0x84D1 donde esta en la fuente
+C 0x84D4 8 x 8
+C 0x84D7 de la pagina 1 a la 1
+C 0x84D9 copia
+L 0x84E0 en_fuente  H, L = donde esta el caracter A en la fuente: 32 por fila, a partir de la fila 0xD4 de la pagina 1
+C 0x84E0 el caracter
+C 0x84E1 columna = (A mod 32) x 8
+C 0x84E3 x 8
+C 0x84E6 H = columna
+C 0x84E7 fila = 0xD4 + (A / 32) x 8
+C 0x84E8 la fila del caracter (32 por fila)...
+C 0x84EA ...x 8 puntos
+C 0x84EC + 0xD4
+C 0x84EE L = fila
+L 0x84F0 avanza_letra  D += 8; al pasar del borde derecho, E += 8 (la linea siguiente)
+C 0x84F0 x...
+C 0x84F1 ...+ 8
+C 0x84F4 sin pasar del borde, hecho
+C 0x84F5 y...
+C 0x84F6 ...+ 8
+L 0x8623 atiende  si se esta leyendo el disco (0xC01F) solo llama al H.TIMI de antes; si no, al gestor de 0xC016
+C 0x8623 leyendo el disco?
+C 0x8626 0: no
+C 0x8629 el gestor de turno
+C 0x862C al gestor (vuelve a interrupcion)
+L 0x8643 modo_normal  sin interrupcion de linea, pagina 0, sin desplazamientos; gestor = cuadro_normal
+C 0x8643 sin interrupciones mientras
+C 0x8644 el puerto de registros
+C 0x8649 R#0 sin IE1...
+C 0x864C IE1 fuera
+C 0x864E R#0...
+C 0x8650 ...y su copia
+C 0x8653 R#0
+C 0x8657 R#2 = 0x1F: se ve la pagina 0
+C 0x865B R#2
+C 0x865F R#23 = 0
+C 0x8663 R#23
+C 0x8667 R#26 = 0 y R#27 = 0: sin desplazamiento horizontal (V9958)
+C 0x8669 R#26
+C 0x866D R#27
+C 0x8673 el gestor
+C 0x8679 con interrupciones
+L 0x867E cuadro_normal2  calla S#1 y pasa a cada_cuadro
+C 0x867E los puertos del VDP
+C 0x8682 +1: registros...
+C 0x8683 ...y estado
+C 0x8684 S#1
+C 0x8687 R#15 = 0
+C 0x868A y cada_cuadro
+L 0x868D modo_carretera  interrupcion de linea, pagina 1 visible y R#25 = 7; gestor = cuadro_carretera
+C 0x868D sin interrupciones mientras
+C 0x868E el puerto de registros
+C 0x8693 R#0 con IE1: interrupcion de linea
+C 0x8696 IE1
+C 0x8698 R#0...
+C 0x869A ...y su copia
+C 0x869F R#0
+C 0x86A1 R#2 = 0x3F: se ve la pagina 1
+C 0x86A7 R#2
+C 0x86A9 R#25 = 7 (V9958: tapa los 8 puntos de la izquierda, dos paginas en horizontal y WTE)
+C 0x86AF R#25
+C 0x86B1 el gestor
+C 0x86B7 con interrupciones
+L 0x86BC en_linea  la interrupcion de linea: enciende sprites, espera el borde de la linea y desplaza linea a linea
+C 0x86BC bit 7 = interrupcion de cuadro
+C 0x86C1 los puertos del VDP
+C 0x86C7 el de registros
+C 0x86C8 R#8 sin SPD: sprites
+C 0x86CD R#8...
+C 0x86CF ...y su copia
+C 0x86D2 R#8
+C 0x86D6 R#15 = 2
+C 0x86DA R#15
+C 0x86DE el de estado
+L 0x870D cada_cuadro  lo de cada cuadro: la musica, el mando y el estado del cargador (sin entrar dos veces)
+C 0x870D con interrupciones
+C 0x870E ya dentro?
+C 0x8713 si, fuera
+C 0x8714 dentro
+C 0x8716 la musica de cada cuadro
+C 0x8719 fuera
+C 0x871D el mando y el estado, si no estan ya en marcha
+C 0x8720 ya en marcha?
+C 0x8722 si
+C 0x8724 dentro
+C 0x8729 el estado
+C 0x872C fuera
+L 0x87D2 scroll_a_0  R#26 = R#27 = 0: sin desplazamiento horizontal (C = puerto de registros)
+C 0x87D3 0
+C 0x87D4 R#26...
+C 0x87D8 ...= 0
+C 0x87DB R#27...
+C 0x87DF ...= 0
+L 0x8806 salta_lineas  B = 0x3D - (0xC03A) lineas; se saltan las de arriba que no se ven
+C 0x8806 lineas tapadas arriba
+C 0x880A lineas de la tabla...
+C 0x880D dos bytes por linea
+C 0x880F B = lineas que se ven
+C 0x8812 con 0xC029 entre 1 y 15, se ven mas lineas y la tabla empieza antes
+C 0x8816 entre 1 y 15?
+C 0x8818 no: tal cual
+C 0x881B C = las de mas
+C 0x881D B = lineas que se ven
+C 0x881F dos bytes por linea...
+C 0x8821 ...la tabla empieza antes
+C 0x8823 sin pasar del 0
+C 0x8825 con acarreo
+C 0x8826 la pila...
+C 0x8827 ...en la tabla
+C 0x8828 R#2 = 0x3F: desde aqui la pagina 1
+C 0x882B R#2...
+C 0x882D ...pagina 1
+C 0x8831 la palabra de la primera linea...
+C 0x8832 R#26 = -(palabra / 1024) and 0x3F
+C 0x8839 R#27 = (palabra x 2 / 256) and 7
+C 0x883F R#23 = 0
+C 0x8844 R#23
+C 0x8846 la primera sin esperar
+L 0x8848 linea_sig  la palabra de la linea siguiente: R#26 y R#27 que tocan
+C 0x8849 R#26 = -(palabra / 1024) and 0x3F
+C 0x8850 R#27 = (palabra x 2 / 256) and 7
+C 0x8856 el puerto de estado
+L 0x885D pon_scroll  escribe R#26 y R#27 de esta linea
+C 0x885D el de registros
+C 0x885E R#26
+C 0x8862 R#26
+C 0x8864 R#27
+C 0x8867 R#27
+C 0x8869 B lineas
+C 0x886B al acabar, sin desplazamiento
+C 0x886D R#26 = 0...
+C 0x8873 ...R#27 = 0
+C 0x8878 la pila de verdad
+C 0x887C vuelve
+L 0x887D lee_s1  A = S#1: calla la interrupcion de linea (deja R#15 = 1)
+C 0x887D el puerto de registros
+C 0x887E R#15 = 1
+C 0x8882 R#15
+C 0x8886 el puerto de estado
+C 0x8887 S#1
+L 0x8894 r15_0  R#15 = 0 (C = puerto de registros)
+C 0x8894 R#15 = 0
+L 0x88B0 estado_pre  la primera pantalla (sectores 2-3 en 0x4000) hasta que pone 0xC010 a 0; entonces 0xC05A = 0x90 y al titulo
+C 0x88B0 su paso
+C 0x88B3 aun corriendo
+C 0x88B7 aun no
+C 0x88BA se marca otra vez...
+C 0x88BD la cuenta del titulo: 0x90 x 16 cuadros
+C 0x88C2 ...y al estado siguiente
+L 0x88E2 estado_prepara  para la musica, borra las pantallas y pasa al estado 4
+C 0x88E2 orden 1 a la musica
+C 0x88E7 SCREEN 5, borra las dos paginas
+C 0x88EA estado siguiente
+L 0x88F4 al_estado_0  0xC000 = 0xC001 = 0
+C 0x88F4 estado y paso a 0
+L 0x892B lee_d000  lee H sectores desde el DE en 0xD000 (L = unidad)
+C 0x892D alli
+C 0x8930 BDOS 0x1A
+C 0x8932 bdos
+C 0x8937 BDOS 0x2F: leer
+C 0x8939 bdos
+L 0x8A20 lee_d000_2  lee 2 sectores desde el DE en 0xD000
+C 0x8A21 alli
+C 0x8A24 BDOS 0x1A
+C 0x8A26 bdos
+C 0x8A2A 2 sectores
+C 0x8A2D BDOS 0x2F
+C 0x8A2F bdos
+L 0x8A48 lee_pre2  en DE
+C 0x8A48 BDOS 0x1A
+C 0x8A4A bdos
+C 0x8A4D 2 sectores...
+C 0x8A50 BDOS 0x2F
+C 0x8A52 ...desde el 2
+C 0x8A55 bdos
+L 0x8ABC lee_32  32 sectores desde el DE en 0x4000
+C 0x8ABD alli
+C 0x8AC0 BDOS 0x1A
+C 0x8AC2 bdos
+C 0x8AC6 32 sectores
+C 0x8AC9 BDOS 0x2F
+C 0x8ACB bdos
+L 0x8ACF lee_cc00  2 sectores desde el DE en 0xCC00
+C 0x8AD0 alli
+C 0x8AD3 BDOS 0x1A
+C 0x8AD5 bdos
+C 0x8AD9 2 sectores
+C 0x8ADC BDOS 0x2F
+C 0x8ADE bdos
+L 0x8AFB flancos  (HL) = A; (HL-1) = los bits que estan ahora y antes no
+C 0x8AFB lo de antes
+C 0x8AFC lo nuevo
+C 0x8AFD lo que cambia...
+C 0x8AFE ...y esta pulsado
+C 0x8B00 lo recien pulsado
+L 0x8B8E teclas_funcion  A = F1-F5 en los bits 0-4
+C 0x8B8E fila 6: F1, F2, F3
+C 0x8B90 lee_teclado
+C 0x8B93 a 1 lo pulsado
+C 0x8B97 fila 7: F4, F5
+C 0x8B99 lee_teclado
+C 0x8B9C a 1 lo pulsado
+C 0x8BA0 los 5 abajo
+C 0x8BBE su paso 0
+C 0x8BC2 0xC010 = 0xC018 = 1: en marcha
+L 0x8C2B pre_lee  lee la primera pantalla (sectores 2-3 en 0x4000) y pasa a correrla
+C 0x8C2B lee los sectores 2-3
+C 0x8C2E en marcha
+C 0x8C33 paso siguiente
+L 0x8C74 modo_intro  interrupcion de linea en la 86 (0x56), pagina 1 visible, R#25 = 7; gestor = cuadro_intro
+C 0x8C74 sin interrupciones mientras
+C 0x8C75 el puerto de registros
+C 0x8C7A R#0 con IE1
+C 0x8C7F R#0...
+C 0x8C81 ...y su copia
+C 0x8C88 R#2 = 0x3F: la pagina 1
+C 0x8C90 R#25 = 7
+C 0x8C98 R#19 = 0x56: la linea de la interrupcion
+C 0x8CA0 el gestor
+C 0x8CA6 con interrupciones
+L 0x8CAB intro_cuadro  la interrupcion de cuadro
+C 0x8CAB de linea?
+C 0x8CAF el puerto de registros
+C 0x8CB4 el desplazamiento, en dos bytes
+C 0x8CB7 R#26 = -(x / 1024) and 0x3F...
+C 0x8CBE ...R#27 = (x x 2 / 256) and 7
+C 0x8CC4 R#26
+C 0x8CCB R#27
+C 0x8CD0 los puertos del VDP
+C 0x8CD6 calla S#1
+C 0x8CDA y cada_cuadro
+L 0x8CDD intro_linea  la interrupcion de linea: calla S#1 y quita el desplazamiento horizontal
+C 0x8CDD los puertos del VDP
+C 0x8CE3 S#1
+C 0x8CE6 sin desplazamiento
+C 0x8CE9 R#15 = 0
+L 0x8D00 cuenta_otir  de BC saca las vueltas de otir: A = bloques de 256 (+1 si sobra), B = lo que sobra (0 = 256)
+C 0x8D00 HL = origen, DE = VRAM (al reves que al entrar)
+C 0x8D01 lo que sobra de 256...
+C 0x8D03 A = bloques de 256
+C 0x8D04 B = lo que sobra
+C 0x8D05 nada sobra
+C 0x8D06 una vuelta mas
+L 0x8D08 ldirvm  copia BC bytes de HL a la VRAM DE
+C 0x8D08 HL = VRAM
+C 0x8D09 la direccion de VRAM
+C 0x8D0C A vueltas de B bytes
+C 0x8D10 el puerto de datos
+L 0x8D15 bucle_otir  una vuelta
+C 0x8D15 B bytes
+C 0x8D17 las vueltas
+L 0x8D1B rellena_vram  BC bytes de la VRAM desde HL con el byte A
+C 0x8D1B DE y el byte
+C 0x8D1D la direccion de VRAM
+C 0x8D20 D = bytes de la ultima vuelta
+C 0x8D21 sobra algo?
+C 0x8D25 una vuelta mas
+L 0x8D2B bucle_rellena  un byte
+C 0x8D2B un byte
+C 0x8D2D los de la vuelta
+C 0x8D30 las vueltas
+L 0x8D40 escribe_vram  un byte A en la VRAM HL
+C 0x8D41 el byte
+C 0x8D42 la direccion
+C 0x8D45 el puerto de datos
+C 0x8D4A a la VRAM
+L 0x8D95 escribe_reg  registro C del VDP = B; si es de R#0 a R#7, tambien en la copia de la BIOS (0xF3DF + C)
+C 0x8D95 el registro, para luego
+C 0x8D97 el puerto de registros
+C 0x8D9C el valor
+C 0x8D9D sin interrupciones
+C 0x8DA1 el registro
+C 0x8DA3 R#C
+C 0x8DA5 con interrupciones
+C 0x8DA6 el numero del registro
+C 0x8DA8 de R#0 a R#7...
+C 0x8DAA de R#8 en adelante, sin copia
+C 0x8DAC ...la copia
+C 0x8DB1 en 0xF3DF + C
+L 0x8DB4 rle_dir  lee la direccion de VRAM de los dos primeros bytes de DE y sigue en rle_vram (sin dar la vuelta a los bytes)
+C 0x8DB4 sin espejo
+C 0x8DB6 los dos bytes...
+C 0x8DBB ...en HL
+L 0x8DF5 rle_byte  A = siguiente byte de DE; con el bit 0 de C, con los bits al reves (el dibujo de espejo)
+C 0x8DF7 espejo?
+C 0x8DF9 no
+C 0x8DFB el byte en C
+C 0x8DFC 8 bits
+L 0x8DFE bucle_espejo  un bit
+C 0x8DFE el bit 0 de C...
+C 0x8E00 ...entra por la derecha de A
+C 0x8E01 los 8
+L 0x8E0B rle_caja  como rle_vram pero en un rectangulo de A bytes de ancho: tras cada fila, la VRAM salta a la fila siguiente (128 bytes)
+C 0x8E0C la direccion de VRAM
+C 0x8E10 el puerto de datos
+C 0x8E15 C = ancho (A)
+L 0x8E48 caja_fila  cuenta los bytes de la fila; al acabarla, HL + 128 y la nueva direccion de VRAM
+C 0x8E48 un byte menos en la fila
+C 0x8E49 aun en ella
+C 0x8E4B la fila siguiente
+C 0x8E50 la nueva direccion
+C 0x8E53 el ancho otra vez en C
+L 0x8E7A fuente_11  la fuente en color 11
+C 0x8E7F color 11
+L 0x8E83 modo_carrera  interrupcion de linea en la 71 (0x47), pagina 0, R#25 = 2, sin desplazamiento vertical; gestor = cuadro_carrera
+C 0x8E83 sin interrupciones mientras
+C 0x8E84 el puerto de registros
+C 0x8E89 R#0 con IE1
+C 0x8E8E R#0...
+C 0x8E90 ...y su copia
+C 0x8E97 R#2 = 0x1F: la pagina 0
+C 0x8E9F R#25 = 2: tapa los 8 puntos de la izquierda
+C 0x8EA7 R#19 = 0x47
+C 0x8EAF R#23 = 0
+C 0x8EB6 el gestor
+C 0x8EBC con interrupciones
+C 0x8EBD 0xC082 = 0
+L 0x8F7F titulo_lee  lee el titulo y pasa a correrlo
+C 0x8F7F lee el titulo
+C 0x8F82 paso siguiente
+C 0x8000 nada de interrupciones hasta poner las suyas
+C 0x8001 la pila bajo 0xD800
+C 0x8004 a preparar la maquina
+L 0x8028 escribe_psg  registro A del PSG = E
+C 0x8029 el registro
+C 0x802B A se guarda...
+C 0x8030 ...y vuelve intacto
+L 0x8039 lee_teclado  A = fila A del teclado (a 0 los bits de las teclas pulsadas)
+C 0x803B los 4 bits altos de la PPI se conservan...
+C 0x803D sin tocar la fila...
+C 0x803F ...y en los bajos va la fila
+C 0x8040 ...elegida
+L 0x80C7 pinta_bcd  pinta las B cifras de un numero en BCD (de HL hacia atras, la mas alta primero) en (D, E); los ceros de delante en blanco
+C 0x80C7 C = 0: aun no ha salido una cifra distinta de 0
+L 0x8123 esconde_sprites  escribe 0xD8 (216) en VRAM 0x7600: con esa Y no se pinta ese sprite ni los que van detras
+C 0x8123 en la tabla de sprites (R#5 = 0xEF, R#11 = 0)
+C 0x8126 216: ninguno
+C 0x8128 un byte a la VRAM
+L 0x8159 paleta_inicial  los 16 colores de la tabla 0x8178 (dos bytes cada uno)
+C 0x8159 la tabla
+C 0x815C 16 colores...
+C 0x815E ...desde el 0
+L 0x81A5 lee_estado  A = registro de estado A del VDP; deja R#15 a 0
+C 0x81A7 los puertos del VDP
+C 0x81AA +1: registros...
+C 0x81AB ...y estado
+C 0x81AE R#15 = A...
+C 0x81B0 R#15
+C 0x81B5 ...y se lee
+C 0x81B7 A, para devolverlo
+C 0x81B8 R#15 = 0 otra vez
+C 0x81BA R#15...
+C 0x81BC ...= 0
+L 0x81C5 raya_h  orden LINE del VDP en la pagina 0: raya horizontal de B puntos (0 = 256) desde (H, L), color C
+C 0x81C5 E = pagina
+L 0x83DB expande  convierte el caracter de 8 x 8 de HL (1 bit por punto) en 32 bytes de SCREEN 5 en 0xD5C0: color C donde hay punto, 0 donde no
+C 0x83DB 8 filas
+C 0x83DD el bufer
+L 0x8476 escribe  escribe la lista de textos HL: (x, y, letras...), 0xFE = otro (x, y), 0xFF = fin
+C 0x8476 C = 0xFF: las letras se pintan
+L 0x847A borra_texto  la misma lista pero pintando el caracter 0 (blanco): borra lo que escribio escribe
+C 0x847A C = 0: todo en blanco
+L 0x847C texto_xy  D = x, E = y
+C 0x847C x
+C 0x847E y
+L 0x8498 pinta_caracter  pinta el caracter A (8 x 8, de la fuente de la pagina 1) en (D, E) de la pagina 0
+C 0x8498 guarda BC, HL y DE
+C 0x849B donde esta en la fuente
+C 0x849E 8 x 8
+C 0x84A1 de la pagina 1 a la 0
+C 0x84A3 copia
+L 0x84AA pinta_caracter2  lo mismo que pinta_caracter: otra copia de la rutina
+C 0x84AA guarda BC, HL y DE
+C 0x84AD donde esta en la fuente
+C 0x84B0 8 x 8
+C 0x84B3 de la pagina 1 a la 0
+C 0x84B5 copia
+L 0x857A espera  el bucle de siempre: todo pasa en la interrupcion
+L 0x8602 interrupcion  la de cada cuadro y la de linea: guarda todos los registros, atiende y calla al VDP
+C 0x8602 todos los registros...
+C 0x860A ...y los de reserva
+C 0x8613 y se devuelven
+C 0x8621 con interrupciones
+L 0x86DF espera_hr  espera el retrazado horizontal (bit HR de S#2)
+C 0x86DF S#2
+C 0x86E1 HR
+C 0x86E3 aun no
+C 0x86E5 el desplazamiento de cada linea
+C 0x86E8 S#1: calla la interrupcion de linea
+C 0x86EB R#15 = 1...
+C 0x86F2 ...S#1
+C 0x86F5 R#15 = 0
+C 0x86F7 R#15 = 0
+C 0x8731 los puertos del VDP
+C 0x8735 +1: registros...
+C 0x8736 ...y estado
+C 0x8743 el desplazamiento de arriba
+C 0x8747 los 3 bits finos: R#27 = (-x) and 7...
+C 0x8749 finos
+C 0x874C ...y R#26 = x / 8 (+1 si hay finos)
+C 0x874D / 8
+C 0x8753 sin finos, tal cual
+C 0x8755 con finos, una columna mas
+C 0x8757 hasta 31
+C 0x8759 R#26
+C 0x875B R#26
+C 0x875F R#27
+C 0x8761 R#27
+C 0x8764 R#23 = (0xC029) - 13
+C 0x8767 - 13
+C 0x876B R#23
+C 0x876F 0xC029 negativa, cuenta...
+C 0x8776 ...si no, 0
+C 0x8777 + 0x30 + (0xC03A)...
+C 0x8779 B
+C 0x877E ...= R#19: la linea de la interrupcion
+C 0x8780 R#19
+C 0x8784 R#2 = 0x1F: pagina 0 arriba
+C 0x8788 R#2
+C 0x878C R#8 con SPD: sin sprites arriba
+C 0x878F SPD
+C 0x8791 R#8...
+C 0x8793 ...y su copia
+C 0x8798 R#8
+L 0x87E2 scroll_lineas  el efecto de la carretera: en cada linea un desplazamiento horizontal sacado de la tabla 0xD820 (o 0xC620, un cuadro si y otro no si 0xC40F no es 0), leida con la pila
+C 0x87E2 la pila de verdad
+L 0x87E6 tabla_pila  la pila apunta a la tabla
+C 0x87E6 la tabla
+C 0x87F9 una sola
+C 0x87FB un cuadro cada una
+C 0x87FE cuadro par o impar
+C 0x8803 la otra tabla
+L 0x8857 espera_hr2  espera el retrazado horizontal
+C 0x8857 S#2
+C 0x8859 HR
+C 0x885B aun no
+L 0x88A3 por_estado  despacha 0xC000
+C 0x88A3 a su rutina
+C 0x88C4 su paso
+C 0x88CC una vez cada 16 cuadros
+C 0x88D2 0x90 al empezar
+C 0x88D6 aun no
+C 0x88DC al estado 3
+L 0x88E0 estado_2  vuelve al estado 0
+C 0x88E0 al estado 0
+C 0x88EC su paso
+C 0x88EF sigue en marcha?
+C 0x88F3 si
+L 0x88FC estado_sig  0xC000 + 1, paso y subpaso a 0
+C 0x88FC estado + 1
+C 0x8900 paso 0
+C 0x8904 subpaso 0
+L 0x893D lee_4000  lee H sectores desde el DE en 0x4000
+C 0x893F alli
+C 0x8942 BDOS 0x1A
+C 0x8944 bdos
+C 0x8949 BDOS 0x2F: leer
+C 0x894B bdos
+C 0x8955 alli
+C 0x895A bdos
+C 0x8965 bdos
+C 0x8985 el sector del bloque A
+C 0x8988 HL = su sector
+C 0x898B 0: nada que leer
+C 0x898F 6 sectores...
+C 0x8992 BDOS 0x1A
+C 0x8994 bdos
+C 0x8999 ...en 0xB000
+C 0x899C BDOS 0x2F
+C 0x899E bdos
+C 0x89A4 BDOS 0x1A
+C 0x89A6 bdos
+C 0x89A9 1 sector
+C 0x89B4 bdos
+C 0x89B7 ...y sus primeros 256 bytes...
+C 0x89BA ...detras de lo leido
+C 0x89BD 256 bytes
+L 0x8A33 lee_4000_hl  lee H sectores desde el DE en 0x4000 (lo mismo que lee_4000)
+C 0x8A35 alli
+C 0x8A38 BDOS 0x1A
+C 0x8A3A bdos
+C 0x8A3F BDOS 0x2F: leer
+C 0x8A41 bdos
+L 0x8A45 lee_pre  los sectores 2-3 en 0x4000: la primera pantalla
+C 0x8A45 alli
+C 0x8A6D alli
+C 0x8A70 BDOS 0x1A
+C 0x8A72 bdos
+C 0x8A78 desde el 16
+C 0x8A7B BDOS 0x2F
+C 0x8A7D bdos
+C 0x8A81 alli
+C 0x8A84 BDOS 0x1A
+C 0x8A86 bdos
+C 0x8A89 31 sectores
+C 0x8A8F BDOS 0x2F
+C 0x8A91 bdos
+C 0x8A94 y en 0x4000...
+C 0x8A97 BDOS 0x1A
+C 0x8A99 bdos
+C 0x8A9C ...32 sectores...
+C 0x8AB6 BDOS 0x2F
+C 0x8AB8 bdos
+L 0x8AF8 flancos_mando  guarda A en 0xC008 y lo recien pulsado en 0xC007
+L 0x8B50 lee_mando  el mando
+L 0x8B54 mando  A = joystick 1 + teclado: bit 0 arriba, 1 abajo, 2 izquierda, 3 derecha, 4 disparo 1 (o espacio), 5 disparo 2 (o M o N)
+C 0x8B54 PSG R#15 = 0x8F: el puerto 1
+C 0x8B58 escribe_psg
+C 0x8B5B PSG R#14: el joystick
+C 0x8B60 a 1 lo pulsado
+C 0x8B61 6 bits del joystick
+C 0x8B64 fila 4
+C 0x8B66 lee_teclado
+C 0x8B69 M o N...
+C 0x8B6C ninguna
+C 0x8B6E ...= disparo 2
+C 0x8B71 fila 8: espacio y cursores
+C 0x8B73 lee_teclado
+C 0x8B76 a 1 lo pulsado
+C 0x8B77 la izquierda al bit 2
+C 0x8B7A izquierda
+C 0x8B7E la derecha al bit 3 y el espacio al 4
+C 0x8B82 derecha y espacio
+C 0x8B86 arriba y abajo a los bits 0 y 1
+C 0x8B88 arriba y abajo
+C 0x8B8B y el joystick
+C 0x8BA9 a su rutina
+L 0x8BC9 paso_sig  0xC001 + 1
+C 0x8BC9 paso + 1
+C 0x8BDC aun no ha acabado
+C 0x8BED orden 1 a la musica
+C 0x8BFD su paso 0
+C 0x8C01 en marcha
+C 0x8C02 0xC018 = 1
+C 0x8C0A ha acabado?
+C 0x8C0E aun no
+L 0x8C1C paso_0  0xC001 = 0
+C 0x8C1C paso 0
+C 0x8C24 a su rutina
+L 0x8C38 pre_corre  la primera pantalla cada cuadro
+C 0x8C38 la pantalla, cada cuadro
+L 0x8D26 rellena2  el puerto de datos
+C 0x8D2A el byte
+L 0x8D51 dir_vram  la direccion de escritura de la VRAM = HL (bit 16 = bit 1 de 0xFAF6)
+C 0x8D52 el puerto de registros
+C 0x8D57 A14-A15 de H
+C 0x8D5D A16 de 0xFAF6
+C 0x8D64 R#14
+C 0x8D67 R#14...
+C 0x8D6B A0-A7
+C 0x8D6C ...y la direccion
+C 0x8D6E A8-A13, con el bit de escribir
+L 0x8DBC rle_vram  descomprime DE en la VRAM HL: 0 = fin; 1-0x7F = repite el byte siguiente; 0x81-0xFF = copia (n - 0x80) bytes; 0x80 = otra direccion
+C 0x8DBC la direccion de VRAM
+C 0x8DC0 el puerto de datos
+L 0x8DC5 rle_sig  el siguiente codigo
+C 0x8DC6 0: fin
+C 0x8DC8 al siguiente
+C 0x8DCA sin el bit 7...
+C 0x8DCD ...es una repeticion
+C 0x8DCF 0x80: otra direccion
+C 0x8DD2 B = n
+L 0x8DD3 rle_copia  bytes tal cual
+C 0x8DD3 un byte
+C 0x8DD7 a la VRAM
+C 0x8DDA los n
+L 0x8DDE rle_repite  el mismo byte n veces
+C 0x8DDE el byte que se repite
+L 0x8DE1 rle_bucle  uno
+C 0x8DE2 a la VRAM
+C 0x8DE5 n veces
+L 0x8DE9 rle_vram0  rle_vram sin dar la vuelta a los bytes
+L 0x8E05 rle_caja_dir  lee la direccion de VRAM de DE y sigue en rle_caja
+C 0x8E05 los dos bytes...
+C 0x8E0A ...en HL
+L 0x8E18 caja_sig  el siguiente codigo
+C 0x8E19 0: fin
+C 0x8E1B al siguiente
+C 0x8E1D sin el bit 7, repeticion
+C 0x8E22 0x80: otra direccion
+C 0x8E25 B = n
+L 0x8E26 caja_copia  bytes tal cual
+C 0x8E26 un byte
+C 0x8E2A a la VRAM
+C 0x8E2D cuenta la fila
+C 0x8E30 los n
+L 0x8E34 caja_repite  el mismo byte n veces
+C 0x8E34 el byte que se repite
+L 0x8E37 caja_bucle  uno
+C 0x8E38 a la VRAM
+C 0x8E3B cuenta la fila
+C 0x8E3E n veces
+L 0x8E42 caja_dir  otra direccion
+C 0x8E42 el ancho a los de reserva
+L 0x8E45 caja_byte  A = siguiente byte de DE
+C 0x8E45 el byte
+C 0x8E58 0xFAF6 = 1 mientras
+C 0x8E5D color 15
+L 0x8E5F fuente_c  la fuente en el color C
+C 0x8E60 1 sector...
+C 0x8E63 ...el 1
+C 0x8E66 lee_d000
+C 0x8E6F desde lo leido
+C 0x8E72 pinta_letras
+C 0x8E75 0xFAF6 = 0
+C 0x8F78 a su rutina
+L 0x8F87 titulo_corre  el titulo cada cuadro
+L 0x8000 inicio  el sector 0 (del disco A, o el del B tras pedir el A) salta aqui con el cargador recien leido en 0x8000-0x8FFF
+L 0x8007 lee_s0  lee el registro de estado 0 del VDP (y con eso calla su interrupcion); A = S#0
+C 0x8007 L = puerto de lectura del VDP, H = el de escritura
+C 0x800A +1: el puerto de estado...
+C 0x800B ...y el de registros
+C 0x800D R#15 = 0: el registro de estado que se lee sera el S#0
+C 0x8015 A = S#0
+L 0x8018 chgmod  SCREEN A: CHGMOD de la BIOS principal (0x005F)
+C 0x801A la rutina de la BIOS...
+C 0x801E ...se llama en llama_bios
+L 0x8020 chgclr  pone los colores de 0xF3E9-0xF3EB: CHGCLR de la BIOS principal (0x0062)
+C 0x8022 la rutina de la BIOS...
+C 0x8026 ...se llama en llama_bios
+C 0x802D el valor
+C 0x8031 A intacto
+C 0x8037 con interrupciones
+C 0x8039 la fila en C
+C 0x8042 la fila
+C 0x8044 con interrupciones
+C 0x8061 vuelve
+C 0x8068 la palabra en HL
+C 0x806C parte baja
+C 0x8071 parte baja
+C 0x807C la palabra en HL
+C 0x8084 color del borde
+C 0x8090 desde (0,0), 256 x 256...
+C 0x8099 ...y lo mismo en la pagina 1
+C 0x80AC C = registro
+C 0x80AE B = valor
+D 0x80BD 0x80C7 registros  (registro, valor) x 5 para bucle_registros: R#1 = 0x62, R#5 = 0xEF, R#6 = 0x0F, R#11 = 0, R#25 = 3 (los mismos que el cargador del disco 1)
+C 0x80C9 la cifra alta...
+C 0x80D2 en la ultima cifra el 0 se pinta siempre
+C 0x80E1 un 0...
+C 0x80E7 ...en blanco si aun no ha salido otra cifra
+C 0x80EC 8 puntos a la derecha
+D 0x80F0 0x8109 resto_limpia  codigo que nadie llama: limpia_todo y limpia_pantalla, como en el cargador del disco 1
+L 0x8141 pon_color  color A de la paleta = D (rojo y azul) y E (verde)
+C 0x8141 guarda B y HL
+C 0x8143 B = color
+C 0x8144 el puerto de registros del VDP
+C 0x8149 sin interrupciones
+C 0x814A R#16 = color...
+C 0x814C ...de la paleta
+C 0x8150 el puerto de la paleta
+C 0x8151 rojo y azul
+C 0x8153 verde
+C 0x8155 con interrupciones
+C 0x8161 rojo y azul
+C 0x8163 verde
+C 0x8164 el color
+D 0x816D 0x818D paleta  los 16 colores de paleta_inicial: (rojo x 16 + azul, verde) cada uno
+C 0x818E 0xFF: se acabo
+C 0x8193 rojo y azul
+C 0x8195 verde
+C 0x81A5 guarda BC y HL
+C 0x81AD sin interrupciones
+C 0x81B4 ...y se lee
+C 0x81C0 con interrupciones
+C 0x81C7 espera a que el VDP este libre
+C 0x81CC el largo y el color
+C 0x81D7 R#17 = 36
+C 0x81E0 DX alto = 0
+C 0x81E4 DY alto = pagina
+C 0x81EA 0 es 256
+C 0x81FB LINE
+C 0x8201 espera a que el VDP este libre
+C 0x8206 el largo y el color
+C 0x8207 el puerto de registros
+C 0x8211 R#17 = 36
+C 0x8215 el puerto de registros indirectos
+C 0x821A DX alto = 0
+C 0x821E DY alto = pagina
+C 0x8224 0 es 256
+C 0x8236 LINE
+D 0x823A 0x8273 restos_dibujo  codigo que nadie llama: envolturas de raya_h, raya_v y rellena que guardan los registros (las mismas del disco 1)
+C 0x8610 atiende
+L 0x857C busca_fm  busca MSX-MUSIC en todos los slots: "OPLL" en 0x401C; con "APRL" en 0x4018 es la de dentro del ordenador (bit 0 de 0xD000), si no un cartucho (bit 1, y su slot en 0xBEFA); 0xC05B = 1 si la hay. Devuelve 0xD000
+C 0x857C 0xD000: lo encontrado
+C 0x8580 B = 4 slots, C = el primero
+C 0x8583 la tabla de slots ampliados de la BIOS
+L 0x8586 slot_sig  un slot primario
+C 0x8589 ampliado?
+C 0x858D sin ampliar: mira el slot tal cual
+L 0x8591 slot_otro  el siguiente
+C 0x8595 los 4
+C 0x8597 la RAM otra vez en la pagina 1
+C 0x859F lo encontrado
+L 0x85A3 slot_ampliado  un slot ampliado: sus 4 subslots
+L 0x85A8 subslots  mira los 4 subslots del slot C
+C 0x85A8 la marca de ampliado...
+C 0x85AA ...con el primario
+C 0x85AB 4 subslots
+L 0x85AD subslot_sig  uno
+C 0x85B4 subslot siguiente
+L 0x85B9 mira_slot  pone el slot A en la pagina 1 y busca las marcas de MSX-MUSIC
+C 0x85B9 el slot que se mira
+C 0x85BE en la pagina 1
+C 0x85C1 en 0x401C...
+C 0x85C4 ..."OPLL"
+C 0x85CA no: nada
+C 0x85CB en 0x4018...
+C 0x85CE ..."APRL"
+C 0x85D9 la de dentro
+C 0x85DD hay FM
+L 0x85E1 fm_cartucho  "OPLL" sin "APRL": un cartucho; su slot en 0xBEFA
+C 0x85E1 bit 1
+C 0x85E6 su slot
+C 0x85EB hay FM
+L 0x85EF compara4  Z si los 4 bytes de HL y DE son iguales
+C 0x85EF 4 bytes
+L 0x85F1 compara_sig  uno
+C 0x85F3 distinto
+C 0x85F8 iguales: Z
+D 0x85FA 0x8602 marcas_fm  "OPLL" y "APRL", las marcas que busca busca_fm
+L 0x84FA prepara  borra la RAM del juego, pone el gestor de errores de disco, guarda el gancho del reloj, lee los puertos del VDP, busca la FM, lee la musica y pone su interrupcion; luego todo va por interrupcion
+C 0x84FB 0xC015 sobrevive al borrado
+C 0x84FF 0xC000-0xD7FF a 0
+C 0x850D y en 0xC015
+C 0x8510 su gestor de errores de disco
+C 0x8513 los 5 bytes de H.TIMI (0xFD9F)...
+C 0x8516 ...en 0xC03D
+C 0x851E en la BIOS principal...
+C 0x8521 ...0x0006: el puerto de lectura del VDP
+C 0x8527 en 0xC02E
+C 0x852D 0x0007: el de escritura
+C 0x8533 en 0xC02F
+C 0x8536 sin interrupciones
+C 0x8537 busca la FM...
+C 0x853A ...y lo que encontro en 0xC062
+C 0x853D la musica que toque
+C 0x8540 el gestor de cada cuadro: cuadro_normal
+C 0x8546 0xC3 = jp
+C 0x8548 en 0x0038...
+C 0x8551 ...y en H.KEYI (0xFD9A)
+C 0x855A H.TIMI = ret
+C 0x855F 0xC005 y 0xC006 a 1: cada_cuadro no hace nada aun
+C 0x8567 SCREEN 5 y lo demas
+C 0x856B sin el clic de las teclas (CLIKSW)
+C 0x856F cada_cuadro ya puede trabajar
+C 0x8576 0xC059 = 0: este disco SI lee el mando
+L 0x862D en_disco  durante la BDOS: calla al VDP y llama al H.TIMI de la BIOS (el motor de la disquetera)
+C 0x862D sin interrupciones
+C 0x862E S#0
+C 0x8631 los puertos del VDP
+C 0x8638 S#1
+C 0x863B R#15 = 0
+C 0x863E con interrupciones
+C 0x863F el H.TIMI guardado
+C 0x86FD R#11 = 3...
+C 0x8705 ...y R#6 = 0x3F: abajo, otra tabla de sprites y otros dibujos
+L 0x8730 sale_cuadro  vuelve
+C 0x8726 el mando
+C 0x8738 R#15 = 1...
+C 0x8741 ...S#1
+C 0x879A 0xC09B a 0...
+C 0x879F ...R#11 = 1 y R#6 = 0x1F: arriba, la tabla de sprites y los dibujos de siempre
+C 0x87AF en el paso 3 del juego (0xC047)...
+C 0x87B5 ...con la cuenta de 0xC0A2 en marcha...
+C 0x87BA ...cada cuadro hasta 24...
+C 0x87C2 ...se para, 0xC0A4 = 4...
+C 0x87CC ...y se vuelve a la pila guardada en 0xC09F: lo que estaba en marcha se abandona
+C 0x87E9 la tabla doble solo si 0xC020 no es 1...
+C 0x87EF ...0xC40F no es 0...
+C 0x87F5 ...y 0xC123 no es 0
+L 0x889C estado  cuenta el cuadro y hace el estado del cargador (0xC000) de la tabla 0x88A6
+C 0x889C 0xC003: cuadros
+C 0x88A0 el estado
+D 0x88A6 0x88B0 tabla_estados  0 = la primera pantalla, 1 = el titulo, 2 = vuelta al 0, 3 = prepara, 4 = el juego
+L 0x88C4 estado_titulo  el titulo; con 0xC059 = 0 (este disco) no hay cuenta: se sale con el mando
+C 0x88C7 sin mando (0xC059 = 1) cuenta...
+C 0x88CB ...con mando, nada
+C 0x88D7 antes, modo_normal
+L 0x88EC estado_juego  los menus y la carrera; cuando 0xC010 queda a 0, otra vez el estado 0
+L 0x8908 bdos_sin  llama a la BDOS como bdos pero sin mandar parar la musica
+C 0x8908 A intacto
+L 0x890B bdos  manda parar la musica, espera a que 0xC0A6 sea 0 y llama a la BDOS (0xF37D) con 0xC01F = 1
+C 0x890C orden 1 a la musica
+L 0x8911 bdos_espera  espera 0xC0A6 = 0 y llama
+C 0x8911 con interrupciones
+C 0x8916 aun no
+C 0x8918 0xC08E = 0
+C 0x891C 0xC01F = 1: leyendo
+C 0x8921 la BDOS
+C 0x8925 ya no
+L 0x894F lee_musica  con MSX-MUSIC (0xC05B), la musica FM: 16 sectores desde el 768 en 0x9000; sin ella, la del PSG: 13 sectores desde el 800
+C 0x894F hay FM?
+C 0x895D 16 sectores, unidad 0
+C 0x8960 desde el 768
+L 0x8969 musica_psg  sin FM: 13 sectores desde el 800 en 0x9000
+C 0x8969 alli
+C 0x8971 13 sectores
+C 0x8974 desde el 800
+L 0x897C sale_musica  vuelve
+L 0x897D lee_extra  el bloque A: con FM, de la tabla 0x89F6 (palabra = sector): 6 sectores en 0xB000 y el septimo en 0xD000, cuyos 256 primeros bytes van a 0xBC00; sin FM, de la tabla 0x8A0E (sector y cuantos) en 0xAA00
+C 0x897E hay FM?
+C 0x8982 sin FM
+C 0x89A1 el septimo sector...
+C 0x89AF ...es el sector + 6
+L 0x89C2 sale_extra  vuelve
+L 0x89C3 extra_psg  sin FM: el bloque A (1-4 tal cual, 8 = 5, 10 = 4; los demas nada) de la tabla 0x8A0E en 0xAA00
+C 0x89C4 desde 0
+C 0x89C7 1-4: tal cual
+C 0x89C9 el 8...
+C 0x89CB ...es el 5
+C 0x89CF el 10...
+C 0x89D1 ...es el 4; los demas, nada
+C 0x89D5 3 bytes por bloque
+C 0x89DE el sector
+C 0x89E2 cuantos
+C 0x89E5 en 0xAA00
+C 0x89EA bdos
+C 0x89EF L = unidad 0
+C 0x89F1 H = cuantos
+C 0x89F2 BDOS 0x2F
+C 0x89F4 bdos
+L 0x89F7 extra_fin  vuelve
+D 0x89F8 0x8A20 sectores_extra  dos tablas de lee_extra: palabras desde el bloque 1 (0, 784, 791, 915, 880, 887, 894, 901, 908, 922, 934) y, desde 0x8A0E, (sector, cuantos) para extra_psg: (0, 1), (813, 4), (817, 9), (929, 5), (1168, 6), (1173, 4)
+L 0x8A59 lee_titulo  el titulo: 4 sectores desde el 880 en 0x0200
+C 0x8A59 alli
+C 0x8A5E bdos
+C 0x8A61 4 sectores
+C 0x8A64 BDOS 0x2F
+C 0x8A66 desde el 880
+C 0x8A69 bdos
+L 0x8A6D lee_juego  el programa de los menus: 31 sectores desde el 16 en 0x0200
+C 0x8A75 31 sectores
+L 0x8A81 lee_carrera  la carrera, del disco 3: 31 sectores desde el 24 en 0x0200 y 32 desde el 55 en 0x4000
+C 0x8A8C desde el 24
+C 0x8A9F desde el 55
+C 0x8AA2 BDOS 0x2F
+C 0x8AA4 bdos
+L 0x8AA8 lee_resultados  los resultados, del disco 3: 19 sectores desde el 960 en 0x0800
+C 0x8AA8 alli
+C 0x8AAB BDOS 0x1A
+C 0x8AAD bdos
+C 0x8AB0 19 sectores
+C 0x8AB3 desde el 960
+L 0x8AE2 mando_cuadro  el mando de cada cuadro (si 0xC059 = 0): mando y sus flancos en 0xC008/0xC007, la repeticion de izquierda y derecha y las teclas de funcion en 0xC00A/0xC009
+C 0x8AE2 0 en este disco
+L 0x8AE5 mando_si  NZ: sin mando
+C 0x8AE7 el mando
+C 0x8AEA en 0xC008
+C 0x8AED la repeticion
+C 0x8AF0 F1-F5...
+C 0x8AF3 ...en 0xC00A
+L 0x8B02 repeticion  cuenta cuanto se mantiene la derecha (0xC086-0xC088) y la izquierda (0xC089-0xC08B); pulsar y soltar en menos de 5 cuadros cuenta como mantenerla pulsada
+C 0x8B05 derecha: cuenta pulsada, cuenta suelta, marca
+C 0x8B0B bit 3: derecha
+C 0x8B10 marcada?
+C 0x8B14 la derecha se da por pulsada en 0xC008
+L 0x8B19 rep_izquierda  lo mismo con la izquierda
+C 0x8B22 bit 2: izquierda
+C 0x8B2A la izquierda se da por pulsada en 0xC008
+L 0x8B30 cuenta_tecla  con el bit A del mando pulsado cuenta en (HL), suelto en (DE); marca (BC) = 1 si las dos cuentas estan por debajo de 5
+C 0x8B31 el mando
+C 0x8B34 el bit
+C 0x8B36 pulsado: HL
+C 0x8B38 suelto: DE
+L 0x8B39 cuenta_sube  + 1 sin pasar de 255
+L 0x8B3D cuenta_mira  por debajo de 5 las dos?
+C 0x8B47 la otra a 0...
+C 0x8B49 ...y marca
+L 0x8B4C cuenta_no  sin marca
+C 0x8B4C la otra a 0...
+C 0x8B4E ...y sin marca
+L 0x8B90 lee_filas  (lo mismo que teclas_funcion desde la fila A)
+L 0x8BA6 paso_juego  el paso 0xC001 del estado 4, de la tabla 0x8BAC
+D 0x8BAC 0x8BB6 tabla_juego  0 = lee el programa de los menus, 1 = lo corre, 2 = lee la carrera, 3 = la corre, 4 = paso 0
+L 0x8BB6 juego_lee  lee el programa de los menus y el bloque extra 3 y pasa a correrlo
+C 0x8BB6 lee el programa
+C 0x8BB9 el bloque 3
+D 0x8BCE 0x8BD9 resto_paso2  codigo que nadie llama: 0xC010 = 1 y 0xC001 = 2
+L 0x8BD9 juego_corre  el programa de los menus cada cuadro, hasta que pone 0xC018 a 0; entonces al paso siguiente
+C 0x8BD9 los menus
+C 0x8BE1 al paso siguiente
+D 0x8BE3 0x8BED resto_esc  codigo que nadie llama: mira ESC (fila 7, bit 2) y da acarreo si esta pulsado
+L 0x8BED carrera_lee  para la musica, lee la carrera y el bloque extra 5 + 0xC090 y pasa a correrla
+C 0x8BF2 lee la carrera
+C 0x8BF5 el bloque 5, 6, 7 u 8 segun 0xC090
+C 0x8C05 al paso siguiente
+L 0x8C07 carrera_corre  la carrera cada cuadro; al acabar (0xC018 = 0), 0xC090 + 1 (de 0 a 3) y el paso 0: vuelta al programa de los menus
+C 0x8C07 la carrera
+C 0x8C0F 0xC090...
+C 0x8C14 ...de 0 a 3
+C 0x8C17 paso 0
+L 0x8C21 paso_pre  el paso 0xC001 del estado 0, de la tabla 0x8C27
+D 0x8C27 0x8C2B tabla_pre  0 = lee la primera pantalla, 1 = la corre
+L 0x8C3B mira_disco  sin acarreo si la comprobacion del disco da 4: la de 0x8C46 da 4 siempre (la lectura del sector 14 con PHYDIO esta detras, en 0x8C49, y nadie la llama)
+C 0x8C3B la comprobacion
+C 0x8C3E 4?
+C 0x8C42 no: acarreo
+L 0x8C44 disco_bien  sin acarreo
+L 0x8C46 da_4  A = 4
+D 0x8C49 0x8C74 resto_phydio  codigo que nadie llama: lee el sector 14 en 0xD000 con PHYDIO (rst 0x30 a 0x0144 de la BIOS); detras, call borra_pantallas / ret
+L 0x8F75 paso_titulo  el paso 0xC001 del estado 1, de la tabla 0x8F7B
+D 0x8F7B 0x8F7F tabla_titulo  0 = lee el titulo, 1 = lo corre
+L 0x8F8B que_disco  lee el sector 0 del disco puesto en 0xD000 y mira que lleve "NO." y la cifra de 0xC08F; si no, 0xC08E = 1
+C 0x8F8B el gestor de errores de 0x8FE4
+C 0x8F8E el sector 0...
+C 0x8F91 ...1 sector
+C 0x8F97 el gestor de errores de 0x8FD6 otra vez
+C 0x8F9A la etiqueta del sector 0
+C 0x8F9D "NO."
+C 0x8FA0 3 letras
+L 0x8FA2 compara_no  una letra
+C 0x8FA4 otro disco
+C 0x8FAA la cifra que se espera
+C 0x8FAE es el disco que toca
+L 0x8FAF otro_disco  0xC08E = 1
+D 0x8FB5 0x8FB8 texto_no  "NO.", la etiqueta del sector 0
+L 0x8FB8 gestor_errores  DISKVE (0xF323) apunta a 0xC08C, que lleva 0x8FD6: el gestor de errores de disco de siempre
+C 0x8FB8 la palabra con el gestor
+C 0x8FBB DISKVE
+C 0x8FBE el gestor
+L 0x8FC5 gestor_errores2  DISKVE apunta a 0xC08C con 0x8FE4 (para que_disco), y 0xC08E = 0
+C 0x8FC8 DISKVE
+C 0x8FCB el gestor
+C 0x8FD1 0xC08E = 0
+D 0x8FEC 0x9000 ceros  a 0 hasta el final del cargador
+L 0x867B cuadro_normal  gestor de 0xC016 sin interrupcion de linea: calla al VDP y hace cada_cuadro
+C 0x867B S#0
+L 0x86B9 cuadro_carretera  gestor de modo_carretera: en la linea, el desplazamiento linea a linea; en el cuadro, la parte de arriba
+C 0x86B9 S#0
+L 0x888A r15_2  R#15 = 2 (C = puerto de registros)
+C 0x888A el puerto de registros
+C 0x888D R#15...
+C 0x8891 ...= 2
+L 0x8CA8 cuadro_intro  gestor de modo_intro: en el cuadro, desplazamiento horizontal de 0xC022; en la linea 86, a 0
+C 0x8CA8 S#0
+C 0x8EC2 S#0
+C 0x8EC5 de linea?
+C 0x8EC9 el puerto de registros
+C 0x8ECE el desplazamiento de arriba
+C 0x8ED1 R#26 y R#27
+C 0x8ED4 R#19 = 0x47
+C 0x8ED6 R#19...
+C 0x8EE2 calla S#1
+C 0x8EE5 0xC02A = 0: la proxima linea es la primera
+C 0x8EFA y cada_cuadro
+L 0x8EFD scroll_x  R#26 y R#27 para el desplazamiento HL (0-511 puntos)
+C 0x8EFD R#27 = (-x) and 7
+C 0x8F00 finos
+C 0x8F03 R#26 = x / 8 (+1 si hay finos)
+C 0x8F04 x / 2...
+C 0x8F07 ...x / 8
+C 0x8F0C sin finos, tal cual
+C 0x8F0E con finos, una columna mas
+C 0x8F10 hasta 63
+C 0x8F12 R#26
+C 0x8F14 R#26
+C 0x8F18 R#27
+C 0x8F1A R#27
+L 0x8F1E carrera_linea  la interrupcion de linea
+C 0x8F1E los puertos del VDP
+C 0x8F24 S#1
+C 0x8F2A primera o segunda?
+C 0x8F2E la primera
+C 0x8F30 la primera: el desplazamiento de 0xCB66...
+C 0x8F36 ...y R#19 = 0x74
+C 0x8F3A R#19
+C 0x8F3F vuelve
+L 0x8F40 carrera_linea2  la segunda: el de 0xC023, y tras tres lineas sin desplazamiento
+C 0x8F40 el de arriba otra vez
+C 0x8F46 tres lineas
+C 0x8F4C R#15 = 0
+C 0x8F4F sin desplazamiento
+L 0x8F68 tres_lineas  R#15 = 2 y espera B retrazados horizontales
+C 0x8F68 R#15 = 2
+C 0x8F6B el puerto de estado
+L 0x8F6C bucle_hr  uno
+C 0x8F6C S#2
+C 0x8F6E HR
+C 0x8F70 aun no
+C 0x8F72 B veces
+L 0x8E58 fuente_15  lee la fuente del sector 1 en 0xD000 y la pinta en color 15: 46 caracteres desde (128, 212) de la pagina 1
+C 0x8E6A 46 caracteres...
+C 0x8E6C ...desde (128, 212): los caracteres 0x10 a 0x3D
+L 0x8EC2 cuadro_carrera  gestor de modo_carrera: en el cuadro, desplazamiento de 0xC023, interrupcion en la 71 y la tabla de sprites de arriba; en la 71, el de 0xCB66 e interrupcion en la 116; en la 116 se quita y se pasa a la tabla de sprites de abajo
+C 0x8EDC los puertos del VDP
+C 0x8EE9 R#11 = 1...
+C 0x8EF1 ...y R#6 = 0x1F: la tabla de sprites y los dibujos de arriba
+C 0x8EF9 con interrupciones
+C 0x8F4B el puerto de registros
+L 0x8F54 espera_256  una espera de 256 vueltas de djnz; luego R#11 = 3 y R#6 = 0x3F: la tabla de sprites y los dibujos de abajo
+C 0x8F54 256 vueltas
+C 0x8F56 R#11 = 3...
+C 0x8F5A R#11
+C 0x8F5E ...y R#6 = 0x3F
+C 0x8F62 R#6
+C 0x8F66 con interrupciones
+L 0x8FD6 error_disco  el gestor de errores de disco (DISKVE): con un error que no sea solo el bit 0 de C, C = 1; si no, C = 0 y 0xC08E = 2
+C 0x8FD6 el error
+C 0x8FD7 sin el bit 0
+C 0x8FD9 C = 1...
+C 0x8FDB ...si queda algo
+C 0x8FDC si no, C = 0...
+C 0x8FDE ...y 0xC08E = 2
+L 0x8FE4 error_disco2  el gestor de que_disco: 0xC08E = 1 y C = 0
+C 0x8FE4 0xC08E = 1
+C 0x8FE9 C = 0
+C 0x88DA al estado 3
+L 0x8731 en_cuadro  la interrupcion de cuadro: desplazamiento horizontal de arriba (0xC023), desplazamiento vertical, linea de la siguiente interrupcion, pagina 0 y sin sprites; con 0xC09B = 0, la tabla de sprites de arriba; y en el paso 3 del juego, una cuenta que a los 24 cuadros abandona lo que estaba en marcha (pila de 0xC09F)
