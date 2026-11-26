@@ -1170,14 +1170,12 @@ C 0x1F00 ...11
 C 0x1F05 los del segundo...
 C 0x1F0B ...7
 C 0x1F10 Y = 0xE0: no se ve
-L 0x1F16 prepara_indicador  el sprite del indicador (4 bytes de 0x1F38 a 0xC704), sus colores (7) y el dibujo 7
 C 0x1F16 los 4 bytes
 C 0x1F21 bit 16 a 1
 C 0x1F26 sus colores...
 C 0x1F2C ...7
 C 0x1F31 el dibujo 7
 D 0x1F38 0x1F3C sprite_indicador  Y, X, patron y color del sprite del indicador
-L 0x1F3C indicador  el sprite del indicador segun los 3 bits altos de 0xC41B: posicion de la tabla 0x1F5C y patron x 4
 C 0x1F3C 0xC41B...
 C 0x1F3F ...los 3 bits altos
 C 0x1F47 el mismo: nada
@@ -1536,7 +1534,6 @@ C 0x2AA5 el punto dentro del tramo
 L 0x2AB5 tramo_sig  el tramo siguiente; si su curva es otra, se pone
 L 0x2AC8 linea_sig2  la siguiente
 L 0x2ACD curva_signo  BC = la curva A con signo
-L 0x2AD8 paso_perspectiva  BC = -0xC118, HL = 0xC118 x 64
 C 0x2AD8 0xC118
 C 0x2ADE negativo
 C 0x2AE5 x 64
@@ -1864,14 +1861,12 @@ C 0x379F 6 sprites
 L 0x37A7 semaforo_c0  el byte de 4 en 4 a 0xC0
 L 0x37AC semaforo_copia  a 0xC7D8
 D 0x37BD 0x3F61 datos_coche  los sprites del semaforo (0x37BD), sus colores (0x37D5, 0x37ED, 0x3805), sus dibujos (0x3845) y las tablas del coche del jugador (0x3F01, 0x3F21, 0x3F41) con sus listas
-L 0x3F61 prepara_aguja  el sprite de la aguja de 0xC11B (4 bytes de 0x3F81 a 0xC700), sus colores (16 x 7 en la VRAM 0x1F400) y 0xC375 = 0
 C 0x3F61 4 bytes
 C 0x3F6C bit 16 a 1
 C 0x3F71 sus colores...
 C 0x3F77 ...7
 C 0x3F7C 0xC375 = 0
 D 0x3F81 0x3F85 sprite_aguja  Y, X, patron y color de la aguja
-L 0x3F85 aguja  si 0xC11B ha cambiado (0xC375), la posicion de la aguja
 C 0x3F85 0xC11B
 C 0x3F8B la misma: nada
 C 0x3F8E el punto
@@ -2831,3 +2826,8 @@ C 0x1203 a +0x29/+0x2A
 C 0x1350 0x10
 C 0x1352 el bit 7 de A
 C 0x1354 0x20
+L 0x1F16 prepara_gasolina  el sprite del indicador de la gasolina (4 bytes de 0x1F38 a 0xC704), sus colores (7) y lleno
+L 0x1F3C indicador  el indicador de la gasolina (FUEL): los 3 bits altos de 0xC41B (la gasolina) dan la posicion del sprite (0x1F5C) y su patron x 4
+L 0x3F61 prepara_aguja  el sprite de la aguja de las revoluciones (0xC11B; 4 bytes de 0x3F81 a 0xC700), sus colores (16 x 7 en la VRAM 0x1F400) y 0xC375 = 0
+L 0x3F85 aguja  si las revoluciones (0xC11B) han cambiado (0xC375), la posicion de la aguja
+L 0x2AD8 paso_perspectiva  BC = -0xC118 (lo que la carretera se aparta del coche, que pone la camara), HL = 0xC118 x 64: la carretera se corre linea a linea en perspectiva

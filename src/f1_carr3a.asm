@@ -4016,7 +4016,7 @@ prepara_marcadores:		; velocidad, 0x3F61, marcha, testigos, plano, indicador y v
 	call marcha_inicial		;1ced   ; la marcha
 	call testigos_a_0		;1cf0   ; los testigos a 0
 	call prepara_plano		;1cf3   ; el punto en el plano
-	call prepara_indicador		;1cf6   ; el indicador de 0xC41B
+	call prepara_gasolina		;1cf6   ; el indicador de 0xC41B
 	call vuelta_pinta		;1cf9   ; la vuelta
 	ret			;1cfc
 marcadores:		; uno de cuatro cada cuadro: 0 = marcha y punto del plano, 1 = testigos, 2 = 0x3F85, 3 = la velocidad
@@ -4327,7 +4327,7 @@ sprites_plano:		; los patrones de los dos puntos (0x8C), sus colores (16 x 0x0B 
 	ld hl,0c70ch		;1f10   ; Y = 0xE0: no se ve
 	ld (hl),0e0h		;1f13
 	ret			;1f15
-prepara_indicador:		; el sprite del indicador (4 bytes de 0x1F38 a 0xC704), sus colores (7) y el dibujo 7
+prepara_gasolina:		; el sprite del indicador de la gasolina (4 bytes de 0x1F38 a 0xC704), sus colores (7) y lleno
 	ld hl,01f38h		;1f16   ; los 4 bytes
 	ld de,0c704h		;1f19
 	ld bc,00004h		;1f1c
@@ -4353,7 +4353,7 @@ DATA_sprite_indicador:
 ; ======================================================================
 
 
-indicador:		; el sprite del indicador segun los 3 bits altos de 0xC41B: posicion de la tabla 0x1F5C y patron x 4
+indicador:		; el indicador de la gasolina (FUEL): los 3 bits altos de 0xC41B (la gasolina) dan la posicion del sprite (0x1F5C) y su patron x 4
 	ld a,(0c41bh)		;1f3c   ; 0xC41B...
 	rlca			;1f3f   ; ...los 3 bits altos
 	rlca			;1f40
@@ -5584,7 +5584,7 @@ curva_signo:		; BC = la curva A con signo
 	or 0c0h		;2ad4   ; C con el signo
 	ld c,a			;2ad6
 	ret			;2ad7
-paso_perspectiva:		; BC = -0xC118, HL = 0xC118 x 64
+paso_perspectiva:		; BC = -0xC118 (lo que la carretera se aparta del coche, que pone la camara), HL = 0xC118 x 64: la carretera se corre linea a linea en perspectiva
 	ld bc,(0c118h)		;2ad8   ; 0xC118
 	ld h,b			;2adc   ; HL = 0xC118
 	ld l,c			;2add
@@ -7064,7 +7064,7 @@ DATA_datos_coche:
 ; ======================================================================
 
 
-prepara_aguja:		; el sprite de la aguja de 0xC11B (4 bytes de 0x3F81 a 0xC700), sus colores (16 x 7 en la VRAM 0x1F400) y 0xC375 = 0
+prepara_aguja:		; el sprite de la aguja de las revoluciones (0xC11B; 4 bytes de 0x3F81 a 0xC700), sus colores (16 x 7 en la VRAM 0x1F400) y 0xC375 = 0
 	ld hl,03f81h		;3f61   ; 4 bytes
 	ld de,0c700h		;3f64
 	ld bc,00004h		;3f67
@@ -7090,7 +7090,7 @@ DATA_sprite_aguja:
 ; ======================================================================
 
 
-aguja:		; si 0xC11B ha cambiado (0xC375), la posicion de la aguja
+aguja:		; si las revoluciones (0xC11B) han cambiado (0xC375), la posicion de la aguja
 	ld a,(0c11bh)		;3f85   ; 0xC11B
 	ld hl,0c375h		;3f88
 	cp (hl)			;3f8b   ; la misma: nada
