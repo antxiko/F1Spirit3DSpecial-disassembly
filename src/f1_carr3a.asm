@@ -164,7 +164,7 @@ paso_pausa:		; la pausa (0xC00D: 1 = musica 2, 2 = espera F1, 3 = sigue)
 pausa_musica:		; subpaso 1: orden 2 a la musica
 	inc (hl)			;0332
 	ld a,002h		;0333   ; orden 2
-	call 09003h		;0335   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0335   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;0338
 pausa_espera:		; subpaso 2: espera F1 y vuelve a poner la musica
 	ld a,(0c009h)		;0339   ; las teclas de funcion recien pulsadas
@@ -251,8 +251,8 @@ acaba2:		; 0xC402 = 0xE0; en BATTLE, 0x5EC2 decide; para la musica y lee los res
 L_03B1:
 	call 08116h		;03b1   ; -> carg2 apaga_pantalla | pantalla negra
 	ld a,001h		;03b4   ; orden 1 a la musica...
-	call 09003h		;03b6   ; -> son2fm entrada_pide o son2 L_9003
-	call 09000h		;03b9   ; -> son2fm entrada_inicia o son2 L_9000 | ...y la puesta en marcha
+	call 09003h		;03b6   ; -> son2fm entrada_pide o son2 entrada_pide
+	call 09000h		;03b9   ; -> son2fm entrada_inicia o son2 entrada_inicia | ...y la puesta en marcha
 	xor a			;03bc   ; 0xC056 = 0 (paso de los resultados)
 	ld (0c056h),a		;03bd
 	ld (0c042h),a		;03c0
@@ -295,7 +295,7 @@ tecla_f2:		; F2 cambia 0xC09A: impar = orden 0x20 a la musica (callar), par = la
 	and 001h		;040e   ; par: la musica
 	jp z,pon_musica		;0410
 	ld a,020h		;0413   ; impar: orden 0x20
-	jp 09003h		;0415   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;0415   ; -> son2fm entrada_pide o son2 entrada_pide
 tecla_f1:		; F1 (no en BATTLE): para la musica, 0xC00D = 0 y al paso 8 (la pausa); acarreo
 	ld a,(0c047h)		;0418   ; BATTLE: no hay pausa
 	cp 003h		;041b
@@ -304,7 +304,7 @@ tecla_f1:		; F1 (no en BATTLE): para la musica, 0xC00D = 0 y al paso 8 (la pausa
 	rra			;0421   ; F1?
 	ret nc			;0422
 	ld a,001h		;0423   ; orden 1 a la musica
-	call 09003h		;0425   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0425   ; -> son2fm entrada_pide o son2 entrada_pide
 	xor a			;0428   ; subpaso 0
 	ld (0c00dh),a		;0429
 	ld a,008h		;042c   ; paso 8
@@ -320,10 +320,10 @@ pon_musica:		; si 0xC0A5 no es 0 y la musica no esta callada (0xC09A par): la ca
 	ret c			;043c
 	ld a,(0c090h)		;043d   ; la cancion...
 	add a,008h		;0440   ; ...8 + 0xC090
-	jp 09003h		;0442   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;0442   ; -> son2fm entrada_pide o son2 entrada_pide
 paso_2b:		; para la musica, 0xC026 = 0xC042 = 0xC412 = 0 y al paso siguiente
 	ld a,001h		;0445   ; orden 1 a la musica
-	call 09003h		;0447   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0447   ; -> son2fm entrada_pide o son2 entrada_pide
 	xor a			;044a
 	ld (0c026h),a		;044b
 	ld (0c042h),a		;044e
@@ -3101,7 +3101,7 @@ L_1683:
 	cp 080h		;168c   ; por debajo de 0x80?
 	jr c,en_vista		;168e
 	ld a,019h		;1690   ; efecto 0x19 de la musica
-	call 09003h		;1692   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;1692   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr quita		;1695
 en_vista:		; se ve
 	jr pon_visible		;1697
@@ -5440,7 +5440,7 @@ vuelta_cuenta:		; tramo 0, el tiempo pintado y a 0, una vuelta menos
 	ld a,002h		;29f0   ; 0xC19A = 2
 	ld (0c19ah),a		;29f2
 	ld a,001h		;29f5   ; orden 1 a la musica
-	call 09003h		;29f7   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;29f7   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;29fa
 carretera:		; la tabla de la carretera (0xD820-0xD89F, una palabra por linea, la que lee la interrupcion de linea): integra la curva de los 15 tramos de delante (de 0xCC02 + tramo) linea a linea; en boxes, 0x2B54
 	ld a,(0c020h)		;29fb   ; entrando en boxes?
@@ -6799,7 +6799,7 @@ semaforo_1:		; 60 cuadros; luego los colores de 0x37D5 y el efecto 0x1E
 	ret nz			;36ae
 	call colores_1		;36af   ; los colores
 	ld a,01eh		;36b2   ; el pitido
-	call 09003h		;36b4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;36b4   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr semaforo_sig		;36b7
 semaforo_2:		; 60 cuadros; los colores de 0x37ED y el efecto 0x1E
 	call semaforo_sprites		;36b9
@@ -6808,7 +6808,7 @@ semaforo_2:		; 60 cuadros; los colores de 0x37ED y el efecto 0x1E
 	ret nz			;36c0
 	call colores_2		;36c1   ; los colores
 	ld a,01eh		;36c4   ; el pitido
-	call 09003h		;36c6   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;36c6   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr semaforo_sig		;36c9
 semaforo_3:		; 60 cuadros; los colores de 0x3805, el efecto 0x1F y la carrera en marcha (0xC02C = 1, 0xC19A = 1)
 	call semaforo_sprites		;36cb
@@ -6817,7 +6817,7 @@ semaforo_3:		; 60 cuadros; los colores de 0x3805, el efecto 0x1F y la carrera en
 	ret nz			;36d2
 	call colores_3		;36d3   ; los colores
 	ld a,01fh		;36d6   ; el pitido de salida
-	call 09003h		;36d8   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;36d8   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,001h		;36db   ; 0xC02C = 1: en marcha
 	ld (0c02ch),a		;36dd
 	ld (0c19ah),a		;36e0

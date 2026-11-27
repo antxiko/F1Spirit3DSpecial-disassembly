@@ -167,7 +167,7 @@ a_modos:		; la musica de los menus y al paso 2
 	xor a			;0321
 	call pagina_vista		;0322   ; la pagina 0 a la vista
 	ld a,004h		;0325   ; la musica 4
-	call 09003h		;0327   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0327   ; -> son2fm entrada_pide o son2 entrada_pide
 	jp paso_sig		;032a   ; al paso siguiente
 elige_modo:		; paso 2: el menu de los modos; elegido, hay partida (0xC058 = 1) y se va al paso del modo (0xC047 + 3)
 	call modos		;032d   ; el menu
@@ -265,7 +265,7 @@ gp_espera:		; paso 3: espera un disparo y 60 cuadros; con la temporada empezada 
 	and 030h		;03d1
 	ret z			;03d3
 	ld a,011h		;03d4   ; el sonido de aceptar
-	call 09003h		;03d6   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;03d6   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;03d9   ; 60 cuadros
 	ld (0c308h),a		;03db
 	ld a,(0c039h)		;03de   ; la temporada empezada?
@@ -378,7 +378,7 @@ bat_fin:		; al paso 7
 musica_sig:		; paso 7: la paleta, la musica 1 y al paso 8
 	call paleta_menus		;0475   ; la paleta de los menus
 	ld a,001h		;0478   ; la musica 1
-	call 09003h		;047a   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;047a   ; -> son2fm entrada_pide o son2 entrada_pide
 	jp paso_sig		;047d   ; al paso 8
 prepara_carrera:		; paso 8: el dibujo del coche (0xC060 = carroceria x 4 + color), los datos para la carrera y "PLEASE SET DISK B AND PUSH SPACE KEY"
 	call loading_abajo		;0480   ; LOADING abajo
@@ -469,7 +469,7 @@ pr_empieza:		; sin cambiar los ajustes (0xC33B), la musica 1 y a pintarlo; tras 
 	and a			;0522
 	jr nz,L_052D		;0523
 	ld a,001h		;0525   ; no: la musica 1
-	call 09003h		;0527   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0527   ; -> son2fm entrada_pide o son2 entrada_pide
 	jp menu_paso		;052a   ; y al paso siguiente
 L_052D:
 	call menu_paso		;052d   ; al paso siguiente...
@@ -480,7 +480,7 @@ pr_pinta:		; pantalla negra, las letras, los fondos y la paleta; la musica 4 y P
 	call fondos		;0538   ; los dibujos de fondo
 	call paleta_menus		;053b   ; la paleta de los menus
 	ld a,004h		;053e   ; la musica 4
-	call 09003h		;0540   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0540   ; -> son2fm entrada_pide o son2 entrada_pide
 	call 08109h		;0543   ; -> carg2 enciende_pantalla | pantalla
 pr_menu:		; el texto 0x0641 y la eleccion en 0xC04E (0 = PRACTICE)
 	ld hl,00641h		;0546   ; los textos
@@ -506,7 +506,7 @@ DATA_tabla_cs:
 
 cs_empieza:		; la musica 1 y al paso siguiente
 	ld a,001h		;0564   ; la musica 1
-	call 09003h		;0566   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0566   ; -> son2fm entrada_pide o son2 entrada_pide
 	xor a			;0569   ; sin acabar
 	ld (0c310h),a		;056a
 	jr $+80		;056d
@@ -521,7 +521,7 @@ cs_pinta:		; la pantalla y la eleccion en 0xC33B (0 = cambiar)
 	call fondos		;0583   ; los dibujos de fondo
 	call paleta_menus		;0586   ; la paleta de los menus
 	ld a,004h		;0589   ; la musica 4
-	call 09003h		;058b   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;058b   ; -> son2fm entrada_pide o son2 entrada_pide
 	call 08109h		;058e   ; -> carg2 enciende_pantalla | pantalla
 	jr $+35		;0591
 temporada:		; el menu NEW SEASON / CONTINUE por su paso (0xC301, tabla 0x0599)
@@ -570,11 +570,11 @@ menu_mueve:		; arriba o abajo cambian la eleccion (0 o 1) con su sonido; un disp
 	ld (hl),a			;05d5   ; la nueva
 	call flecha_dos		;05d6   ; la flecha
 	ld a,010h		;05d9   ; el sonido de mover
-	call 09003h		;05db   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;05db   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;05de
 menu_acepta:		; el sonido de aceptar, 60 cuadros y al paso siguiente
 	ld a,011h		;05df   ; el sonido de aceptar
-	call 09003h		;05e1   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;05e1   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;05e4   ; 60 cuadros
 	ld (0c308h),a		;05e6
 	jr menu_paso		;05e9
@@ -655,7 +655,7 @@ pt_empieza:		; la musica 1 y al paso siguiente
 	xor a			;0688
 	ld (0c310h),a		;0689   ; sin acabar
 	ld a,001h		;068c   ; la musica 1
-	call 09003h		;068e   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;068e   ; -> son2fm entrada_pide o son2 entrada_pide
 pt_sig:		; 0xC301 + 1
 	ld hl,0c301h		;0691
 	inc (hl)			;0694
@@ -669,7 +669,7 @@ pt_lee:		; lee el sector 1088 (las partidas) y lo deja en 0xD200; con 1 a 4 part
 	ld bc,00200h		;06a5   ; ...entero
 	lddr		;06a8
 	ld a,004h		;06aa   ; la musica 4
-	call 09003h		;06ac   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;06ac   ; -> son2fm entrada_pide o son2 entrada_pide
 	call caja_texto		;06af   ; sin sprites y la caja del texto
 	ld a,(0d200h)		;06b2   ; cuantas partidas?
 	and a			;06b5   ; ninguna
@@ -686,7 +686,7 @@ pt_lee:		; lee el sector 1088 (las partidas) y lo deja en 0xD200; con 1 a 4 part
 	jr pt_sig		;06d0
 pt_ninguna:		; el sonido 0x12, ninguna partida y NO ENTRY parpadeando 90 cuadros
 	ld a,012h		;06d2   ; el sonido 0x12
-	call 09003h		;06d4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;06d4   ; -> son2fm entrada_pide o son2 entrada_pide
 	xor a			;06d7   ; ninguna
 	ld (0c05ch),a		;06d8
 	ld a,05ah		;06db   ; 90 cuadros
@@ -707,12 +707,12 @@ pt_mueve:		; arriba o abajo cambian la partida (1 a 4); el disparo 1 elige (si e
 	ret z			;06f9
 	ld (hl),a			;06fa   ; la nueva
 	ld a,010h		;06fb   ; el sonido de mover
-	call 09003h		;06fd   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;06fd   ; -> son2fm entrada_pide o son2 entrada_pide
 	call flecha_partida		;0700   ; la flecha
 	ret			;0703
 pt_atras:		; el sonido 0x12 y 0xC05C = 0xFF: vuelta atras
 	ld a,012h		;0704   ; el sonido 0x12
-	call 09003h		;0706   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0706   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,0ffh		;0709   ; 0xFF...
 	ld (0c05ch),a		;070b   ; ...vuelta atras
 	jp menu_acabo		;070e
@@ -725,7 +725,7 @@ pt_elige:		; con el disparo 1, si la partida existe: el sonido de aceptar, 60 cu
 	cp (hl)			;071c
 	ret nc			;071d
 	ld a,011h		;071e   ; el sonido de aceptar
-	call 09003h		;0720   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0720   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld hl,0c308h		;0723   ; 60 cuadros
 	ld (hl),03ch		;0726
 	jp pt_sig		;0728
@@ -1235,11 +1235,11 @@ md_cambia:		; si cambio, la flecha y el sonido de mover
 	ld (hl),a			;0d39   ; la nueva
 	call flecha_modo		;0d3a   ; la flecha
 	ld a,010h		;0d3d   ; el sonido de mover
-	call 09003h		;0d3f   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0d3f   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;0d42
 md_acepta:		; el sonido de aceptar, 60 cuadros, el modo y al paso siguiente
 	ld a,011h		;0d43   ; el sonido de aceptar
-	call 09003h		;0d45   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0d45   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;0d48   ; 60 cuadros
 	ld (0c308h),a		;0d4a
 	call pon_modo		;0d4d   ; el modo
@@ -1359,18 +1359,18 @@ nb_mueve:		; el disparo 1 pone la letra (o acaba con END), el disparo 2 borra la
 	ld (hl),a			;0e1a
 	call cuadro_letra		;0e1b   ; el cuadro
 	ld a,010h		;0e1e   ; el sonido de mover
-	call 09003h		;0e20   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0e20   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;0e23
 nb_pon:		; la 29 (END) acaba; las otras se escriben, con el sonido
 	ld a,(0c317h)		;0e24   ; la letra
 	cp 01dh		;0e27   ; END?
 	jp z,nb_sig		;0e29
 	ld a,012h		;0e2c   ; el sonido 0x12
-	call 09003h		;0e2e   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0e2e   ; -> son2fm entrada_pide o son2 entrada_pide
 	jp nb_letra		;0e31   ; la pone
 nb_end:		; el sonido de aceptar, 60 cuadros y el nombre se cierra con un 0xFF
 	ld a,011h		;0e34   ; el sonido de aceptar
-	call 09003h		;0e36   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0e36   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;0e39   ; 60 cuadros
 	ld (0c308h),a		;0e3b
 	ld hl,(0c31ah)		;0e3e   ; detras de la ultima...
@@ -1458,7 +1458,7 @@ L_0ECA:
 	ret			;0ecc
 nb_borra:		; el sonido, la ultima letra en blanco y el puntero atras (sin pasar del principio)
 	ld a,012h		;0ecd   ; el sonido 0x12
-	call 09003h		;0ecf   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0ecf   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld de,0a888h		;0ed2   ; (0xA8, 0x88)
 	ld a,(0c318h)		;0ed5   ; ninguna escrita?
 	and a			;0ed8
@@ -1512,7 +1512,7 @@ circuito_gp:		; la pantalla del circuito del GRAND PRIX: paso 0 la musica 1; pas
 	xor a			;0fa7   ; sin acabar
 	ld (0c310h),a		;0fa8
 	ld a,001h		;0fab   ; la musica 1
-	call 09003h		;0fad   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0fad   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr $+98		;0fb0
 cg_pinta:		; pantalla negra, la pantalla del circuito, pantalla, la musica 4 y acaba
 	call 08116h		;0fb2   ; -> carg2 apaga_pantalla | pantalla negra
@@ -1521,7 +1521,7 @@ cg_pinta:		; pantalla negra, la pantalla del circuito, pantalla, la musica 4 y a
 	call pinta_circuito		;0fbb   ; la pantalla
 	call 08109h		;0fbe   ; -> carg2 enciende_pantalla | pantalla
 	ld a,004h		;0fc1   ; la musica 4
-	call 09003h		;0fc3   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0fc3   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,001h		;0fc6   ; acabo
 	ld (0c310h),a		;0fc8
 	ret			;0fcb
@@ -1551,7 +1551,7 @@ ec_empieza:		; la musica 1 y al paso siguiente
 	xor a			;0fea
 	ld (0c310h),a		;0feb   ; sin acabar
 	ld a,001h		;0fee   ; la musica 1
-	call 09003h		;0ff0   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;0ff0   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr ec_sig		;0ff3
 ec_pinta:		; los fondos, la lista de los 16 circuitos, el plano y la ficha del elegido y la musica 4
 	call planos		;0ff5   ; los fondos
@@ -1563,7 +1563,7 @@ ec_pinta:		; los fondos, la lista de los 16 circuitos, el plano y la ficha del e
 	ld hl,01371h		;1007   ; los 16 nombres
 	call escribe_lista		;100a
 	ld a,004h		;100d   ; la musica 4
-	call 09003h		;100f   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;100f   ; -> son2fm entrada_pide o son2 entrada_pide
 ec_sig:		; 0xC301 + 1
 	ld hl,0c301h		;1012
 	inc (hl)			;1015
@@ -1582,11 +1582,11 @@ ec_mueve:		; arriba o abajo cambian el circuito (0-15, dando la vuelta) con su f
 	call ficha_plano		;102c   ; la ficha y el plano
 	call flecha_circuito		;102f   ; la flecha
 	ld a,010h		;1032   ; el sonido de mover
-	call 09003h		;1034   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;1034   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;1037
 ec_acepta:		; el sonido de aceptar, 60 cuadros y al paso siguiente
 	ld a,011h		;1038   ; el sonido de aceptar
-	call 09003h		;103a   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;103a   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;103d   ; 60 cuadros
 	ld (0c308h),a		;103f
 	jr ec_sig		;1042
@@ -3137,7 +3137,7 @@ cr_empieza:		; la musica 1 y al paso siguiente
 	xor a			;236b
 	ld (0c310h),a		;236c   ; sin acabar
 	ld a,001h		;236f   ; la musica 1
-	call 09003h		;2371   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2371   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr cr_sig		;2374
 cr_pinta:		; la pantalla de las carrocerias, la linea 0, la carroceria a la vista con su color y la musica 4
 	call 08116h		;2376   ; -> carg2 apaga_pantalla | pantalla negra
@@ -3151,7 +3151,7 @@ cr_pinta:		; la pantalla de las carrocerias, la linea 0, la carroceria a la vist
 	call cr_colores		;238c   ; otra vez el color
 	call 08109h		;238f   ; -> carg2 enciende_pantalla | pantalla
 	ld a,004h		;2392   ; la musica 4
-	call 09003h		;2394   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2394   ; -> son2fm entrada_pide o son2 entrada_pide
 cr_sig:		; 0xC301 + 1
 	ld hl,0c301h		;2397
 	inc (hl)			;239a
@@ -3182,7 +3182,7 @@ cr_mueve:		; arriba o abajo cambian la linea (0 = color, 1 = carroceria, 2 = OK)
 	ret z			;23c0
 	ld (hl),a			;23c1   ; la nueva
 	ld a,010h		;23c2   ; el sonido de mover
-	call 09003h		;23c4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;23c4   ; -> son2fm entrada_pide o son2 entrada_pide
 	call flecha_carroceria		;23c7   ; la flecha
 	ret			;23ca
 cr_disparo:		; en OK, a aceptar; en la carroceria, la siguiente y a la vista; en el color, el siguiente
@@ -3190,7 +3190,7 @@ cr_disparo:		; en OK, a aceptar; en la carroceria, la siguiente y a la vista; en
 	cp 002h		;23ce   ; OK?
 	jr z,cr_ok		;23d0
 	ld a,012h		;23d2   ; el sonido 0x12
-	call 09003h		;23d4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;23d4   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,(0c340h)		;23d7   ; la linea...
 	and a			;23da   ; ...el color?
 	jr z,cr_color		;23db
@@ -3211,7 +3211,7 @@ cr_color:		; el color siguiente (de 4) y sus colores
 	ret			;23f4
 cr_acepta:		; el sonido de aceptar, 60 cuadros y al paso siguiente
 	ld a,011h		;23f5   ; el sonido de aceptar
-	call 09003h		;23f7   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;23f7   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;23fa   ; 60 cuadros
 	ld (0c308h),a		;23fc
 	jp cr_sig		;23ff
@@ -3378,7 +3378,7 @@ cb_empieza:		; la musica 1 y al paso siguiente
 	xor a			;26c7
 	ld (0c310h),a		;26c8   ; sin acabar
 	ld a,001h		;26cb   ; la musica 1
-	call 09003h		;26cd   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;26cd   ; -> son2fm entrada_pide o son2 entrada_pide
 	jr cb_sig		;26d0
 cb_pinta:		; la pantalla, la linea 0, el coche 0xC322 y la musica 4
 	call 08116h		;26d2   ; -> carg2 apaga_pantalla | pantalla negra
@@ -3392,7 +3392,7 @@ cb_pinta:		; la pantalla, la linea 0, el coche 0xC322 y la musica 4
 	call pon_coche		;26e8
 	call 08109h		;26eb   ; -> carg2 enciende_pantalla | pantalla
 	ld a,004h		;26ee   ; la musica 4
-	call 09003h		;26f0   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;26f0   ; -> son2fm entrada_pide o son2 entrada_pide
 cb_sig:		; 0xC301 + 1
 	ld hl,0c301h		;26f3
 	inc (hl)			;26f6
@@ -3410,7 +3410,7 @@ cb_mueve:		; arriba o abajo cambian la linea (0 = el coche, 1 = OK); un disparo 
 	ret z			;270c
 	ld (hl),a			;270d   ; la nueva
 	ld a,010h		;270e   ; el sonido de mover
-	call 09003h		;2710   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2710   ; -> son2fm entrada_pide o son2 entrada_pide
 	call flecha_cb		;2713   ; la flecha
 	ret			;2716
 cb_disparo:		; en OK, a aceptar; si no, el coche siguiente
@@ -3418,7 +3418,7 @@ cb_disparo:		; en OK, a aceptar; si no, el coche siguiente
 	cp 001h		;271a   ; OK?
 	jr z,$+86		;271c   ; si: al paso 4
 	ld a,012h		;271e   ; el sonido 0x12
-	call 09003h		;2720   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2720   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld hl,0c322h		;2723   ; el coche...
 	ld a,(hl)			;2726
 	inc a			;2727   ; ...el siguiente...
@@ -3449,7 +3449,7 @@ DATA_coches_batalla:
 
 cb_acepta:		; el sonido de aceptar, 60 cuadros y al paso siguiente
 	ld a,011h		;2746   ; el sonido de aceptar
-	call 09003h		;2748   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2748   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,03ch		;274b   ; 60 cuadros
 	ld (0c308h),a		;274d
 	jp cb_sig		;2750
@@ -3523,7 +3523,7 @@ aj_empieza:		; el tipo de carroceria (0xC351 = tabla 0x27CA[carroceria]), la lin
 	ld (0c33eh),a		;27bc   ; ...la ultima pieza 0...
 	ld (0c31fh),a		;27bf   ; ...y la de antes 0
 	ld a,001h		;27c2   ; la musica 1
-	call 09003h		;27c4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;27c4   ; -> son2fm entrada_pide o son2 entrada_pide
 	jp aj_sig		;27c7
 
 ; ----------------------------------------------------------------------
@@ -3549,7 +3549,7 @@ aj_pinta:		; pantalla negra, los dibujos del coche, el motor, los sprites, la fl
 	call paleta_ajustes		;27e6   ; la paleta
 	call desplaza_cero		;27e9   ; desplazamiento 0
 	ld a,004h		;27ec   ; la musica 4
-	call 09003h		;27ee   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;27ee   ; -> son2fm entrada_pide o son2 entrada_pide
 aj_sig:		; 0xC301 + 1
 	ld hl,0c301h		;27f1
 	inc (hl)			;27f4
@@ -3584,7 +3584,7 @@ L_281C:
 	call flecha_linea		;2828   ; la flecha
 	call nombres_linea		;282b   ; los nombres
 	ld a,010h		;282e   ; el sonido de mover
-	call 09003h		;2830   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2830   ; -> son2fm entrada_pide o son2 entrada_pide
 	call piezas_fuera		;2833   ; las piezas fuera
 	ld a,004h		;2836   ; al paso 4
 	ld (0c301h),a		;2838
@@ -3637,7 +3637,7 @@ aj_ok:		; OK: 90 cuadros con la ventana de 0x2999 o 0x29A2 abriendose y la flech
 	ret			;2891
 aj_fin:		; la musica 1 y al paso siguiente
 	ld a,001h		;2892   ; la musica 1
-	call 09003h		;2894   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2894   ; -> son2fm entrada_pide o son2 entrada_pide
 	jp aj_sig		;2897
 aj_acaba:		; pantalla negra, la paleta de los menus, la fuente otra vez, sin desplazamiento y el menu acaba
 	call 08116h		;289a   ; -> carg2 apaga_pantalla | pantalla negra
@@ -3657,7 +3657,7 @@ aj_disparo:		; en OK, a aceptar; si no, el sonido y al paso 5 con el ajuste de l
 	cp 006h		;28bb   ; OK?
 	jr z,aj_acepta		;28bd
 	ld a,012h		;28bf   ; el sonido 0x12
-	call 09003h		;28c1   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;28c1   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,005h		;28c4   ; al paso 5...
 	ld (0c301h),a		;28c6
 	xor a			;28c9   ; ...desde su paso 0
@@ -3677,7 +3677,7 @@ L_28DF:
 	ret			;28e3
 aj_acepta:		; OK: el sonido de aceptar, las piezas fuera, la ventana, 90 cuadros y al paso 7
 	ld a,011h		;28e4   ; el sonido de aceptar
-	call 09003h		;28e6   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;28e6   ; -> son2fm entrada_pide o son2 entrada_pide
 	call piezas_fuera		;28e9   ; las piezas fuera
 	call ventana_ok		;28ec   ; la ventana
 	ld a,007h		;28ef   ; al paso 7
@@ -4161,11 +4161,11 @@ mo_mueve:		; arriba o abajo eligen V6 (0) o V8 (1) con su dibujo; un disparo cie
 	call dibujo_motor		;2db7   ; su dibujo
 	call flecha_motor		;2dba   ; la flecha
 	ld a,010h		;2dbd   ; el sonido de mover
-	call 09003h		;2dbf   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2dbf   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;2dc2
 aj_cierra:		; el sonido 0x12 y a cerrar la ventana
 	ld a,012h		;2dc3   ; el sonido 0x12
-	call 09003h		;2dc5   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2dc5   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;2dc8   ; a cerrar
 	jr aj_paso		;2dcb
 mo_se_cierra:		; un paso de cerrar; cerrada, al ajuste 6 (TORQUE SETTING) desde su paso 0
@@ -4219,7 +4219,7 @@ ne_mueve:		; arriba o abajo eligen SLICK (0) o RAIN (1), que vuelve la dureza a 
 	jr z,ne_dureza		;2e1e
 	ld (hl),a			;2e20   ; el nuevo
 	ld a,010h		;2e21   ; el sonido de mover
-	call 09003h		;2e23   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2e23   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,004h		;2e26   ; la dureza...
 	ld (0c353h),a		;2e28   ; ...a 4
 ne_dureza:		; la flecha y la dureza con izquierda / derecha
@@ -4231,13 +4231,13 @@ ne_dureza:		; la flecha y la dureza con izquierda / derecha
 	jr z,ne_barra		;2e38
 	ld (hl),a			;2e3a   ; la nueva
 	ld a,010h		;2e3b   ; el sonido de mover
-	call 09003h		;2e3d   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2e3d   ; -> son2fm entrada_pide o son2 entrada_pide
 ne_barra:		; la barra
 	call barra_dureza		;2e40   ; pintada
 	ret			;2e43
 ne_cierra:		; el sonido, a cerrar y la barra fuera
 	ld a,012h		;2e44   ; el sonido 0x12
-	call 09003h		;2e46   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2e46   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;2e49   ; a cerrar
 	call barra_fuera		;2e4c   ; la barra fuera
 	jr $+97		;2e4f   ; y al paso siguiente
@@ -4289,13 +4289,13 @@ su_mueve:		; izquierda o derecha la dureza (0 a 7): al bajar se apaga el trozo d
 	ld (hl),a			;2e9a   ; la nueva
 	push af			;2e9b
 	ld a,010h		;2e9c   ; el sonido de mover
-	call 09003h		;2e9e   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2e9e   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;2ea1
 	jp c,trozo_apaga		;2ea2   ; bajo: apaga uno
 	jp trozo_enciende		;2ea5   ; subio: enciende uno
 su_cierra:		; el sonido y a cerrar
 	ld a,012h		;2ea8   ; el sonido 0x12
-	call 09003h		;2eaa   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2eaa   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;2ead   ; a cerrar
 aj_paso2:		; 0xC302 + 1
 	ld hl,0c302h		;2eb0
@@ -4349,11 +4349,11 @@ fr_mueve:		; arriba o abajo eligen la curva de los frenos (0 a 2); un disparo ci
 	ld (hl),a			;2efd   ; el nuevo
 	call flecha_frenos		;2efe   ; la flecha
 	ld a,010h		;2f01   ; el sonido de mover
-	call 09003h		;2f03   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2f03   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;2f06
 fr_cierra:		; el sonido y a cerrar
 	ld a,012h		;2f07   ; el sonido 0x12
-	call 09003h		;2f09   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2f09   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;2f0c   ; a cerrar
 	jr $-95		;2f0f
 fr_se_cierra:		; un paso de cerrar; cerrada, acabo
@@ -4403,7 +4403,7 @@ ca_mueve:		; izquierda o derecha eligen MANUAL o AUTOMATIC; arriba o abajo las m
 	jr z,ca_marchas		;2f58
 	ld (hl),a			;2f5a   ; el nuevo
 	ld a,010h		;2f5b   ; el sonido de mover
-	call 09003h		;2f5d   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2f5d   ; -> son2fm entrada_pide o son2 entrada_pide
 ca_marchas:		; las marchas con arriba / abajo
 	ld a,(0c358h)		;2f60   ; las marchas...
 	call arriba_abajo_3		;2f63   ; ...de 0 a 2
@@ -4412,13 +4412,13 @@ ca_marchas:		; las marchas con arriba / abajo
 	jr z,ca_flechas		;2f6a
 	ld (hl),a			;2f6c   ; las nuevas
 	ld a,010h		;2f6d   ; el sonido de mover
-	call 09003h		;2f6f   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2f6f   ; -> son2fm entrada_pide o son2 entrada_pide
 ca_flechas:		; las dos flechas
 	call flechas_cambio		;2f72   ; pintadas
 	ret			;2f75
 ca_cierra:		; el sonido y a cerrar
 	ld a,012h		;2f76   ; el sonido 0x12
-	call 09003h		;2f78   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2f78   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;2f7b   ; a cerrar
 	jr $+57		;2f7e
 ca_se_cierra:		; un paso de cerrar; cerrada, acabo
@@ -4473,11 +4473,11 @@ al_mueve:		; izquierda o derecha la carga (0 a 7) con su dibujo; un disparo cier
 	ld (hl),a			;2fce   ; la nueva
 	call dibujo_aleron		;2fcf   ; su dibujo
 	ld a,010h		;2fd2   ; el sonido de mover
-	call 09003h		;2fd4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2fd4   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;2fd7
 al_cierra:		; el sonido, a cerrar y los sprites fuera
 	ld a,012h		;2fd8   ; el sonido 0x12
-	call 09003h		;2fda   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;2fda   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;2fdd   ; a cerrar
 	call aleron_fuera		;2fe0   ; los sprites fuera
 	jr aj_paso3		;2fe3
@@ -4531,11 +4531,11 @@ pa_mueve:		; arriba o abajo el par (0 a 3, arriba sube) con su curva; un disparo
 	call curva		;3031   ; la curva
 	call flecha_par		;3034   ; la flecha
 	ld a,010h		;3037   ; el sonido de mover
-	call 09003h		;3039   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;3039   ; -> son2fm entrada_pide o son2 entrada_pide
 	ret			;303c
 pa_cierra:		; el sonido y a cerrar
 	ld a,012h		;303d   ; el sonido 0x12
-	call 09003h		;303f   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;303f   ; -> son2fm entrada_pide o son2 entrada_pide
 	call ventana_cierra		;3042   ; a cerrar
 	jp aj_paso3		;3045
 pa_se_cierra:		; un paso de cerrar; cerrada, acabo

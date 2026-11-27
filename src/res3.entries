@@ -1,1 +1,3 @@
 0x0800   # carr3a 0x02B2 call 0800
+0x0C19   # gestor de cada cuadro (0xC016) que pone 0x0BE0: interrupcion de linea
+0x0CA4   # gestor de cada cuadro (0xC016) que pone 0x0BA7: interrupcion de linea

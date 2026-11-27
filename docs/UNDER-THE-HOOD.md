@@ -56,7 +56,7 @@ at 0x0800, on top of the race.
 The loader chooses the music by itself: it looks for MSX-MUSIC in the slots (the texts *APRL* and *OPLL* of its
 ROM) and reads son2fm if it finds it, son2 if not.
 
-In all, 77,156 bytes of code and 67,740 of data inside the modules; 4,995 routines and 38,919 instructions, with 14,360 comments (36.9%).
+In all, 77,378 bytes of code and 67,518 of data inside the modules; 5,011 routines and 39,025 instructions, with 15,720 comments (40.3%).
 
 ## The split screen
 

@@ -1728,7 +1728,7 @@ a_demo:		; paso 2: a leer la demostracion
 	ld (0c001h),a		;8ae9
 	ret			;8aec
 intro_corre:		; la introduccion cada cuadro, hasta que pone 0xC018 a 0
-	call 00200h		;8aed   ; -> intro1 L_0200 | la introduccion
+	call 00200h		;8aed   ; -> intro1 menus | la introduccion
 	ld a,(0c018h)		;8af0   ; aun no ha acabado
 	and a			;8af3
 	ret nz			;8af4

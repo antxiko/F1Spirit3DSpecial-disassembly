@@ -1036,7 +1036,7 @@ choque_mira:		; H = dx, L = dy - 8; fuera de alcance, nada
 	jr c,L_5914		;5910
 	ld a,015h		;5912   ; ...o 0x15 a 18 o mas
 L_5914:
-	call 09003h		;5914   ; -> son2fm entrada_pide o son2 L_9003 | el golpe
+	call 09003h		;5914   ; -> son2fm entrada_pide o son2 entrada_pide | el golpe
 	ld a,h			;5917   ; de frente (dx entre -4 y 4)?
 	add a,004h		;5918
 	cp 009h		;591a
@@ -1218,7 +1218,7 @@ L_5A20:
 	ld a,001h		;5a38
 	ld (0c412h),a		;5a3a   ; 0xC412 = 1: trompo
 	ld a,01dh		;5a3d   ; el chirrido
-	jp 09003h		;5a3f   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;5a3f   ; -> son2fm entrada_pide o son2 entrada_pide
 negativo2:		; HL = -HL
 	ld a,l			;5a42
 	cpl			;5a43   ; complemento...
@@ -1363,7 +1363,7 @@ averia_sube:		; + 1 hasta 3
 	ld (hl),a			;5b33   ; + 1
 averia_ruido:		; el efecto 0x16
 	ld a,016h		;5b34
-	jp 09003h		;5b36   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;5b36   ; -> son2fm entrada_pide o son2 entrada_pide
 averia_c13d:		; 0xC13D + 1 hasta 3
 	ld hl,0c13dh		;5b39
 	jr averia_sube		;5b3c
@@ -1410,7 +1410,7 @@ chirrido:		; cada 0xC43F cuadros el efecto 0x1D (cada vez mas espaciados)
 	inc a			;5b89
 	ld (hl),a			;5b8a
 	ld a,01dh		;5b8b   ; el chirrido
-	jp 09003h		;5b8d   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;5b8d   ; -> son2fm entrada_pide o son2 entrada_pide
 gasta_neumaticos:		; los cuatro neumaticos (0xC129-0xC130) + 16; al pasar de 65535, su desgaste (0xC135-0xC138) + 1
 	ld hl,0c129h		;5b90
 	ld de,0c135h		;5b93
@@ -1878,7 +1878,7 @@ meta:		; acabada la carrera (0xC420 = 1): el coche va a su linea de la meta y a 
 	and a			;5e9e   ; el primer cuadro...
 	ret nz			;5e9f
 	ld a,01ch		;5ea0   ; ...el efecto 0x1C
-	jp 09003h		;5ea2   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;5ea2   ; -> son2fm entrada_pide o son2 entrada_pide
 meta_fin:		; 0xC402 = 0xE0, 0xC19A = 15, 0xC446 = 1 si el otro MSX acabo (0xC1E0 = 15), 0xC420 = 2
 	ld a,0e0h		;5ea5   ; 0xC402 = 0xE0
 	ld (0c402h),a		;5ea7
@@ -2201,7 +2201,7 @@ L_619B:
 	jr c,L_61AF		;61ab
 	ld a,01bh		;61ad   ; ...o 0x1B
 L_61AF:
-	jp 09003h		;61af   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;61af   ; -> son2fm entrada_pide o son2 entrada_pide
 turbo:		; con 0xC351 (motor turbo): el efecto 0x17 al pasar de 0x1770 revoluciones y el 0x18 al bajar de 0x9C4
 	ld a,(0c351h)		;61b2   ; turbo?
 	and a			;61b5   ; sin turbo: nada
@@ -2217,7 +2217,7 @@ turbo:		; con 0xC351 (motor turbo): el efecto 0x17 al pasar de 0x1770 revolucion
 	ld a,001h		;61c8   ; 0xC43B = 1
 	ld (0c43bh),a		;61ca   ; 0xC43B = 1
 	ld a,017h		;61cd   ; el efecto 0x17
-	jp 09003h		;61cf   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;61cf   ; -> son2fm entrada_pide o son2 entrada_pide
 turbo_baja:		; al bajar de 0x9C4: 0xC43B = 0 y el efecto 0x18
 	ld hl,(0c11ah)		;61d2   ; las revoluciones
 	ld de,009c4h		;61d5   ; 0x9C4
@@ -2226,7 +2226,7 @@ turbo_baja:		; al bajar de 0x9C4: 0xC43B = 0 y el efecto 0x18
 	xor a			;61dc   ; 0xC43B = 0
 	ld (0c43bh),a		;61dd
 	ld a,018h		;61e0   ; el efecto 0x18
-	jp 09003h		;61e2   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;61e2   ; -> son2fm entrada_pide o son2 entrada_pide
 pasado:		; el motor pasado de vueltas: entre 0x36B0 y 0x4650, cada 4 cuadros 0xC133 + 1 y al dar la vuelta la averia del motor (0xC13D) + 1 hasta 3; por encima, 0x4650
 	ld hl,(0c11ah)		;61e5   ; las revoluciones
 	ld de,036b0h		;61e8
@@ -2709,7 +2709,7 @@ chirrido_freno:		; a 2 o mas de velocidad, 3 de cada 4 cuadros el efecto 0x13
 	and 003h		;6527
 	ret z			;6529   ; uno de cada 4 no
 	ld a,013h		;652a   ; el efecto 0x13
-	jp 09003h		;652c   ; -> son2fm entrada_pide o son2 L_9003
+	jp 09003h		;652c   ; -> son2fm entrada_pide o son2 entrada_pide
 
 ; ----------------------------------------------------------------------
 ; DATOS frenadas: 8 frenadas
@@ -3338,7 +3338,7 @@ patina:		; las revoluciones a la mitad, el chirrido y el exponente - 3
 	rr l		;699c
 	ld (0c11ah),hl		;699e
 	ld a,013h		;69a1   ; el chirrido
-	call 09003h		;69a3   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;69a3   ; -> son2fm entrada_pide o son2 entrada_pide
 	dec b			;69a6
 	dec b			;69a7
 	dec b			;69a8
@@ -3601,7 +3601,7 @@ boxes_prepara:		; pantalla negra, modo_carrera, los dibujos de boxes y de los aj
 	call 08136h		;6b18   ; -> carg2 enciende_sprites | los sprites...
 	call 08109h		;6b1b   ; -> carg2 enciende_pantalla | ...y la pantalla
 	ld a,005h		;6b1e   ; la cancion 5
-	call 09003h		;6b20   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6b20   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,001h		;6b23   ; 0xC042 = 1
 	ld (0c042h),a		;6b25
 	jr boxes_sig		;6b28
@@ -3654,7 +3654,7 @@ boxes_espera2:		; espera (0x6EED)
 boxes_sale:		; el coche al centro, la musica parada y pantalla negra
 	call coche_centro		;6b8c   ; el coche al centro
 	ld a,001h		;6b8f   ; orden 1 a la musica
-	call 09003h		;6b91   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6b91   ; -> son2fm entrada_pide o son2 entrada_pide
 	call 08116h		;6b94   ; -> carg2 apaga_pantalla | pantalla negra
 	jr boxes_sig		;6b97
 boxes_fin:		; la carrera al paso 6 (se vuelve a leer)
@@ -3924,7 +3924,7 @@ menu_tecla:		; arriba o abajo mueven el cursor (efecto 0x10); un disparo cambia 
 	ret c			;6d37   ; la 7: ya
 	push af			;6d38
 	ld a,012h		;6d39   ; el efecto 0x12
-	call 09003h		;6d3b   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6d3b   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;6d3e
 	ld a,(hl)			;6d3f   ; la opcion
 	ld b,a			;6d40   ; B = la opcion
@@ -3938,7 +3938,7 @@ menu_tecla:		; arriba o abajo mueven el cursor (efecto 0x10); un disparo cambia 
 menu_mueve:		; el cursor arriba o abajo, de 0 a 7 dando la vuelta (efecto 0x10)
 	push af			;6d4d
 	ld a,010h		;6d4e   ; el efecto 0x10
-	call 09003h		;6d50   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6d50   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;6d53
 	ld b,(hl)			;6d54   ; el cursor...
 	dec b			;6d55   ; ...arriba...
@@ -3968,7 +3968,7 @@ menu_acepta:		; en la 7: el efecto 0x11, cursor 0 y sin acarreo
 	jr nz,menu_cf		;6d71
 	push af			;6d73
 	ld a,011h		;6d74   ; el efecto 0x11
-	call 09003h		;6d76   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6d76   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;6d79
 	xor a			;6d7a   ; cursor 0
 	ld (0cb57h),a		;6d7b
@@ -3996,7 +3996,7 @@ neum_tecla:		; en el submenu: izquierda o derecha entre 8 y 9 (efecto 0x10); un 
 	ret z			;6d9a
 	push af			;6d9b
 	ld a,012h		;6d9c   ; el efecto 0x12
-	call 09003h		;6d9e   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6d9e   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;6da1
 	ld b,000h		;6da2   ; B = 0
 	ld a,(hl)			;6da4   ; 8 o 9
@@ -4014,7 +4014,7 @@ neum_elige:		; 0xCB7F = B
 neum_mueve:		; el cursor a 8 o 9 (efecto 0x10)
 	push af			;6db8
 	ld a,010h		;6db9   ; el efecto 0x10
-	call 09003h		;6dbb   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6dbb   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;6dbe
 	ld b,008h		;6dbf   ; 8...
 	and 008h		;6dc1   ; ...o 9 con la derecha
@@ -4039,7 +4039,7 @@ elige_dos:		; dos opciones con el cursor: izquierda o derecha cambian (efecto 0x
 	ret z			;6de2
 	push af			;6de3
 	ld a,011h		;6de4   ; el efecto 0x11
-	call 09003h		;6de6   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6de6   ; -> son2fm entrada_pide o son2 entrada_pide
 	pop af			;6de9
 	ld a,(hl)			;6dea   ; la elegida
 	and 001h		;6deb
@@ -4048,7 +4048,7 @@ elige_dos:		; dos opciones con el cursor: izquierda o derecha cambian (efecto 0x
 	ret			;6df1
 dos_mueve:		; la otra (efecto 0x10)
 	ld a,010h		;6df2   ; el efecto 0x10
-	call 09003h		;6df4   ; -> son2fm entrada_pide o son2 L_9003
+	call 09003h		;6df4   ; -> son2fm entrada_pide o son2 entrada_pide
 	ld a,(hl)			;6df7
 	xor 001h		;6df8   ; la otra
 	ld (hl),a			;6dfa

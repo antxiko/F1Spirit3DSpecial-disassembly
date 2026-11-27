@@ -1,0 +1,1688 @@
+L 0x1CFD flecha_partida  el sprite 0 en la linea de la partida 0xC05C (tabla 0x1D0B)
+C 0x1CFD la partida...
+C 0x1D00 ...de 0 a 3
+C 0x1D07 al sprite 0
+L 0x17E7 dibujo_grande  lee 32 sectores desde el sector de la lista (IX) a 0x4000 y manda a la VRAM cada dibujo de 256 x 128 (pagina, y, x) hasta un 0xFF
+C 0x17E7 el sector
+C 0x17F3 32 sectores...
+C 0x17F6 ...a 0x4000
+C 0x17FB desde el principio
+L 0x17FE dg_sig  el siguiente
+C 0x1801 0xFF: fin
+C 0x1804 0xFE: otro sector
+C 0x1807 la pagina
+C 0x180A y
+C 0x180D x
+C 0x1812 lo manda
+L 0x181F manda_256x128  8 rectangulos de 64 x 64: cuatro a lo ancho y otra fila de cuatro debajo
+C 0x181F 8 trozos
+C 0x1824 de 64 x 64
+C 0x182B x + 64...
+C 0x182F ...si da la vuelta...
+C 0x1831 ...y + 64
+L 0x183C dibujos  lee los sectores de la lista (IX: sector, cuantos) a 0x4000 y manda a la VRAM cada rectangulo (pagina, y, x, alto, ancho) seguidos, hasta un 0xFF
+C 0x183C el sector...
+C 0x1844 ...cuantos
+C 0x184F a 0x4000
+C 0x1854 desde el principio
+C 0x1857 el siguiente
+C 0x185A 0xFF: fin
+C 0x185D 0xFE: otro sector
+C 0x1860 la pagina
+C 0x1863 y
+C 0x1866 x
+C 0x1869 alto
+C 0x186C ancho
+C 0x1871 lo manda
+L 0x1504 pantalla_limpia  pantalla negra, la pagina 0 entera a 0, sin desplazamiento vertical (R#23 = 0) y pantalla
+C 0x1504 pantalla negra
+C 0x1507 desde (0, 0)...
+C 0x150A ...256 x 256...
+C 0x150D ...a 0...
+C 0x150E ...en la pagina 0
+C 0x1513 a que acabe
+C 0x1516 R#23...
+C 0x1518 ...= 0
+C 0x151D pantalla
+L 0x188D escribe_letras  letras hasta 0xFF (fin) o 0xFE (otro); las que van desde '0' son el caracter - 0x20 de la fuente
+C 0x188D la letra
+C 0x188E 0xFF: fin
+C 0x1890 0xFE: otro
+C 0x1893 la letra
+C 0x1895 desde '0'...
+C 0x1899 ...- 0x20
+C 0x189B la mascara
+C 0x189C pintada
+C 0x189F x...
+C 0x18A0 ...+ 8
+L 0x18BB pinta_letra  el caracter A de la fuente en (D, E) de la pagina B, transparente (LMMM con TIMP)
+C 0x18BF donde esta
+C 0x18C2 8 x 8
+C 0x18C5 la pagina...
+C 0x18C6 ...x 16...
+C 0x18CA ...desde la 1 y TIMP
+C 0x18CC copia
+L 0x1E47 dos_cifras  las dos cifras BCD de (HL) en (D, E), en blanco los ceros de la izquierda (C = 0) hasta la ultima
+C 0x1E48 la alta
+C 0x1E4F la baja
+C 0x1E50 la ultima?
+C 0x1E53 si: el 0 se pinta
+C 0x1E56 pintada
+C 0x1E59 el byte de antes
+L 0x1E5D cifra  la cifra A (0x10 + A en la fuente: '0'-'9'); en blanco si es un 0 de la izquierda (C = 0)
+C 0x1E5D la cifra
+C 0x1E5F 0: sigue la mascara
+C 0x1E61 las de despues se pintan
+C 0x1E63 su caracter
+C 0x1E65 la mascara
+C 0x1E67 pagina 0
+C 0x1E69 pintada
+C 0x1E6D x...
+C 0x1E6E ...+ 8
+L 0x1E8F cifra_b  el caracter 0x10 + A con la mascara C en (D, E) de la pagina 0 y x + 8
+C 0x1E8F su caracter
+C 0x1E91 la mascara
+C 0x1E92 pagina 0
+C 0x1E94 pintada
+C 0x1E97 x...
+C 0x1E98 ...+ 8
+L 0x1DBD sprite0  el sprite 0 (0x1DD4: fuera de la vista, dibujo 0) a la copia y sus 16 lineas en color 15
+C 0x1DBD desde 0x1DD4...
+C 0x1DC0 ...al sprite 0...
+C 0x1DC3 ...4 bytes
+C 0x1DC8 sus colores...
+C 0x1DCB ...16 lineas...
+C 0x1DCE ...color 15
+L 0x0A80 sprites_fuera_b  B sprites desde HL fuera de la vista
+C 0x0A80 y 0xE0
+C 0x0A82 cuatro bytes...
+C 0x0A86 ...cada uno
+L 0x15CA copia_sig  una copia
+C 0x15CD L = SY, H = SX
+C 0x15D3 E = DY, D = DX
+C 0x15D9 C = alto, B = ancho
+C 0x15DF las paginas
+C 0x15E2 copia
+C 0x15E8 7 bytes por copia
+C 0x15ED las n
+L 0x0800 resultados  lo que va tras una carrera, por el paso 0xC056 (tabla 0x0806): las escenas del podio, la tabla de resultados, la del campeonato, el disco A y la grabacion de la temporada
+C 0x0800 el paso
+C 0x0803 a su rutina
+D 0x0806 0x081A tabla_pasos  0 = empieza, 1 = el primero, 2 = el segundo, 3 = el tercero, 4 = las tablas, 5 = campeon, 6 = fin sin ser campeon, 7 = pide el disco A, 8 = espera el disco, 9 = graba
+L 0x081A rs_empieza  paso 0: la pantalla normal, la musica 11, los registros del VDP, la memoria de las escenas a 0; segun el modo: GRAND PRIX con RACE a las escenas (paso 1), con PRACTICE o en FREE RUN al disco A (paso 7), BATTLE a las tablas (paso 4)
+C 0x081A la pantalla normal
+C 0x081D lee_extra 11
+C 0x0822 R#5 = 0xEF, R#6 = 0x0F, R#11 = 0
+C 0x0825 0xCA00-0xCBFF a 0
+C 0x0828 la pagina 1 a 0
+C 0x082B los sprites a la VRAM
+C 0x082E 0xC061? (ningun listado lo pone a otra cosa que 0)
+C 0x0834 un disparo mantenido...
+C 0x0839 ...no: las escenas
+C 0x083C ...si: al disco A
+C 0x083E el modo
+C 0x0842 GRAND PRIX
+C 0x0845 FREE RUN A...
+C 0x0849 ...o B: al disco A
+C 0x084D BATTLE: las tablas...
+C 0x0852 ...sin las escenas
+L 0x0855 rs_gp  en el GRAND PRIX, con RACE a las escenas; con PRACTICE al disco A
+C 0x0855 RACE?
+C 0x0859 no: al disco A
+C 0x085C si: al paso 1
+L 0x085F a_disco_a  al paso 7 (pide el disco A)
+C 0x085F el paso 7
+L 0x0867 borra_ca00  0xCA00-0xCBFF a 0
+C 0x0867 desde 0xCA00...
+C 0x086D ...512 bytes...
+C 0x0870 ...a 0
+L 0x0875 rs_primero  paso 1: con el puesto 1 (0xC103) la escena del ganador; si no, al paso siguiente
+C 0x0875 0xC061?
+C 0x087B el puesto...
+C 0x087E ...el 1?
+C 0x0880 no: al siguiente
+C 0x0883 la escena
+C 0x0886 acabada?
+L 0x0889 rs_segundo  paso 2: con el puesto 2 su escena
+C 0x0889 0xC061?
+C 0x088F el puesto...
+C 0x0892 ...el 2?
+C 0x0894 no: al siguiente
+C 0x0897 la escena
+L 0x089C rs_tercero  paso 3: con el puesto 3 su escena; luego a las tablas
+C 0x089C 0xC061?
+C 0x08A2 el puesto...
+C 0x08A5 ...el 3?
+C 0x08A7 no: a las tablas
+C 0x08A9 la escena
+C 0x08AC acabada?
+L 0x08B1 a_tablas  las tablas desde su paso 0 (0xC027) y en marcha (0xC028 = 1)
+C 0x08B2 su paso 0
+C 0x08B7 en marcha
+L 0x08BC rs_tablas  paso 4: la tabla de resultados (y en el GRAND PRIX la del campeonato) hasta que acabe (0xC028 = 0); luego la musica 4 y, en el GRAND PRIX, al paso 5; en BATTLE acaba
+C 0x08BC los sprites a la VRAM
+C 0x08BF las tablas
+C 0x08C2 acabaron?
+C 0x08C7 lee_extra 4
+C 0x08CC 0xC061?
+C 0x08D2 el modo
+C 0x08D6 GRAND PRIX: al paso 5
+C 0x08D8 BATTLE: acaba
+L 0x08DB rs_campeon  paso 5: acabada la temporada (circuito 15) con el jugador primero de la clasificacion (0xC140 = 0), la escena del campeon
+C 0x08DB 0xC061?
+C 0x08E1 la ultima carrera?
+C 0x08E6 no: al siguiente
+C 0x08E8 el primero de la clasificacion...
+C 0x08EB ...no es el jugador?
+C 0x08EE la escena
+L 0x08F3 rc_todo  con 0xC061: la escena del campeon, la fuente y la pantalla normal
+C 0x08F3 la escena
+C 0x08F6 acabada?
+C 0x08FB la fuente
+C 0x08FE la pantalla normal
+L 0x0903 rs_fin  paso 6: acabada la temporada sin ser el primero, la otra escena
+C 0x0903 0xC061?
+C 0x0909 la ultima carrera?
+C 0x0910 el primero de la clasificacion...
+C 0x0913 ...es el jugador?
+C 0x0916 la escena
+L 0x0919 si_acabo  si la escena acabo (0xCA00), al paso siguiente
+C 0x0919 acabo?
+L 0x091E rs_sig  0xC056 + 1
+C 0x091E el paso...
+C 0x0921 ...siguiente
+L 0x0922 rs_cero  0xCA00 = 0xCA01 = 0: la escena desde el principio
+C 0x0923 su paso...
+C 0x0926 ...y sin acabar
+L 0x092A rs_pide  paso 7: la pantalla normal, la fuente y PLEASE SET DISK A
+C 0x092A los sprites a la VRAM
+C 0x092D la pantalla normal
+C 0x0930 la fuente y el texto
+L 0x0935 rs_espera_disco  paso 8: con un disparo mira que este el disco A (0xC08F = '1'); si no, el texto otra vez; si esta: en el GRAND PRIX con RACE la carrera siguiente y a grabar, o tras la ultima, el fin de la temporada
+C 0x0935 los sprites a la VRAM
+C 0x0938 un disparo?
+C 0x093E pantalla negra
+C 0x0941 el disco 1...
+C 0x0946 ...es el puesto?
+C 0x0949 no?
+C 0x094F no: pantalla limpia...
+C 0x0952 ...y el texto otra vez
+L 0x0958 rs_disco_a  la musica 1; en el GRAND PRIX con RACE, el circuito siguiente y al paso 9 (graba); tras el 15, sin partida y la temporada borrada
+C 0x0958 la musica 1
+C 0x095D el modo
+C 0x0961 no es el GRAND PRIX: acaba
+C 0x0963 RACE?
+C 0x0967 no: acaba
+C 0x0969 la ultima?
+C 0x0970 el circuito...
+C 0x0973 ...siguiente, y a grabar
+L 0x0976 fin_temporada  sin partida (0xC058 = 0) y la partida grabada borrada
+C 0x0977 sin partida
+C 0x097A la borra del disco
+L 0x097D rs_acaba  0xC057 = 0: los resultados acabaron
+C 0x097E acabaron
+L 0x0982 rs_graba  paso 9: graba la temporada en el sector 1088; con el disco protegido (0xC08E = 2) WRITE PROTECTED y otra vez al paso 8
+C 0x0982 los sprites a la VRAM
+C 0x0985 graba
+C 0x0988 acabo?
+C 0x098D el disco...
+C 0x0990 ...protegido?
+C 0x0995 no: acaba
+L 0x0997 pantalla_normal  sin la interrupcion de linea (R#0 sin el bit 4), R#2 = 0x1F, R#25 = 2, sin desplazamiento y el gestor cuadro_normal (0xC016)
+C 0x0997 los puertos del VDP...
+C 0x099B ...+ 1
+C 0x099E sin interrupciones
+C 0x099F R#0...
+C 0x09A2 ...sin la interrupcion de linea
+C 0x09A6 tambien en la copia
+C 0x09AD R#2 = 0x1F
+C 0x09B5 R#25 = 2
+C 0x09BD R#26 = R#27 = 0
+C 0x09C0 sin desplazamiento
+C 0x09C6 el gestor de cada cuadro
+C 0x09CC con interrupciones
+L 0x09CE protegido  WRITE PROTECTED, PLEASE CORRECT DISK y al paso 8
+C 0x09CE pantalla limpia
+C 0x09D1 el texto
+C 0x09D7 al paso 8
+D 0x09DD 0x0A1A texto_protegido  (32, 64) "WRITE PROTECTED", (32, 80) "PLEASE CORRECT DISK", (48, 96) "AND PUSH SPACE KEY"
+L 0x0A1A pide_disco_a  la fuente otra vez, la paleta, los sprites fuera, sin desplazamiento, la musica 1 y "PLEASE SET DISK A AND PUSH SPACE KEY"
+C 0x0A1A desde (0, 0xD4)...
+C 0x0A1D ...256 x 0x2C...
+C 0x0A20 ...a 0...
+C 0x0A21 ...en la pagina 1
+C 0x0A26 la fuente
+C 0x0A29 la paleta
+C 0x0A2C los sprites fuera
+C 0x0A2F sin desplazamiento
+C 0x0A35 la musica 1
+C 0x0A3A pantalla limpia
+C 0x0A3D el texto
+D 0x0A44 0x0A6D texto_disco_a  (32, 64) "PLEASE SET DISK A" y (48, 80) "AND PUSH SPACE KEY"
+L 0x0A6D paleta_texto  los colores del texto (0x0A74)
+C 0x0A6D la lista
+D 0x0A74 0x0A7B colores_texto  dos colores (color, rojo-azul, verde) y 0xFF
+L 0x0A7B sprites_fuera  los 32 sprites de la copia fuera de la vista
+C 0x0A7B la copia
+C 0x0A7E 32
+L 0x0A89 dibujos_campeon  los dibujos de la escena del campeon: LOADING en la pagina 3 a la vista, los cuatro de 256 x 128 de 0x0AA0 y la pagina 3 a 0
+C 0x0A89 LOADING en la pagina 3, a la vista
+C 0x0A8C pantalla
+C 0x0A8F sin sprites
+C 0x0A92 los dibujos
+C 0x0A98 pantalla negra
+C 0x0A9B la pagina 3...
+C 0x0A9D ...a 0
+D 0x0AA0 0x0AB8 lista_campeon  cuatro dibujos de 256 x 128 (sector, y, x, pagina; 0xFE otro, 0xFF fin): sectores 1280 y 1312 en la pagina 0, 1344 y 1376 en la 1
+L 0x0AB8 dibujos_fin  los de la otra escena del fin: la pagina 3 a 0, LOADING en ella a la vista, los dos de 0x0ACD y la pagina 0 a la vista
+C 0x0AB8 la pagina 3...
+C 0x0ABA ...a 0
+C 0x0ABD LOADING en la pagina 3, a la vista
+C 0x0AC0 los dibujos
+C 0x0AC6 pantalla negra
+C 0x0AC9 la pagina 0...
+C 0x0ACA ...a la vista
+D 0x0ACD 0x0AD9 lista_fin  dos dibujos de 256 x 128 (sector, y, x, pagina): el sector 1408 en la pagina 1 y el 816 en la 2
+L 0x0AD9 dibujos_1  los dos cuadros de la escena del primero (0x0AE6 y 0x0AEB)
+C 0x0AD9 el primero
+C 0x0ADF el segundo
+D 0x0AE6 0x0AF0 cuadros_1  dos cuadros de 128 x 128 (sector, y, x, pagina): sectores 1184 y 1200, lado a lado en la pagina 2
+L 0x0AF0 dibujos_2  los dos cuadros de la escena del segundo (0x0AFC y 0x0B01)
+C 0x0AF0 el primero
+C 0x0AF6 el segundo
+D 0x0AFC 0x0B06 cuadros_2  dos cuadros de 128 x 128: sectores 1216 y 1232 en la pagina 2
+L 0x0B06 dibujos_3  los dos cuadros de la escena del tercero (0x0B12 y 0x0B17)
+C 0x0B06 el primero
+C 0x0B0C el segundo
+D 0x0B12 0x0B1C cuadros_3  dos cuadros de 128 x 128: sectores 1248 y 1264 en la pagina 2
+L 0x0B1C cuadro  lee 16 sectores desde el de HL a 0x4000 y manda un cuadro de 128 x 128
+C 0x0B1C el sector
+C 0x0B20 la entrada
+C 0x0B21 16 sectores...
+C 0x0B24 ...a 0x4000
+C 0x0B28 el cuadro
+L 0x0B2C cuadro_128  cuatro trozos de 64 x 64 en (D, E) de la pagina de la entrada: dos arriba y dos abajo
+C 0x0B2C y
+C 0x0B2E x
+C 0x0B30 la pagina
+C 0x0B32 desde 0x4000
+C 0x0B35 arriba a la izquierda
+C 0x0B38 x + 64
+C 0x0B3C arriba a la derecha
+C 0x0B3F x - 64...
+C 0x0B43 ...y + 64
+C 0x0B47 abajo a la izquierda
+C 0x0B4A x + 64
+C 0x0B4E abajo a la derecha
+L 0x0B52 trozo_64  un trozo de 64 x 64 desde HL; HL + 2 KB
+C 0x0B55 la pagina
+C 0x0B56 64 x 64
+C 0x0B59 lo manda
+C 0x0B5D HL...
+C 0x0B5E ...+ 2 KB
+L 0x0B64 grandes  dibujos de 256 x 128 de la lista HL: cada uno, 32 sectores desde el suyo a 0x4000 y sus 8 trozos; hasta un 0xFF
+C 0x0B64 el sector
+C 0x0B69 32 sectores...
+C 0x0B6C ...a 0x4000
+C 0x0B71 el dibujo
+C 0x0B75 la entrada siguiente
+C 0x0B78 0xFF?
+L 0x0B7E grande  8 trozos de 64 x 64 en (D, E) de la pagina de la entrada: cuatro a lo ancho y otra fila debajo
+C 0x0B7E y
+C 0x0B80 x
+C 0x0B82 la pagina
+C 0x0B83 desde 0x4000
+C 0x0B86 8 trozos
+C 0x0B8C de 64 x 64
+C 0x0B8F lo manda
+C 0x0B93 x + 64...
+C 0x0B97 ...si da la vuelta...
+C 0x0B99 ...y + 64
+C 0x0B9E HL...
+C 0x0B9F ...+ 2 KB
+L 0x0BA7 gestor_bandas  la interrupcion de linea (R#0 con el bit 4) en la linea 0xCA28 (R#19), R#2 = 0x3F, R#25 = 7 y el gestor 0x0CA4
+C 0x0BA7 sin interrupciones
+C 0x0BA8 el puerto del VDP...
+C 0x0BAC ...+ 1
+C 0x0BAD R#0...
+C 0x0BB0 ...con la interrupcion de linea
+C 0x0BB4 tambien en la copia
+C 0x0BBB R#2 = 0x3F
+C 0x0BC3 R#25 = 7
+C 0x0BCB R#19...
+C 0x0BCE ...= 0xCA28
+C 0x0BD4 el gestor...
+C 0x0BD7 ...de cada cuadro
+C 0x0BDA con interrupciones
+C 0x0BDB la primera banda
+L 0x0BE0 gestor_bandas2  lo mismo con R#2 = 0x7F (la pagina 3) y el gestor 0x0C19
+C 0x0BE0 sin interrupciones
+C 0x0BE1 el puerto del VDP...
+C 0x0BE5 ...+ 1
+C 0x0BE6 R#0...
+C 0x0BE9 ...con la interrupcion de linea
+C 0x0BED tambien en la copia
+C 0x0BF4 R#2 = 0x7F
+C 0x0BFC R#25 = 7
+C 0x0C04 R#19...
+C 0x0C07 ...= 0xCA28
+C 0x0C0D el gestor...
+C 0x0C10 ...de cada cuadro
+C 0x0C13 con interrupciones
+C 0x0C14 la primera banda
+L 0x0C19 cuadro_bandas2  el gestor de 0x0BE0: en la interrupcion de cuadro, la banda de arriba (0xCA25), el desplazamiento vertical (0xCA27) y la linea siguiente (0xCA28), y lo de cada cuadro; en las de linea, las bandas de abajo
+C 0x0C19 sin interrupciones
+C 0x0C1A el estado 0 del VDP
+C 0x0C1D de cuadro?
+C 0x0C1E no: de linea
+L 0x0C21 cb_cuadro  la interrupcion de cuadro: la banda de arriba, R#23 = 0xCA27, R#19 = 0xCA28, la primera banda otra vez y lo de cada cuadro
+C 0x0C21 el puerto del VDP...
+C 0x0C25 ...+ 1
+C 0x0C26 la banda de arriba
+C 0x0C29 R#23...
+C 0x0C2C ...= 0xCA27
+C 0x0C32 R#19...
+C 0x0C35 ...= 0xCA28
+C 0x0C3B la primera banda
+C 0x0C3F lo de cada cuadro
+L 0x0C42 banda_25  el desplazamiento horizontal de 0xCA25
+C 0x0C42 0xCA25
+L 0x0C47 banda_23  el de 0xCA23
+C 0x0C47 0xCA23
+L 0x0C4C banda_2A  el de 0xCA2A
+C 0x0C4C 0xCA2A
+L 0x0C51 banda_21  el de 0xCA21
+C 0x0C51 0xCA21
+L 0x0C54 pon_banda  R#26 y R#27 (el desplazamiento horizontal del V9958) a partir de la palabra HL
+C 0x0C54 la alta...
+C 0x0C55 ...entre 4...
+C 0x0C57 ...de 0 a 63...
+C 0x0C59 ...en negativo
+C 0x0C5B x 2
+C 0x0C5C R#26...
+C 0x0C5D ...y R#27...
+C 0x0C5E ...de 0 a 7
+C 0x0C61 R#26
+C 0x0C68 R#27
+L 0x0C6E cb_linea  una interrupcion de linea: la primera vez, la banda de 0xCA23 y R#19 = 0xCA29 (la siguiente); la segunda, la banda de 0xCA21
+C 0x0C6E los puertos del VDP...
+C 0x0C72 ...+ 1
+C 0x0C74 ya hubo una?
+C 0x0C7A lee S#1
+C 0x0C7D R#15 = 2
+C 0x0C80 la banda del medio
+C 0x0C83 R#19...
+C 0x0C86 ...= 0xCA29
+C 0x0C8C R#15 = 0
+C 0x0C8F con interrupciones
+C 0x0C90 la segunda
+L 0x0C96 cb_linea2  la segunda: la banda de 0xCA21
+C 0x0C96 lee S#1
+C 0x0C99 R#15 = 2
+C 0x0C9C la banda de abajo
+C 0x0C9F R#15 = 0
+C 0x0CA2 con interrupciones
+L 0x0CA4 cuadro_bandas  el gestor de 0x0BA7: como cuadro_bandas2, pero en la segunda de linea pone la banda de 0xCA2A, espera 6 lineas y pone la de 0xCA21
+C 0x0CA4 sin interrupciones
+C 0x0CA5 el estado 0 del VDP
+C 0x0CA8 de cuadro?
+C 0x0CAC si: como el otro
+L 0x0CAF cbl_linea  una interrupcion de linea
+C 0x0CAF los puertos del VDP...
+C 0x0CB3 ...+ 1
+C 0x0CB5 ya hubo una?
+C 0x0CBB lee S#1
+C 0x0CBE R#15 = 2
+C 0x0CC1 la banda del medio
+C 0x0CC4 R#19...
+C 0x0CC7 ...= 0xCA29
+C 0x0CCD R#15 = 0
+C 0x0CD0 con interrupciones
+C 0x0CD1 la segunda
+L 0x0CD7 cbl_linea2  la segunda: la banda de 0xCA2A, 6 lineas y la de 0xCA21
+C 0x0CD7 lee S#1
+C 0x0CDA R#15 = 2
+C 0x0CDD la banda de 0xCA2A
+C 0x0CE0 el puerto de estado
+C 0x0CE1 6 lineas
+C 0x0CE4 la banda de 0xCA21
+C 0x0CE7 R#15 = 0
+C 0x0CEA con interrupciones
+L 0x0CEC espera_lineas  6 lineas: el bit HR de S#2 (0x20) seis veces
+C 0x0CEC 6
+C 0x0CEE S#2
+C 0x0CF0 HR?
+C 0x0CF4 otra
+L 0x0CF7 escena_1  la escena del ganador por su paso (0xCA01, tabla 0x0CFD)
+C 0x0CF7 el paso
+D 0x0CFD 0x0D0B tabla_esc1  0 = pinta, 1 = interrupcion, 2 = la musica 13, 3 = espera, 4 = entra, 5 = anima, 6 = acaba
+L 0x0D0B e1_pinta  pantalla negra, todo limpio, los dibujos y las bandas en su sitio
+C 0x0D0B pantalla negra
+C 0x0D0E todo limpio
+C 0x0D11 los dibujos
+C 0x0D14 las bandas
+L 0x0D19 e1_interrupcion  la interrupcion de linea con las bandas
+C 0x0D19 en marcha
+L 0x0D1E e1_musica  la musica 13
+C 0x0D1E la musica 13
+L 0x0D25 e1_espera  la cuenta 0xCA04; al acabar, pantalla y otros 1560 cuadros de cuenta
+C 0x0D25 la cuenta...
+C 0x0D28 ...menos 1
+C 0x0D2F pantalla
+C 0x0D32 sin llegar
+C 0x0D36 1560 cuadros
+L 0x0D3E e1_entra  las bandas se mueven (4 puntos por cuadro) hasta que la de 0xCA26 llegue a 0x80
+C 0x0D3E se mueven
+C 0x0D41 llego?
+C 0x0D46 a 0
+L 0x0D4C e1_anima  la banda de 0xCA24 hasta 0x80, la animacion y la cuenta
+C 0x0D4C llego ya?
+C 0x0D50 no: se mueve
+C 0x0D53 la animacion
+L 0x0D58 cuenta_ca04  la cuenta 0xCA04; a 0, al paso siguiente
+C 0x0D58 la cuenta...
+C 0x0D5B ...menos 1
+L 0x0D62 esc_sig  0xCA01 + 1
+C 0x0D62 el paso...
+C 0x0D65 ...siguiente
+L 0x0D67 esc_acaba  la musica 1, pantalla negra, las bandas a 0 y la escena acabo (0xCA00 = 1)
+C 0x0D67 la musica 1
+C 0x0D6C pantalla negra
+C 0x0D6F las bandas a 0
+C 0x0D72 acabo
+L 0x0D79 escena_2  la escena del segundo por su paso (0xCA01, tabla 0x0D7F)
+C 0x0D79 el paso
+D 0x0D7F 0x0D8B tabla_esc2  0 = pinta, 1 = interrupcion, 2 = pantalla y musica, 3 = entra, 4 = anima, 5 = acaba
+L 0x0D8B e2_pinta  pantalla negra, todo limpio, los dibujos y las bandas
+C 0x0D8B pantalla negra
+C 0x0D8E todo limpio
+C 0x0D91 los dibujos
+C 0x0D94 las bandas
+L 0x0D99 e2_interrupcion  la interrupcion de linea
+C 0x0D99 en marcha
+L 0x0D9E e2_musica  pantalla y la musica 14
+C 0x0D9F sin llegar
+C 0x0DA2 pantalla
+C 0x0DA5 la musica 14
+L 0x0DAC e2_entra  las bandas hasta 0x80
+C 0x0DAC se mueven
+C 0x0DAF llego?
+L 0x0DBA e2_anima  la banda de 0xCA24, la animacion y la cuenta
+C 0x0DBA llego ya?
+C 0x0DBE no: se mueve
+C 0x0DC1 la animacion
+L 0x0DC6 escena_3  la escena del tercero por su paso (0xCA01, tabla 0x0DCC)
+C 0x0DC6 el paso
+D 0x0DCC 0x0DD8 tabla_esc3  0 = pinta, 1 = interrupcion, 2 = pantalla y musica, 3 = entra, 4 = anima, 5 = acaba
+L 0x0DD8 e3_pinta  pantalla negra, todo limpio, los dibujos y las bandas
+C 0x0DD8 pantalla negra
+C 0x0DDB todo limpio
+C 0x0DDE los dibujos
+C 0x0DE1 las bandas
+L 0x0DE7 e3_interrupcion  la interrupcion de linea
+C 0x0DE7 en marcha
+L 0x0DED e3_musica  pantalla y la musica 14
+C 0x0DED pantalla
+C 0x0DF0 la musica 14
+C 0x0DF5 sin llegar
+L 0x0DFC e3_entra  las bandas hasta 0x80
+C 0x0DFC se mueven
+C 0x0DFF llego?
+L 0x0E0B e3_anima  la banda de 0xCA24, la animacion y la cuenta
+C 0x0E0B llego ya?
+C 0x0E0F no: se mueve
+C 0x0E12 la animacion
+L 0x0E18 bandas_sitio  la interrupcion en la linea 0x8B, la siguiente en la 0x9E y sin desplazamiento vertical
+C 0x0E18 la linea...
+C 0x0E1A ...0x8B
+C 0x0E1D la siguiente...
+C 0x0E1F ...0x9E
+C 0x0E22 R#23 = 0
+L 0x0E27 pinta_1  los cuadros del primero, sus copias (0x1A5E), la paleta, su animacion (0x1AA7, 60 cuadros por paso) y 300 cuadros de cuenta
+C 0x0E27 los cuadros
+C 0x0E2A las copias
+C 0x0E31 la paleta
+C 0x0E37 la animacion...
+C 0x0E3A ...60 cuadros
+C 0x0E3F 300 cuadros
+L 0x0E46 pinta_2  los cuadros del segundo, sus copias (0x1A7B), la paleta, su animacion (0x1ACB) y 660 cuadros
+C 0x0E46 los cuadros
+C 0x0E49 las copias
+C 0x0E50 la paleta
+C 0x0E56 la animacion...
+C 0x0E59 ...60 cuadros
+C 0x0E5E 660 cuadros
+L 0x0E65 pinta_3  los cuadros del tercero, sus copias (0x1A91), la paleta, su animacion (0x1AEF) y 660 cuadros
+C 0x0E65 los cuadros
+C 0x0E68 las copias
+C 0x0E6F la paleta
+C 0x0E75 la animacion...
+C 0x0E78 ...60 cuadros
+C 0x0E7D 660 cuadros
+D 0x0E84 0x0E95 resto_e84  17 bytes de codigo al que no salta nada del trazado: 0xCA24 - 1 y 0xCA2B - 2
+L 0x0E95 bandas_entran  las cuatro bandas + 4 y si la de 0xCA26 llego a 0x80
+C 0x0E95 se mueven
+C 0x0E98 llego?
+L 0x0E9C bandas_mas4  0xCA26, 0xCA24, 0xCA2B y 0xCA22 + 4
+C 0x0E9C la de 0xCA26...
+C 0x0E9F ...+ 4
+C 0x0EA4 la de 0xCA24...
+C 0x0EA7 ...+ 4
+C 0x0EAC la de 0xCA2B...
+C 0x0EAF ...+ 4
+C 0x0EB4 la de 0xCA22...
+C 0x0EB7 ...+ 4
+L 0x0EBD banda_llego  0xCA18 = 1 si 0xCA26 = 0x80
+C 0x0EBD la de 0xCA26
+C 0x0EC1 0x80?
+C 0x0EC4 llego
+L 0x0ECA banda24  la de 0xCA24 + 4; 0xCA18 = 1 al llegar a 0x80
+C 0x0ECA la de 0xCA24...
+C 0x0ECD ...+ 4
+C 0x0ED2 0x80?
+C 0x0ED5 llego
+D 0x0EDB 0x0F09 colores_escena  los 16 colores de las escenas del podio (color, rojo-azul, verde) y 0xFF
+L 0x0F09 escena_campeon  la escena del campeon por su paso (0xCA01, tabla 0x0F0F): 23 pasos con el titulo, bandas que entran y salen, una animacion y colores que se encienden
+C 0x0F09 el paso
+D 0x0F0F 0x0F3D tabla_campeon  23 pasos (0x0F3D ... 0x1151)
+L 0x0F3D ec_pinta  pantalla negra, las paginas 2 y 3 a 0, los dibujos, la musica 7, las lineas 0x0B y 0x5C, las tres bandas a 0x8000 y R#23 = 100
+C 0x0F3D pantalla negra
+C 0x0F40 las paginas 2 y 3 a 0
+C 0x0F43 los dibujos
+C 0x0F46 la musica 7
+C 0x0F4B la linea...
+C 0x0F4D ...0x0B
+C 0x0F50 la siguiente...
+C 0x0F52 ...0x5C
+C 0x0F55 las tres bandas...
+C 0x0F5E ...a 0x8000
+C 0x0F61 R#23...
+C 0x0F63 ...= 100
+L 0x0F69 ec_interrupcion  la interrupcion con R#2 = 0x7F
+C 0x0F69 en marcha
+L 0x0F6F ec_titulo  las copias 0x18D3, la paleta 0x1594, pantalla y la animacion 0x1911
+C 0x0F6F las copias
+C 0x0F72 la paleta
+C 0x0F75 pantalla
+C 0x0F78 sin sprites
+C 0x0F7B la animacion
+C 0x0F7E sin llegar
+L 0x0F85 ec_sale  las bandas - 8 y la animacion; al llegar, 480 cuadros
+C 0x0F85 las bandas - 8
+C 0x0F88 la animacion
+C 0x0F8B llego?
+C 0x0F90 480 cuadros
+L 0x0F99 ec_espera  la animacion y la cuenta; a 0, 50 cuadros
+C 0x0F99 la animacion
+C 0x0F9C la cuenta...
+C 0x0F9F ...menos 1
+C 0x0FA6 50...
+C 0x0FA9 ...cuadros
+L 0x0FAE ec_sube  R#23 - 2 cada cuadro y la animacion; a los 50 cuadros, la banda 0xCA23 a 0x8000 y 600 de cuenta
+C 0x0FAE R#23 - 2
+C 0x0FB1 la animacion
+C 0x0FB4 la cuenta
+C 0x0FB9 la banda...
+C 0x0FBC ...a 0x8000
+C 0x0FBF 0x258, pero se cuenta con dec (hl): solo el byte bajo, 88 cuadros
+C 0x0FC5 0xCA1D = 0
+L 0x0FCC ec_crece  la animacion y la tira que crece (0x1185) durante 88 cuadros (el byte bajo de 0xCA02)
+C 0x0FCC la animacion
+C 0x0FCF la tira
+C 0x0FD2 la cuenta
+C 0x0FD7 a 0
+L 0x0FE1 ec_baja  la banda 0xCA24 - 8, la animacion, otra tira (0x116E) y el parpadeo; al llegar, 750 cuadros y la linea 0x2C
+C 0x0FE1 la banda - 8
+C 0x0FE4 la animacion
+C 0x0FE7 la tira
+C 0x0FEA el parpadeo
+C 0x0FED llego?
+C 0x0FF2 750 cuadros
+C 0x0FF8 la linea...
+C 0x0FFA ...0x2C
+L 0x1000 ec_mueve  la banda + 4, el parpadeo, la animacion y la cuenta; a 0, 48 y la banda 0xCA25 a 0
+C 0x1000 la banda + 4
+C 0x1003 la animacion
+C 0x1006 el parpadeo
+C 0x1009 la cuenta...
+C 0x100C ...menos 1
+C 0x1013 48...
+C 0x1016 ...cuadros
+C 0x1018 la banda 0xCA25...
+C 0x101B ...a 0
+L 0x1021 ec_tira  R#23 - 2, la banda + 4, el parpadeo y una raya de la pagina 2; 48 cuadros
+C 0x1021 R#23 - 2
+C 0x1024 la banda + 4
+C 0x1027 el parpadeo
+C 0x102A la raya
+C 0x102D la cuenta
+C 0x1032 a 0
+L 0x103C ec_otra  la banda 0xCA26 - 4, la banda + 4, el parpadeo y otra tira (0x1195); al llegar, la animacion 0x1935 y 450 cuadros
+C 0x103C la banda - 4
+C 0x103F la banda + 4
+C 0x1042 el parpadeo
+C 0x1045 la tira
+C 0x1048 llego?
+C 0x104D la animacion
+C 0x1050 450 cuadros
+L 0x1059 ec_cuenta  la banda + 4, el parpadeo, la animacion y la cuenta
+C 0x1059 la banda + 4
+C 0x105C el parpadeo
+C 0x105F la animacion
+C 0x1062 la cuenta...
+C 0x1065 ...menos 1
+C 0x106C a 0
+L 0x1073 ec_sig  0xCA01 + 1
+C 0x1073 el paso...
+C 0x1076 ...siguiente
+L 0x1078 ec_otra2  la banda 0xCA26 - 4, la banda + 4, el parpadeo y otra tira (0x11A5); al llegar, la animacion 0x1959
+C 0x1078 la banda - 4
+C 0x107B la banda + 4
+C 0x107E el parpadeo
+C 0x1081 la tira
+C 0x1084 llego?
+C 0x1089 la animacion
+L 0x108F ec_hasta  la banda + 4, el parpadeo y la animacion hasta acabarla y la banda 0xCA24 en 0x80
+C 0x108F la banda + 4
+C 0x1092 el parpadeo
+C 0x1095 acabo la animacion?
+C 0x1099 no: un paso
+C 0x10A1 la banda...
+C 0x10A4 ...en 0x80?
+L 0x10AE ec_borra  la banda + 4, el parpadeo y borra lo que va dejando en la pagina 3, hasta la banda en 0
+C 0x10AE la banda + 4
+C 0x10B1 el parpadeo
+C 0x10B4 borra
+C 0x10B7 la banda...
+C 0x10BA ...en 0?
+L 0x10C3 ec_sale2  las bandas - 8 y borra la pagina por detras; al llegar, las tres bandas a 0x8000, R#23 = 0 y las copias 0x18FB
+C 0x10C3 las bandas - 8
+C 0x10C6 borra
+C 0x10C9 llego?
+C 0x10CE las tres bandas...
+C 0x10D7 ...a 0x8000
+C 0x10DA R#23 = 0
+C 0x10DE las copias
+L 0x10E8 ec_sale3  las bandas - 8; al llegar, la animacion 0x1962
+C 0x10E8 las bandas - 8
+C 0x10EB llego?
+C 0x10F0 la animacion
+L 0x10F6 ec_anima_todo  la animacion entera de una vez por paso; al acabar, los colores a 16 pasos de 6 cuadros
+C 0x10F6 la animacion
+C 0x10F9 acabo?
+C 0x10FE los colores
+L 0x1104 ec_colores  los colores que bajan; al acabar, 180 cuadros
+C 0x1104 un paso
+C 0x1107 acabo?
+C 0x110C 180...
+C 0x110F ...cuadros
+L 0x1114 ec_espera2  180 cuadros; luego los colores al empezar y las tres bandas a 0x8000
+C 0x1114 la cuenta
+C 0x1119 los colores
+C 0x111C las tres bandas...
+C 0x1125 ...a 0x8000
+L 0x112B ec_enciende  un color mas cada 30 cuadros; al acabar, 720 cuadros
+C 0x112B un paso
+C 0x112E acabo?
+C 0x1133 720 cuadros
+L 0x113C ec_fin  la cuenta; a 0, la musica 1 y pantalla negra
+C 0x113C la cuenta...
+C 0x113F ...menos 1
+C 0x1146 la musica 1
+C 0x114B pantalla negra
+L 0x1151 ec_acabo  0xCA00 = 1: la escena acabo
+C 0x1151 acabo
+L 0x1157 parpadeo  cada 4 cuadros las copias 0x1A0F o 0x1A1E (segun el bit 2 del contador)
+C 0x1157 el contador de cuadros
+C 0x115B cada 4
+C 0x115E el bit 2?
+C 0x1160 unas
+C 0x1166 o las otras
+C 0x116A copiadas
+L 0x116E tira_baja  la tira de 0x18E3 un paso mas (de -8 en -8: 0xCA1D)
+C 0x116E por donde va
+C 0x1171 la tira
+C 0x1175 -8
+C 0x1177 un paso
+C 0x117A guardado
+L 0x117E copias_titulo  las copias de 0x18D3
+C 0x117E la lista
+L 0x1185 tira_crece  la tira de 0x18DB un paso mas (de 8 en 8)
+C 0x1185 por donde va
+C 0x1188 la tira
+C 0x118C +8
+C 0x118E un paso
+C 0x1191 guardado
+L 0x1195 tira_3  la tira de 0x18EB un paso mas (de 16 en 16)
+C 0x1195 por donde va
+C 0x1198 la tira
+C 0x119C +16
+C 0x119E un paso
+C 0x11A1 guardado
+L 0x11A5 tira_4  la tira de 0x18F3 un paso mas (de 16 en 16)
+C 0x11A5 por donde va
+C 0x11A8 la tira
+C 0x11AC +16
+C 0x11AE un paso
+C 0x11B1 guardado
+L 0x11B5 copias_fin  las copias de 0x18FB
+C 0x11B5 la lista
+L 0x11BC anima_1  la animacion 0x1911, 30 cuadros por paso
+C 0x11BC la lista
+C 0x11BF 30 cuadros
+L 0x11C4 anima_2  la animacion 0x1959, 150 cuadros por paso
+C 0x11C4 la lista
+C 0x11C7 150 cuadros
+L 0x11CC anima_3  la animacion 0x1935, 90 cuadros por paso
+C 0x11CC la lista
+C 0x11CF 90 cuadros
+L 0x11D4 bandas_a_0  las bandas - 8; 0xCA18 = 1 cuando la de 0xCA26 llega a 0
+C 0x11D4 - 8
+C 0x11D7 la de 0xCA26...
+C 0x11DA ...en 0?
+C 0x11DC llego
+L 0x11E2 bandas_a_80  las bandas - 8; 0xCA18 = 1 cuando la de 0xCA26 pasa por 0x80 o 0
+C 0x11E2 - 8
+C 0x11E5 la de 0xCA26
+L 0x11EA bandas_menos8  0xCA26, 0xCA24 y 0xCA22 - 8
+C 0x11EA la de 0xCA26...
+C 0x11ED ...- 8
+C 0x11F2 la de 0xCA24...
+C 0x11F5 ...- 8
+C 0x11FA la de 0xCA22...
+C 0x11FD ...- 8
+L 0x1203 banda24_menos8  la de 0xCA24 - 8 y si llego
+C 0x1203 la de 0xCA24...
+C 0x1206 ...- 8
+L 0x120B llego_7f  0xCA18 = 1 si A & 0x7F = 0 (en 0 o en 0x80)
+C 0x120B 0 o 0x80?
+C 0x120E llego
+L 0x1214 banda26_menos4  la de 0xCA26 - 4 y si llego
+C 0x1214 la de 0xCA26...
+C 0x1217 ...- 4
+L 0x121F banda24_mas4  la de 0xCA24 + 4
+C 0x121F la de 0xCA24...
+C 0x1222 ...+ 4
+L 0x1228 sube2  el desplazamiento vertical (0xCA27) - 2
+C 0x1228 R#23...
+C 0x122B ...- 2
+L 0x1231 borra_tras  borra 8 x 0x20 en la pagina 3 detras de la banda de 0xCA24: x = -banda x 2 - 8, y 0x10
+C 0x1231 la banda...
+C 0x1234 ...en negativo...
+C 0x1236 ...x 2...
+C 0x1237 ...- 8
+C 0x1239 es la x
+C 0x123A y 0x10
+C 0x123C 8 x 0x20
+C 0x123F la pagina 3
+C 0x1241 a 0
+L 0x1247 borra_tras2  borra una columna de 16 x 256 en la x de la banda de 0xCA26, en la pagina 3 o en la 2 si da la vuelta
+C 0x1247 la pagina 3...
+C 0x1249 la banda...
+C 0x124C ...en negativo...
+C 0x124E ...x 2 (el acarreo, otra pagina)
+C 0x1251 es la x
+C 0x1252 y 0
+C 0x1254 16 x 256
+C 0x1257 3...
+C 0x1259 ...menos el acarreo
+C 0x125B a 0
+L 0x1261 raya_tira  borra dos lineas en la pagina 2 en y = 0xCA27 + 0xD4
+C 0x1261 R#23...
+C 0x1264 ...+ 0xD4...
+C 0x1266 ...es la y
+C 0x1269 256 x 2
+C 0x126C a 0
+C 0x126E en la pagina 2
+L 0x1274 anima_4  la animacion 0x1962, 180 cuadros por paso
+C 0x1274 la lista
+C 0x1277 180 cuadros
+L 0x127D anima_todo  un paso de la animacion con todas sus copias
+C 0x127D el paso
+L 0x1281 colores_bajan  16 pasos de 6 cuadros para los colores
+C 0x1282 sin llegar
+C 0x1285 16 pasos
+C 0x128A de 6 cuadros
+L 0x1290 cb_paso  cada 6 cuadros, los colores de 0x1594 por el paso (de 15 a 1); al llegar a 0, acabo
+C 0x1290 la cuenta
+C 0x1295 6 otra vez
+C 0x1297 el paso...
+C 0x129A ...menos 1
+C 0x129D los colores...
+C 0x129E ...por el paso
+L 0x12A2 cb_acabo  0xCA18 = 1
+C 0x12A2 acabo
+L 0x12A8 colores_por  la lista de colores 0x1594 (color, rojo-azul, verde) con cada componente x C / 16: el fundido
+C 0x12A8 el paso
+C 0x12A9 la lista
+L 0x12AC cp_uno  uno, hasta un 0xFF
+C 0x12AC el color
+C 0x12AE 0xFF: fin
+C 0x12B2 el rojo...
+C 0x12B9 ...por el paso
+C 0x12BC a su sitio
+C 0x12C1 el azul...
+C 0x12C4 ...por el paso
+C 0x12C7 junto al rojo
+C 0x12CA el verde...
+C 0x12CB ...por el paso
+C 0x12D0 el color
+C 0x12D1 puesto
+L 0x12D6 por_paso  A x C / 16 (0 si C es 0)
+C 0x12D9 el paso...
+C 0x12DA ...y la componente
+C 0x12DC paso 0?
+C 0x12DD 0
+L 0x12E1 pp_suma  la componente C veces...
+C 0x12E1 suma
+C 0x12E4 ...entre 16
+L 0x12EE colores_negro  los colores de 0x1304 (todo negro y el 15 apagado) y las letras de 0x1B13; luego se encienden de uno en uno cada 30 cuadros
+C 0x12EF el paso 0
+C 0x12F2 sin llegar
+C 0x12F5 30 cuadros
+C 0x12FA los colores
+C 0x1300 las letras
+D 0x1304 0x130B colores_negro_t  el 0 y el 15 a negro; 0xFF
+L 0x130B enciende  cada 30 cuadros el color 15 sube un paso (tabla 0x132E); al octavo, 0xCA18 = 1
+C 0x130B la cuenta
+C 0x1310 30 otra vez
+C 0x1312 el paso...
+C 0x1315 ...siguiente
+C 0x1317 8?
+C 0x131B su color
+C 0x1321 el 15
+C 0x1324 puesto
+L 0x1328 en_acabo  0xCA18 = 1
+D 0x132E 0x133E pasos_naranja  8 pasos del color 15, de negro a un naranja (rojo 7, verde 4)
+L 0x133E escena_fin  la escena del fin de temporada sin ser campeon por su paso (0xCA01, tabla 0x1344)
+C 0x133E el paso
+D 0x1344 0x1352 tabla_fin  0 = pinta, 1 = espera, 2 = espera, 3 = anima, 4 = anima y colores, 5 = enciende, 6 = acaba
+L 0x1352 ef_pinta  todo limpio, los dibujos, la pagina 3 a 0, las copias 0x1A2D, la animacion 0x1A35 (250 cuadros por paso), pantalla, la musica 12, los colores a negro y 240 cuadros
+C 0x1352 todo limpio
+C 0x1355 los dibujos
+C 0x1358 la pagina 3...
+C 0x135A ...a 0
+C 0x135D las copias
+C 0x1364 la animacion...
+C 0x1367 ...250 cuadros
+C 0x136C pantalla
+C 0x136F la musica 12
+C 0x1374 los 16 colores a negro
+C 0x1377 240 cuadros
+L 0x137D ef_sig  0xCA01 + 1
+C 0x137D el paso...
+C 0x1380 ...siguiente
+L 0x1382 ef_espera  240 cuadros; luego los 13 colores de 0x14CF y 60 cuadros
+C 0x1382 la cuenta...
+C 0x1385 ...menos 1
+C 0x138C los colores
+C 0x138F 60 cuadros
+L 0x1397 ef_espera2  60 cuadros; luego 480
+C 0x1397 la cuenta...
+C 0x139A ...menos 1
+C 0x13A1 480 cuadros
+L 0x13A9 ef_anima  la animacion y 480 cuadros; luego 960
+C 0x13A9 acabo la animacion?
+C 0x13AD no: un paso
+C 0x13B0 la cuenta...
+C 0x13B3 ...menos 1
+C 0x13BA 960 cuadros
+L 0x13C2 ef_anima2  la animacion y los colores que se van apagando; a los 960, todo negro y la pagina 3 a la vista
+C 0x13C2 acabo la animacion?
+C 0x13C6 no: un paso
+C 0x13C9 los colores
+C 0x13CC la cuenta...
+C 0x13CF ...menos 1
+C 0x13D6 todo negro
+C 0x13D9 la pagina 3...
+C 0x13DB ...a la vista
+L 0x13E0 ef_enciende  el color 15 se enciende; al acabar, 450 cuadros
+C 0x13E0 un paso
+C 0x13E3 acabo?
+C 0x13E8 450 cuadros
+L 0x13F1 ef_acaba  la cuenta; a 0, la musica 1, pantalla negra, la pagina 0 a la vista y la escena acabo
+C 0x13F1 la cuenta...
+C 0x13F4 ...menos 1
+C 0x13FB la musica 1
+C 0x1400 pantalla negra
+C 0x1403 la pagina 0...
+C 0x1404 ...a la vista
+C 0x1407 acabo
+L 0x140D pagina_vista  la pagina A a la vista: R#2 = A x 32 + los 5 bits bajos de la copia (0xF3E1)
+C 0x140D A...
+C 0x140E ...x 32
+C 0x1413 la copia de R#2...
+C 0x1416 ...sus 5 bits bajos
+C 0x1419 B = R#2
+C 0x141A R#2
+L 0x1420 todo_negro  los 16 colores a negro
+C 0x1420 16
+L 0x1422 tn_uno  uno
+C 0x1422 el color...
+C 0x1423 ...de 15 a 0
+C 0x1424 negro
+C 0x1427 puesto
+L 0x142D colores_fin  los 13 colores de 0x14CF a 0xCB00 (39 bytes) y puestos como colores 0 a 12
+C 0x142D desde 0x14CF...
+C 0x1430 ...a 0xCB00...
+C 0x1433 ...13 x 3
+C 0x1438 0xCA04 = 1
+C 0x143D el color 0...
+C 0x1442 13
+C 0x1444 desde 0xCB00
+L 0x1447 cf_uno  uno
+C 0x1449 su sitio
+C 0x144C el color...
+C 0x144F ...siguiente
+C 0x1451 puesto
+C 0x1455 tres bytes...
+C 0x1458 ...el siguiente
+L 0x145C colores_apaga  cada 8 cuadros, un paso del color siguiente de la lista 0x14F6
+C 0x145C la cuenta...
+C 0x145F ...cada 8
+C 0x1462 desde el primero
+C 0x1466 el que toque
+C 0x1469 puesto
+L 0x146D ca_sig  el color siguiente (por la lista 0x14F6) que no este ya en negro, y una componente menos; acarreo si ya no queda ninguno
+C 0x146D uno mas...
+C 0x1471 ...13?
+C 0x1476 el puntero...
+C 0x147A ...de 1 a 11
+C 0x147F vuelta al 1
+C 0x1482 de 0 a 10
+C 0x1483 en la lista
+C 0x1489 el color...
+C 0x148A ...guardado
+C 0x148D por 3
+C 0x1490 en 0xCB00
+C 0x1496 su sitio
+C 0x1499 el azul...
+C 0x149C ...queda?
+C 0x149E el verde...
+C 0x14A1 ...queda?
+C 0x14A3 el rojo...
+C 0x14A7 ...tampoco: el siguiente
+L 0x14A9 ca_baja  esa componente - 1
+C 0x14A9 menos 1
+C 0x14AB sin acarreo
+L 0x14AD ca_fin  todos en negro
+L 0x14B0 pon_color3  el color 0xD000 con sus tres componentes de (0xD001): (rojo, azul, verde)
+C 0x14B0 si A no es 0, nada
+C 0x14B2 el sitio
+C 0x14B5 el rojo...
+C 0x14B6 ...arriba
+C 0x14BD el azul
+C 0x14C1 junto
+C 0x14C2 D
+C 0x14C4 el verde
+C 0x14C7 E
+C 0x14C8 el color
+C 0x14CB puesto
+D 0x14CF 0x14F6 colores_13  13 colores de tres bytes (rojo, azul, verde): los de la escena del fin
+D 0x14F6 0x1501 orden_apaga  11 colores en el orden en que se apagan: 1, 11, 3, 9, 5, 7, 4, 8, 2, 10, 6
+L 0x1501 limpia  sin sprites y pantalla limpia
+C 0x1501 sin sprites
+L 0x1520 borra_pagina  la pagina A entera a 0 y R#23 = 0
+C 0x1520 la pagina
+C 0x1521 desde (0, 0)...
+C 0x1524 ...256 x 256...
+C 0x1527 ...a 0
+C 0x152C R#23...
+C 0x152E ...= 0
+L 0x1534 borra_23  sprites fuera y las paginas 2 y 3 a 0
+C 0x1534 sprites fuera
+C 0x1537 la 2
+C 0x153C la 3
+L 0x1542 borra_0  sprites fuera y la pagina 0 a 0
+C 0x1542 sprites fuera
+C 0x1545 la 0
+L 0x1548 todo_limpio  sprites fuera y las paginas 0 y 1 a 0
+C 0x1548 la 0
+L 0x154D borra_1  la pagina 1 (256 x 212) a 0 y R#23 = 0
+C 0x154D desde (0, 0)...
+C 0x1550 ...256 x 212...
+C 0x1553 ...a 0...
+C 0x1555 ...en la pagina 1
+C 0x155A R#23...
+C 0x155C ...= 0
+D 0x1562 0x157E otros_borra  28 bytes de codigo al que no salta nada del trazado: borra_23 y borra_0 con borra_1 detras
+L 0x157E sprites_fuera2  los 32 sprites con y = 0xE0
+C 0x157E la copia
+C 0x1581 y 0xE0
+C 0x1583 32
+L 0x1585 sf_uno  uno
+C 0x1585 la y
+C 0x1586 cuatro bytes...
+C 0x158A ...cada uno
+L 0x158D paleta_campeon  los colores de 0x1594
+C 0x158D la lista
+D 0x1594 0x15C5 colores_campeon  los colores de la escena del campeon (color, rojo-azul, verde) y 0xFF; los que se funden
+L 0x15C5 copias  B copias de 7 bytes desde IX (y, x de donde; y, x de destino; alto, ancho; paginas)
+C 0x15C5 cuantas
+D 0x15F0 0x161A otra_tira  42 bytes de codigo al que no salta nada del trazado: tira con 8 lineas fijas
+L 0x161A tira  un paso de una tira (IX): si A no ha llegado al tope (IX+5), copia la columna A de alto IX+4 corrida A puntos; A + B
+C 0x161A la tira
+C 0x161C y, x de donde
+C 0x1622 y, x de destino
+C 0x1628 el tope
+C 0x162B llego?
+C 0x1631 x de destino + A
+C 0x1634 x de donde + A
+C 0x1636 el alto
+C 0x1639 las paginas
+C 0x163C copia
+C 0x1641 A + el paso
+L 0x1643 anima_pon  la animacion HL con A cuadros por paso; sin acabar (0xCA10 = 0)
+C 0x1643 cuadros por paso
+C 0x1646 sin acabar
+C 0x164A la lista
+L 0x164E anima_paso  cuenta los cuadros; al llegar, la copia siguiente de la lista (0xCA10 = 1 al acabar)
+C 0x164E 0xCA14 = 0
+C 0x1652 la cuenta...
+C 0x1655 ...menos 1
+C 0x1657 0xCA14 = 1: toca
+C 0x165C una copia
+C 0x165F acabo?
+L 0x1664 anima_paso_todo  igual, pero cada paso hace todas sus copias
+C 0x1664 0xCA14 = 0
+C 0x1668 la cuenta...
+C 0x166B ...menos 1
+C 0x166D toca
+C 0x1672 un paso entero
+L 0x167A anima_vuelta  igual que anima_paso, pero al acabar vuelve a empezar con la lista que diga la entrada final
+C 0x167A 0xCA14 = 0
+C 0x167E la cuenta...
+C 0x1681 ...menos 1
+C 0x1683 toca
+C 0x1688 una copia
+C 0x168B no acabo
+C 0x168C la lista...
+C 0x1692 ...y sus cuadros...
+C 0x1695 ...otra vez
+L 0x1697 anima_copia  la entrada siguiente de la lista: sus cuadros (0 = fin) y una copia de 7 bytes
+C 0x1697 la lista
+C 0x169B sus cuadros
+C 0x169E 0: fin
+C 0x16A1 la espera
+C 0x16A6 una copia
+C 0x16A8 hecha
+C 0x16AB la siguiente
+C 0x16AF Z: sigue
+L 0x16B1 anima_copias  la entrada siguiente: sus cuadros y sus copias (cuantas y 7 bytes cada una)
+C 0x16B1 la lista
+C 0x16B5 sus cuadros
+C 0x16B8 0: fin
+C 0x16BB la espera
+C 0x16C0 las copias
+C 0x16C3 la siguiente
+L 0x16C8 anima_fin  A = 1, NZ: acabo
+L 0x16CA bandas_cero  las tres bandas a 0 y R#26 = R#27 = 0
+C 0x16CA a 0...
+C 0x16CD ...la de 0xCA25...
+C 0x16D0 ...la de 0xCA23...
+C 0x16D3 ...y la de 0xCA21
+C 0x16D6 el puerto del VDP...
+C 0x16D9 ...+ 1
+C 0x16DB R#26...
+C 0x16E2 ...y R#27...
+C 0x16E5 ...a 0
+L 0x16EA loading3  la paleta, LOADING en la pagina 3 y esa pagina a la vista
+C 0x16EA la paleta
+C 0x16ED LOADING...
+C 0x16F0 ...en la pagina 3
+C 0x16F3 a la vista
+D 0x16F9 0x172E texto_loading3  (100, 96) "LOADING" en la pagina 3 y lo que sigue
+L 0x172E regs_sprites  R#5 = 0xEF, R#6 = 0x0F y R#11 = 0 (la tabla 0x1746) y sprites apagados
+C 0x172E a que acabe el VDP
+C 0x1731 tres
+C 0x1733 la tabla
+L 0x1736 rs_uno  uno
+C 0x1737 el registro
+C 0x1739 el valor
+C 0x173C escrito
+C 0x1743 sin sprites
+D 0x1746 0x174C regs_t  (registro, valor): (5, 0xEF), (6, 0x0F), (11, 0)
+L 0x174C sprites_vram  la copia de los sprites (0xC780, 128 bytes) a la tabla de atributos (VRAM 0x7600)
+C 0x174C 0xFAF6 = 0
+C 0x1750 a 0x7600...
+C 0x1753 ...desde 0xC780...
+C 0x1756 ...32 sprites
+L 0x175D pantalla_partidas  los dibujos de fondo de FULL ENTRY: el grande de 0x176C y los rectangulos de 0x1772
+C 0x175D el grande
+C 0x1764 los rectangulos
+D 0x176C 0x17AD listas_partidas  las dos listas de dibujos (como las de los menus)
+L 0x17AD paleta_menus  los colores de los menus (0x17B4)
+C 0x17AD la lista
+D 0x17B4 0x17E5 colores_menus  los 16 colores (color, rojo-azul, verde) y 0xFF
+L 0x187E escribe_lista  escribe la lista de textos HL: (x, y, pagina, letras...), 0xFE = otro, 0xFF = fin; con la mascara C = 0xFF
+C 0x187E mascara 0xFF
+C 0x1880 a la primera
+D 0x1882 0x1886 con_mascara  4 bytes de codigo al que no salta nada del trazado: ld c,0 y a la primera
+L 0x1886 el_sig  0xFE: el siguiente
+L 0x1887 escribe_uno  (x, y, pagina) y sus letras
+C 0x1887 x
+C 0x1889 y
+C 0x188B la pagina
+D 0x18A5 0x18BB pinta_opaco  22 bytes de codigo al que no salta nada del trazado: pinta el caracter tapando lo de debajo
+D 0x18D3 0x1B13 listas_escenas  las listas de copias, tiras y animaciones de las escenas (0x18D3 titulo, 0x18DB-0x18F3 tiras, 0x18FB, 0x1911 y 0x1935 animaciones, 0x1959, 0x1962, 0x1A0F y 0x1A1E el parpadeo, 0x1A2D, 0x1A35, 0x1A5E, 0x1A7B, 0x1A91, 0x1AA7, 0x1ACB, 0x1AEF)
+L 0x1B13 letras_fin  seis letras de 1 bit (desde 0x297C) en color 15, en los sitios de 0x1B37, con 0xFAF6 = 3
+C 0x1B13 la VRAM alta
+C 0x1B18 las letras
+C 0x1B1B donde
+C 0x1B1F seis
+L 0x1B21 lf_uno  una
+C 0x1B22 y...
+C 0x1B25 ...x
+C 0x1B28 cuantas
+C 0x1B2B pintadas
+C 0x1B2E tres bytes...
+C 0x1B31 ...la siguiente
+D 0x1B37 0x1B49 sitios_letras  6 sitios (y, x, cuantas)
+L 0x1B49 pinta_15  pinta_letras en color 15
+C 0x1B49 color 15
+L 0x1B4E graba  grabar la temporada por su paso (0xCA01, tabla 0x1B54)
+C 0x1B4E el paso
+D 0x1B54 0x1B5A tabla_graba  0 = graba (o FULL ENTRY), 1 = elige, 2 = espera y graba
+L 0x1B5A gr_graba  lee el sector 1088; con partida, la pone en su sitio; sin partida, en una nueva (si hay mas de 4 se borran todas; con 4, FULL ENTRY)
+C 0x1B5A lee las partidas
+C 0x1B5D la partida...
+C 0x1B60 ...de 0 a 3...
+C 0x1B61 ...o ninguna?
+C 0x1B65 cuantas hay?
+C 0x1B69 4: FULL ENTRY
+C 0x1B6E mas de 4: todas a 0
+C 0x1B71 una mas...
+C 0x1B72 ...y es la nuestra
+L 0x1B77 gr_pon  la partida A (128 bytes en 0xD201 + A x 128): la carrera siguiente, la carroceria, el color, los puntos del jugador, los ajustes, el nombre, la clasificacion y los puntos de todos; y la graba
+C 0x1B77 su sitio
+C 0x1B7B a DE
+C 0x1B7C +00 la carrera siguiente
+C 0x1B81 +01 la carroceria
+C 0x1B86 +02 el color
+C 0x1B8B +03 los puntos...
+C 0x1B8F ...del jugador
+C 0x1B94 +05 los ajustes...
+C 0x1B97 ...11 bytes
+C 0x1B9C +10 el nombre...
+C 0x1B9F ...12 letras
+C 0x1BA5 +20...
+C 0x1BAA ...la clasificacion...
+C 0x1BAD ...16 bytes
+C 0x1BB2 +30 los puntos...
+C 0x1BB5 ...16 palabras
+L 0x1BBA gr_escribe  0xD200 a 0xD000 y lo graba en el sector 1088 con el BDOS (0x1A: la direccion; 0x30: escribe); acabo
+C 0x1BBA las partidas...
+C 0x1BBD ...a 0xD000...
+C 0x1BC0 ...512 bytes
+C 0x1BC5 un sector...
+C 0x1BC8 ...el 1088
+C 0x1BCD desde 0xD000...
+C 0x1BD0 ...0x1A
+C 0x1BD7 0x30: escribe
+L 0x1BDC gr_acabo  0xCA00 = 1
+C 0x1BDC acabo
+L 0x1BE2 gr_borra_todas  las 512 bytes de 0xD200 a 0: ninguna partida
+C 0x1BE3 desde 0xD200...
+C 0x1BE9 ...512 bytes...
+C 0x1BEC ...a 0
+C 0x1BF0 ninguna
+L 0x1BF3 full_entry  las cuatro ocupadas: pantalla limpia, los fondos, FULL ENTRY / DELETE ANY ENTRY NUMBER, las cuatro partidas y la de ahora en una quinta linea, y la flecha en la 1
+C 0x1BF3 limpia
+C 0x1BF6 pantalla negra
+C 0x1BF9 los fondos
+C 0x1BFC la paleta
+C 0x1BFF los textos
+C 0x1C05 un dibujo de 16 x 8...
+C 0x1C08 ...en (0x30, 0xC0)...
+C 0x1C0B ...de la pagina 0
+C 0x1C12 las partidas
+C 0x1C15 la flecha
+C 0x1C18 la 1
+C 0x1C1D en su linea
+C 0x1C20 pantalla
+L 0x1C23 gr_sig  0xCA01 + 1
+C 0x1C23 el paso...
+C 0x1C26 ...siguiente
+L 0x1C28 gr_elige  arriba o abajo entre las cinco lineas (0xC05C de 1 a 5); un disparo elige
+C 0x1C28 un disparo?
+C 0x1C2F la linea...
+C 0x1C32 ...de 0 a 4...
+C 0x1C33 ...arriba o abajo
+C 0x1C36 ...de 1 a 5
+C 0x1C3A cambio?
+C 0x1C3C la nueva
+C 0x1C3D la flecha
+C 0x1C40 el sonido de mover
+L 0x1C46 gr_acepta  el sonido de aceptar y 60 cuadros
+C 0x1C46 el sonido de aceptar
+C 0x1C4B 60 cuadros
+L 0x1C52 gr_espera  la flecha parpadea; luego, si es una de las cuatro, se pisa con la de ahora; la quinta (la de ahora) no se graba
+C 0x1C52 la flecha fuera
+C 0x1C55 el contador de cuadros...
+C 0x1C58 ...en su bit 2...
+C 0x1C5A ...la pone
+C 0x1C5D la espera
+C 0x1C62 la flecha
+C 0x1C65 la linea...
+C 0x1C68 ...de 0 a 4...
+C 0x1C69 ...una de las cuatro?
+C 0x1C6B si: se pisa
+C 0x1C6E la quinta: ninguna partida...
+C 0x1C72 ...y sin grabar
+L 0x1C75 lee_partidas  lee el sector 1088 en 0xD000 y lo corre a 0xD200
+C 0x1C75 un sector...
+C 0x1C78 ...el 1088...
+C 0x1C7B ...a 0xD000
+C 0x1C7E y se corre...
+C 0x1C81 ...a 0xD200...
+C 0x1C84 ...entero
+L 0x1C8A sitio_partida  HL = 0xD201 + (A & 3) x 128
+C 0x1C8A de 0 a 3...
+C 0x1C8C ...x 64...
+C 0x1C91 ...x 128
+C 0x1C92 desde 0xD201
+L 0x1C97 pinta_partidas  las cuatro partidas en las lineas 160-184 (carrera, puntos y nombre) y la de ahora en la 192
+C 0x1C97 cuatro
+C 0x1C99 la primera
+C 0x1C9C y = 160
+L 0x1C9E pp_una  una
+C 0x1C9F la partida
+C 0x1CA2 la y
+C 0x1CA6 x 0xA0...
+C 0x1CA8 ...la carrera
+C 0x1CAE +03...
+C 0x1CB2 ...x 0xD8...
+C 0x1CB8 ...los puntos
+C 0x1CBE +10...
+C 0x1CC2 ...x 0x40...
+C 0x1CC8 ...el nombre
+C 0x1CCE la linea...
+C 0x1CD1 ...siguiente
+C 0x1CD7 +128...
+C 0x1CDA ...la siguiente
+C 0x1CDE la de ahora: la carrera...
+C 0x1CE1 ...en (0xA0, 0xC0)
+C 0x1CE7 los puntos...
+C 0x1CEA ...en (0xD8, 0xC0)
+C 0x1CF0 el nombre...
+C 0x1CF3 ...en (0x48, 0xC0)
+D 0x1D0B 0x1D1B flecha_lineas  (y, x) de las cinco lineas: y 0xA0 a 0xC0 de 8 en 8 con x 0x28
+L 0x1D15 flecha_fuera  el sprite 0 fuera de la vista
+C 0x1D15 y 0xE0
+D 0x1D1B 0x1D94 texto_full  (48, 136) "FULL ENTRY", (64, 144) "DELETE ANY ENTRY NUMBER", las lineas "1" a "4" con "R." y "P." y una quinta solo con "R." y "P."
+L 0x1D94 arriba_abajo_5  A - 1 con arriba y A + 1 con abajo (0xC007), dando la vuelta en 5
+C 0x1D94 el valor
+C 0x1D95 el mando
+C 0x1D98 arriba?
+C 0x1D9B menos 1
+C 0x1D9C abajo?
+C 0x1D9F mas 1
+C 0x1DA1 menos de 0?
+C 0x1DA5 a la 4
+C 0x1DA7 pasado?
+C 0x1DAB a la 0
+L 0x1DAD sprites_partidas  el dibujo 0 (0x1DD8, la flecha) a VRAM 0x7800 y el sprite 0
+C 0x1DAD 0xFAF6 = 0
+C 0x1DB1 desde 0x1DD8...
+C 0x1DB4 ...a 0x7800...
+C 0x1DB7 ...un dibujo
+D 0x1DD4 0x1E38 sprite_partidas  el sprite 0 (y 0xE0, x 0, dibujo 0), el dibujo 0 de los sprites (la flecha, 32 bytes) y un dibujo de 16 x 8 (64 bytes) que se pone en (0x30, 0xC0), al principio de la quinta linea
+L 0x1E38 puntos  tres cifras BCD (las centenas en HL + 1 y las dos de HL) en (D, E), sin ceros a la izquierda
+C 0x1E38 la alta primero
+C 0x1E39 tres cifras
+C 0x1E3B en blanco hasta la primera que no sea 0
+D 0x1E40 0x1E42 c_cero  ld c,0: dos bytes que no se ejecutan
+L 0x1E42 cifras_par  las dos de un byte
+C 0x1E42 la ultima?
+C 0x1E45 ...el 0 se pinta
+L 0x1E72 numero_carrera  el byte (HL) (de 0 a 15) pasado a BCD en 0xD000 y sus dos cifras
+C 0x1E72 el numero
+C 0x1E73 a BCD...
+C 0x1E76 ...en 0xD000
+C 0x1E7A en blanco...
+C 0x1E7C ...la alta si es 0
+C 0x1E87 la alta
+C 0x1E8A la baja...
+C 0x1E8D ...siempre
+L 0x1E9C borra_temporada  tras la ultima carrera, la partida de la temporada (0xC05C) se deja sin carrera ni puntos y se graba
+C 0x1E9C la partida
+C 0x1E9F ninguna: nada
+C 0x1EA1 lee las partidas
+C 0x1EA4 cuantas
+C 0x1EAA existe?
+C 0x1EAC la partida...
+C 0x1EAF ...de 0 a 3
+C 0x1EB0 su sitio
+C 0x1EB6 0...
+C 0x1EB7 ...la carrera
+C 0x1EBA ...y los puntos
+C 0x1EC0 +20...
+C 0x1EC4 ...la clasificacion y los puntos...
+C 0x1EC7 ...48 bytes...
+C 0x1ECA ...a 0
+C 0x1ECE y la graba
+L 0x1ED2 tablas  las tablas por su paso (0xC027, tabla 0x1ED8)
+C 0x1ED2 el paso
+D 0x1ED8 0x1EEA tabla_tablas  0 = pinta, 1 = resultados, 2 = espera, 3 = campeonato, 4 = NEXT RACE o GAME END, 5 = espera, 6 = BATTLE: disco A, 7 = espera, 8 = acaba
+L 0x1EEA tb_pinta  limpia, la pantalla normal, la fuente, el dibujo del circuito, sus colores, su marco, el jugador en su puesto del orden de la carrera, el nombre cerrado y lee_extra 9
+C 0x1EEA limpia
+C 0x1EED los puertos del VDP...
+C 0x1EF1 ...+ 1
+C 0x1EF4 sin interrupciones
+C 0x1EF5 R#0...
+C 0x1EF8 ...sin la interrupcion de linea
+C 0x1EFC tambien en la copia
+C 0x1F03 R#2 = 0x1F
+C 0x1F0B R#25 = 2
+C 0x1F13 R#26 = R#27 = 0
+C 0x1F16 sin desplazamiento
+C 0x1F1C el gestor de cada cuadro
+C 0x1F22 con interrupciones
+C 0x1F23 desde (0, 0xC0)...
+C 0x1F26 ...256 x 64...
+C 0x1F29 ...a 0...
+C 0x1F2A ...en la pagina 1
+C 0x1F2F el dibujo del circuito
+C 0x1F32 sus colores
+C 0x1F35 su marco
+C 0x1F38 la fuente
+C 0x1F3B 0xFAF6 = 0
+C 0x1F3F el jugador en su puesto
+C 0x1F42 el nombre cerrado (0xC17B = 0xFF)
+C 0x1F47 lee_extra 9
+C 0x1F4C 0xC0A7 = 0
+L 0x1F50 tb_sig  0xC027 + 1
+C 0x1F50 el paso...
+C 0x1F53 ...siguiente
+L 0x1F55 tb_resultados  el primer cuadro la musica 6; luego las cajas y, en BATTLE, YOU WON THE BATTLE, YOU ARE DEFEATED o RETIRE con los tiempos; si no, RESULT, RANKING y POINT con los seis primeros, el jugador y sus tiempos
+C 0x1F55 la primera vez?
+C 0x1F5C ya no
+C 0x1F5D la musica 6
+C 0x1F63 las cajas
+C 0x1F66 el modo...
+C 0x1F69 ...BATTLE?
+C 0x1F6D RESULT, BEST LAP, TOTAL TIME
+C 0x1F73 RANKING, POINT
+C 0x1F76 los seis primeros
+C 0x1F79 el jugador
+C 0x1F7C sus tiempos
+L 0x1F84 tb_batalla  YOU WON THE BATTLE (0xC446 = 0) o YOU ARE DEFEATED; RETIRE si se retiro (0xC19A = 14); YOUR RESULT y OPPONENT con los tiempos, y al paso 6
+C 0x1F84 gano?
+C 0x1F88 YOU WON THE BATTLE
+C 0x1F8D YOU ARE DEFEATED
+C 0x1F90 se retiro?
+C 0x1F97 RETIRE
+C 0x1F9A escrito
+C 0x1F9D YOUR RESULT, OPPONENT
+C 0x1FA3 los tiempos
+C 0x1FA6 al paso 6
+D 0x1FAC 0x205A textos_batalla  (24, 32) "YOU WON THE BATTLE" y "YOU ARE DEFEATED"; YOUR RESULT (TIME, BEST LAP), OPPONENT (TIME, BEST LAP) y PLEASE SET DISK A AND PUSH SPACE
+L 0x205A tb_espera  un disparo: el sonido de aceptar y al paso siguiente
+C 0x205A un disparo?
+C 0x2060 el sonido de aceptar
+L 0x2068 tb_campeonato  WORLD CHAMPIONSHIP: borra la tabla, los puntos de la carrera a cada uno, la clasificacion por puntos, los seis primeros con sus puntos, el jugador y NEXT RACE / GAME END (o PUSH SPACE tras la ultima)
+C 0x2068 desde (0x18, 0x20)...
+C 0x206B ...0x90 x 0x50...
+C 0x206E ...a 0
+C 0x2073 desde (0x18, 0x78)...
+C 0x2076 ...0x90 x 0x40...
+C 0x2079 ...a 0
+C 0x207E NEXT RACE, GAME END
+C 0x2081 la ultima?
+C 0x2088 PUSH SPACE
+C 0x208E WORLD CHAMPIONSHIP
+C 0x2094 RANKING, POINT
+C 0x209A sin la columna 9 6 4 3 2 1
+C 0x20A0 los puntos de la carrera
+C 0x20A3 la clasificacion por puntos
+C 0x20A6 los seis primeros
+C 0x20A9 sus puntos
+C 0x20AC el jugador
+C 0x20AF la flecha
+C 0x20B5 la ultima?
+C 0x20B8 no: al paso 4
+C 0x20BD si: al paso 5
+L 0x20C3 tb_sigue  arriba o abajo eligen NEXT RACE o GAME END; un disparo acepta
+C 0x20C3 el mando
+C 0x20C6 sin disparo
+L 0x20C9 tb_espera2  un disparo acepta
+C 0x20C9 un disparo?
+L 0x20D1 tb_acepta  el sonido de aceptar, 60 cuadros y al paso 7
+C 0x20D1 el sonido de aceptar
+C 0x20D6 60 cuadros
+C 0x20DB al paso 7
+L 0x20E1 tb_cuenta  los 60 cuadros
+C 0x20E1 la cuenta
+L 0x20E6 tb_musica  la musica 1 y al paso siguiente
+C 0x20E6 la musica 1
+L 0x20EE tb_acaba  0xC028 = 0: las tablas acabaron
+C 0x20EF acabaron
+L 0x20F3 tb_disco  en BATTLE: con un disparo, la musica 1 y mira que este el disco A
+C 0x20F3 un disparo?
+C 0x20F9 la musica 1
+C 0x20FE pantalla negra
+C 0x2101 el disco 1...
+C 0x2106 ...es el puesto?
+C 0x2109 no?
+C 0x210D si: sigue
+C 0x210F no: pantalla y a esperar
+L 0x2112 elige_sigue  arriba o abajo cambian 0xC058 (1 = NEXT RACE, 0 = GAME END) y la flecha; acarreo con un disparo
+C 0x2112 algo pulsado?
+C 0x2118 guardado
+C 0x2119 un disparo?
+C 0x211D arriba o abajo...
+C 0x211E ...uno solo?
+C 0x2121 el sonido de mover
+C 0x2126 0xC058...
+C 0x212A ...cambia
+L 0x212E flecha_sigue  la flecha en NEXT RACE (0xC058 = 1) o en GAME END
+C 0x212E en GAME END
+C 0x2131 NEXT RACE?
+C 0x2134 en NEXT RACE
+C 0x2137 escrita
+L 0x213A elige_disparo  acarreo: disparo
+D 0x213C 0x214C flechas_sigue  la flecha (el caracter '?') en (52, 152) o en (52, 168), con un blanco en la otra
+L 0x214C tiempos  la mejor vuelta (0xC43E, 3 bytes BCD) en la linea de BEST LAP (y 0x90), o el texto de 0x21A1 si es 0x99; el tiempo total (0xC182) en la de TOTAL TIME (y 0xA8), o el de 0x21AA si es 0xFF (retirado)
+C 0x214C en (0x40, 0x90)
+C 0x214F la mejor vuelta
+C 0x2153 0x99: ninguna
+C 0x2157 el primer byte
+C 0x215D el segundo...
+C 0x2165 ...y el tercero
+L 0x216F sin_mejor  sin mejor vuelta: el texto de 0x21A1
+C 0x216F el texto
+L 0x2177 tiempo_total  el tiempo total (0xC182), o el texto de 0x21AA si es 0xFF
+C 0x2177 el tiempo total
+C 0x217B 0xFF: retirado
+C 0x217E el primer byte
+C 0x2186 el segundo...
+C 0x218E ...y el tercero
+L 0x2196 sin_total  sin tiempo total: el texto de 0x21AA
+C 0x2196 en (0x40, 0xA8)
+D 0x21A1 0x21B1 textos_sin  los textos de sin tiempo y sin vuelta, y "RETIRE" (24, 32)
+L 0x21B1 tiempos_batalla  los tiempos del jugador y los del otro
+C 0x21B1 el jugador
+C 0x21B4 el otro
+L 0x21B8 tb_jugador  la mejor vuelta (0xC43E) en la linea BEST LAP (y 0x40) y el tiempo (0xC182) en la de TIME (y 0x38), o sin tiempo
+C 0x21B8 la mejor vuelta
+C 0x21BB el primer byte
+C 0x21C4 el segundo...
+C 0x21CC ...y el tercero
+C 0x21D4 el tiempo
+C 0x21D8 retirado?
+C 0x21DB el primer byte
+C 0x21E3 el segundo...
+C 0x21EB ...y el tercero
+L 0x21F4 tj_sin  sin tiempo
+L 0x21FF tb_otro  los del otro ordenador: la mejor vuelta (0xC1E2) en y 0x60 y el tiempo (0xC1E5) en y 0x58
+C 0x21FF su mejor vuelta
+C 0x2202 el primer byte
+C 0x220B el segundo...
+C 0x2213 ...y el tercero
+C 0x221B su tiempo
+C 0x221F retirado?
+C 0x2222 el primer byte
+C 0x222A el segundo...
+C 0x2232 ...y el tercero
+L 0x223B to_sin  sin tiempo
+L 0x2246 puesto_jugador  si el puesto (0xC103) es del 7 en adelante, el puesto en (0x18, 0x78); y el nombre
+C 0x2246 el puesto...
+C 0x2249 ...0xFF?
+C 0x224C el puesto
+C 0x2250 7 o mas?
+C 0x2253 su numero...
+C 0x2255 ...en (0x18, 0x78)
+L 0x225B nombre_jugador  el nombre (0xC170) en (0x30, 0x78)
+C 0x225B el nombre
+C 0x225E en (0x30, 0x78)
+L 0x2267 jugador_campeonato  borra la linea; si el jugador va del 7 en adelante en la clasificacion, su nombre, sus puntos y su puesto
+C 0x2267 desde (0x18, 0x78)...
+C 0x226A ...0x90 x 8...
+C 0x226D ...a 0
+C 0x2272 su puesto
+C 0x2276 7 o mas?
+C 0x227A el nombre
+C 0x227D sus puntos...
+C 0x2280 ...en (0x90, 0x78)
+C 0x2289 tiene puntos?
+C 0x228E su puesto...
+C 0x2292 ...en (0x18, 0x78)
+L 0x229A puesto_en_clasif  C = el puesto (BCD, desde 1) del jugador (el piloto 0) en la clasificacion 0xC140
+C 0x229A la clasificacion
+C 0x229D 16
+C 0x229F desde el 1
+L 0x22A1 pc_uno  uno
+C 0x22A1 el piloto
+C 0x22A2 el 0: es el jugador
+C 0x22A5 el puesto...
+C 0x22A6 ...+ 1...
+C 0x22A8 ...en BCD
+L 0x22AD puntos_seis  los puntos de los seis primeros (0xD000, dos bytes cada uno) en x 0x80, de abajo arriba
+C 0x22AD desde el sexto
+C 0x22B0 (0x80, 0x68)
+C 0x22B3 seis
+C 0x22B7 dos bytes
+C 0x22B9 pintados
+C 0x22BD la linea...
+C 0x22BE ...de arriba
+L 0x22C5 ordena  la clasificacion por puntos: de 144 (BCD) a 0, cada piloto con esos puntos se pone el siguiente en 0xC140, y sus puntos en 0xD000
+C 0x22C5 ninguno puesto
+C 0x22C7 desde 144
+L 0x22CA or_puntos  los 16 pilotos con estos puntos
+C 0x22CA los puntos
+C 0x22CD 16
+L 0x22CF or_uno  uno
+C 0x22CF el byte bajo...
+C 0x22D1 ...igual?
+C 0x22D4 el alto...
+C 0x22D5 ...igual?
+C 0x22D8 se pone
+C 0x22DB ya los 16?
+L 0x22DF or_sig  el piloto siguiente; acabados, un punto menos (BCD)
+C 0x22E0 el siguiente
+C 0x22E2 un punto...
+C 0x22E3 ...menos...
+C 0x22E5 ...en BCD
+C 0x22E9 la centena
+L 0x22EC or_pon  el piloto 16 - B al puesto C, sus puntos a 0xD000 + C x 2
+C 0x22ED el puesto
+C 0x22EE en la clasificacion
+C 0x22F4 el piloto...
+C 0x22F6 ...16 - B
+C 0x22F8 sus puntos...
+C 0x22FB ...en 0xD000 + puesto x 2
+C 0x2304 un puesto mas
+L 0x2306 suma_puntos  9, 6, 4, 3, 2 y 1 puntos (BCD, tabla 0x2327) a los seis primeros de la carrera (0xC140)
+C 0x2306 seis
+C 0x2308 el orden de la carrera
+C 0x230C los puntos
+L 0x2310 sp_uno  uno
+C 0x2310 los puntos...
+C 0x2313 ...del piloto...
+C 0x2314 ...x 2
+C 0x2319 los de su puesto
+C 0x231C sumados...
+C 0x231D ...en BCD
+C 0x231F sin acarreo?
+C 0x2321 la centena
+L 0x2323 sp_sig  el siguiente
+D 0x2327 0x232D puntos_puesto  9, 6, 4, 3, 2 y 1: el reparto de la Formula 1 de 1988
+L 0x232D mete_jugador  el jugador (el piloto 0) en su puesto (0xC103, si es del 1 al 6) del orden de la carrera: los de detras bajan uno
+C 0x232D el puesto
+C 0x2330 0: nada
+C 0x2332 del 7 en adelante?
+C 0x2335 los de detras
+C 0x2338 ...cuantos
+C 0x233A desde el sexto...
+C 0x233D ...uno abajo
+C 0x2342 en su sitio...
+C 0x2343 ...el piloto 0
+L 0x2346 nombres_seis  los nombres de los seis primeros (0xC140) de la tabla 0x25A4, en x 0x30 desde y 0x40
+C 0x2346 seis, desde el 0
+C 0x2349 la clasificacion
+L 0x234C ns_uno  uno
+C 0x234E el piloto
+C 0x234F su nombre
+C 0x2355 escrito
+C 0x235A el siguiente
+L 0x235F nombre_linea  el nombre HL en la linea C: y = 0x40 + C x 8, x 0x30
+C 0x2360 la linea...
+C 0x2361 ...x 8...
+C 0x2364 ...+ 0x40
+C 0x2367 x 0x30
+C 0x2369 mascara 0xFF
+C 0x236B escrito
+L 0x2370 cajas  las cajas de la tabla 0x238B: rellena (x, y, ancho, alto, color) hasta un 0xFF
+C 0x2370 la lista
+L 0x2373 cj_una  una
+C 0x2373 fin?
+C 0x2377 x
+C 0x2379 y
+C 0x237B ancho
+C 0x237D alto
+C 0x237F color
+C 0x2383 pagina 0
+C 0x2385 rellena
+D 0x238B 0x23A5 cajas_t  5 rayas (x, y, ancho, alto, 0xFF): el marco de la tabla y una raya en y 0x74; 0xFF fin
+D 0x23A5 0x2452 textos_tablas  RESULT, BEST LAP, TOTAL TIME; WORLD CHAMPIONSHIP; NEXT RACE, GAME END; PUSH SPACE; RANKING, POINT y la columna 1-6 / 9 6 4 3 2 1
+L 0x2452 dibujo_circuito  49 bloques de 8 x 8 (4 sectores desde el 2) a VRAM 0xEA04 y los 49 del circuito (3 sectores desde el de la tabla 0x248B) a 0xEE48, con 0xFAF6 = 1
+C 0x2452 0xFAF6 = 1
+C 0x2457 desde el sector 2...
+C 0x245A ...4 sectores
+C 0x2460 a 0xEA04...
+C 0x2466 ...49 bloques
+C 0x246B el circuito
+C 0x246E su sector
+C 0x2475 3 sectores
+C 0x247B a 0xEE48...
+C 0x2481 ...49 bloques
+C 0x2486 0xFAF6 = 0
+D 0x248B 0x24AB sectores_circuito  16 sectores, uno por circuito: 6, 9, 12, 15, 18, 21, 848, 851, 854, 857, 860, 944, 947, 950, 953 y 956
+L 0x24AB colores_circuito  los colores del circuito 0xC039 (tabla 0x264C)
+C 0x24AB el circuito
+C 0x24AE su lista
+L 0x24B7 marco  una rejilla de 9 x 19 caracteres (0x24F9) desde (0xB8, 0x20): los 0x54 solo se pintan en los circuitos que lo dice 0x24E9
+C 0x24B7 19 filas
+C 0x24B9 desde (0xB8, 0x20)
+C 0x24BC la rejilla
+L 0x24BF mc_fila  una fila de 9
+C 0x24BF 9
+L 0x24C2 mc_uno  uno
+C 0x24C2 el caracter
+C 0x24C3 0x54?
+C 0x24C5 el del circuito
+C 0x24C8 0: nada
+C 0x24C9 pintado
+C 0x24CD x...
+C 0x24CE ...+ 8
+C 0x24D4 la fila...
+C 0x24D5 ...siguiente
+L 0x24DC caracter_circuito  el caracter de la tabla 0x24E9[circuito]
+C 0x24DD el circuito
+C 0x24E0 su caracter
+D 0x24E9 0x24F9 caracter_t  16 bytes, uno por circuito: 0x54 en BRAZIL, GREAT BRITAIN y AUSTRALIA (el caracter se pinta), 0 en los demas (no)
+D 0x24F9 0x25A4 rejilla  9 x 19 caracteres
+D 0x25A4 0x264C pilotos  16 punteros a los nombres: el 0 es el del jugador (0xC170); luego S.SILVER, P.FROST, D.PIKE, M.NANINA, G.BELGAR, T.BOUTEN, K.AOBA, I.KAPELI, N.NONSEL, M.ALBRET, E.CEEBAR, J.PARMAR, L.SOLO, R.ALNOU, C.FOSS; detras va un decimosexto, S.NAKAYA, al que no apunta nadie
+D 0x264C 0x297C colores_circuitos  16 punteros (uno por circuito) a sus listas de colores, y las listas
+D 0x297C 0x2A94 letras_fin  35 caracteres de 1 bit (8 bytes cada uno) para letras_fin
+D 0x2A94 0x2E00 resto_carrera  876 bytes iguales a los que tiene la carrera (carr3a) en las mismas direcciones 0x2A94-0x2DFF: al leer este modulo encima, esa parte de la carrera queda igual
