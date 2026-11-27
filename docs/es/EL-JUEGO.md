@@ -123,6 +123,13 @@ El que llega primero manda al otro el circuito, y en la carrera se cruzan en cad
 la postura del coche, un bit cada vez y con acuse de recibo (carr3b 0x4385). El cable cruza el puerto 2 de los
 dos: la patilla 6 de uno a la 1 del otro, la 7 a la 2 y la 8 a la 3: el cableado más sencillo que cumple el protocolo del listado.
 
+<img src="../imagenes/cable_es.svg" alt="El cable de BATTLE: patillas 6, 7 y 8 de un MSX a las 1, 2 y 3 del otro" width="640">
+
+Para cada bit, quien manda pone el dato en la patilla 8 (verde) y baja la 6 (naranja) para avisar; el otro lee
+el dato por su patilla 3, contesta bajando su 7 (azul), que llega a la 2 del que manda, y los dos vuelven a
+subirlas para el bit siguiente (manda8, carr3b 0x447A; recibe8, 0x44BD). La masa no aparece en el programa: la
+lleva cualquier cable.
+
 Para grabarlo se corrieron **dos copias del juego a la vez**, unidas así instrucción a instrucción
 (tools/battle.py), las dos con el piloto automático. A la izquierda el MSX que esperaba; a la derecha el que
 llegó después, que ve al otro coche en su carretera:

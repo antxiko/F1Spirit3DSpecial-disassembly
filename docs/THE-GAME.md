@@ -122,6 +122,13 @@ sends the circuit to the other, and during the race they swap the car's position
 one bit at a time with an acknowledgement (carr3b 0x4385). The cable crosses port 2 of both: pin 6 of one to pin 1
 of the other, 7 to 2 and 8 to 3: the simplest wiring that fits the protocol in the listing.
 
+<img src="imagenes/cable_en.svg" alt="The BATTLE cable: pins 6, 7 and 8 of one MSX to pins 1, 2 and 3 of the other" width="640">
+
+For each bit, the sender puts the data on pin 8 (green) and pulls pin 6 (orange) low to say so; the other reads
+the data on its pin 3, answers by pulling its pin 7 low (blue), which reaches the sender's pin 2, and both raise
+them again for the next bit (manda8, carr3b 0x447A; recibe8, 0x44BD). Ground does not appear in the program:
+any cable carries it.
+
 To record it, **two copies of the game were run at once**, joined like that instruction by instruction
 (tools/battle.py), both with the autopilot. On the left the MSX that was waiting; on the right the one that came
 later, which sees the other car on its road:

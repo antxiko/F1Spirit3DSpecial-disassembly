@@ -140,7 +140,8 @@ class LasPaginas(unittest.TestCase):
         for en, es in PARES:
             a = lee(os.path.join(DOCS, en))
             b = lee(os.path.join(DOCS, "es", es))
-            self.assertEqual(sorted(imagenes(a)), sorted(imagenes(b)), en)
+            una = lambda t: sorted(re.sub(r"_(es|en)\.svg$", ".svg", x) for x in imagenes(t))   # con texto: una por idioma
+            self.assertEqual(una(a), una(b), en)
 
     def test_cada_imagen_nombrada_existe_y_todas_se_usan(self):
         usadas = set()
