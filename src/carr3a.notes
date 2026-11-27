@@ -2261,8 +2261,8 @@ C 0x201E en blanco si C = 0
 C 0x201F pinta_car
 C 0x2022 8 a la derecha
 C 0x2035 el caracter
-C 0x2037 x
-C 0x2039 y
+C 0x2037 E: y
+C 0x2039 D: x
 C 0x23BF el paso += 8
 C 0x23C5 la curva += paso
 C 0x23C6 a la tabla

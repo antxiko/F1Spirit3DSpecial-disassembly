@@ -4535,9 +4535,9 @@ DATA_202E:
 lee_pieza:		; A = caracter, DE = (x, y)
 	ld a,(hl)			;2035   ; el caracter
 	inc hl			;2036
-	ld e,(hl)			;2037   ; x
+	ld e,(hl)			;2037   ; E: y
 	inc hl			;2038
-	ld d,(hl)			;2039   ; y
+	ld d,(hl)			;2039   ; D: x
 	inc hl			;203a
 	ret			;203b
 tabla3:		; HL += A x 3

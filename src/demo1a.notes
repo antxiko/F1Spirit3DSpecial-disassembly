@@ -520,8 +520,8 @@ C 0x1B47 pinta_car
 C 0x1B4A 8 a la derecha
 L 0x1B5D lee_pieza  A = caracter, DE = (x, y)
 C 0x1B5D el caracter
-C 0x1B5F x
-C 0x1B61 y
+C 0x1B5F E: y
+C 0x1B61 D: x
 L 0x1B96 en_fuente_m  H, L = el caracter A en la fuente del marcador: (A mod 32) x 8, 0x80 + (A / 32) x 8
 C 0x1B97 columna
 C 0x1B99 x 8

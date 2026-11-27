@@ -3790,9 +3790,9 @@ DATA_1B56:
 lee_pieza:		; A = caracter, DE = (x, y)
 	ld a,(hl)			;1b5d   ; el caracter
 	inc hl			;1b5e
-	ld e,(hl)			;1b5f   ; x
+	ld e,(hl)			;1b5f   ; E: y
 	inc hl			;1b60
-	ld d,(hl)			;1b61   ; y
+	ld d,(hl)			;1b61   ; D: x
 	inc hl			;1b62
 	ret			;1b63
 L_1B64:

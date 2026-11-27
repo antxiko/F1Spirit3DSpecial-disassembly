@@ -1,0 +1,2199 @@
+C 0x1B9C la ultima?
+C 0x1B9F ...el 0 se pinta
+C 0x1BA2 la alta
+C 0x1BA9 la baja
+C 0x1C0D C = 0: aun en blanco
+C 0x1C0F la cifra alta
+C 0x1C16 la alta 0: en blanco
+C 0x1C18 C = 0xFF
+C 0x2132 los dos bytes...
+C 0x2137 ...en HL
+C 0x2146 0: fin
+C 0x2148 al siguiente
+C 0x214A sin el bit 7...
+C 0x214D ...es una repeticion
+C 0x214F 0x80: otra direccion
+C 0x2152 B = n
+C 0x216D a la VRAM
+C 0x2170 cuenta la fila
+C 0x2173 n veces
+C 0x2CBD el caracter
+C 0x2CBF E: y
+C 0x2CC1 D: x
+C 0x2CC7 en la fuente
+C 0x2CCA 8 x 8
+C 0x2CCD de la pagina 1 a la 0
+C 0x3DEF L = SY, H = SX
+C 0x3DF5 E = DY, D = DX
+C 0x3DFB C = alto, B = ancho
+C 0x3E01 las paginas
+C 0x3E04 copia
+C 0x3E0A 7 bytes por copia
+C 0x3E0F las n
+L 0x1B9C cifras_par  las dos de un byte
+L 0x1BA1 dos_cifras  las dos cifras BCD de (HL) en (D, E), en blanco los ceros de la izquierda (C = 0) hasta la ultima
+L 0x1C0D dos_cifras_b  igual, con la alta en blanco si es 0
+L 0x2132 rle_caja_dir  lee la direccion de VRAM de DE y sigue en rle_caja
+L 0x2145 rle_sig  el siguiente codigo
+L 0x216C caja_bucle  uno
+L 0x2CBD lee_pieza  A = caracter, DE = (x, y)
+L 0x2CC4 pinta_car  el caracter A (8 x 8) de la fuente de la pagina 1 (32 por fila desde la fila 0xB0, 0x2CE8) en (D, E) de la pagina 0
+L 0x3DEC copia_sig  una copia
+L 0x0200 menus  el programa de los menus del Game Disk A: el cargador lo llama cada cuadro; pone los sprites, lee el mando con repeticion y hace el paso 0xC00F de la tabla 0x020C
+C 0x0200 los sprites a la VRAM
+C 0x0203 el mando con repeticion (0xC304)
+C 0x0206 el paso
+C 0x0209 a su rutina
+D 0x020C 0x0220 tabla_pasos  0 = prepara, 1 = de vuelta, 2 = elige modo, 3 = GRAND PRIX, 4 = FREE RUN A, 5 = FREE RUN B (los dos 0x0425), 6 = BATTLE MODE, 7 = la musica, 8 = prepara la carrera, 9 = espera el disco B
+D 0x0220 0x022F resto_paso  15 bytes de codigo (ld a,(0xC00F) / cp 3 / ret c / call 0x2948 / 0xC00F = 7) al que no salta nada del trazado
+L 0x022F prepara  paso 0: borra lo que toque, pinta la fuente, la pantalla de fondo y las paletas, y al paso 1
+C 0x022F 0xC05A = 0
+C 0x0233 sin partida si es el disco de apertura
+C 0x0236 el mando a 0
+C 0x0239 0xC300-0xC5FF a 0 si no hay partida
+C 0x023C los ajustes de salida
+C 0x0242 las dos paginas a 0
+C 0x0247 la pagina 1 a la vista
+C 0x024A la fuente
+C 0x024D la paleta de los menus
+C 0x0250 pantalla limpia
+C 0x0253 LOADING en la pagina 1
+C 0x0256 los dibujos de fondo
+C 0x0259 lo de la pantalla
+L 0x025C paso_sig  0xC00F + 1 y el menu al principio
+C 0x025C el paso...
+C 0x025F ...siguiente
+L 0x0260 menu_cero  0xC300 = 0xC301 = 0: el menu al principio
+C 0x0261 el menu...
+C 0x0264 ...y su paso
+L 0x0268 sin_partida  en el disco de apertura (0xC059 = 1) no hay partida: 0xC058 = 0
+C 0x0268 el disco no lee el mando?
+L 0x0272 borra_c300  sin partida en marcha (0xC058 = 0), los 0x300 bytes desde 0xC300 a 0
+C 0x0272 hay partida?
+C 0x0277 desde 0xC300...
+C 0x027D ...0x300 bytes
+C 0x0280 a 0
+L 0x0285 ajustes_salida  0xC05D-0xC05F y el tipo de neumatico a 0; sin partida, los ajustes del coche de salida, el circuito 0, el nombre vacio y la clasificacion y los puntos a 0
+C 0x0285 el tiempo de la carrera...
+C 0x0288 ...a 0
+C 0x028F el neumatico de seco
+C 0x0292 hay partida?
+C 0x0297 copiado en 0xC320
+C 0x029A si: se queda como esta
+C 0x029C el motor V6
+C 0x029F la carroceria
+C 0x02A2 cambio manual
+C 0x02A5 el primer circuito
+C 0x02A8 0xC322 = 0
+C 0x02AB 1...
+C 0x02AD ...los frenos
+C 0x02B0 ...HI GEAR
+C 0x02B3 ...el par
+C 0x02B6 3...
+C 0x02B8 ...la suspension
+C 0x02BB ...el aleron
+C 0x02BE 4...
+C 0x02C0 ...la dureza del neumatico
+C 0x02C3 el nombre vacio
+C 0x02C8 la clasificacion y los puntos...
+C 0x02CE ...48 bytes...
+C 0x02D1 ...a 0
+L 0x02D6 de_vuelta  paso 1: de vuelta de una carrera del GRAND PRIX, a la pantalla del circuito (tras RACE) o a la pregunta de los ajustes (tras PRACTICE); si no, al menu de los modos
+C 0x02D6 venia de una carrera?
+C 0x02DE el modo
+C 0x02E2 no es el GRAND PRIX
+C 0x02E4 RACE?
+C 0x02EA al GRAND PRIX...
+C 0x02EF ...en el paso 2 (el circuito)
+C 0x02F8 pantalla negra
+C 0x02FB la pagina 0 a la vista
+L 0x0300 tras_entreno  tras PRACTICE: al GRAND PRIX en el paso 4 (cambiar los ajustes?) con el mismo tiempo (0xC323 a 0xC05D)
+C 0x0300 al GRAND PRIX...
+C 0x0305 ...en el paso 4
+C 0x030E el tiempo...
+C 0x0311 ...de la carrera...
+C 0x0314 ...los tres
+C 0x0319 pantalla negra
+L 0x0321 a_modos  la musica de los menus y al paso 2
+C 0x0322 la pagina 0 a la vista
+C 0x0325 la musica 4
+C 0x032A al paso siguiente
+L 0x032D elige_modo  paso 2: el menu de los modos; elegido, hay partida (0xC058 = 1) y se va al paso del modo (0xC047 + 3)
+C 0x032D el menu
+C 0x0330 elegido?
+C 0x0335 hay partida
+C 0x033A el modo...
+C 0x033D ...mas 3...
+C 0x033F ...es el paso
+L 0x0345 gran_premio  paso 3: el GRAND PRIX, por el paso 0xC300 de la tabla 0x034B
+C 0x0345 el paso del GRAND PRIX
+D 0x034B 0x035D tabla_gp  0 = NEW SEASON / CONTINUE, 1 = el nombre, 2 = el circuito, 3 = espera, 4 = cambiar los ajustes?, 5 = la carroceria, 6 = los ajustes, 7 = PRACTICE / RACE, 8 = la partida grabada
+L 0x035D gp_temporada  NEW SEASON o CONTINUE: con CONTINUE al paso 8 (las partidas grabadas); con NEW SEASON el primer circuito y al paso 1 (el nombre)
+C 0x035D el menu
+C 0x0360 elegido?
+C 0x0365 CONTINUE?
+C 0x036B al paso 8
+L 0x0375 temporada_nueva  el primer circuito, ninguna partida y al paso siguiente
+C 0x0376 el circuito 0
+C 0x037A ninguna partida
+L 0x0380 gp_salta2  0xC300 + 2
+C 0x0383 dos pasos mas
+L 0x038A gp_partida  paso 8: la partida grabada elegida; sin ninguna, temporada nueva; con el disparo 2, al paso 0; si no, al paso 2 (el circuito)
+C 0x038A el menu de las partidas
+C 0x038D elegido?
+C 0x0392 la partida
+C 0x0396 0: no hay
+C 0x0398 0xFF: vuelta atras
+C 0x039B al paso 2
+L 0x03A5 sin_partidas  ninguna grabada: como NEW SEASON
+C 0x03A6 NEW SEASON
+L 0x03AE vuelta_temporada  al paso 0 del GRAND PRIX
+L 0x03BC gp_nombre  paso 1: el nombre
+C 0x03BC escribe el nombre
+L 0x03C2 gp_circuito  paso 2: la pantalla del circuito de la carrera siguiente
+C 0x03C2 la pantalla
+L 0x03C8 gp_espera  paso 3: espera un disparo y 60 cuadros; con la temporada empezada al paso 4 (cambiar los ajustes?), en la primera carrera al 5 (la carroceria)
+C 0x03C8 ya se pulso?
+C 0x03CE un disparo?
+C 0x03D4 el sonido de aceptar
+C 0x03D9 60 cuadros
+C 0x03DE la temporada empezada?
+C 0x03E2 si: LOADING abajo
+C 0x03EA la espera
+C 0x03EF la temporada empezada?
+C 0x03F3 si: al paso 4
+C 0x03F5 no: al paso 5
+L 0x03F7 gp_cambia  paso 4: CHANGE SETTING o no: cambiar va al paso 6 (los ajustes), no cambiar al 7 (PRACTICE / RACE)
+C 0x03F7 el menu
+C 0x03FA elegido?
+C 0x03FF cambiar?
+C 0x0403 si: al paso 6
+C 0x0406 no: tres pasos mas, al 7
+L 0x0411 gp_carroceria  paso 5: la carroceria
+C 0x0411 la carroceria; elegida, al paso siguiente
+L 0x0416 gp_ajustes  paso 6: los ajustes del coche
+C 0x0416 los ajustes; hechos, al paso siguiente
+L 0x041B gp_carrera  paso 7: PRACTICE o RACE; elegido, al paso 7 del programa
+C 0x041B el menu
+C 0x041E elegido?
+C 0x0423 al paso 7
+L 0x0425 free_run  pasos 4 y 5: FREE RUN A y B, por el paso 0xC300 de la tabla 0x042B
+C 0x0425 el paso
+D 0x042B 0x0431 tabla_free  0 = el circuito, 1 = la carroceria, 2 = los ajustes
+L 0x0431 free_circuito  el circuito; elegido, al paso siguiente
+C 0x0431 elige circuito
+L 0x0434 si_hecho  si el menu acabo (0xC310), al paso siguiente
+C 0x0434 acabo?
+L 0x0439 paso_menu  0xC300 + 1 y su paso a 0
+C 0x0439 el paso...
+C 0x043C ...siguiente
+L 0x0442 free_carroceria  la carroceria
+L 0x0447 free_ajustes  los ajustes; hechos, al paso 7 del programa
+C 0x0447 los ajustes
+C 0x044A hechos?
+L 0x044F a_musica  0xC00F = 7
+C 0x044F al paso 7
+L 0x0455 batalla  paso 6: el BATTLE MODE, por el paso 0xC300 de la tabla 0x045B
+C 0x0455 el paso
+D 0x045B 0x0463 tabla_batalla  0 = el circuito, 1 = 0x26B5, 2 = los ajustes, 3 = al paso 7
+L 0x0463 bat_circuito  el circuito
+L 0x0469 bat_espera  lo de 0x26B5 y, acabado, al paso siguiente
+L 0x046E bat_ajustes  los ajustes y, hechos, al paso siguiente
+L 0x0473 bat_fin  al paso 7
+L 0x0475 musica_sig  paso 7: la paleta, la musica 1 y al paso 8
+C 0x0475 la paleta de los menus
+C 0x0478 la musica 1
+C 0x047D al paso 8
+L 0x0480 prepara_carrera  paso 8: el dibujo del coche (0xC060 = carroceria x 4 + color), los datos para la carrera y "PLEASE SET DISK B AND PUSH SPACE KEY"
+C 0x0480 LOADING abajo
+C 0x0483 lo que lleva a la carrera
+C 0x0486 la carroceria...
+C 0x0489 ...por 4...
+C 0x048C ...mas el color
+C 0x0490 es el coche que se pinta
+C 0x0493 0xC322...
+C 0x0496 ...a 0xC0A3
+C 0x0499 lo de 0x21B8
+C 0x049C sin desplazamiento
+C 0x04A0 sin sprites y pantalla limpia
+C 0x04A3 PLEASE SET DISK B...
+C 0x04A9 al paso 9
+D 0x04AC 0x04D5 texto_disco_b  (32, 64) "PLEASE SET DISK B" y (48, 80) "AND PUSH SPACE KEY"; 0xFF fin
+L 0x04D5 pide_disco_b  paso 9: con un disparo mira que el disco puesto sea el B (0xC08F = '2'); si lo es, borra el texto y pone LOADING (0xC018 = 0: el cargador sigue); si no, pantalla encendida y a esperar otra vez
+C 0x04D5 un disparo?
+C 0x04DB pantalla negra
+C 0x04DE el disco 2...
+C 0x04E3 ...es el puesto?
+C 0x04E6 no?
+C 0x04EC no: pantalla otra vez y a esperar
+C 0x04EF borra el texto
+C 0x04F5 pantalla
+C 0x04F8 LOADING
+C 0x04FE 0xC018 = 0: el cargador sigue
+D 0x0503 0x050D texto_loading  (100, 96) "LOADING"; 0xFF fin
+L 0x050D practica_carrera  el menu PRACTICE / RACE por su paso (0xC301, tabla 0x0513)
+C 0x050D el paso
+D 0x0513 0x051B tabla_pr  0 = empieza, 1 = pinta, 2 = mueve, 3 = espera
+L 0x051B pr_empieza  sin cambiar los ajustes (0xC33B), la musica 1 y a pintarlo; tras cambiarlos, sigue sin borrar la pantalla
+C 0x051C sin acabar
+C 0x051F cambio los ajustes?
+C 0x0525 no: la musica 1
+C 0x052A y al paso siguiente
+C 0x052D al paso siguiente...
+C 0x0530 ...y lo pinta
+L 0x0532 pr_pinta  pantalla negra, las letras, los fondos y la paleta; la musica 4 y PRACTICE / RACE
+C 0x0532 pantalla negra
+C 0x0535 un color (lista 0x1774)
+C 0x0538 los dibujos de fondo
+C 0x053B la paleta de los menus
+C 0x053E la musica 4
+C 0x0543 pantalla
+L 0x0546 pr_menu  el texto 0x0641 y la eleccion en 0xC04E (0 = PRACTICE)
+C 0x0546 los textos
+C 0x054C la eleccion...
+C 0x054F ...a 0...
+C 0x0551 ...en 0xC04E
+L 0x0556 cambia_ajustes  el menu CHANGE SETTING / NOT CHANGE por su paso (0xC301, tabla 0x055C)
+C 0x0556 el paso
+D 0x055C 0x0564 tabla_cs  0 = empieza, 1 = pinta, 2 = mueve, 3 = espera (0x05EB)
+L 0x0564 cs_empieza  la musica 1 y al paso siguiente
+C 0x0564 la musica 1
+C 0x0569 sin acabar
+L 0x056F cs_pinta  la pantalla y la eleccion en 0xC33B (0 = cambiar)
+C 0x056F los textos
+C 0x0575 la eleccion...
+C 0x0578 ...a 0...
+C 0x057A ...en 0xC33B
+C 0x057D pantalla negra
+C 0x0580 un color (lista 0x1774)
+C 0x0583 los dibujos de fondo
+C 0x0586 la paleta de los menus
+C 0x0589 la musica 4
+C 0x058E pantalla
+L 0x0593 temporada  el menu NEW SEASON / CONTINUE por su paso (0xC301, tabla 0x0599)
+C 0x0593 el paso
+D 0x0599 0x059F tabla_ts  0 = pinta, 1 = mueve, 2 = espera
+L 0x059F ts_pinta  los textos 0x0608 y la eleccion en 0xC33C (0 = NEW SEASON)
+C 0x059F los textos
+C 0x05A5 la eleccion...
+C 0x05A8 ...a 0...
+C 0x05AA ...en 0xC33C
+L 0x05AD menu_dos  pinta un menu de dos lineas: el texto (0xC313) y la flecha en la eleccion (0xC315)
+C 0x05AE sin acabar
+C 0x05B1 sin sprites y la caja del texto
+C 0x05B4 el texto
+C 0x05BA la flecha
+L 0x05BD menu_paso  0xC301 + 1
+L 0x05C2 menu_mueve  arriba o abajo cambian la eleccion (0 o 1) con su sonido; un disparo la acepta: el sonido de aceptar y 60 cuadros de espera
+C 0x05C2 un disparo?
+C 0x05C9 la eleccion...
+C 0x05CD ...arriba o abajo, 0 o 1
+C 0x05D3 cambio?
+C 0x05D5 la nueva
+C 0x05D6 la flecha
+C 0x05D9 el sonido de mover
+L 0x05DF menu_acepta  el sonido de aceptar, 60 cuadros y al paso siguiente
+C 0x05DF el sonido de aceptar
+C 0x05E4 60 cuadros
+L 0x05EB cs_espera  0xC321 = 0 y espera como los demas
+C 0x05EC 0xC321 = 0
+L 0x05EF menu_espera  la flecha parpadea (cada 4 cuadros) durante la espera; al acabar, el menu acabo (0xC310 = 1)
+C 0x05EF la flecha fuera
+C 0x05F2 el contador de cuadros...
+C 0x05F5 ...en su bit 2...
+C 0x05F7 ...la pone
+C 0x05FA la espera
+C 0x05FF la flecha
+C 0x0602 acabo
+D 0x0608 0x0660 textos_menus  (88, 144) "NEW SEASON" y (88, 168) "CONTINUE" en 0x0608; CHANGE SETTING / NOT CHANGE en 0x0622; PRACTICE / RACE en 0x0641
+L 0x0660 flecha_dos  el sprite 0 (la flecha) en la linea de la eleccion: (y, x) de la tabla 0x066E
+C 0x0660 la eleccion
+C 0x0664 la posicion...
+C 0x066A ...al sprite 0
+D 0x066E 0x0672 flecha_pos  la flecha de un menu de dos lineas: y 0x90 (144) o 0xA8 (168), x 0x50
+L 0x0672 flecha_fuera  el sprite 0 a y = 0xE0: fuera de la pantalla
+C 0x0672 la flecha...
+C 0x0675 ...fuera
+L 0x0678 partidas  el menu de las partidas grabadas por su paso (0xC301, tabla 0x067E)
+C 0x0678 el paso
+D 0x067E 0x0688 tabla_partidas  0 = empieza, 1 = lee el sector, 2 = mueve, 3 = espera y carga, 4 = NO ENTRY
+L 0x0688 pt_empieza  la musica 1 y al paso siguiente
+C 0x0689 sin acabar
+C 0x068C la musica 1
+L 0x0691 pt_sig  0xC301 + 1
+L 0x0696 pt_lee  lee el sector 1088 (las partidas) y lo deja en 0xD200; con 1 a 4 partidas las pinta con SELECT ENTRY NUMBER; con ninguna, NO ENTRY durante 90 cuadros
+C 0x0696 un sector...
+C 0x0699 ...el 1088...
+C 0x069C ...a 0xD000
+C 0x069F y se corre...
+C 0x06A2 ...a 0xD200...
+C 0x06A5 ...entero
+C 0x06AA la musica 4
+C 0x06AF sin sprites y la caja del texto
+C 0x06B2 cuantas partidas?
+C 0x06B5 ninguna
+C 0x06B8 mas de 4: tampoco
+C 0x06BC la primera
+C 0x06BF su flecha
+C 0x06C4 los sprites
+C 0x06C7 SELECT ENTRY NUMBER
+C 0x06CD las partidas
+L 0x06D2 pt_ninguna  el sonido 0x12, ninguna partida y NO ENTRY parpadeando 90 cuadros
+C 0x06D2 el sonido 0x12
+C 0x06D7 ninguna
+C 0x06DB 90 cuadros
+C 0x06E0 al paso 4
+L 0x06E6 pt_mueve  arriba o abajo cambian la partida (1 a 4); el disparo 1 elige (si existe), el disparo 2 vuelve atras
+C 0x06E6 un disparo?
+C 0x06ED la partida...
+C 0x06F0 ...de 0 a 3...
+C 0x06F1 ...arriba o abajo...
+C 0x06F4 ...de 1 a 4
+C 0x06F8 cambio?
+C 0x06FA la nueva
+C 0x06FB el sonido de mover
+C 0x0700 la flecha
+L 0x0704 pt_atras  el sonido 0x12 y 0xC05C = 0xFF: vuelta atras
+C 0x0704 el sonido 0x12
+C 0x0709 0xFF...
+C 0x070B ...vuelta atras
+L 0x0711 pt_elige  con el disparo 1, si la partida existe: el sonido de aceptar, 60 cuadros y al paso siguiente
+C 0x0711 el disparo 1?
+C 0x0715 la partida...
+C 0x0718 ...de 0 a 3...
+C 0x0719 ...existe?
+C 0x071E el sonido de aceptar
+C 0x0723 60 cuadros
+L 0x072B pt_carga  la flecha parpadea 60 cuadros; luego la partida elegida (128 bytes) pasa a 0xD201 y de ahi el circuito, la carroceria, el color, los ajustes, el nombre, la clasificacion y los puntos
+C 0x072B la flecha fuera
+C 0x072E el contador de cuadros...
+C 0x0731 ...en su bit 2...
+C 0x0733 ...la pone
+C 0x0736 la espera
+C 0x073B la flecha
+C 0x073E la partida...
+C 0x0741 ...de 0 a 3...
+C 0x0744 ...por 64...
+C 0x0749 ...por 128
+C 0x074A desde 0xD201
+C 0x074E a la primera
+C 0x0751 los 128 bytes
+C 0x0756 +05...
+C 0x0759 ...los ajustes del coche...
+C 0x075C ...11 bytes
+C 0x0761 +10...
+C 0x0764 ...el nombre...
+C 0x0767 ...12 letras
+C 0x076C +00...
+C 0x076F ...la carrera siguiente
+C 0x0774 +01: la carroceria
+C 0x0779 +02: el color
+C 0x077E +03, +04: una palabra...
+C 0x0782 ...a 0xC150 (la pisa lo de abajo)
+C 0x0785 +20...
+C 0x0788 ...la clasificacion...
+C 0x078B ...16 bytes
+C 0x0790 +30: los puntos...
+C 0x0793 ...16 palabras
+C 0x0798 el neumatico de seco
+L 0x079C menu_acabo  0xC310 = 1: el menu acabo
+C 0x079C acabo
+L 0x07A2 pt_no_hay  NO ENTRY parpadea (8 cuadros si, 8 no) y, pasados los 90 cuadros, el menu acaba
+C 0x07A2 la cuenta
+C 0x07A6 cada 8 cuadros...
+C 0x07A8 ...lo pinta o lo borra
+C 0x07AB la espera
+L 0x07B2 no_entry  con el bit 3 de la cuenta escribe NO ENTRY; sin el, lo borra con 8 caracteres en blanco
+C 0x07B2 NO ENTRY
+C 0x07B5 el bit 3?
+C 0x07B7 si: lo escribe
+C 0x07BA 8 letras...
+C 0x07BC ...desde (88, 160)
+C 0x07C0 el caracter en blanco
+C 0x07C2 en la pagina 0
+C 0x07C8 la x...
+C 0x07C9 ...+ 8
+D 0x07CF 0x082A texto_partidas  (48, 144) "SELECT ENTRY NUMBER" y las cuatro lineas "1" a "4" con "R." (la carrera) en x 144 y "P." (los puntos) en x 200
+D 0x082A 0x0836 texto_no_entry  (88, 160) "NO ENTRY"
+L 0x0836 pinta_partidas  cada partida grabada en una linea desde y = 160: el nombre, la carrera (en x 0xA0) y los puntos (en x 0xD8)
+C 0x0836 cuantas
+C 0x083A la primera
+C 0x083D y = 160
+L 0x083F pp_una  una
+C 0x0840 la partida
+C 0x0843 la y
+C 0x0847 x 0xA0...
+C 0x0849 ...la carrera
+C 0x084F +03...
+C 0x0853 ...x 0xD8...
+C 0x0859 ...los puntos
+C 0x085F +10...
+C 0x0863 ...x 0x40...
+C 0x0869 ...el nombre
+C 0x086F la linea...
+C 0x0872 ...siguiente
+C 0x0878 +128...
+C 0x087B ...la partida siguiente
+L 0x0880 flecha_partida  el sprite 0 en la linea de la partida 0xC05C (tabla 0x088E)
+C 0x0880 la partida...
+C 0x0883 ...de 0 a 3
+C 0x088A al sprite 0
+D 0x088E 0x0896 flecha_partidas  (y, x): y 0xA0, 0xA8, 0xB0, 0xB8 con x 0x28
+L 0x0896 flecha_fuera2  el sprite 0 fuera de la pantalla
+L 0x089C fondos  los dibujos de fondo de los menus: la lista 0x08AB (256 x 128) y la 0x08B1 (rectangulos)
+C 0x089C lista de dibujos grandes
+C 0x08A3 lista de rectangulos
+D 0x08AB 0x08EC listas_fondo  dos listas de dibujos: la de 0x08AB para dibujo_grande y la de 0x08B1 para dibujos (sector, entradas, 0xFE otro sector, 0xFF fin)
+L 0x0BBF dg_otro  0xFE: el sector va en el byte siguiente
+L 0x0BC1 dibujo_grande  lee 32 sectores desde el sector de la lista (IX) a 0x4000 y manda a la VRAM cada dibujo de 256 x 128 (pagina, y, x) hasta un 0xFF
+C 0x0BC1 el sector
+C 0x0BCD 32 sectores...
+C 0x0BD0 ...a 0x4000
+C 0x0BD5 desde el principio
+L 0x0BD8 dg_sig  el siguiente
+C 0x0BDB 0xFF: fin
+C 0x0BDE 0xFE: otro sector
+C 0x0BE1 la pagina
+C 0x0BE4 y
+C 0x0BE7 x
+C 0x0BEC lo manda
+L 0x0BF9 manda_256x128  8 rectangulos de 64 x 64: cuatro a lo ancho y otra fila de cuatro debajo
+C 0x0BF9 8 trozos
+C 0x0BFE de 64 x 64
+C 0x0C05 x + 64...
+C 0x0C09 ...si da la vuelta...
+C 0x0C0B ...y + 64
+D 0x0C14 0x0C51 otro_dibujo_grande  61 bytes de codigo al que no salta nada del trazado: como dibujo_grande, pero cada entrada es un solo trozo de 64 x 64 (manda_bytes directo)
+L 0x0C51 dr_otro  0xFE: el sector va en el byte siguiente
+L 0x0C53 dibujos  lee los sectores de la lista (IX: sector, cuantos) a 0x4000 y manda a la VRAM cada rectangulo (pagina, y, x, alto, ancho) seguidos, hasta un 0xFF
+C 0x0C53 el sector...
+C 0x0C5B ...cuantos
+C 0x0C66 a 0x4000
+C 0x0C6B desde el principio
+C 0x0C6E el siguiente
+C 0x0C71 0xFF: fin
+C 0x0C74 0xFE: otro sector
+C 0x0C77 la pagina
+C 0x0C7A y
+C 0x0C7D x
+C 0x0C80 alto
+C 0x0C83 ancho
+C 0x0C88 lo manda
+L 0x0CDC modos  el menu de los modos por su paso (0xC301, tabla 0x0CE2)
+C 0x0CDC el paso
+D 0x0CE2 0x0CE8 tabla_modos  0 = pinta, 1 = mueve, 2 = espera
+L 0x0CE8 md_pinta  FREE RUN A, FREE RUN B, GRAND PRIX y, con 0xC048 (que se pone aqui a 1: siempre), BATTLE MODE
+C 0x0CE9 sin acabar
+C 0x0CEC sin sprites y la caja del texto
+C 0x0CEF los tres primeros
+C 0x0CF5 0xC048 = 1...
+C 0x0CFA tres
+C 0x0CFC ...BATTLE MODE?
+C 0x0D02 cuatro...
+C 0x0D05 ...y BATTLE MODE
+C 0x0D0D cuantos hay
+C 0x0D10 la flecha
+L 0x0D13 md_sig  0xC301 + 1
+L 0x0D18 md_mueve  arriba o abajo cambian la linea (de 0 a 0xC338 - 1, dando la vuelta); un disparo la acepta y pone el modo
+C 0x0D18 un disparo?
+C 0x0D1F la linea...
+C 0x0D22 ...arriba o abajo
+C 0x0D29 menos de 0?
+C 0x0D2C pasada la ultima?
+C 0x0D2F a la primera
+L 0x0D32 md_ultima  a la ultima
+L 0x0D34 md_cambia  si cambio, la flecha y el sonido de mover
+C 0x0D38 igual
+C 0x0D39 la nueva
+C 0x0D3A la flecha
+C 0x0D3D el sonido de mover
+L 0x0D43 md_acepta  el sonido de aceptar, 60 cuadros, el modo y al paso siguiente
+C 0x0D43 el sonido de aceptar
+C 0x0D48 60 cuadros
+C 0x0D4D el modo
+L 0x0D52 md_espera  la flecha parpadea durante la espera y luego el menu acaba
+C 0x0D52 la flecha fuera
+C 0x0D55 el contador de cuadros...
+C 0x0D58 ...en su bit 2...
+C 0x0D5A ...la pone
+C 0x0D5D la espera
+C 0x0D62 la flecha
+C 0x0D65 acabo
+L 0x0D6B pon_modo  0xC047 = tabla 0x0D7B[linea]: FREE RUN A = 1, FREE RUN B = 2, GRAND PRIX = 0, BATTLE = 3
+C 0x0D6B la linea
+C 0x0D70 en la tabla
+C 0x0D76 el modo
+D 0x0D7B 0x0D7F linea_modo  1, 2, 0, 3: el modo de cada linea del menu
+L 0x0D7F flecha_modo  el sprite 0 en la linea elegida (tabla 0x0D8C)
+C 0x0D7F la linea
+C 0x0D82 su (y, x)
+C 0x0D88 al sprite 0
+D 0x0D8C 0x0D94 flecha_modos  (y, x): y 0x88, 0x98, 0xA8, 0xB8 con x 0x50
+L 0x0D94 flecha_fuera3  el sprite 0 fuera de la pantalla
+D 0x0D9A 0x0DD3 texto_modos  (88, 136) "FREE RUN A", (88, 152) "FREE RUN B", (88, 168) "GRAND PRIX"; en 0x0DC4 (88, 184) "BATTLE MODE"
+L 0x0DD3 nombre  escribir el nombre por su paso (0xC301, tabla 0x0DD9)
+C 0x0DD3 el paso
+D 0x0DD9 0x0DE1 tabla_nombre  0 = pinta, 1 = mueve, 2 = END, 3 = espera
+L 0x0DE1 nb_pinta  ENTRY YOUR NAME, las letras, la letra 0 y el nombre desde 0xC170 (0xC31A apunta a la letra de antes)
+C 0x0DE2 sin acabar
+C 0x0DE5 sin sprites y la caja del texto
+C 0x0DE8 ENTRY YOUR NAME y las letras
+C 0x0DEE la letra 0...
+C 0x0DF2 ...y ninguna escrita
+C 0x0DF5 antes del nombre...
+C 0x0DF8 ...el puntero
+C 0x0DFB el cuadro de la letra
+L 0x0DFE nb_sig  0xC301 + 1
+L 0x0E03 nb_mueve  el disparo 1 pone la letra (o acaba con END), el disparo 2 borra la ultima; las cuatro direcciones mueven el cuadro por las 30 letras
+C 0x0E03 el mando
+C 0x0E06 el disparo 1?
+C 0x0E0A el disparo 2?
+C 0x0E0F la letra...
+C 0x0E12 ...movida
+C 0x0E18 igual
+C 0x0E19 la nueva
+C 0x0E1B el cuadro
+C 0x0E1E el sonido de mover
+L 0x0E24 nb_pon  la 29 (END) acaba; las otras se escriben, con el sonido
+C 0x0E24 la letra
+C 0x0E27 END?
+C 0x0E2C el sonido 0x12
+C 0x0E31 la pone
+L 0x0E34 nb_end  el sonido de aceptar, 60 cuadros y el nombre se cierra con un 0xFF
+C 0x0E34 el sonido de aceptar
+C 0x0E39 60 cuadros
+C 0x0E3E detras de la ultima...
+C 0x0E42 ...el fin
+L 0x0E46 nb_espera  el cuadro parpadea durante la espera y luego acaba
+C 0x0E46 el cuadro fuera
+C 0x0E49 el contador de cuadros...
+C 0x0E4C ...en su bit 2...
+C 0x0E4E ...lo pone
+C 0x0E51 la espera
+C 0x0E56 el cuadro
+C 0x0E59 acabo
+L 0x0E5F cuadro_letra  el sprite 1 sobre la letra 0xC317 (tabla 0x0F65)
+C 0x0E5F la letra
+C 0x0E62 su (y, x)
+C 0x0E68 al sprite 1
+L 0x0E6C cuadro_fuera  el sprite 1 fuera de la pantalla
+L 0x0E72 mueve_letra  la letra A segun el mando (0xC304): arriba -10, abajo +10, izquierda -1, derecha +1, dando la vuelta en 30
+C 0x0E72 el mando
+C 0x0E76 arriba?
+C 0x0E7A una fila menos
+C 0x0E7C abajo?
+C 0x0E80 una fila mas
+C 0x0E82 izquierda?
+C 0x0E87 derecha?
+C 0x0E8C menos de 0?
+C 0x0E90 menos de 30: vale
+C 0x0E93 desde el principio
+L 0x0E96 ml_vuelta  +30
+L 0x0E99 nb_letra  la letra (0x41 + n: A-Z y las tres de despues) al nombre y a la pantalla, en la casilla siguiente
+C 0x0E99 la casilla siguiente
+C 0x0E9C la letra...
+C 0x0E9F ...en ASCII...
+C 0x0EA1 ...al nombre
+C 0x0EA5 su caracter
+C 0x0EA9 la casilla en blanco
+C 0x0EAB pagina 0
+C 0x0EB2 y la letra
+L 0x0EB7 nb_casilla  hasta 8 letras: la x de la siguiente (desde 0xA8 + 8), y el puntero del nombre + 1
+C 0x0EB7 (0xA8, 0x88)
+C 0x0EBA las escritas x 8
+C 0x0EBD ya 8?
+C 0x0EC1 una mas
+C 0x0EC6 el puntero...
+C 0x0EC9 ...+ 1
+C 0x0ECA la x
+L 0x0ECD nb_borra  el sonido, la ultima letra en blanco y el puntero atras (sin pasar del principio)
+C 0x0ECD el sonido 0x12
+C 0x0ED2 (0xA8, 0x88)
+C 0x0ED5 ninguna escrita?
+C 0x0EDB la x de la ultima
+C 0x0EDD en blanco
+C 0x0EE4 el puntero...
+C 0x0EE7 ...atras
+C 0x0EEB una menos
+C 0x0EF3 aun hay?
+C 0x0EF4 no: al principio
+D 0x0EFF 0x0FA1 texto_nombre  (24, 136) "ENTRY YOUR NAME", la raya del nombre en (176, 144), las letras A-J, K-T, U-Z y END en tres filas; desde 0x0F65 la (y, x) del cuadro de cada una de las 30
+L 0x0FA1 circuito_gp  la pantalla del circuito del GRAND PRIX: paso 0 la musica 1; paso 1 la pinta con la musica 4 y acaba
+C 0x0FA1 el paso
+C 0x0FA7 sin acabar
+C 0x0FAB la musica 1
+L 0x0FB2 cg_pinta  pantalla negra, la pantalla del circuito, pantalla, la musica 4 y acaba
+C 0x0FB2 pantalla negra
+C 0x0FB5 las flechas fuera
+C 0x0FB8 un color (lista 0x1774)
+C 0x0FBB la pantalla
+C 0x0FBE pantalla
+C 0x0FC1 la musica 4
+C 0x0FC6 acabo
+L 0x0FCC pinta_circuito  fondo, plano del circuito, las rayas del marco, la ficha y la paleta
+C 0x0FCC el fondo
+C 0x0FCF el plano del circuito
+C 0x0FD2 el marco
+C 0x0FD5 la ficha
+C 0x0FD8 la paleta
+L 0x0FDC elige_circuito  elegir el circuito (FREE RUN y BATTLE) por su paso (0xC301, tabla 0x0FE2)
+C 0x0FDC el paso
+D 0x0FE2 0x0FEA tabla_circuito  0 = empieza, 1 = pinta, 2 = mueve, 3 = espera
+L 0x0FEA ec_empieza  la musica 1 y al paso siguiente
+C 0x0FEB sin acabar
+C 0x0FEE la musica 1
+L 0x0FF5 ec_pinta  los fondos, la lista de los 16 circuitos, el plano y la ficha del elegido y la musica 4
+C 0x0FF5 los fondos
+C 0x0FF8 la caja de la ficha
+C 0x0FFB la ficha y el plano
+C 0x0FFE sin sprites y la caja del texto
+C 0x1001 la flecha
+C 0x1004 los sprites
+C 0x1007 los 16 nombres
+C 0x100D la musica 4
+L 0x1012 ec_sig  0xC301 + 1
+L 0x1017 ec_mueve  arriba o abajo cambian el circuito (0-15, dando la vuelta) con su ficha y su plano; un disparo lo acepta
+C 0x1017 un disparo?
+C 0x101E el circuito...
+C 0x1021 ...arriba o abajo...
+C 0x1024 ...de 0 a 15
+C 0x1029 cambio?
+C 0x102B el nuevo
+C 0x102C la ficha y el plano
+C 0x102F la flecha
+C 0x1032 el sonido de mover
+L 0x1038 ec_acepta  el sonido de aceptar, 60 cuadros y al paso siguiente
+C 0x1038 el sonido de aceptar
+C 0x103D 60 cuadros
+L 0x1044 ec_espera  la flecha parpadea durante la espera; al acabar, con el circuito 14 o 15 (JAPAN, AUSTRALIA) se quitan las flechas
+C 0x1044 las flechas fuera
+C 0x1047 el contador de cuadros...
+C 0x104A ...en su bit 2...
+C 0x104C ...la pone
+C 0x104F la espera
+C 0x1054 la flecha
+C 0x1057 el circuito
+C 0x105A 14 o mas?
+C 0x105C la quita
+C 0x105F acabo
+L 0x1083 caja_ficha  borra la caja de la ficha: 0x74 x 0x7C desde (0x0A, 0x02) a 0
+C 0x1083 desde (0x0A, 0x02)...
+C 0x1086 ...0x74 x 0x7C...
+C 0x1089 ...a 0...
+C 0x108B ...en la pagina 0
+L 0x1091 ficha_plano  la ficha y el plano del circuito
+C 0x1091 la ficha
+C 0x1094 el plano
+L 0x1098 ficha  el nombre, LENGTH y COURSE RECORD del circuito 0xC039, de la tabla 0x1426
+C 0x1098 borra la anterior
+C 0x109E LENGTH y COURSE RECORD
+C 0x10A4 el circuito
+C 0x10A7 su ficha
+C 0x10AD (16, 64)...
+C 0x10B0 ...el nombre
+C 0x10B6 detras...
+C 0x10B7 ...(72, 80)...
+C 0x10BA ...los km
+C 0x10C0 detras...
+C 0x10C1 ...(56, 104)...
+C 0x10C4 ...el record
+L 0x10CB plano  copia el plano del circuito 0xC039 (tabla 0x2102: de donde y la pagina) a (0x20, 0x08): 0x47 x 0x2D
+C 0x10CB el circuito...
+C 0x10CF ...por 3
+C 0x10D1 en la tabla
+C 0x10D7 de donde...
+C 0x10DB ...y la pagina
+C 0x10DD a (0x20, 0x08)
+C 0x10E0 0x47 x 0x2D
+D 0x10E7 0x1111 texto_ficha  (16, 80) "LENGTH . KM", (16, 96) "COURSE RECORD", (64, 104) ". ."
+D 0x1111 0x1133 borra_ficha  la lista de escribe con caracteres en blanco sobre el nombre, los km y el record
+L 0x1133 flecha_circuito  el sprite 0 en el circuito 0xC039 (tabla 0x1351)
+C 0x1133 el circuito
+C 0x1136 su (y, x)
+C 0x113C al sprite 0
+L 0x1140 flechas_fuera  los sprites 0 y 1 fuera de la pantalla
+C 0x1140 el 0...
+C 0x1145 ...y el 1
+L 0x114B fondo_circuito  las dos paginas de fondo (0xD4 lineas) con el byte 0x66
+C 0x114B desde (0, 0)...
+C 0x114E ...256 x 212...
+C 0x1151 ...0x66...
+C 0x1153 ...pagina 0
+L 0x1159 caja_circuito  0xD8 x 0x40 desde (0x18, 0x88) con 0x11
+C 0x1159 desde (0x18, 0x88)...
+C 0x115C ...0xD8 x 0x40...
+C 0x115F ...0x11...
+C 0x1161 ...pagina 0
+C 0x031D la pagina 0 a la vista
+D 0x0C95 0x0CDC otros_dibujos  71 bytes de codigo al que no salta nada del trazado: como dibujos, pero copiando con ldirvm (0xFAF6 = 1 mientras)
+L 0x1167 dibujo_circuito  el dibujo del circuito 0xC039 en tres trozos comprimidos: cada uno lee 2 sectores (0x70 + tabla 0x11B7[circuito x 3 + n]) en 0xD000 y los descomprime en un rectangulo de la VRAM
+C 0x1167 circuito x 3
+C 0x116A sus sectores
+C 0x116D a 0x0414...
+C 0x1170 ...desde 0xD000...
+C 0x1173 ...0x1C bytes de ancho
+C 0x1178 circuito x 3...
+C 0x117B ...+ 1
+C 0x117F a 0x1824...
+C 0x1185 ...0x20 de ancho
+C 0x118A circuito x 3...
+C 0x118D ...+ 2
+C 0x1192 a 0x1844...
+C 0x1198 ...0x20 de ancho
+L 0x119E circuito_x3  A = circuito x 3
+C 0x119E el circuito
+C 0x11A2 por 3
+L 0x11A5 lee_trozo  lee los 2 sectores del trozo A (0x70 + tabla 0x11B7[A]) en 0xD000
+C 0x11A5 en la tabla
+C 0x11AB su numero...
+C 0x11AC ...+ 0x70...
+C 0x11B2 ...es el sector
+C 0x11B3 2 a 0xD000
+D 0x11B7 0x11E7 trozos_circuito  48 bytes, tres por circuito: el sector de cada trozo del dibujo, menos 0x70
+L 0x11E7 marco_plano  las 16 rayas de la tabla 0x11F0: cuatro marcos, uno dentro de otro, alrededor del plano
+C 0x11E7 la tabla
+C 0x11EB 16 rayas
+D 0x11F0 0x1240 rayas_plano  16 rayas de 5 bytes: y, x, largo, color (1, 3, 5, 5) y 0 = horizontal o 1 = vertical
+L 0x1240 paleta_circuito  los 16 colores de la pantalla del circuito (lista 0x1247)
+D 0x1247 0x1278 colores_circuito  los 16 colores (color, rojo-azul, verde) y 0xFF
+L 0x1278 ficha_carrera  la ficha del GRAND PRIX: la caja, sus rayas, LENGTH, RACE DISTANCE y RACE WEATHER con el nombre, los km y las vueltas del circuito; y el tiempo
+C 0x1278 la caja
+C 0x127B sus rayas
+C 0x127E los textos
+C 0x1284 el circuito
+C 0x1287 su ficha
+C 0x128D (112, 24)...
+C 0x1290 ...el nombre
+C 0x1296 detras...
+C 0x1297 ...(104, 144)...
+C 0x129A ...los km
+C 0x12A0 detras...
+C 0x12A1 ...fuera de la vista (y = 212)...
+C 0x12A4 ...y con mascara 0: el record se salta
+C 0x12AA detras...
+C 0x12AB ...(160, 160)...
+C 0x12AE ...las vueltas
+C 0x12B4 el tiempo
+D 0x12B8 0x12FC texto_carrera  (40, 144) "LENGTH ... KM", (40, 160) "RACE DISTANCE ... LAPS", (40, 176) "RACE WEATHER" y dos flechas en (166, 176) y (198, 176), entre los tres dibujos del tiempo
+L 0x12FC rayas_caja  las 8 rayas de la tabla 0x1329: el marco de la caja de la ficha
+C 0x12FC la tabla
+C 0x1300 8 rayas
+L 0x1302 rayas  B rayas de la tabla IX (y, x, largo, color, direccion)
+C 0x1305 y...
+C 0x1308 ...x
+C 0x130B el largo
+C 0x130E el color
+C 0x1311 0 = horizontal
+C 0x1314 la raya
+C 0x1319 5 bytes...
+C 0x131C ...la siguiente
+L 0x1322 raya  horizontal con A = 0, vertical si no
+C 0x1322 horizontal?
+C 0x1326 vertical
+D 0x1329 0x1351 rayas_caja_t  8 rayas de 5 bytes: el marco doble de la caja (color 3)
+D 0x1351 0x1371 flecha_circuitos  (y, x) de la flecha de cada circuito: los 8 primeros con x 0x18, los otros 8 con x 0x90
+D 0x1371 0x1426 nombres_circuitos  la lista de escribe con los 16 nombres en dos columnas: BRAZIL ... GREAT BRITAIN en x 32 y WEST GERMANY ... AUSTRALIA en x 152
+D 0x1426 0x1446 fichas  16 punteros, uno por circuito, a su ficha: nombre, km, record y vueltas, cada uno acabado en 0xFF
+L 0x15BB tiempo  el tiempo de la carrera (0xC323-0xC325, tres tramos) a suertes y sus tres dibujos de 16 x 16 en y = 172; se copia en 0xC05D-0xC05F
+C 0x15BB a suertes
+C 0x15BE el primero...
+C 0x15C1 ...en x 144
+C 0x15C7 el segundo...
+C 0x15CA ...en x 176
+C 0x15D0 el tercero...
+C 0x15D3 ...en x 208
+C 0x15D9 los tres...
+C 0x15DC ...a 0xC05D...
+C 0x15DF ...para la carrera
+L 0x15E5 dibujo_tiempo  el dibujo A del tiempo: los caracteres 0x40 + A x 4 a 0x43 + A x 4 en un cuadrado de 2 x 2
+C 0x15E5 por 4...
+C 0x15E7 ...+ 0x40
+C 0x15EA arriba a la izquierda
+C 0x15ED x + 8
+C 0x15F1 arriba a la derecha
+C 0x15F4 x - 8
+C 0x15F8 y + 8
+C 0x15FC abajo a la izquierda
+C 0x15FF x + 8
+C 0x1603 abajo a la derecha
+L 0x1607 car_sig  el caracter B en (D, E) de la pagina 0 y B + 1
+C 0x1609 el caracter
+C 0x160A pagina 0
+C 0x160C pintado
+C 0x1611 el siguiente
+L 0x1613 echa_tiempo  0xC323-0xC325 = los tres bytes 0x1684 + 3 x tabla 0x164E[tabla 0x163E[circuito] + contador de cuadros & 31]: cada circuito tira de su trozo de la lista
+C 0x1613 el circuito
+C 0x1616 su sitio...
+C 0x161C ...en la lista
+C 0x1623 el contador de cuadros...
+C 0x1626 ...de 0 a 31...
+C 0x1628 ...es la suerte
+C 0x162B el tiempo que sale...
+C 0x162C ...por 3
+C 0x162F en la tabla de los tres tramos
+C 0x1635 a 0xC323
+D 0x163E 0x164E sitio_tiempo  16 bytes, uno por circuito: donde empiezan sus 32 en la lista 0x164E
+D 0x164E 0x1684 lista_tiempo  la lista de los tiempos que pueden salir (de 0 a 14)
+D 0x1684 0x16B1 tramos_tiempo  15 tiempos de tres bytes: el dibujo de cada tramo de la carrera
+L 0x16B1 limpia  sin sprites y pantalla limpia
+C 0x16B1 sin sprites
+L 0x16B4 pantalla_limpia  pantalla negra, la pagina 0 entera a 0, sin desplazamiento vertical (R#23 = 0) y pantalla
+C 0x16B4 pantalla negra
+C 0x16B7 desde (0, 0)...
+C 0x16BA ...256 x 256...
+C 0x16BD ...a 0...
+C 0x16BE ...en la pagina 0
+C 0x16C3 a que acabe
+C 0x16C6 R#23...
+C 0x16C8 ...= 0
+C 0x16CD pantalla
+D 0x16D0 0x16DA borra_23  10 bytes de codigo al que no salta nada del trazado: las paginas 3 y 2 enteras a 0 (con 0x1709)
+L 0x16DA borra_paginas  las paginas 1 y 0 a 0 y el resto de prepara_pantalla
+C 0x16DA la pagina 1
+C 0x16DF la pagina 0
+L 0x16E4 prepara_pantalla  sprites fuera, la paleta de los menus, sin desplazamiento (0xC022, 0xC023 y R#23 a 0) y 0xFAF6 = 0
+C 0x16E4 sprites fuera
+C 0x16E7 la paleta
+C 0x16EB el desplazamiento...
+C 0x16EF ...a 0
+C 0x16F1 R#23...
+C 0x16F3 ...= 0
+C 0x16F8 0xFAF6 = 0
+L 0x16FD borra_pagina  la pagina D: 256 x 212 a 0
+C 0x16FD desde (0, 0)...
+C 0x1700 ...256 x 212...
+C 0x1703 ...a 0
+D 0x1709 0x1715 borra_256  12 bytes de codigo al que no salta nada del trazado: rellena 256 x 256 desde (0, 0) con 0
+L 0x1715 sprites_fuera  los 32 sprites de la copia (0xC780) con y = 0xE0, fuera de la vista
+C 0x1715 la copia
+C 0x1718 32 sprites
+C 0x171A y = 0xE0
+C 0x171D cuatro bytes...
+C 0x1721 ...cada uno
+L 0x1724 caja_texto  sprites fuera y la caja de los menus: 0xF0 x 0x48 desde (0x0C, 0x84) con 0x22
+C 0x1724 sprites fuera
+C 0x1727 desde (0x0C, 0x84)...
+C 0x172A ...0xF0 x 0x48...
+C 0x172D ...0x22...
+C 0x172F ...pagina 0
+L 0x1735 paleta_menus  los 16 colores de los menus (lista 0x173C)
+C 0x1735 la lista
+D 0x173C 0x176D colores_menus  los 16 colores de los menus (color, rojo-azul, verde) y 0xFF
+L 0x176D color_fondo  el color 0 a azul oscuro (lista 0x1774)
+C 0x176D la lista
+D 0x1774 0x1778 color_0  el color 0 = rojo-azul 0x03, verde 1; 0xFF
+L 0x1778 loading_abajo  la caja y LOADING en (100, 192) de las cuatro paginas
+C 0x1778 4 paginas
+C 0x177C la pagina
+C 0x177F desde (0x5E, 0xBD)...
+C 0x1782 ...0x44 x 0x0F...
+C 0x1785 ...0xFF: el borde
+C 0x178B desde (0x60, 0xBE)...
+C 0x178E ...0x40 x 0x0D...
+C 0x1791 ...0: el fondo
+C 0x1796 la pagina siguiente
+C 0x179A LOADING en las cuatro
+D 0x17A1 0x17CD texto_loading4  (100, 192) "LOADING" en las paginas 0, 1, 2 y 3
+L 0x17CD loading_p1  LOADING en (100, 96) de la pagina 1
+C 0x17CD el texto
+D 0x17D4 0x180A texto_loading_p1  (100, 96) "LOADING" en la pagina 1 y lo que sigue
+L 0x180A escribe_lista  escribe la lista de textos HL: (x, y, pagina, letras...), 0xFE = otro, 0xFF = fin; transparente, con la mascara C = 0xFF
+C 0x180A mascara 0xFF
+C 0x180C a la primera
+D 0x180E 0x1812 con_mascara  4 bytes de codigo al que no salta nada del trazado: ld c,0 y a la primera (escribiria en blanco)
+L 0x1812 el_sig  0xFE: el siguiente
+L 0x1813 escribe_uno  (x, y, pagina) y sus letras
+C 0x1813 x
+C 0x1815 y
+C 0x1817 la pagina
+L 0x1819 escribe_letras  letras hasta 0xFF (fin) o 0xFE (otro); las que van desde '0' son el caracter - 0x20 de la fuente
+C 0x1819 la letra
+C 0x181A 0xFF: fin
+C 0x181C 0xFE: otro
+C 0x181F la letra
+C 0x1821 desde '0'...
+C 0x1825 ...- 0x20
+C 0x1827 la mascara
+C 0x1828 pintada
+C 0x182B x...
+C 0x182C ...+ 8
+L 0x1831 pinta_opaco  el caracter A de la fuente en (D, E) de la pagina B, tapando lo de debajo
+C 0x1835 donde esta
+C 0x1838 8 x 8
+C 0x183B la pagina...
+C 0x183C ...x 4...
+C 0x183E ...y desde la 1
+C 0x1840 copia
+L 0x1847 pinta_letra  el caracter A de la fuente en (D, E) de la pagina B, transparente (LMMM con TIMP)
+C 0x184B donde esta
+C 0x184E 8 x 8
+C 0x1851 la pagina...
+C 0x1852 ...x 16...
+C 0x1856 ...desde la 1 y TIMP
+C 0x1858 copia
+L 0x185F sprites_vram  la copia de los sprites (0xC780, 128 bytes) a la tabla de atributos (VRAM 0x7600)
+C 0x185F a 0x7600...
+C 0x1862 ...desde 0xC780...
+C 0x1865 ...32 sprites
+L 0x186C fuente  la fuente: borra las filas 0xD4-0xFF de la pagina 1, pinta los 46 caracteres en color 15, dos mas de 1 bit (0x18A0) en colores 15 y 2, y los 20 caracteres de color (0x18DB, los dibujos del tiempo) desde VRAM 0xF200
+C 0x186C desde (0, 0xD4)...
+C 0x186F ...256 x 0x2C...
+C 0x1872 ...a 0...
+C 0x1873 ...en la pagina 1
+C 0x1878 la fuente del disco
+C 0x187B 0xFAF6 = 1
+C 0x1880 el primero...
+C 0x1883 ...en (0xF0, 0xDC)...
+C 0x1886 ...color 15
+C 0x188D el segundo...
+C 0x188F ...color 2
+C 0x1894 los 20...
+C 0x1897 ...a 0xF200...
+C 0x189A ...de 8 x 8
+D 0x18A0 0x18B0 dos_letras  dos caracteres de 1 bit: una raya arriba (0xFF y siete 0) y un cuadro lleno (ocho 0xFF)
+L 0x18B0 mando_rep  0xC304 = lo recien pulsado del mando; si una direccion se mantiene 16 cuadros, se repite (0xC008 & 0x0F)
+C 0x18B0 la cuenta
+C 0x18B3 lo recien pulsado...
+C 0x18B6 ...es lo que vale
+C 0x18B9 una direccion nueva?
+C 0x18BD la cuenta a 0
+C 0x18C0 un cuadro mas
+C 0x18C2 cada 16...
+C 0x18C5 ...se suman...
+C 0x18C9 ...las direcciones mantenidas
+C 0x18CF 0xC304
+L 0x18D3 mando_cero  la cuenta y 0xC304 a 0
+D 0x18DB 0x1B5B dibujos_tiempo  20 caracteres de 8 x 8 en color (32 bytes cada uno): los dibujos del tiempo, cuatro por dibujo
+L 0x1B5B pagina_vista  la pagina A a la vista (R#2 = A x 32 + 0x3F), R#25 = 7 y el desplazamiento R#26 = 0 (A par) o 0xE0 (A impar), R#27 = 0; acaba con di (sin ei)
+C 0x1B5B A...
+C 0x1B5C ...x 32...
+C 0x1B61 ...+ 0x3F
+C 0x1B65 par?
+C 0x1B67 R#26 = 0...
+C 0x1B6B ...o 0xE0
+C 0x1B6D R#27 = 0
+C 0x1B70 el puerto del VDP...
+C 0x1B74 ...+ 1
+C 0x1B76 R#2
+C 0x1B7C R#25 = 7
+C 0x1B84 R#26
+C 0x1B8B R#27
+C 0x1B90 sin interrupciones
+L 0x1B92 puntos  tres cifras BCD (las centenas en HL + 1 y las dos de HL) en (D, E), sin ceros a la izquierda
+C 0x1B92 la alta primero
+C 0x1B93 tres cifras
+C 0x1B95 en blanco hasta la primera que no sea 0
+D 0x1B9A 0x1B9C c_cero  ld c,0: dos bytes que no se ejecutan
+C 0x1BAA la ultima?
+C 0x1BAD si: el 0 se pinta
+C 0x1BB0 pintada
+C 0x1BB3 el byte de antes
+L 0x1BB7 cifra  la cifra A (0x10 + A en la fuente: '0'-'9'); en blanco si es un 0 de la izquierda (C = 0)
+C 0x1BB7 la cifra
+C 0x1BB9 0: sigue la mascara
+C 0x1BBB las de despues se pintan
+C 0x1BBD su caracter
+C 0x1BBF la mascara
+C 0x1BC1 pagina 0
+C 0x1BC3 pintada
+C 0x1BC7 x...
+C 0x1BC8 ...+ 8
+L 0x1BF8 cifra_b  el caracter 0x10 + A con la mascara C en (D, E) de la pagina 0 y x + 8
+C 0x1BF8 su caracter
+C 0x1BFA la mascara
+C 0x1BFB pagina 0
+C 0x1BFD pintada
+C 0x1C00 x...
+C 0x1C01 ...+ 8
+L 0x1C05 numero_carrera  el byte (HL) (de 0 a 15) pasado a BCD en 0xD000 y sus dos cifras
+C 0x1C05 el numero
+C 0x1C06 a BCD...
+C 0x1C09 ...en 0xD000
+C 0x1C1A la alta
+C 0x1C1D la baja...
+C 0x1C20 ...siempre
+L 0x1C26 sprites_menu  los dibujos y los colores de los sprites de los menus: la flecha (0), el cuadro de las letras (1), los sprites 2, 3, 4 y 31
+C 0x1C26 0xFAF6 = 0
+C 0x1C2A el sprite 1
+L 0x1C2D sprites_resto  los demas
+C 0x1C2D el dibujo 0: la flecha
+C 0x1C30 el sprite 0, color 15
+C 0x1C33 el sprite 2, color 12
+C 0x1C36 el sprite 3, color 12
+C 0x1C39 el sprite 4, color 10
+C 0x1C3C el dibujo 60: un triangulo hacia abajo
+C 0x1C3F el sprite 31, color 10
+L 0x1C43 dibujo_flecha  el dibujo 0 de los sprites (0x2082, 32 bytes: un triangulo hacia la derecha) a VRAM 0x7800
+C 0x1C43 desde 0x2082...
+C 0x1C46 ...a 0x7800...
+C 0x1C49 ...un dibujo de 16 x 16
+L 0x1C50 dibujo_abajo  el dibujo 60 (0x20A2: un triangulo hacia abajo) a VRAM 0x7F80
+C 0x1C50 desde 0x20A2...
+C 0x1C53 ...a 0x7F80...
+C 0x1C56 ...un dibujo
+L 0x1C5D sprite0  el sprite 0 (0x1CD0: fuera de la vista, dibujo 0) a la copia y sus 16 lineas en color 15
+C 0x1C5D desde 0x1CD0...
+C 0x1C60 ...al sprite 0...
+C 0x1C63 ...4 bytes
+C 0x1C68 sus colores...
+C 0x1C6B ...16 lineas...
+C 0x1C6E ...color 15
+L 0x1C74 sprite2  el sprite 2 (0x1CD4) con color 12
+C 0x1C74 desde 0x1CD4...
+C 0x1C77 ...al sprite 2
+C 0x1C7F sus colores...
+C 0x1C85 ...color 12
+L 0x1C8B sprite3  el sprite 3 (0x1CD4) con color 12
+C 0x1C8B desde 0x1CD4...
+C 0x1C8E ...al sprite 3
+C 0x1C96 sus colores...
+C 0x1C9C ...color 12
+L 0x1CA2 sprite4  el sprite 4 (0x1CD4) con color 10
+C 0x1CA2 desde 0x1CD4...
+C 0x1CA5 ...al sprite 4
+C 0x1CAD sus colores...
+C 0x1CB3 ...color 10
+L 0x1CB9 sprite31  el sprite 31 (0x1CD8: dibujo 0xF0, el 60) con color 10
+C 0x1CB9 desde 0x1CD8...
+C 0x1CBC ...al sprite 31
+C 0x1CC4 sus colores...
+C 0x1CCA ...color 10
+D 0x1CD0 0x1CDC atributos  tres sprites (y, x, dibujo, 0): fuera de la vista con el dibujo 0, otra vez, y con el dibujo 0xF0
+L 0x1CDC sprite1  el dibujo 1 (0x1D03) a VRAM 0x7820, sus colores en 8 y el sprite 1 (0x1CFF: fuera de la vista, dibujo 4)
+C 0x1CDC desde 0x1D03...
+C 0x1CDF ...a 0x7820
+C 0x1CE8 sus colores...
+C 0x1CEE ...color 8
+C 0x1CF3 desde 0x1CFF...
+C 0x1CF6 ...al sprite 1
+D 0x1CFF 0x1D23 sprite1_datos  el sprite 1 (y 0xE0, x 0, dibujo 4) y el dibujo 1 (32 bytes)
+L 0x3E12 arriba_abajo  A - 1 con arriba y A + 1 con abajo (lo recien pulsado de 0xC304)
+C 0x3E12 el valor
+C 0x3E13 el mando
+C 0x3E16 arriba?
+C 0x3E19 menos 1
+C 0x3E1A abajo?
+C 0x3E1D mas 1
+L 0x3E20 abajo_arriba  al reves: A + 1 con arriba y A - 1 con abajo
+C 0x3E20 el valor
+C 0x3E21 el mando
+C 0x3E24 arriba?
+C 0x3E27 mas 1
+C 0x3E28 abajo?
+C 0x3E2B menos 1
+L 0x3E2E izq_der  A - 1 con la izquierda y A + 1 con la derecha
+C 0x3E2E el valor
+C 0x3E2F el mando
+C 0x3E32 sin arriba...
+C 0x3E33 ...ni abajo
+L 0x3E36 izq_der_1  izq_der en 0 o 1
+L 0x3E64 arriba_abajo_1  arriba_abajo en 0 o 1
+D 0x3E3C 0x3E64 otras_mando  40 bytes de codigo al que no salta nada del trazado: dos rutinas mas de 0 y 1 con arriba / abajo
+L 0x3E6A izq_der_07  izq_der sin bajar de 0 ni pasar de 7
+C 0x3E6A izquierda o derecha
+C 0x3E6D menos de 0?
+C 0x3E71 0
+C 0x3E72 mas de 7?
+C 0x3E76 7
+D 0x3E79 0x3E8D otras_mando2  20 bytes de codigo al que no salta nada del trazado: arriba_abajo de 0 a 7 y de 0 a 2, sin dar la vuelta
+L 0x3E8D arriba_abajo_3  arriba_abajo dando la vuelta en 3 (0, 1, 2)
+C 0x3E8D arriba o abajo
+C 0x3E90 menos de 0?
+C 0x3E94 al 2
+C 0x3E96 pasado?
+C 0x3E9A al 0
+D 0x3E9C 0x3EAB otras_mando3  15 bytes de codigo al que no salta nada del trazado: arriba_abajo de 0 a 3, sin dar la vuelta
+L 0x3EAB arriba_abajo_4  arriba_abajo dando la vuelta en 4
+D 0x3EB1 0x3EB6 otras_mando4  5 bytes de codigo al que no salta nada del trazado: abajo_arriba de 0 a 3
+L 0x3EB6 abajo_arriba_4  abajo_arriba dando la vuelta en 4
+D 0x3EBC 0x3ED2 otras_mando5  22 bytes de codigo al que no salta nada del trazado: otra rutina de 0 y 1 con izquierda / derecha
+L 0x3ED2 izq_der_09  izq_der sin bajar de 0 ni pasar de 9
+C 0x3ED2 izquierda o derecha
+C 0x3ED5 menos de 0?
+C 0x3ED9 0
+C 0x3EDA mas de 9?
+C 0x3EDE 9
+D 0x3EE1 0x4000 relleno_final  287 bytes a 0 hasta el final del modulo
+L 0x08EC dibujos_coche  la pantalla de los ajustes: LOADING, y los dibujos del coche de las listas 0x09EE, 0x0A10, 0x096A y la del tipo de carroceria; las dos ramas acaban la lista 0x096A justo antes de pinta_resto, que sigue con lo que queda en 0x4000
+C 0x08EC LOADING abajo
+C 0x08EF pantalla
+C 0x08F2 la carroceria elegida...
+C 0x08F5 ...la 2 o la 3?
+C 0x08F9 la del tipo
+C 0x08FC la lista 0x09EE
+C 0x0903 pantalla negra
+C 0x0906 el color 0
+C 0x0909 la lista 0x0A10
+C 0x0910 la lista 0x096A
+C 0x0917 y lo que queda
+L 0x091B dc_otra  con la carroceria 2 o 3: primero 0x096A y lo que queda, luego 0x09EE, 0x0A10 y la del tipo
+C 0x091B la lista 0x096A
+C 0x0922 donde se quedo
+C 0x0923 pantalla negra
+C 0x0926 el color 0
+C 0x092A lo que queda
+C 0x092D la lista 0x09EE
+C 0x0934 la lista 0x0A10
+C 0x093B la del tipo
+L 0x093F pinta_resto  sigue en el HL que dejo la ultima lista: 242 caracteres de 8 x 8 a VRAM 0xD800 (la pagina 1 desde la fila 0xB0: las letras de los ajustes) y los trozos de la suspension, 0x20 x 0x15 en (0xA0, 0x50) de la pagina 3
+C 0x093F 0xFAF6 = 1
+C 0x0944 a 0xD800...
+C 0x0947 ...242 caracteres
+C 0x094C en (0xA0, 0x50)...
+C 0x094F ...0x20 x 0x15...
+C 0x0952 ...de la pagina 3
+L 0x0958 dibujo_tipo  la lista de dibujos del tipo de carroceria: 0x0A5E si 0xC351 no es 0, 0x0A8A si es 0
+C 0x0958 con el tipo 1
+C 0x095C el tipo
+C 0x0962 con el 0
+C 0x0966 los dibujos
+D 0x096A 0x0AB6 listas_coche  cinco listas de dibujos (sector, cuantos sectores; pagina, y, x, alto, ancho; 0xFE otro sector; 0xFF fin): 0x096A, 0x09EE, 0x0A10, 0x0A5E (tipo 1) y 0x0A8A (tipo 0)
+L 0x0AB6 pantalla_batalla  la pantalla del coche del BATTLE MODE: LOADING, los dibujos de 256 x 128 de 0x0B70 y 0x0B6A, los rectangulos de 0x0B7C y las copias de 0x0BB0
+C 0x0AB6 LOADING abajo
+C 0x0AB9 pantalla
+C 0x0ABC sectores 0x170 y 0x190: paginas 2 y 3
+C 0x0AC3 pantalla negra
+C 0x0AC6 sector 0x130: pagina 0
+C 0x0ACD los rectangulos
+C 0x0AD4 las copias
+L 0x0ADC pantalla_carroceria  la pantalla de la carroceria: LOADING, las cuatro carrocerias de 256 x 128 en las paginas 0 a 3 (0x0B08 y 0x0B02), los rectangulos de 0x0B1A y las copias de 0x0B54
+C 0x0ADC LOADING abajo
+C 0x0ADF pantalla
+C 0x0AE2 sectores 0x150, 0x170 y 0x190: paginas 1, 2 y 3
+C 0x0AE9 pantalla negra
+C 0x0AEC sector 0x130: pagina 0
+C 0x0AF3 los rectangulos
+C 0x0AFA las copias
+D 0x0B02 0x0BBF listas_carroceria  las listas de las dos pantallas: dibujos de 256 x 128 (sector; pagina, y, x), rectangulos (pagina, y, x, alto, ancho) y copias (cuantas; 7 bytes cada una)
+L 0x1D23 sprites_neumatico  los dibujos 8 y 9 de los sprites (0x1DE2) a VRAM 0x7900, los sprites 23 a 27 en color 0x4A y su posicion (0x1D46): la barra de la dureza
+C 0x1D23 desde 0x1DE2...
+C 0x1D26 ...a 0x7900...
+C 0x1D29 ...dos dibujos
+C 0x1D2F los colores de los sprites 23 a 27...
+C 0x1D32 ...5 x 16 lineas...
+C 0x1D35 ...0x4A
+C 0x1D3A desde 0x1D46...
+C 0x1D3D ...al sprite 23...
+C 0x1D40 ...cinco
+D 0x1D46 0x1D5A atributos_neumatico  cinco sprites (y, x, dibujo, 0): y 0xE0 (fuera de la vista), x 0x94 a 0xC4 de 12 en 12
+L 0x1D5A sprites_aleron  los dibujos 8 a 19 (0x1F02) a VRAM 0x7900, los colores de los sprites 23-24 (0x40) y 25-30 (0x4A) y los ocho sprites desde el 23 (0x1D88)
+C 0x1D5A desde 0x1F02...
+C 0x1D5D ...a 0x7900...
+C 0x1D60 ...12 dibujos
+C 0x1D66 los sprites 23 y 24...
+C 0x1D6C ...0x40
+C 0x1D71 los 25 a 30...
+C 0x1D77 ...0x4A
+C 0x1D7C desde 0x1D88...
+C 0x1D7F ...al sprite 23...
+C 0x1D82 ...ocho
+D 0x1D88 0x1DA8 atributos_aleron  ocho sprites (y, x, dibujo, 0) del aleron
+L 0x1DA8 sprites_piezas  los dibujos 2 a 7 (0x1E22) a VRAM 0x7840, los sprites 5 a 22 en color 10 y el dibujo 62 (0x1EE2)
+C 0x1DA8 desde 0x1E22...
+C 0x1DAB ...a 0x7840...
+C 0x1DAE ...seis dibujos
+C 0x1DB4 los colores de los sprites 5 a 22...
+C 0x1DB7 ...18 x 16 lineas...
+C 0x1DBA ...color 10
+C 0x1DBF desde 0x1EE2...
+C 0x1DC2 ...el dibujo 62
+L 0x1DCC dibujo63_cero  el dibujo 63 de los sprites a 0
+C 0x1DCC VRAM 0x7FE0...
+C 0x1DCF ...32 bytes...
+C 0x1DD2 ...a 0
+L 0x1DD8 sprites_ajustes  los sprites de los menus, el dibujo 63 vacio y los de las piezas del coche
+C 0x1DD8 los de los menus
+C 0x1DDB el 63 vacio
+C 0x1DDE los de las piezas
+D 0x1DE2 0x2082 dibujos_sprites  los dibujos de los sprites: 0x1DE2 (2, de 0x1D23), 0x1E22 (6, de 0x1DA8), 0x1EE2 (el 62) y 0x1F02 (12, de 0x1D5A)
+D 0x2082 0x20C2 dibujos_flechas  el dibujo 0 (un triangulo hacia la derecha) y el 60 (hacia abajo) de los sprites
+L 0x20C2 planos  los planos de los 16 circuitos: cada uno lee 2 sectores (0x450 + 2 x circuito), lo descomprime en VRAM 0x8000 (la pagina 1, 128 puntos de ancho) y copia el trozo de 0x48 x 0x30 a su sitio de la tabla 0x2102
+C 0x20C2 LOADING abajo
+C 0x20C5 el circuito 0
+C 0x20C6 16
+C 0x20C8 donde va cada uno
+C 0x20CF circuito x 2...
+C 0x20D0 ...+ 0x450...
+C 0x20D6 ...es el sector
+C 0x20D7 2 a 0xD000
+C 0x20DA a VRAM 0x8000...
+C 0x20DD ...desde 0xD000...
+C 0x20E0 ...64 bytes de ancho
+C 0x20E6 E: y
+C 0x20E8 D: x
+C 0x20EA la pagina...
+C 0x20EB ...x 4...
+C 0x20ED ...y desde la 1
+C 0x20EF desde (0, 0)...
+C 0x20F2 ...0x48 x 0x30
+C 0x20FB el sitio siguiente
+C 0x20FE el circuito siguiente
+D 0x2102 0x2132 sitio_planos  16 sitios (y, x, pagina): 15 en la pagina 2 (tres columnas en x 0, 0x48, 0x90 y cinco filas de 0x30) y el ultimo en (0, 0) de la 3
+L 0x2138 rle_colores  descomprime DE en la VRAM HL como rle_caja (A = bytes de ancho), cambiando los colores de cada punto (0x21A6)
+C 0x2138 el ancho...
+C 0x2139 ...y la direccion
+C 0x213D el puerto del VDP...
+C 0x2140 ...en el C de los otros
+C 0x2143 C = la cuenta de la fila
+C 0x2153 el byte
+C 0x2157 sus colores
+C 0x215A a la VRAM
+C 0x215D cuenta la fila
+C 0x2164 el byte...
+C 0x2168 ...con sus colores, n veces
+L 0x2177 rle_dir  0x80: otra direccion
+L 0x217A byte_de  A = (DE) y DE + 1
+L 0x217D cuenta_fila  al acabar la fila, HL + 128 (la siguiente) y la cuenta otra vez
+C 0x217D un byte menos
+C 0x217F guarda el byte
+C 0x2180 la fila...
+C 0x2182 ...siguiente
+C 0x2185 la direccion
+C 0x2188 el byte
+C 0x2189 la cuenta...
+C 0x218A ...otra vez
+L 0x218D colores_byte  los dos puntos del byte A con sus colores cambiados
+C 0x218D el byte
+C 0x218E el punto de la izquierda
+C 0x2194 cambiado
+C 0x2197 a su sitio
+C 0x219C el de la derecha
+C 0x219F cambiado
+C 0x21A4 juntos
+L 0x21A6 cambia_color  el color 7 pasa a 8, el 15 a 1 y el 11 a 15
+C 0x21A6 7?
+C 0x21AA 8
+C 0x21AB 15?
+C 0x21AF 1
+C 0x21B1 11?
+C 0x21B5 15
+L 0x21B8 coche_carrera  los dibujos del coche para la carrera: los dos de la carroceria y el color (0xC060), dos trozos a 0 y cuatro bloques fijos, todo a la VRAM alta
+C 0x21B8 los del coche
+C 0x21BB los trozos a 0
+C 0x21BE dos bloques
+C 0x21C1 otros dos
+L 0x21C5 coche_dibujos  el bloque de la tabla 0x2214[coche] y el de la 0x2234[coche]
+C 0x21C6 el coche...
+C 0x21C9 ...su primer bloque
+C 0x21CF a la VRAM
+C 0x21D2 el coche...
+C 0x21D5 ...el segundo
+C 0x21DB a la VRAM
+L 0x21DF bloques1  los bloques 0x22CC y 0x22D2
+C 0x21DF sector 0x550...
+C 0x21E5 sector 0x570...
+L 0x21EC bloques2  los bloques 0x22D8 y 0x22DE
+C 0x21EC sector 0x580...
+C 0x21F2 sector 0x587...
+L 0x21F9 trozos_cero  en la VRAM alta (0xFAF6 = 3): 16 bytes desde 0xDFF0 con 0x60 y 32 bytes desde 0xCFE0 a 0
+C 0x21F9 la VRAM alta
+C 0x21FE 0x60...
+C 0x2200 ...16 bytes...
+C 0x2203 ...desde 0xDFF0
+C 0x2209 0...
+C 0x220A ...32 bytes...
+C 0x220D ...desde 0xCFE0
+D 0x2214 0x2254 tablas_coche  dos tablas de 16 punteros a bloques: 0x2214 por la carroceria (los cuatro colores igual) y 0x2234 por carroceria y color
+D 0x2254 0x22E4 bloques  bloques de 6 bytes (sector, sectores, 0xFAF6, direccion de la VRAM): los del coche desde el sector 0x500 y los cuatro fijos (0x550, 0x570, 0x580, 0x587)
+L 0x22E4 bloque  lee el bloque HL a 0x4000 y lo copia a la VRAM: sectores x 512 bytes, con su 0xFAF6
+C 0x22E4 el bloque
+C 0x22E7 la direccion de la VRAM
+C 0x22E8 cuantos sectores
+C 0x22EF a 0x4000
+C 0x22F2 sectores...
+C 0x22F3 ...x 512...
+C 0x22F4 ...son los bytes
+C 0x22F6 la parte de la VRAM
+C 0x22FC a donde
+C 0x22FD desde 0x4000
+C 0x2300 a la VRAM
+D 0x2304 0x2359 otro_bloque  85 bytes de codigo al que no salta nada del trazado: el mismo bloque mandado a trozos con manda_bytes
+L 0x2337 lee_bloque  DE = sector, 0xC080 = sectores, 0xC081 = la parte de la VRAM y HL = la direccion de la VRAM
+C 0x2337 el sector
+C 0x233B cuantos
+C 0x2340 la parte de la VRAM
+C 0x2345 la direccion...
+C 0x2348 ...en HL
+L 0x2359 carroceria  elegir la carroceria y el color por su paso (0xC301, tabla 0x235F)
+C 0x2359 el paso
+D 0x235F 0x236B tabla_carroceria  0 = empieza, 1 = pinta, 2 = sigue, 3 = mueve, 4 = acepta, 5 = espera
+L 0x236B cr_empieza  la musica 1 y al paso siguiente
+C 0x236C sin acabar
+C 0x236F la musica 1
+L 0x2376 cr_pinta  la pantalla de las carrocerias, la linea 0, la carroceria a la vista con su color y la musica 4
+C 0x2376 pantalla negra
+C 0x237A la linea 0
+C 0x237D la flecha
+C 0x2380 los dibujos
+C 0x2383 los colores...
+C 0x2389 la carroceria y su color
+C 0x238C otra vez el color
+C 0x238F pantalla
+C 0x2392 la musica 4
+L 0x2397 cr_sig  0xC301 + 1
+D 0x239C 0x23AC otra_linea  16 bytes de codigo al que no salta nada del trazado: R#19 = 0xD0 (la interrupcion en la linea 208)
+L 0x23AC cr_sigue  al paso siguiente
+L 0x23AF cr_mueve  arriba o abajo cambian la linea (0 = color, 1 = carroceria, 2 = OK); un disparo en el color o la carroceria pasa a la siguiente (de 4); en OK acepta
+C 0x23AF un disparo?
+C 0x23B6 la linea...
+C 0x23B9 ...arriba o abajo, de 0 a 2
+C 0x23BF cambio?
+C 0x23C1 la nueva
+C 0x23C2 el sonido de mover
+C 0x23C7 la flecha
+L 0x23CB cr_disparo  en OK, a aceptar; en la carroceria, la siguiente y a la vista; en el color, el siguiente
+C 0x23CB la linea
+C 0x23CE OK?
+C 0x23D2 el sonido 0x12
+C 0x23D7 la linea...
+C 0x23DA ...el color?
+C 0x23DD la carroceria...
+C 0x23E1 ...la siguiente...
+C 0x23E2 ...de 4
+C 0x23E5 a la vista
+L 0x23E9 cr_color  el color siguiente (de 4) y sus colores
+C 0x23E9 el color...
+C 0x23ED ...el siguiente...
+C 0x23EE ...de 4
+C 0x23F1 sus colores
+L 0x23F5 cr_acepta  el sonido de aceptar, 60 cuadros y al paso siguiente
+C 0x23F5 el sonido de aceptar
+C 0x23FA 60 cuadros
+L 0x2402 cr_espera  la flecha parpadea durante la espera; al acabar 0xC321 = la carroceria y el menu acaba
+C 0x2402 la flecha fuera
+C 0x2405 el contador de cuadros...
+C 0x2408 ...en su bit 2...
+C 0x240A ...la pone
+C 0x240D la espera
+C 0x2412 la flecha
+C 0x2415 la carroceria...
+C 0x2418 ...a 0xC321
+C 0x241B acabo
+L 0x2421 cr_ok  OK: al paso 4
+C 0x2421 al paso 4
+L 0x2427 cr_vista  la pagina de la carroceria a la vista y sus colores
+C 0x2427 la pagina
+L 0x242A cr_colores  los colores de la carroceria y el color elegidos: la lista 0x2451[carroceria x 4 + color]
+C 0x242A el color
+C 0x242E la carroceria...
+C 0x2431 ...x 4...
+C 0x2433 ...+ el color
+C 0x2434 su lista
+C 0x243A los colores
+D 0x243E 0x2451 colores_carroceria  los colores de la pantalla (color, rojo-azul, verde) y 0xFF
+D 0x2451 0x2661 colores_coche  16 punteros (carroceria x 4 + color) a sus listas de colores, y las listas
+L 0x2661 flecha_carroceria  el sprite 0 en la linea 0xC340 (tabla 0x266E)
+C 0x2661 la linea
+C 0x2664 su (y, x)
+C 0x266A al sprite 0
+D 0x266E 0x2674 flecha_cr  (y, x): y 0x98, 0xA8, 0xB8 con x 0x90
+L 0x2674 flecha_fuera4  el sprite 0 fuera de la vista
+L 0x267A carroceria_vista  como pagina_vista con la carroceria (0xC339): su pagina a la vista (R#2), R#25 = 7, R#26 = 0 o 0xE0 y R#27 = 0; acaba con di (sin ei)
+C 0x267A la carroceria...
+C 0x267D ...x 32...
+C 0x2682 ...+ 0x3F
+C 0x2685 par?
+C 0x268A R#26 = 0...
+C 0x268E ...o 0xE0
+C 0x2690 R#27 = 0
+C 0x2693 el puerto del VDP...
+C 0x2697 ...+ 1
+C 0x2699 R#2
+C 0x269F R#25 = 7
+C 0x26A7 R#26
+C 0x26AE R#27
+C 0x26B3 sin interrupciones
+L 0x26B5 coche_batalla  el coche del BATTLE MODE por su paso (0xC301, tabla 0x26BB): cuatro coches hechos para elegir
+C 0x26B5 el paso
+D 0x26BB 0x26C7 tabla_cb  0 = empieza, 1 = pinta, 2 = sigue, 3 = mueve, 4 = acepta, 5 = espera
+L 0x26C7 cb_empieza  la musica 1 y al paso siguiente
+C 0x26C8 sin acabar
+C 0x26CB la musica 1
+L 0x26D2 cb_pinta  la pantalla, la linea 0, el coche 0xC322 y la musica 4
+C 0x26D2 pantalla negra
+C 0x26D6 la linea 0
+C 0x26D9 la flecha
+C 0x26DC los dibujos
+C 0x26DF los colores
+C 0x26E5 el coche
+C 0x26EB pantalla
+C 0x26EE la musica 4
+L 0x26F3 cb_sig  0xC301 + 1
+L 0x26F8 cb_sigue  al paso siguiente
+L 0x26FB cb_mueve  arriba o abajo cambian la linea (0 = el coche, 1 = OK); un disparo en el coche pasa al siguiente (de 4), en OK acepta
+C 0x26FB un disparo?
+C 0x2702 la linea...
+C 0x2705 ...0 o 1
+C 0x270B cambio?
+C 0x270D la nueva
+C 0x270E el sonido de mover
+C 0x2713 la flecha
+L 0x2717 cb_disparo  en OK, a aceptar; si no, el coche siguiente
+C 0x2717 la linea
+C 0x271A OK?
+C 0x271C si: al paso 4
+C 0x271E el sonido 0x12
+C 0x2723 el coche...
+C 0x2727 ...el siguiente...
+C 0x2728 ...de 4
+L 0x272B pon_coche  la carroceria y el color del coche A (tabla 0x273E), a la vista con sus colores
+C 0x272B la tabla
+C 0x2731 la carroceria
+C 0x2735 el color
+C 0x2739 la carroceria...
+C 0x273A ...a la vista
+D 0x273E 0x2746 coches_batalla  los cuatro coches (carroceria, color): (0, 0), (2, 0), (2, 1), (3, 0)
+L 0x2746 cb_acepta  el sonido de aceptar, 60 cuadros y al paso siguiente
+C 0x2746 el sonido de aceptar
+C 0x274B 60 cuadros
+L 0x2753 cb_espera  la flecha parpadea durante la espera; al acabar 0xC321 = la carroceria y el menu acaba
+C 0x2753 la flecha fuera
+C 0x2756 el contador de cuadros...
+C 0x2759 ...en su bit 2...
+C 0x275B ...la pone
+C 0x275E la espera
+C 0x2763 la flecha
+C 0x2766 la carroceria...
+C 0x2769 ...a 0xC321
+C 0x276C acabo
+L 0x2772 cb_ok  OK: al paso 4
+C 0x2772 al paso 4
+L 0x2778 flecha_cb  el sprite 0 en la linea 0xC340 (tabla 0x2785)
+C 0x2778 la linea
+C 0x277B su (y, x)
+C 0x2781 al sprite 0
+D 0x2785 0x2789 flecha_cbt  (y, x): y 0xA0 o 0xB8 con x 0x90
+L 0x2789 flecha_fuera5  el sprite 0 fuera de la vista
+L 0x278F ajustes  la pantalla NOW SETTING por su paso (0xC301, tabla 0x2795): las lineas ENGINE, TIRES, SUSPENSION, BRAKES, GEAR, WING y OK
+C 0x278F el paso
+D 0x2795 0x27A7 tabla_ajustes  0 = empieza, 1 = pinta, 2 = enciende, 3 = mueve, 4 = desplaza, 5 = el ajuste, 6 = linea siguiente, 7 = OK, 8 = acaba
+L 0x27A7 aj_empieza  el tipo de carroceria (0xC351 = tabla 0x27CA[carroceria]), la linea 0 y la musica 1
+C 0x27A8 sin acabar
+C 0x27AB la carroceria...
+C 0x27AE ...su tipo
+C 0x27B5 a 0xC351
+C 0x27B8 la linea 0...
+C 0x27BC ...la ultima pieza 0...
+C 0x27BF ...y la de antes 0
+C 0x27C2 la musica 1
+D 0x27CA 0x27CE tipo_carroceria  1, 0, 1, 0: el tipo de cada carroceria (0xC351)
+L 0x27CE aj_pinta  pantalla negra, los dibujos del coche, el motor, los sprites, la flecha, las piezas, el nombre de la linea, la paleta y la musica 4
+C 0x27CE pantalla negra
+C 0x27D1 los dibujos
+C 0x27D4 sin desplazamiento
+C 0x27D7 el motor elegido
+C 0x27DA los sprites
+C 0x27DD la flecha
+C 0x27E0 las piezas de la linea
+C 0x27E3 el nombre de la linea
+C 0x27E6 la paleta
+C 0x27E9 desplazamiento 0
+C 0x27EC la musica 4
+L 0x27F1 aj_sig  0xC301 + 1
+L 0x27F6 aj_enciende  la pantalla partida (modo_intro: interrupcion en la linea 86, pagina 1 a la vista) y pantalla
+C 0x27F6 la pantalla partida
+C 0x27F9 pantalla
+L 0x27FE aj_mueve  un disparo entra en la linea; arriba o abajo la cambian (de 0 a 6, dando la vuelta) con el desplazamiento de la pantalla hasta esa pieza
+C 0x27FE un disparo?
+C 0x2806 la linea...
+C 0x2809 ...arriba o abajo
+L 0x280C aj_linea  la linea A, dando la vuelta en 7; si cambio: la ultima pieza, el desplazamiento, la flecha, los nombres, el sonido y al paso 4
+C 0x280C guardada
+C 0x280F menos de 0?
+C 0x2813 a la 6
+C 0x2817 pasada la 6?
+C 0x281B a la 0
+C 0x281F cambio?
+C 0x2821 la nueva
+C 0x2822 la pieza
+C 0x2825 a donde desplazar
+C 0x2828 la flecha
+C 0x282B los nombres
+C 0x282E el sonido de mover
+C 0x2833 las piezas fuera
+C 0x2836 al paso 4
+L 0x283C ultima_pieza  0xC33E = la linea, si no es OK
+C 0x283C OK?
+C 0x283F la pieza
+L 0x2843 aj_desplaza  mueve la pantalla hasta la pieza; al llegar, sus sprites y al paso 3
+C 0x2843 un paso
+C 0x2846 llego?
+C 0x284B las piezas
+C 0x284E al paso 3
+L 0x2854 aj_ajuste  el ajuste de la linea (0xC303); hecho, al paso 6
+C 0x2854 el ajuste
+C 0x2857 hecho?
+C 0x285C al paso 6
+L 0x2862 aj_linea_sig  tras un ajuste, a la linea siguiente y al paso 3
+C 0x2862 al paso 3...
+C 0x2867 ...con la linea...
+C 0x286A ...siguiente
+L 0x286D aj_ok  OK: 90 cuadros con la ventana de 0x2999 o 0x29A2 abriendose y la flecha parpadeando; luego la musica 1 y al paso 8
+C 0x286D la espera
+C 0x2871 acabo
+C 0x2873 la ventana abierta?
+C 0x2878 la flecha fuera
+C 0x287B el contador de cuadros...
+C 0x287E ...en su bit 2...
+C 0x2880 ...la pone
+C 0x2883 un paso de la ventana
+C 0x2886 abierta?
+C 0x288B la flecha
+C 0x288E las piezas
+L 0x2892 aj_fin  la musica 1 y al paso siguiente
+C 0x2892 la musica 1
+L 0x289A aj_acaba  pantalla negra, la paleta de los menus, la fuente otra vez, sin desplazamiento y el menu acaba
+C 0x289A pantalla negra
+C 0x289D la paleta
+C 0x28A0 desde (0, 0xD4)...
+C 0x28A3 ...256 x 0x2C...
+C 0x28A6 ...a 0...
+C 0x28A7 ...en la pagina 1
+C 0x28AC la fuente
+C 0x28AF sin desplazamiento
+C 0x28B2 acabo
+L 0x28B8 aj_disparo  en OK, a aceptar; si no, el sonido y al paso 5 con el ajuste de la linea; el motor en un GRAND PRIX empezado (0xC047 = 0 y circuito no 0) es el 6: TORQUE SETTING
+C 0x28B8 la linea
+C 0x28BB OK?
+C 0x28BF el sonido 0x12
+C 0x28C4 al paso 5...
+C 0x28C9 ...desde su paso 0
+C 0x28CD la linea...
+C 0x28D0 ...es el ajuste
+C 0x28D1 el modo...
+C 0x28D4 ...y la linea 0?
+C 0x28D5 no: el ajuste de la linea
+C 0x28D7 el circuito
+C 0x28DA el primero: el motor
+C 0x28DD si no: el par
+C 0x28DF el ajuste...
+C 0x28E0 ...a 0xC303
+L 0x28E4 aj_acepta  OK: el sonido de aceptar, las piezas fuera, la ventana, 90 cuadros y al paso 7
+C 0x28E4 el sonido de aceptar
+C 0x28E9 las piezas fuera
+C 0x28EC la ventana
+C 0x28EF al paso 7
+C 0x28F4 90 cuadros
+C 0x28F9 sin abrir
+L 0x28FE a_donde  el desplazamiento hasta la linea nueva (0xC31D = tabla 0x2941[linea], el destino): con una linea mas, de 2 en 2 (0xC31C = -2); con una menos, al reves (+2); en OK, solo 5 cuadros de espera; con un salto, 1 cuadro
+C 0x28FE la de antes
+C 0x2902 la nueva
+C 0x2905 OK?
+C 0x2909 ahora es la de antes
+C 0x290C cuanto cambio
+C 0x290D una mas?
+C 0x2911 de WING a ENGINE pasando por OK?
+C 0x2915 una menos?
+C 0x2919 de ENGINE a WING pasando por OK?
+L 0x291D ad_mas  el paso +2
+L 0x2921 ad_menos  el paso -2
+C 0x2923 el destino...
+C 0x2929 ...de la linea
+L 0x292D ad_pon  0xC31D = A y 0xC31C = C
+C 0x292D destino o espera
+C 0x2930 el paso
+L 0x2935 ad_ok  OK: 5 cuadros sin moverse
+L 0x293B ad_salto  un salto: 1 cuadro sin moverse
+D 0x2941 0x2948 destino_lineas  el desplazamiento vertical de cada linea: 0x00, 0xD6, 0xAC, 0x80, 0x56, 0x2C y 0 (OK)
+L 0x2948 sin_desplazar  0xC022 = 0xC023 = 0 y modo_normal
+C 0x2948 los dos...
+C 0x294B ...a 0
+C 0x294E el modo
+L 0x2951 dibujo_motor  copia el dibujo del motor elegido (0xC350: lista de copias 0x2985)
+C 0x2951 el motor
+C 0x2954 su lista
+C 0x295D las copias
+L 0x2961 ventana_ok  la ventana de OK: 0x2999, o 0x29A2 si la ultima pieza no es el motor; 9 pasos
+C 0x2961 con el motor
+C 0x2964 la ultima pieza
+C 0x296A si no
+C 0x296D la ventana
+C 0x2971 9 pasos
+C 0x2976 desde 0
+L 0x297B ventana_paso  un paso de la ventana; 0xC311 = abierta
+C 0x297B un paso
+C 0x297E abierta...
+C 0x2981 ...0xC311
+D 0x2985 0x29B3 copias_motor  dos punteros (V6 y V8) a sus listas de copias, y las dos ventanas de OK (0x2999 y 0x29A2)
+L 0x29B3 paleta_ajustes  los 16 colores de la pantalla de los ajustes (0x29BA)
+C 0x29B3 la lista
+D 0x29BA 0x29EB colores_ajustes  los 16 colores (color, rojo-azul, verde) y 0xFF
+L 0x29EB flecha_linea  el sprite 2 en la linea 0xC33D (tabla 0x29F8)
+C 0x29EB la linea
+C 0x29EE su (y, x)
+C 0x29F4 al sprite 2
+D 0x29F8 0x2A06 flecha_lineas  (y, x) de las 7 lineas: y 0x78 a 0xA0 de 8 en 8 y 0xB0 (OK), con x 0x12
+L 0x2A06 flecha_fuera6  el sprite 2 fuera de la vista
+L 0x2A0C piezas  los 18 sprites desde el 5 (72 bytes) de la pieza 0xC33E: tabla 0x2A1E (el motor, los frenos y el cambio con la lista 0x2A2A; los neumaticos, la suspension y el aleron con la 0x2A72)
+C 0x2A0C la pieza
+C 0x2A0F su lista
+C 0x2A15 al sprite 5...
+C 0x2A18 ...18 sprites
+D 0x2A1E 0x2ABA piezas_sprites  6 punteros y las dos listas de 18 sprites (y, x, dibujo, 0) que marcan la pieza en el coche
+L 0x2ABA piezas_fuera  los 18 sprites desde el 5 fuera de la vista
+C 0x2ABA desde el 5
+C 0x2ABD el contador
+C 0x2ABF fuera
+C 0x2AC1 cuatro bytes...
+C 0x2AC5 ...cada uno
+L 0x2AC8 desplaza_cero  0xC022 = 0xC023 = 0
+C 0x2AC8 los dos...
+C 0x2ACB ...a 0
+L 0x2ACF desplaza_paso  un paso: con 0xC31C, el desplazamiento vertical (0xC023) + 0xC31C hasta el destino; sin el, cuenta 0xC31D cuadros; 0xC311 = 1 al llegar
+C 0x2ACF hay paso?
+C 0x2AD5 se mueve
+C 0x2AD8 aun no llega
+L 0x2ADC dp_espera  sin moverse: un cuadro menos
+C 0x2ADC la cuenta...
+C 0x2ADF ...menos 1
+L 0x2AE2 dp_sigue  0xC311 = 0
+L 0x2AE7 dp_llego  0xC311 = 1
+L 0x2AED dp_mueve  sin desplazamiento horizontal y el vertical + 0xC31C; Z si llego al destino
+C 0x2AED sin el horizontal
+C 0x2AF1 el vertical...
+C 0x2AF4 ...mas el paso
+C 0x2AFB el destino
+C 0x2AFE llego?
+L 0x2B00 nombre_linea  el nombre de la linea elegida, encendido
+C 0x2B00 pintarlo
+L 0x2B04 nombres_linea  el nombre de la linea de antes, apagado, y el de la nueva, encendido
+C 0x2B04 el de antes
+C 0x2B07 el nuevo
+L 0x2B0B nombre_apaga  el nombre de la linea 0xC31E con los caracteres + 0x79 (los apagados)
+C 0x2B0B la de antes
+C 0x2B0E su nombre
+L 0x2B16 nombre_enciende  0xC31E = la linea y su nombre: los caracteres de la lista 0x2B40 (cuantos y (caracter, y, x))
+C 0x2B16 la linea...
+C 0x2B19 ...para luego
+C 0x2B1C su nombre
+C 0x2B22 cuantos
+C 0x2B24 ninguno?
+L 0x2B27 ne_uno  uno
+C 0x2B27 el caracter y donde
+C 0x2B2A pintado
+C 0x2B2D los demas
+L 0x2B30 na_lista  cuantos
+C 0x2B30 cuantos
+C 0x2B32 ninguno?
+L 0x2B35 na_uno  uno apagado
+C 0x2B35 el caracter y donde
+C 0x2B38 el apagado
+C 0x2B3A pintado
+C 0x2B3D los demas
+D 0x2B40 0x2CBD nombres_lineas  7 punteros y las listas de los nombres (cuantos caracteres y cada uno (caracter, y, x)): ENGINE, TIRES, SUSPENSION, BRAKES, GEAR y WING; la de OK (0x2CBC) tiene 0
+C 0x2CC4 guarda...
+C 0x2CD2 ...y vuelve
+D 0x2CD6 0x2CE8 otro_pinta  18 bytes de codigo al que no salta nada del trazado: pinta_car copiando de la pagina 1 a la 1
+L 0x2CE8 en_fuente_b  H, L = donde esta el caracter A: 32 por fila, x = (A & 31) x 8, y = 0xB0 + (A / 32) x 8
+C 0x2CE8 el caracter
+C 0x2CE9 la columna...
+C 0x2CEB ...x 8...
+C 0x2CEE ...es la x
+C 0x2CF0 la fila...
+C 0x2CF2 ...x 8...
+C 0x2CF4 ...desde 0xB0
+C 0x2CF6 es la y
+L 0x2CF8 raya_libre  orden LINE del VDP en la pagina 0 desde (H, L) con B = dx y C = dy (con signo), color A: el eje mayor y los sentidos en ARG
+C 0x2CF8 la pagina 0
+C 0x2CFA el color
+C 0x2CFD dx
+C 0x2CFE negativo?
+C 0x2D02 a la izquierda
+C 0x2D04 lo que mide
+C 0x2D07 dy
+C 0x2D08 negativo?
+C 0x2D0C hacia arriba
+C 0x2D0E lo que mide
+C 0x2D11 cual es mas largo?
+C 0x2D17 x el mayor
+L 0x2D1A rl_y  y el mayor: se cambian y bit de eje
+C 0x2D1A el largo...
+C 0x2D1B ...y el corto
+C 0x2D1E eje mayor y
+L 0x2D20 rl_manda  los registros 36 a 46 del VDP y LINE
+C 0x2D23 a que acabe
+C 0x2D27 el puerto del VDP...
+C 0x2D2A ...+ 1
+C 0x2D2C desde R#36...
+C 0x2D2E sin interrupciones
+C 0x2D31 ...seguidos
+C 0x2D35 al puerto 3
+C 0x2D37 x
+C 0x2D3C y
+C 0x2D3E la pagina
+C 0x2D41 el largo
+C 0x2D46 el corto
+C 0x2D4B el color...
+C 0x2D4F ...R#44
+C 0x2D51 los sentidos...
+C 0x2D5D ...R#45
+C 0x2D5F LINE
+C 0x2D63 con interrupciones
+L 0x2D65 un_ajuste  el ajuste 0xC303 (tabla 0x2D6B)
+C 0x2D65 el ajuste
+D 0x2D6B 0x2D79 tabla_ajuste  0 = ENGINE, 1 = TIRES, 2 = SUSPENSION, 3 = BRAKES, 4 = GEAR, 5 = WING, 6 = TORQUE SETTING
+L 0x2D79 motor  ENGINE por su paso (0xC302, tabla 0x2D7F); al cerrar, sigue con TORQUE SETTING
+C 0x2D79 el paso
+D 0x2D7F 0x2D87 tabla_motor  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x2D87 mo_abre  la ventana 0x3259
+C 0x2D88 sin acabar
+C 0x2D8B la ventana
+L 0x2D92 aj_paso  0xC302 + 1
+L 0x2D97 mo_se_abre  un paso de la ventana; abierta, la flecha en el motor
+C 0x2D97 un paso
+C 0x2D9A abierta?
+C 0x2D9F la flecha
+L 0x2DA4 mo_mueve  arriba o abajo eligen V6 (0) o V8 (1) con su dibujo; un disparo cierra
+C 0x2DA4 un disparo?
+C 0x2DAB el motor...
+C 0x2DAE ...0 o 1
+C 0x2DB4 cambio?
+C 0x2DB6 el nuevo
+C 0x2DB7 su dibujo
+C 0x2DBA la flecha
+C 0x2DBD el sonido de mover
+L 0x2DC3 aj_cierra  el sonido 0x12 y a cerrar la ventana
+C 0x2DC3 el sonido 0x12
+C 0x2DC8 a cerrar
+L 0x2DCD mo_se_cierra  un paso de cerrar; cerrada, al ajuste 6 (TORQUE SETTING) desde su paso 0
+C 0x2DCD un paso
+C 0x2DD0 cerrada?
+C 0x2DD5 el par...
+C 0x2DDA ...desde el principio
+L 0x2DDF neumaticos  TIRES por su paso (0xC302, tabla 0x2DE5)
+C 0x2DDF el paso
+D 0x2DE5 0x2DED tabla_neum  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x2DED ne_abre  los sprites de la barra y la ventana 0x326A
+C 0x2DEE sin acabar
+C 0x2DF1 los sprites
+C 0x2DF4 la ventana
+C 0x2DFB y al paso siguiente
+L 0x2DFD ne_se_abre  un paso; abierta, la barra y la flecha
+C 0x2DFD un paso
+C 0x2E00 abierta?
+C 0x2E05 la barra
+C 0x2E08 la flecha
+C 0x2E0B y al paso siguiente
+L 0x2E0D ne_mueve  arriba o abajo eligen SLICK (0) o RAIN (1), que vuelve la dureza a 4; izquierda o derecha la dureza (0 a 9); un disparo cierra
+C 0x2E0D un disparo?
+C 0x2E14 el tipo...
+C 0x2E17 ...0 o 1
+C 0x2E1D cambio?
+C 0x2E20 el nuevo
+C 0x2E21 el sonido de mover
+C 0x2E26 la dureza...
+C 0x2E28 ...a 4
+L 0x2E2B ne_dureza  la flecha y la dureza con izquierda / derecha
+C 0x2E2B la flecha
+C 0x2E2E la dureza...
+C 0x2E31 ...de 0 a 9
+C 0x2E37 cambio?
+C 0x2E3A la nueva
+C 0x2E3B el sonido de mover
+L 0x2E40 ne_barra  la barra
+C 0x2E40 pintada
+L 0x2E44 ne_cierra  el sonido, a cerrar y la barra fuera
+C 0x2E44 el sonido 0x12
+C 0x2E49 a cerrar
+C 0x2E4C la barra fuera
+C 0x2E4F y al paso siguiente
+L 0x2E51 aj_se_cierra  un paso de cerrar; cerrada, el ajuste acabo (0xC311 = 1)
+C 0x2E51 un paso
+C 0x2E54 cerrada?
+C 0x2E59 acabo
+L 0x2E5F suspension  SUSPENSION por su paso (0xC302, tabla 0x2E65)
+C 0x2E5F el paso
+D 0x2E65 0x2E6D tabla_susp  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x2E6D su_abre  la ventana 0x327B
+C 0x2E6E sin acabar
+C 0x2E71 la ventana
+L 0x2E7A su_se_abre  un paso; abierta, la barra de 8 trozos encendida hasta la dureza
+C 0x2E7A un paso
+C 0x2E7D abierta?
+C 0x2E82 la barra
+L 0x2E88 su_mueve  izquierda o derecha la dureza (0 a 7): al bajar se apaga el trozo de arriba, al subir se enciende el nuevo; un disparo cierra
+C 0x2E88 un disparo?
+C 0x2E8F la dureza...
+C 0x2E92 ...de 0 a 7
+C 0x2E98 cambio?
+C 0x2E9A la nueva
+C 0x2E9C el sonido de mover
+C 0x2EA2 bajo: apaga uno
+C 0x2EA5 subio: enciende uno
+L 0x2EA8 su_cierra  el sonido y a cerrar
+C 0x2EA8 el sonido 0x12
+C 0x2EAD a cerrar
+L 0x2EB0 aj_paso2  0xC302 + 1
+L 0x2EB5 su_se_cierra  un paso de cerrar; cerrada, acabo
+C 0x2EB5 un paso
+C 0x2EB8 cerrada?
+C 0x2EBD acabo
+L 0x2EC3 frenos  BRAKES por su paso (0xC302, tabla 0x2EC9)
+C 0x2EC3 el paso
+D 0x2EC9 0x2ED1 tabla_frenos  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x2ED1 fr_abre  la ventana 0x3284
+C 0x2ED2 sin acabar
+C 0x2ED5 la ventana
+L 0x2EDE fr_se_abre  un paso; abierta, la flecha
+C 0x2EDE un paso
+C 0x2EE1 abierta?
+C 0x2EE6 la flecha
+L 0x2EEB fr_mueve  arriba o abajo eligen la curva de los frenos (0 a 2); un disparo cierra
+C 0x2EEB un disparo?
+C 0x2EF2 los frenos...
+C 0x2EF5 ...de 0 a 2
+C 0x2EFB cambio?
+C 0x2EFD el nuevo
+C 0x2EFE la flecha
+C 0x2F01 el sonido de mover
+L 0x2F07 fr_cierra  el sonido y a cerrar
+C 0x2F07 el sonido 0x12
+C 0x2F0C a cerrar
+L 0x2F11 fr_se_cierra  un paso de cerrar; cerrada, acabo
+C 0x2F11 un paso
+C 0x2F14 cerrada?
+C 0x2F19 acabo
+L 0x2F1F cambio  GEAR por su paso (0xC302, tabla 0x2F25)
+C 0x2F1F el paso
+D 0x2F25 0x2F2D tabla_cambio  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x2F2D ca_abre  la ventana 0x3295
+C 0x2F2E sin acabar
+C 0x2F31 la ventana
+L 0x2F3A ca_se_abre  un paso; abierta, las dos flechas
+C 0x2F3A un paso
+C 0x2F3D abierta?
+C 0x2F42 las flechas
+L 0x2F47 ca_mueve  izquierda o derecha eligen MANUAL o AUTOMATIC; arriba o abajo las marchas (HI GEAR, BALANCED, LOW GEAR); un disparo cierra
+C 0x2F47 un disparo?
+C 0x2F4E manual o automatico...
+C 0x2F51 ...0 o 1
+C 0x2F57 cambio?
+C 0x2F5A el nuevo
+C 0x2F5B el sonido de mover
+L 0x2F60 ca_marchas  las marchas con arriba / abajo
+C 0x2F60 las marchas...
+C 0x2F63 ...de 0 a 2
+C 0x2F69 cambio?
+C 0x2F6C las nuevas
+C 0x2F6D el sonido de mover
+L 0x2F72 ca_flechas  las dos flechas
+C 0x2F72 pintadas
+L 0x2F76 ca_cierra  el sonido y a cerrar
+C 0x2F76 el sonido 0x12
+C 0x2F7B a cerrar
+L 0x2F80 ca_se_cierra  un paso de cerrar; cerrada, acabo
+C 0x2F80 un paso
+C 0x2F83 cerrada?
+C 0x2F88 acabo
+L 0x2F8E aleron  WING por su paso (0xC302, tabla 0x2F94)
+C 0x2F8E el paso
+D 0x2F94 0x2F9C tabla_aleron  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x2F9C al_abre  los sprites del aleron y la ventana 0x32A6
+C 0x2F9D sin acabar
+C 0x2FA0 los sprites
+C 0x2FA3 la ventana
+L 0x2FAC al_se_abre  un paso; abierta, el aleron
+C 0x2FAC un paso
+C 0x2FAF abierta?
+C 0x2FB4 el aleron
+L 0x2FB7 aj_paso3  0xC302 + 1
+L 0x2FBC al_mueve  izquierda o derecha la carga (0 a 7) con su dibujo; un disparo cierra
+C 0x2FBC un disparo?
+C 0x2FC3 la carga...
+C 0x2FC6 ...de 0 a 7
+C 0x2FCC cambio?
+C 0x2FCE la nueva
+C 0x2FCF su dibujo
+C 0x2FD2 el sonido de mover
+L 0x2FD8 al_cierra  el sonido, a cerrar y los sprites fuera
+C 0x2FD8 el sonido 0x12
+C 0x2FDD a cerrar
+C 0x2FE0 los sprites fuera
+L 0x2FE5 al_se_cierra  un paso de cerrar; cerrada, acabo
+C 0x2FE5 un paso
+C 0x2FE8 cerrada?
+C 0x2FED acabo
+L 0x2FF3 par  TORQUE SETTING por su paso (0xC302, tabla 0x2FF9)
+C 0x2FF3 el paso
+D 0x2FF9 0x3001 tabla_par  0 = abre, 1 = se abre, 2 = mueve, 3 = se cierra
+L 0x3001 pa_abre  la ventana 0x32AF
+C 0x3002 sin acabar
+C 0x3005 la ventana
+L 0x300E pa_se_abre  un paso; abierta, la curva y la flecha
+C 0x300E un paso
+C 0x3011 abierta?
+C 0x3016 la curva
+C 0x3019 la flecha
+L 0x301E pa_mueve  arriba o abajo el par (0 a 3, arriba sube) con su curva; un disparo cierra
+C 0x301E un disparo?
+C 0x3025 el par...
+C 0x3028 ...de 0 a 3
+C 0x302E cambio?
+C 0x3030 el nuevo
+C 0x3031 la curva
+C 0x3034 la flecha
+C 0x3037 el sonido de mover
+L 0x303D pa_cierra  el sonido y a cerrar
+C 0x303D el sonido 0x12
+C 0x3042 a cerrar
+L 0x3048 pa_se_cierra  un paso de cerrar; cerrada, acabo
+C 0x3048 un paso
+C 0x304B cerrada?
+C 0x3050 acabo
+L 0x3056 flecha_motor  el sprite 3 en el motor elegido (tabla 0x3063)
+C 0x3056 el motor
+C 0x3059 su (y, x)
+C 0x305F al sprite 3
+D 0x3063 0x3067 flecha_motores  (y, x): (0x1D, 0x70) y (0x3D, 0x70)
+L 0x3067 flecha_neum  el sprite 3 en el tipo de neumatico (tabla 0x3074)
+C 0x3067 el tipo
+C 0x306A su (y, x)
+C 0x3070 al sprite 3
+D 0x3074 0x3078 flecha_neums  (y, x): (0x15, 0x70) y (0x35, 0x70)
+L 0x3078 barra_dureza  la barra de la dureza con los sprites 23 a 27: en y 0x20 (SLICK) o 0x40 (RAIN); dureza / 2 llenos (dibujo 0x24), uno con 0x24 o 0x20 (impar o par) y el resto vacios (0xFC: el dibujo 63, a 0)
+C 0x3078 el tipo
+C 0x307C SLICK: y 0x20
+C 0x3080 RAIN: y 0x40
+C 0x3082 el sprite 23...
+C 0x3085 ...cinco
+C 0x3087 todos a esa y
+C 0x308A la dureza...
+C 0x308E ...entre 2 son los llenos...
+C 0x3091 ...y el resto el de la mitad
+C 0x3093 el del medio: 0x20 o 0x24
+C 0x3098 los vacios...
+C 0x309B ...4 - llenos
+C 0x309C desde el sprite 23
+C 0x30A0 ninguno lleno?
+C 0x30A3 los llenos: 0x24
+L 0x30AA bd_mitad  el trozo de la mitad y los vacios (dibujo 0xFC)
+C 0x30AA el de la mitad
+C 0x30AB el sprite siguiente
+C 0x30AF los vacios
+C 0x30B1 ninguno?
+C 0x30B3 dibujo 0xFC
+L 0x30B5 byte_sprites  el byte A en B sprites seguidos desde HL (su y o su dibujo)
+L 0x30B6 ds_uno  uno
+C 0x30B6 el byte
+C 0x30B7 cuatro bytes...
+C 0x30BB ...cada uno
+L 0x30BF barra_fuera  los sprites 23 a 27 fuera de la vista
+C 0x30BF desde el 23...
+C 0x30C2 ...cinco
+L 0x30C4 sprites_fuera_b  B sprites desde HL fuera de la vista
+C 0x30C4 y 0xE0
+C 0x30C6 cuatro bytes...
+C 0x30CA ...cada uno
+L 0x30CD flecha_frenos  el sprite 3 en la curva de los frenos (tabla 0x30DA)
+C 0x30CD los frenos
+C 0x30D0 su (y, x)
+C 0x30D6 al sprite 3
+D 0x30DA 0x30E0 flecha_frenoss  (y, x): y 0x1D, 0x2D y 0x3D con x 0x70
+L 0x30E0 barra_susp  la barra de la suspension: los trozos 0 a la dureza encendidos
+C 0x30E0 la dureza
+C 0x30E3 dureza + 1 trozos
+C 0x30E5 desde el 0
+L 0x30E6 bs_uno  uno
+C 0x30E8 encendido
+C 0x30ED el siguiente
+L 0x30F1 trozo_apaga  el trozo de encima de la dureza, apagado: de la tabla 0x312A, copiado de (0xA8, 0x50) o (0xB8, 0x50) de la pagina 3
+C 0x30F1 la dureza...
+C 0x30F4 ...el de encima
+C 0x30F8 su sitio y su tipo
+C 0x30FB a donde
+C 0x30FC el tipo
+C 0x30FD apagado (0xA8, 0x50)
+C 0x3102 o (0xB8, 0x50)
+C 0x3105 8 x 0x15
+C 0x3108 de la pagina 3 a la 1
+L 0x310E trozo_enciende  el trozo de la dureza, encendido
+C 0x310E la dureza
+L 0x3111 trozo  el trozo A encendido: de (0xA0, 0x50) o (0xB0, 0x50) de la pagina 3 a su sitio
+C 0x3111 la tabla
+C 0x3114 su sitio y su tipo
+C 0x3117 a donde
+C 0x3118 el tipo
+C 0x3119 encendido (0xA0, 0x50)
+C 0x311E o (0xB0, 0x50)
+C 0x3121 8 x 0x15
+C 0x3124 de la pagina 3 a la 1
+D 0x312A 0x3142 trozos_susp  los 8 trozos de la barra (tipo, y, x): los tres primeros del tipo 1, los otros del 0, en y 0x33 y x desde 0x2D hasta 0x74
+L 0x3142 tabla3_b  A = byte 0 y HL = palabra de la entrada A (de 3 bytes) de la tabla HL
+C 0x3142 A...
+C 0x3143 ...x 3
+C 0x3145 la entrada
+C 0x3148 el byte
+C 0x314A la palabra...
+C 0x314D ...en HL
+L 0x314F flechas_cambio  el sprite 4 en las marchas (tabla 0x3168) y el 31 en manual o automatico (tabla 0x316E)
+C 0x314F las marchas
+C 0x3152 su (y, x)
+C 0x3158 al sprite 4
+C 0x315B manual o automatico
+C 0x315E su (y, x)
+C 0x3164 al sprite 31
+D 0x3168 0x3172 flecha_cambios  (y, x) de las marchas: y 0x30, 0x3C y 0x48 con x 0x72; y de manual (0x18, 0xCC) y automatico (0x18, 0x84)
+L 0x3172 dibujo_aleron  el aleron segun la carga: los colores, los dibujos de dos sprites y los de otros cuatro
+C 0x3172 los colores
+C 0x3175 dos dibujos
+C 0x3178 cuatro dibujos
+L 0x317C al_dos  el dibujo de los sprites 25 y 26: la pareja de la tabla 0x3190[carga]
+C 0x317C la carga
+C 0x317F su pareja
+C 0x3185 el sprite 25
+C 0x3189 su dibujo
+C 0x318A el 26
+C 0x318E su dibujo
+D 0x3190 0x31A0 dibujos_aleron  8 parejas de dibujos para los sprites 25 y 26 (0xFF: ninguno)
+L 0x31A0 al_colores  los sprites 23 y 24 en el color 0x40 y, segun la carga, las primeras carga x 3 + 3 lineas (una mas con la 7) en 0x4A
+C 0x31A0 los colores de los sprites 23 y 24...
+C 0x31A3 ...32 lineas...
+C 0x31A6 ...0x40
+C 0x31AB la carga...
+C 0x31AF ...x 3...
+C 0x31B1 ...+ 3
+C 0x31B6 la 7?
+C 0x31BD una mas
+C 0x31BE desde la primera...
+C 0x31C1 ...0x4A
+L 0x31C7 al_cuatro  los dibujos de los sprites 27 a 30: los cuatro bytes de 0x31E3 + carga x 4
+C 0x31C7 la carga...
+C 0x31CA ...x 4
+C 0x31CC en la tabla
+C 0x31D2 el dibujo del sprite 27
+C 0x31D5 cuatro
+L 0x31D7 ac_uno  uno
+C 0x31D7 el dibujo
+C 0x31D9 al sprite
+C 0x31DC el siguiente
+D 0x31E3 0x3203 dibujos_aleron4  8 x 4 dibujos para los sprites 27 a 30 (0x48, 0x4C y 0xFF: ninguno): se llenan de uno en uno con la carga
+L 0x3203 aleron_fuera  los sprites 23 a 30 fuera de la vista
+C 0x3203 desde el 23...
+C 0x3206 ...ocho
+L 0x320B curva_carrera  la curva del motor para la carrera: los 128 bytes de 0x34EC + ((tipo x 2 + motor) x 4 + par) x 128 a 0xC200
+C 0x320B el tipo...
+C 0x320E ...x 2...
+C 0x3212 ...+ el motor...
+C 0x3213 ...x 4
+C 0x3216 + el par
+C 0x321A por 128...
+C 0x3220 ...en HL
+C 0x3221 desde 0x34EC
+C 0x3225 a 0xC200...
+C 0x3228 ...128 bytes
+L 0x322E flecha_par  el sprite 3 en el par (tabla 0x323B)
+C 0x322E el par
+C 0x3231 su (y, x)
+C 0x3237 al sprite 3
+D 0x323B 0x3243 flecha_pares  (y, x): y 0x3C, 0x35, 0x2C y 0x25 con x 0x7B
+L 0x3243 curva  borra el cuadro y pinta la curva del par
+C 0x3243 borrado
+C 0x3246 la curva
+L 0x324A borra_curva  copia el fondo de (0x30, 0xB7) de la pagina 3 a (0x90, 0x20) de la 0: 0x61 x 0x30
+C 0x324A desde (0x30, 0xB7)...
+C 0x324D ...a (0x90, 0x20)...
+C 0x3250 ...0x61 x 0x30...
+C 0x3253 ...de la pagina 3 a la 0
+D 0x3259 0x32B8 ventanas  las ventanas de los ajustes (cuantas tiras; cada una 8 bytes: y, x de donde, alto, ancho, su pagina, y, x de destino, su pagina): 0x3259 ENGINE, 0x326A TIRES, 0x327B SUSPENSION, 0x3284 BRAKES, 0x3295 GEAR, 0x32A6 WING, 0x32AF TORQUE
+L 0x32B8 pinta_curva  las rayas de la curva (tipo x 2 + motor) x 4 + par de la tabla 0x32F2: el primer punto y luego (y, x) hasta un 0xFF, en color 10
+C 0x32B8 el tipo...
+C 0x32BB ...x 2...
+C 0x32BF ...+ el motor...
+C 0x32C0 ...x 4
+C 0x32C3 + el par
+C 0x32C7 su lista
+C 0x32CD E: y
+C 0x32CF D: x
+L 0x32D1 pc_raya  hasta el punto siguiente
+C 0x32D1 y
+C 0x32D3 0xFF: fin
+C 0x32D6 x
+C 0x32D9 desde el de antes...
+C 0x32DA ...al nuevo
+C 0x32DE dx y dy
+C 0x32E2 color 10
+C 0x32E4 la raya
+L 0x32EB diferencia  B = D - H y C = E - L
+C 0x32EB dx
+C 0x32EE dy
+D 0x32F2 0x34EC curvas  16 punteros (tipo, motor y par) y las listas de puntos de cada curva del par
+D 0x34EC 0x3CEC tablas_par  16 tablas de 128 bytes: la curva del motor que se lleva la carrera (0xC200)
+L 0x3CEC ventana  abre la ventana IX: guarda lo que tapa y la cuenta a 10 pasos de 8 lineas
+C 0x3CEC la ventana
+C 0x3CF0 guarda el fondo
+L 0x3CF3 ventana_cuenta  10 pasos desde la linea 0
+C 0x3CF3 10 pasos
+C 0x3CF8 desde 0
+L 0x3CFD ventana_abre  un paso: las 8 lineas siguientes de cada tira a su sitio
+C 0x3CFD la ventana
+C 0x3D01 8 lineas
+L 0x3D04 ventana_sig  8 lineas mas; 0xC312 = 1 en el ultimo paso
+C 0x3D04 la linea...
+C 0x3D07 ...+ 8
+C 0x3D0E un paso menos
+C 0x3D14 acabada
+L 0x3D1A vs_sigue  0xC312 = 0
+L 0x3D1F ventana_cierra  las flechas de los ajustes fuera y la cuenta otra vez
+C 0x3D1F las flechas fuera
+C 0x3D22 la cuenta
+L 0x3D24 flechas_ajuste  los sprites 3, 4 y 31 fuera de la vista
+C 0x3D24 y 0xE0...
+C 0x3D26 ...el 3...
+C 0x3D29 ...el 4...
+C 0x3D2C ...y el 31
+L 0x3D30 ventana_borra  un paso de cerrar: 8 lineas de lo guardado vuelven a su sitio
+C 0x3D30 desde la primera tira
+C 0x3D34 la ventana
+C 0x3D38 8 lineas
+L 0x3D3D guarda_fondo  lo que tapa cada tira se copia a la pagina 1 en y = 0x60, una tira detras de otra (0xC334 = la x)
+C 0x3D3D x 0
+C 0x3D41 cuantas tiras
+L 0x3D46 gf_una  una
+C 0x3D49 y...
+C 0x3D4C ...x de destino
+C 0x3D4F a y 0x60...
+C 0x3D51 ...y la x...
+C 0x3D56 ...que toque
+C 0x3D57 alto
+C 0x3D5A ancho
+C 0x3D5D la x de la siguiente
+C 0x3D61 su pagina...
+C 0x3D64 ...a la 1
+C 0x3D66 copia
+C 0x3D6C 8 bytes...
+C 0x3D6F ...la siguiente
+L 0x3D74 tiras_abre  cada tira: 8 lineas desde la linea 0xC332, de su sitio de origen al de destino
+C 0x3D74 cuantas
+L 0x3D79 ta_una  una
+C 0x3D7C la linea...
+C 0x3D7F ...+ y de donde
+C 0x3D83 x de donde
+C 0x3D86 la linea...
+C 0x3D89 ...+ y de destino
+C 0x3D8D x de destino
+C 0x3D90 8 lineas
+C 0x3D92 ancho
+C 0x3D95 las paginas...
+C 0x3D9A ...destino y origen
+C 0x3D9D copia
+C 0x3DA3 8 bytes...
+C 0x3DA6 ...la siguiente
+L 0x3DAB tiras_borra  cada tira: 8 lineas de lo guardado en la pagina 1 vuelven a su sitio
+C 0x3DAB cuantas
+C 0x3DB3 la linea...
+C 0x3DB6 ...+ 0x60
+C 0x3DB9 la x...
+C 0x3DBE ...que toque
+C 0x3DBF la linea...
+C 0x3DC2 ...+ y de destino
+C 0x3DC6 x de destino
+C 0x3DC9 8 lineas
+C 0x3DCB ancho
+C 0x3DCE la x de la siguiente
+C 0x3DD2 su pagina...
+C 0x3DD7 ...desde la 1
+C 0x3DE7 cuantas copias
+L 0x3DE7 copias  B copias de 7 bytes desde IX (y, x de donde; y, x de destino; alto, ancho; paginas)
+C 0x03AF ninguna partida...
+C 0x03B2 ...NEW SEASON...
+C 0x03B5 ...y el GRAND PRIX desde su paso 0
