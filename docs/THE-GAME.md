@@ -117,5 +117,13 @@ game's own, with the keys pressed by a script.
 ## Two players
 
 **BATTLE MODE** is for **two MSX joined by a cable** in the joystick ports: both machines greet each other
-through the sound chip's port lines, and the screen says *WAITING* until the other one answers. It cannot be
-shown here: it needs the other computer.
+through the sound chip's port lines, and the screen says *WAITING* until the other one answers. The first one to arrive
+sends the circuit to the other, and during the race they swap the car's position, side and posture every frame,
+one bit at a time with an acknowledgement (carr3b 0x4385). The cable crosses port 2 of both: pin 6 of one to pin 1
+of the other, 7 to 2 and 8 to 3: the simplest wiring that fits the protocol in the listing.
+
+To record it, **two copies of the game were run at once**, joined like that instruction by instruction
+(tools/battle.py), both with the autopilot. On the left the MSX that was waiting; on the right the one that came
+later, which sees the other car on its road:
+
+<img src="imagenes/battle.gif" alt="BATTLE with two MSX joined by the cable" width="520">

@@ -119,4 +119,12 @@ juego, con las teclas pulsadas por un guion.
 
 El **BATTLE MODE** es para **dos MSX unidos por un cable** en los puertos del mando: los dos ordenadores se
 saludan por las líneas del puerto del chip de sonido, y la pantalla pone *WAITING* hasta que el otro contesta.
-Aquí no se puede enseñar: hace falta el otro ordenador.
+El que llega primero manda al otro el circuito, y en la carrera se cruzan en cada cuadro la posición, el lado y
+la postura del coche, un bit cada vez y con acuse de recibo (carr3b 0x4385). El cable cruza el puerto 2 de los
+dos: la patilla 6 de uno a la 1 del otro, la 7 a la 2 y la 8 a la 3: el cableado más sencillo que cumple el protocolo del listado.
+
+Para grabarlo se corrieron **dos copias del juego a la vez**, unidas así instrucción a instrucción
+(tools/battle.py), las dos con el piloto automático. A la izquierda el MSX que esperaba; a la derecha el que
+llegó después, que ve al otro coche en su carretera:
+
+<img src="../imagenes/battle.gif" alt="BATTLE con dos MSX unidos por el cable" width="520">
