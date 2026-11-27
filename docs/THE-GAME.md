@@ -52,6 +52,22 @@ At the end of a race, the results screen:
 
 <img src="imagenes/resultados.png" alt="The results screen" width="512">
 
+If you finish in the top three, there is a scene with your place before the table. This is the winner's (*You
+won the first prize*) and the table after it. To record it the race was ended with the usual shortcut
+(0xC420 = 2) and the place was set by hand: 0xC103 = 1, the slot rs_primero (res3 0x0875) looks at
+(tools/gif_resultados.py):
+
+<img src="imagenes/podio.gif" alt="The winner's podium and the table" width="512">
+
+After the last race comes the championship standings and then one of two scenes. If the player is first
+(0xC140 = 0, rs_campeon at res3 0x08DB), the **world champion** one; here that 0 was also set by hand:
+
+<img src="imagenes/campeon.gif" alt="The world champion scene" width="512">
+
+If not, the other one (rs_fin, 0x0903), which ends in **«Fin»** and goes back to the title without saving:
+
+<img src="imagenes/fin.gif" alt="The end of the season without the title" width="512">
+
 ## The car
 
 Before racing, the car is set up part by part:

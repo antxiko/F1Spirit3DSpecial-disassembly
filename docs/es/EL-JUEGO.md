@@ -52,6 +52,23 @@ Al acabar una carrera, la pantalla de resultados:
 
 <img src="../imagenes/resultados.png" alt="La pantalla de resultados" width="512">
 
+Si se acaba entre los tres primeros, antes de la tabla hay una escena con el puesto. Esta es la del ganador
+(*You won the first prize*) y la tabla que la sigue. Para grabarla se acabó la carrera con el atajo de siempre
+(0xC420 = 2) y se puso el puesto a mano: 0xC103 = 1, la casilla que mira rs_primero (res3 0x0875)
+(tools/gif_resultados.py):
+
+<img src="../imagenes/podio.gif" alt="El podio del ganador y la tabla" width="512">
+
+Tras la última carrera viene la clasificación del campeonato y, después, una de dos escenas. Si el jugador va
+primero (0xC140 = 0, rs_campeon en res3 0x08DB), la del **campeón del mundo**; aquí ese 0 también se puso a
+mano:
+
+<img src="../imagenes/campeon.gif" alt="La escena del campeón del mundo" width="512">
+
+Si no, la otra (rs_fin, 0x0903), que acaba en **«Fin»** y vuelve al título sin grabar nada:
+
+<img src="../imagenes/fin.gif" alt="El fin de la temporada sin ser campeón" width="512">
+
 ## El coche
 
 Antes de correr, el coche se ajusta pieza a pieza:
