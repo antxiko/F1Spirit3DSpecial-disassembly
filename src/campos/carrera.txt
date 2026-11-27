@@ -1,0 +1,38 @@
+# Las casillas de la carrera (carr3a, carr3b) y de la carrera de demostracion (demo1a, demo1b), con el
+# nombre que ya les dan las notas leidas a mano (las de 0xC350-0xC35A, del handoff noche 7).
+0xC003  el contador de cuadros
+0xC007  lo recien pulsado del mando
+0xC008  el mando
+0xC00F  el paso del programa
+0xC022  el desplazamiento horizontal
+0xC029  el desplazamiento vertical
+0xC039  el circuito
+0xC047  el modo
+0xC04E  PRACTICE o RACE
+0xC101  las vueltas que quedan
+0xC103  el puesto
+0xC112  el tramo del jugador
+0xC114  la velocidad
+0xC115  la velocidad (byte alto)
+0xC11A  las revoluciones
+0xC11E  la marcha
+0xC139  los testigos
+0xC350  el motor
+0xC351  el tipo de carroceria
+0xC352  el tipo de neumatico
+0xC353  la dureza del neumatico
+0xC355  la suspension
+0xC356  los frenos
+0xC357  el aleron
+0xC358  las marchas
+0xC359  el par
+0xC35A  manual o automatico
+0xC404  el lado del coche
+0xC405  la postura del coche
+0xC40B  el volante
+0xC412  el trompo
+0xC420  la carrera acabada?
+0xC449  el tiempo (seco o lluvia)
+0xC550  el primer rival
+0xC590  el segundo rival
+0xC780  la copia de los sprites

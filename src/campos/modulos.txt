@@ -4,6 +4,10 @@ son1: musica_fm
 #ixsi son2fm 0xA264
 #ixsi son1 0xA2CF
 son2: musica_psg
+carr3a: carrera
+carr3b: carrera
+demo1a: carrera
+demo1b: carrera
 # rutinas a las que se llega con IX en un canal, detras de un pop/add ix en el listado
 #ixsi son2fm 0x9335 0x9873 0x989D
 #ixsi son1 0x937C 0x989A 0x98CE
