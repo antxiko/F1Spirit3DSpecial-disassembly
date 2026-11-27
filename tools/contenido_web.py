@@ -105,7 +105,10 @@ PAGINAS = [
       "todas las m&uacute;sicas de los tres discos, con MSX-MUSIC y sin ella, grabadas de openMSX"),
      ("THE-TEXTS.html", "LOS-TEXTOS.html", "The texts", "Los textos",
       "every text the game writes, screen by screen, with the instruction that writes it",
-      "todos los textos que escribe el juego, pantalla a pantalla, traducidos y con la instrucci&oacute;n que los escribe")],
+      "todos los textos que escribe el juego, pantalla a pantalla, traducidos y con la instrucci&oacute;n que los escribe"),
+     ("THE-PICTURES.html", "LOS-DIBUJOS.html", "The pictures", "Los dibujos",
+      "the four pages of video memory on each screen, every disk read with who does it, and the sprites",
+      "las cuatro p&aacute;ginas de la memoria de v&iacute;deo de cada pantalla, cada lectura del disco con qui&eacute;n la hace, y los sprites")],
     [("CURIOSITIES.html", "CURIOSIDADES.html", "Curiosities", "Curiosidades",
       "a disk check that always passes, a hidden one that changes the car, a brake that looks at the wrong "
       "wear and what is still not known",

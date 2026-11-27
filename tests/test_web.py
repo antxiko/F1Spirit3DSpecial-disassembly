@@ -33,7 +33,8 @@ OTROS_JUEGOS = (
 )
 
 PARES = [("THE-GAME.md", "EL-JUEGO.md"), ("THE-CIRCUITS.md", "LOS-CIRCUITOS.md"),
-         ("CURIOSITIES.md", "CURIOSIDADES.md"), ("UNDER-THE-HOOD.md", "POR-DENTRO.md")]
+         ("CURIOSITIES.md", "CURIOSIDADES.md"), ("UNDER-THE-HOOD.md", "POR-DENTRO.md"),
+         ("THE-MUSIC.md", "LA-MUSICA.md"), ("THE-TEXTS.md", "LOS-TEXTOS.md"), ("THE-PICTURES.md", "LOS-DIBUJOS.md")]
 
 
 def lee(ruta):

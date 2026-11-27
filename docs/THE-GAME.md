@@ -79,6 +79,12 @@ the lap, the lap time, the difference with the car ahead and the position.
 The road bends because the game **changes the horizontal scroll of the V9958 on every line** of the screen,
 and the landscape turns with it.
 
+A start in Spain, played from the grid: the lights and the first 20 seconds. The driver is an autopilot that
+only looks at the game's variables (the car's side, 0xC403, and the coming curve, 0xC41C) and does not change
+gear, so it does not go past about 80 km/h (tools/gif_carrera.py):
+
+<img src="imagenes/carrera.gif" alt="A start in Spain" width="512">
+
 ## The pits
 
 At the end of each lap, keeping to the right, the car goes into the pits. A menu of eight lines asks what to

@@ -79,6 +79,12 @@ Abajo del todo, la vuelta, el tiempo de la vuelta, la diferencia con el de delan
 La carretera se curva porque el juego **cambia el desplazamiento horizontal del V9958 en cada línea** de la
 pantalla, y el paisaje gira con ella.
 
+Una salida en España, jugada desde la parrilla: el semáforo y los primeros 20 segundos. Conduce un piloto
+automático que solo mira las variables del juego (el lado del coche, 0xC403, y la curva que viene, 0xC41C) y
+no cambia de marcha, así que no pasa de unos 80 km/h (tools/gif_carrera.py):
+
+<img src="../imagenes/carrera.gif" alt="Una salida en España" width="512">
+
 ## Los boxes
 
 Al final de cada vuelta, pegado a la derecha, el coche entra en boxes. Un menú de ocho líneas pregunta qué
