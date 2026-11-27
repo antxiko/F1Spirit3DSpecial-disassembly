@@ -99,7 +99,10 @@ PAGINAS = [
       "el disco de apertura, los modos, el coche y sus ajustes, la carrera y los boxes"),
      ("THE-CIRCUITS.html", "LOS-CIRCUITOS.html", "The circuits", "Los circuitos",
       "the 16 circuits of 1988, each with its map, its starting grid, its length, its record and its laps",
-      "los 16 circuitos de 1988, cada uno con su plano, su parrilla, su longitud, su r&eacute;cord y sus vueltas")],
+      "los 16 circuitos de 1988, cada uno con su plano, su parrilla, su longitud, su r&eacute;cord y sus vueltas"),
+     ("THE-MUSIC.html", "LA-MUSICA.html", "The music", "La m&uacute;sica",
+      "every tune on the three disks, with MSX-MUSIC and without it, recorded from openMSX",
+      "todas las m&uacute;sicas de los tres discos, con MSX-MUSIC y sin ella, grabadas de openMSX")],
     [("CURIOSITIES.html", "CURIOSIDADES.html", "Curiosities", "Curiosidades",
       "a disk check that always passes, a hidden one that changes the car, a brake that looks at the wrong "
       "wear and what is still not known",
