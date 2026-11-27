@@ -1,42 +1,60 @@
 # Los dibujos
 
-El juego es de mapa de bits (SCREEN 5 y, para los dibujos grandes, SCREEN 12 del MSX2+). Cada pantalla lee del disco sus dibujos y los deja en las **páginas de la memoria de vídeo que no se ven**, el almacén de donde el chip de vídeo copia cada pieza. Aquí están esos almacenes, sacados de ejecutar el juego (tools/f1run.py) y pintados con su paleta (tools/vram_paginas.py), recortados a lo que son dibujos: el resto de esas páginas son tablas y restos de la pantalla anterior. Los dos dibujos de SCREEN 12 están en El juego.
+El juego es de mapa de bits (SCREEN 5 y, para los dibujos grandes, SCREEN 12 del MSX2+). Cada pantalla lee del disco sus dibujos y los deja en las **páginas de la memoria de vídeo que no se ven**, el almacén de donde el chip de vídeo copia cada pieza. Aquí están esos almacenes, sacados de ejecutar el juego (tools/f1run.py): cada imagen son las cuatro páginas (0 y 1 arriba, 2 y 3 abajo) con **solo lo que ha escrito el programa de esa pantalla**; lo que queda de pantallas anteriores sale en negro (tools/vram_sello.py sella cada byte con el cuadro en que se escribió). El SCREEN 12 se pinta como YJK.
 
-## Los planos de los circuitos
+## El título del Game Disk A
 
-Los deja en la página 2 planos (juego2 0x20C2): lee cada uno del disco, lo descomprime en la página 1 y copia su trozo de 72 × 48 a su sitio de la tabla 0x2102. Aquí, quince en su rejilla.
+Arriba a la izquierda, el dibujo del coche en SCREEN 12, pintado como YJK; en SCREEN 12 la memoria va entrelazada y la mitad de sus bytes cae en la página 2 (en gris). Página 1: los trozos de la escena (el coche que pasa, el piloto) y la fuente. Página 3: el logotipo, © 1988 KONAMI y PUSH SPACE KEY.
 
-<img src="../imagenes/vram_planos.png" alt="Los planos de los circuitos" width="432">
+<img src="../imagenes/vram_titulo.png" alt="El título del Game Disk A" width="512">
 
-## Las piezas de los ajustes del coche
+## El disco de apertura
 
-Neumáticos, suspensión y la curva del par, en la página 2 (a su derecha hay piezas pisadas por otras); las manda dibujos (juego2 0x0C53) desde las listas de sectores del programa de los menús.
+La ficha de un Fórmula 1 de 1988 (turbo y atmosférico) que enseña la presentación, y en la página 1 las cifras y la fuente.
 
-<img src="../imagenes/vram_ajustes.png" alt="Las piezas de los ajustes del coche" width="304">
+<img src="../imagenes/vram_apertura.png" alt="El disco de apertura" width="512">
 
-## La ficha del disco de apertura
+## Los menús y los circuitos
 
-La ficha de un Fórmula 1 de 1988 (turbo y atmosférico), que manda dibujos (intro1 0x08C5).
+Página 0: la elección del circuito, a la vista. Página 2: los planos de los circuitos, que planos (juego2 0x20C2) descomprime en la página 1 y copia a su sitio. Páginas 1 y 3: LOADING, la fuente y el plano elegido.
 
-<img src="../imagenes/vram_ficha.png" alt="La ficha del disco de apertura" width="512">
+<img src="../imagenes/vram_menus.png" alt="Los menús y los circuitos" width="512">
 
-## La carretera
+## Las carrocerías
 
-La carretera en perspectiva que pinta pinta_carretera (carr3a 0x3032) en la página 1 con rayas de color; de aquí se copia, línea a línea, a la pantalla.
+Las cuatro carrocerías, turbo y atmosférica en dos colores, con sus fichas y el menú COLOR CHANGE / BODY CHANGE.
 
-<img src="../imagenes/vram_carretera.png" alt="La carretera" width="512">
+<img src="../imagenes/vram_carrocerias.png" alt="Las carrocerías" width="512">
 
-## El paisaje del circuito
+## Los ajustes del coche
 
-Las 16 piezas de 64 × 32 del paisaje, en la página 3, que pone paisaje (carr3a 0x26D2): las cuatro tiras de donde sale el horizonte que da la vuelta.
+Las piezas de la pantalla de ajustes: motor, neumáticos, suspensión, frenos, cambio, alerón y la curva del par. Algunas quedan pisadas a medias por las que se cargan después, y la franja de puntos sueltos de la página 1 son bytes que escribe el programa de los menús y que no forman ningún dibujo.
 
-<img src="../imagenes/vram_paisaje.png" alt="El paisaje del circuito" width="512">
+<img src="../imagenes/vram_ajustes.png" alt="Los ajustes del coche" width="512">
 
-## La fuente de los boxes
+## La carrera
 
-La fuente del sector 1 en tres colores, que pone fuentes_boxes (carr3b 0x74B6) en las filas 32-55 de la página 1.
+Página 0: lo que se ve, la carretera arriba y la cabina abajo. Página 1: la carretera en perspectiva que pinta pinta_carretera (carr3a 0x3032) y la fuente del marcador. Página 2: el cielo. Página 3: las 16 piezas del paisaje (paisaje, carr3a 0x26D2), de donde sale el horizonte que da la vuelta.
 
-<img src="../imagenes/vram_boxes_fuente.png" alt="La fuente de los boxes" width="480">
+<img src="../imagenes/vram_carrera.png" alt="La carrera" width="512">
+
+## Los boxes
+
+Página 0: los boxes, a la vista. Página 1: la fuente en tres colores (fuentes_boxes, carr3b 0x74B6), el coche con los mecánicos en sus posturas y los carteles.
+
+<img src="../imagenes/vram_boxes.png" alt="Los boxes" width="512">
+
+## El podio
+
+Página 1: la escena del ganador, a la vista. Página 2: los cuadros de su animación.
+
+<img src="../imagenes/vram_podio.png" alt="El podio" width="512">
+
+## El fin de la temporada
+
+La puesta de sol con el piloto sentado junto al coche y, en las páginas de abajo, los cuadros del sol que se esconde.
+
+<img src="../imagenes/vram_fin.png" alt="El fin de la temporada" width="512">
 
 ## Los sprites
 

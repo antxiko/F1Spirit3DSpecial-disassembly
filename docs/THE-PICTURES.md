@@ -1,42 +1,60 @@
 # The pictures
 
-The game is bitmapped (SCREEN 5 and, for the big pictures, the MSX2+'s SCREEN 12). Each screen reads its pictures from the disk and leaves them in the **video memory pages that are not on view**, the store the video chip copies each piece from. Here are those stores, taken from running the game (tools/f1run.py) and painted with their palette (tools/vram_paginas.py), cut down to what is pictures: the rest of those pages are tables and leftovers of the previous screen. The two SCREEN 12 pictures are in The game.
+The game is bitmapped (SCREEN 5 and, for the big pictures, the MSX2+'s SCREEN 12). Each screen reads its pictures from the disk and leaves them in the **video memory pages that are not on view**, the store the video chip copies each piece from. Here are those stores, taken from running the game (tools/f1run.py): each picture is the four pages (0 and 1 on top, 2 and 3 below) with **only what that screen's program has written**; what is left from earlier screens shows as black (tools/vram_sello.py stamps every byte with the frame it was written in). SCREEN 12 is painted as YJK.
 
-## The circuit maps
+## Game Disk A's title
 
-planos (juego2 0x20C2) leaves them on page 2: it reads each one from the disk, unpacks it on page 1 and copies its 72 × 48 piece to its place in table 0x2102. Here, fifteen in their grid.
+Top left, the car picture in SCREEN 12, painted as YJK; in SCREEN 12 the memory is interleaved and half its bytes fall on page 2 (in grey). Page 1: the pieces of the scene (the passing car, the driver) and the font. Page 3: the logo, © 1988 KONAMI and PUSH SPACE KEY.
 
-<img src="imagenes/vram_planos.png" alt="The circuit maps" width="432">
+<img src="imagenes/vram_titulo.png" alt="Game Disk A's title" width="512">
 
-## The pieces of the car settings
+## The opening disk
 
-Tyres, suspension and the torque curve, on page 2 (to their right, pieces overwritten by others); dibujos (juego2 0x0C53) sends them from the menu program's sector lists.
+The card of a 1988 Formula 1 (turbo and normally aspirated) the presentation shows, and on page 1 the digits and the font.
 
-<img src="imagenes/vram_ajustes.png" alt="The pieces of the car settings" width="304">
+<img src="imagenes/vram_apertura.png" alt="The opening disk" width="512">
 
-## The opening disk's card
+## The menus and the circuits
 
-The card of a 1988 Formula 1 (turbo and normally aspirated), sent by dibujos (intro1 0x08C5).
+Page 0: the circuit choice, on view. Page 2: the circuit maps, which planos (juego2 0x20C2) unpacks on page 1 and copies to their place. Pages 1 and 3: LOADING, the font and the chosen map.
 
-<img src="imagenes/vram_ficha.png" alt="The opening disk's card" width="512">
+<img src="imagenes/vram_menus.png" alt="The menus and the circuits" width="512">
 
-## The road
+## The bodies
 
-The road in perspective that pinta_carretera (carr3a 0x3032) paints on page 1 with coloured stripes; it is copied from here, line by line, to the screen.
+The four bodies, turbo and normally aspirated in two colours, with their cards and the COLOR CHANGE / BODY CHANGE menu.
 
-<img src="imagenes/vram_carretera.png" alt="The road" width="512">
+<img src="imagenes/vram_carrocerias.png" alt="The bodies" width="512">
 
-## The circuit's landscape
+## The car settings
 
-The 16 landscape pieces of 64 × 32, on page 3, put there by paisaje (carr3a 0x26D2): the four strips the wrapping horizon comes from.
+The pieces of the settings screen: engine, tyres, suspension, brakes, gearbox, wing and the torque curve. Some are half covered by the ones loaded later, and the strip of loose dots on page 1 is bytes the menu program writes there that make no picture.
 
-<img src="imagenes/vram_paisaje.png" alt="The circuit's landscape" width="512">
+<img src="imagenes/vram_ajustes.png" alt="The car settings" width="512">
 
-## The pits' font
+## The race
 
-The font from sector 1 in three colours, put on rows 32-55 of page 1 by fuentes_boxes (carr3b 0x74B6).
+Page 0: what you see, the road at the top and the cockpit at the bottom. Page 1: the road in perspective drawn by pinta_carretera (carr3a 0x3032) and the dashboard font. Page 2: the sky. Page 3: the 16 landscape pieces (paisaje, carr3a 0x26D2), where the wrapping horizon comes from.
 
-<img src="imagenes/vram_boxes_fuente.png" alt="The pits' font" width="480">
+<img src="imagenes/vram_carrera.png" alt="The race" width="512">
+
+## The pits
+
+Page 0: the pits, on view. Page 1: the font in three colours (fuentes_boxes, carr3b 0x74B6), the car with the mechanics in their postures and the billboards.
+
+<img src="imagenes/vram_boxes.png" alt="The pits" width="512">
+
+## The podium
+
+Page 1: the winner's scene, on view. Page 2: the frames of its animation.
+
+<img src="imagenes/vram_podio.png" alt="The podium" width="512">
+
+## The end of the season
+
+The sunset with the driver sitting by the car and, on the pages below, the frames of the setting sun.
+
+<img src="imagenes/vram_fin.png" alt="The end of the season" width="512">
 
 ## The sprites
 
