@@ -20,18 +20,18 @@ RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # lo que ha escrito el programa de esa pantalla (lo de antes, en negro), y el SCREEN 12 pintado como YJK.
 # (fichero, como se saco, titulo es, titulo en, texto es, texto en)
 PANTALLAS = [
-    ("vram_titulo", "vram_sello.py 2 ... titulo:690:p:y", "El título del Game Disk A", "Game Disk A's title",
+    ("vram_titulo", "vram_sello.py 2 ... titulo:690:p:y; la pagina 1 de t2300:2300 (la escena a la vista, para su paleta)", "El título del Game Disk A", "Game Disk A's title",
      "Arriba a la izquierda, el dibujo del coche en SCREEN 12, pintado como YJK; en SCREEN 12 la memoria va "
      "entrelazada y la mitad de sus bytes cae en la página 2 (en gris). Página 1: los trozos de la escena (el coche "
      "que pasa, el piloto) y la fuente. Página 3: el logotipo, © 1988 KONAMI y PUSH SPACE KEY.",
      "Top left, the car picture in SCREEN 12, painted as YJK; in SCREEN 12 the memory is interleaved and half its "
      "bytes fall on page 2 (in grey). Page 1: the pieces of the scene (the passing car, the driver) and the font. "
      "Page 3: the logo, © 1988 KONAMI and PUSH SPACE KEY."),
-    ("vram_apertura", "vram_sello.py 1 ... apertura:2930:p", "El disco de apertura", "The opening disk",
-     "La ficha de un Fórmula 1 de 1988 (turbo y atmosférico) que enseña la presentación, y en la página 1 las "
-     "cifras y la fuente.",
-     "The card of a 1988 Formula 1 (turbo and normally aspirated) the presentation shows, and on page 1 the digits "
-     "and the font."),
+    ("vram_apertura", "vram_sello.py 1 ... a2950:2950:p (con la ficha a la vista, para su paleta)", "El disco de apertura", "The opening disk",
+     "La ficha de un Fórmula 1 de 1988 (turbo y atmosférico) y el menú de los modos, como los enseña la "
+     "presentación, y en la página 1 las cifras y la fuente.",
+     "The card of a 1988 Formula 1 (turbo and normally aspirated) and the modes menu, as the presentation shows "
+     "them, and on page 1 the digits and the font."),
     ("vram_menus", "vram_sello.py 2 ... circuito:2890:p", "Los menús y los circuitos", "The menus and the circuits",
      "Página 0: la elección del circuito, a la vista. Página 2: los planos de los circuitos, que planos (juego2 "
      "0x20C2) descomprime en la página 1 y copia a su sitio. Páginas 1 y 3: LOADING, la fuente y el plano elegido.",

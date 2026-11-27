@@ -10,7 +10,7 @@ Arriba a la izquierda, el dibujo del coche en SCREEN 12, pintado como YJK; en SC
 
 ## El disco de apertura
 
-La ficha de un Fórmula 1 de 1988 (turbo y atmosférico) que enseña la presentación, y en la página 1 las cifras y la fuente.
+La ficha de un Fórmula 1 de 1988 (turbo y atmosférico) y el menú de los modos, como los enseña la presentación, y en la página 1 las cifras y la fuente.
 
 <img src="../imagenes/vram_apertura.png" alt="El disco de apertura" width="512">
 

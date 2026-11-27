@@ -10,7 +10,7 @@ Top left, the car picture in SCREEN 12, painted as YJK; in SCREEN 12 the memory 
 
 ## The opening disk
 
-The card of a 1988 Formula 1 (turbo and normally aspirated) the presentation shows, and on page 1 the digits and the font.
+The card of a 1988 Formula 1 (turbo and normally aspirated) and the modes menu, as the presentation shows them, and on page 1 the digits and the font.
 
 <img src="imagenes/vram_apertura.png" alt="The opening disk" width="512">
 
