@@ -2,7 +2,7 @@
 
 *(Also [in English](README.md).)*
 
-El desensamblado de **F-1 Spirit 3D Special** (Konami, 1988) para MSX2+: tres discos de 720 KB (Opening Disk,
+El desensamblado de **F-1 Spirit 3D Special** (Konami y Panasoft, 1988; RA005 / SW-M007) para MSX2+: tres discos de 720 KB (Opening Disk,
 Game Disk A y Game Disk B) con un cargador propio de Konami, sin MSX-DOS.
 
 - Los **19 módulos** de código se reensamblan byte a byte y con ellos salen **los tres discos enteros**

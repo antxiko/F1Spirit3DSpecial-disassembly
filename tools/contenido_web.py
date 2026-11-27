@@ -52,10 +52,10 @@ CIFRAS = {
 }
 
 PIE_LEGAL = {
-    "es": "<em>F-1 Spirit 3D Special</em> es un juego de Konami para MSX2+, de 1988, en tres discos de 720 KB. "
+    "es": "<em>F-1 Spirit 3D Special</em> es un juego de Konami y Panasoft para MSX2+, de 1988, en tres discos de 720 KB. "
           "Todos los derechos siguen siendo de sus titulares. Este trabajo es de preservaci&oacute;n, estudio y "
           "documentaci&oacute;n, y las im&aacute;genes de los discos no se distribuyen.",
-    "en": "<em>F-1 Spirit 3D Special</em> is a 1988 Konami game for the MSX2+, on three 720 KB disks. All rights "
+    "en": "<em>F-1 Spirit 3D Special</em> is a 1988 Konami and Panasoft game for the MSX2+, on three 720 KB disks. All rights "
           "remain with their holders. This is preservation, study and documentation work, and the disk images "
           "are not distributed.",
 }

@@ -1,6 +1,8 @@
 # El juego
 
-*F-1 Spirit 3D Special* es un juego de Fórmula 1 de Konami para **MSX2+**, de 1988: la carrera se ve desde
+*F-1 Spirit 3D Special* es un juego de Fórmula 1 para **MSX2+**, de 1988, hecho **a medias entre Konami y
+Panasoft** (la marca de software de Panasonic): por eso lleva dos números de catálogo, el **RA005** de Konami y
+el **SW-M007** de Panasoft. La carrera se ve desde
 detrás del coche, con la carretera dibujada en tres dimensiones. Viene en **tres discos de 720 KB**: el
 *Opening Disk*, que solo sirve de presentación, y dos discos de juego, el *Game Disk A* (los menús) y el
 *Game Disk B* (la carrera).
