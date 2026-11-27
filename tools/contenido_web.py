@@ -102,7 +102,10 @@ PAGINAS = [
       "los 16 circuitos de 1988, cada uno con su plano, su parrilla, su longitud, su r&eacute;cord y sus vueltas"),
      ("THE-MUSIC.html", "LA-MUSICA.html", "The music", "La m&uacute;sica",
       "every tune on the three disks, with MSX-MUSIC and without it, recorded from openMSX",
-      "todas las m&uacute;sicas de los tres discos, con MSX-MUSIC y sin ella, grabadas de openMSX")],
+      "todas las m&uacute;sicas de los tres discos, con MSX-MUSIC y sin ella, grabadas de openMSX"),
+     ("THE-TEXTS.html", "LOS-TEXTOS.html", "The texts", "Los textos",
+      "every text the game writes, screen by screen, with the instruction that writes it",
+      "todos los textos que escribe el juego, pantalla a pantalla, traducidos y con la instrucci&oacute;n que los escribe")],
     [("CURIOSITIES.html", "CURIOSIDADES.html", "Curiosities", "Curiosidades",
       "a disk check that always passes, a hidden one that changes the car, a brake that looks at the wrong "
       "wear and what is still not known",
