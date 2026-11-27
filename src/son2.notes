@@ -1,0 +1,1055 @@
+C 0x900F la espera tras el sonido 1
+C 0x901E la espera tras el sonido 1
+C 0x9026 el registro del canal 1
+C 0x9029 canal 1: su prioridad
+C 0x9035 el mezclador del PSG (R#7)
+C 0x9044 la cola de sonidos pedidos
+C 0x9059 la cola de sonidos pedidos
+C 0x907A el sonido que se arranca
+C 0x907E la tabla de los sonidos
+C 0x908B su cabecera: los canales
+C 0x9093 su cabecera: los punteros de los canales
+C 0x9097 su cabecera: los canales
+C 0x90A1 canal 1: su prioridad
+C 0x90AB su cabecera: los canales
+C 0x90B5 canal 2: su prioridad
+C 0x90BF su cabecera: los canales
+C 0x90C9 canal 3: su prioridad
+C 0x90D3 su cabecera: los canales
+C 0x90DD canal 4: su prioridad
+C 0x90E7 su cabecera: los canales
+C 0x90ED el registro del canal 4
+C 0x90F8 canal 5: su prioridad
+C 0x910B el sonido que se arranca
+C 0x9155 banderas: fundido, pausa, silencio
+C 0x9164 banderas: fundido, pausa, silencio
+C 0x9169 banderas: fundido, pausa, silencio
+C 0x916C canal 1: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9170 los modos guardados en la pausa
+C 0x9176 canal 1: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9179 canal 2: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x917D los modos guardados en la pausa
+C 0x9187 canal 2: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x918A canal 3: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x918E los modos guardados en la pausa
+C 0x9194 canal 3: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9198 banderas: fundido, pausa, silencio
+C 0x9208 el mezclador del PSG (R#7)
+C 0x920E banderas: fundido, pausa, silencio
+C 0x9216 banderas: fundido, pausa, silencio
+C 0x921E banderas: fundido, pausa, silencio
+C 0x9226 banderas: fundido, pausa, silencio
+C 0x9234 el canal que se toca (un bit)
+C 0x9237 el registro del canal 1
+C 0x9240 el canal que se toca (un bit)
+C 0x9243 el registro del canal 2
+C 0x924C el canal que se toca (un bit)
+C 0x924F el registro del canal 3
+C 0x9258 el canal que se toca (un bit)
+C 0x925B el registro del canal 4
+C 0x9264 el canal que se toca (un bit)
+C 0x9267 el registro del canal 5
+C 0x926F el sonido que toca (0 = libre)
+C 0x9276 el canal que se toca (un bit)
+C 0x928F el mezclador del PSG (R#7)
+C 0x92B2 banderas del ruido y de la envolvente del PSG
+C 0x92CA la espera hasta la nota siguiente
+C 0x92D0 el puntero de la partitura
+C 0x92D3 el puntero de la partitura (alto)
+C 0x92E8 el modo de nota (normal, ligada, lista)
+C 0x92EF el modo de nota (normal, ligada, lista)
+C 0x92F6 el modo de nota (normal, ligada, lista)
+C 0x9303 la unidad de tiempo
+C 0x930D la espera hasta la nota siguiente
+C 0x931A el modo de nota (normal, ligada, lista)
+C 0x932E la octava
+C 0x9339 el periodo de la nota
+C 0x933C el periodo de la nota (alto)
+C 0x933F el volumen del canal
+C 0x9342 banderas: fundido, pausa, silencio
+C 0x934A el volumen de la nota
+C 0x934D el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9352 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9355 banderas: fundido, pausa, silencio
+C 0x935D el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9365 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x936A el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x937A el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9388 banderas: vibrato, ligado, lista, desafinado
+C 0x938F banderas: vibrato, ligado, lista, desafinado
+C 0x939D el periodo de la nota
+C 0x93A0 el periodo de la nota (alto)
+C 0x93AC el periodo de la nota
+C 0x93BC el periodo de la nota (alto)
+C 0x93C6 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x93D1 el volumen de la nota
+C 0x93D4 el volumen de la nota
+C 0x93D7 banderas: fundido, pausa, silencio
+C 0x93DF el volumen de la nota
+C 0x93E5 el modo de nota (normal, ligada, lista)
+C 0x93ED la espera de la nota de la lista
+C 0x93F0 la espera hasta la nota siguiente
+C 0x93F4 el modo de nota (normal, ligada, lista)
+C 0x940A el modo de nota (normal, ligada, lista)
+C 0x9411 el modo de nota (normal, ligada, lista)
+C 0x9415 el modo de nota (normal, ligada, lista)
+C 0x9419 la espera de la nota de la lista
+C 0x941C la espera de la lista
+C 0x9420 donde sigue la lista
+C 0x9423 donde sigue la lista (alto)
+C 0x9426 banderas: vibrato, ligado, lista, desafinado
+C 0x942B el modo de nota (normal, ligada, lista)
+C 0x9432 el modo de nota (normal, ligada, lista)
+C 0x9439 el modo de nota (normal, ligada, lista)
+C 0x9440 la octava (copia)
+C 0x944D las listas de notas
+C 0x9451 las listas de notas
+C 0x9455 la octava (copia)
+C 0x9460 las listas de notas
+C 0x9464 las listas de notas
+C 0x9468 la octava (copia)
+C 0x9474 las listas de notas
+C 0x9478 las listas de notas
+C 0x947F banderas: vibrato, ligado, lista, desafinado
+C 0x9483 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x948A el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x948E banderas: fundido, pausa, silencio
+C 0x9495 banderas de la envolvente de volumen
+C 0x9499 el canal que se toca (un bit)
+C 0x94A0 banderas: fundido, pausa, silencio
+C 0x94A5 banderas: fundido, pausa, silencio
+C 0x94A8 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x94AC banderas de la envolvente de volumen
+C 0x94B1 banderas de la envolvente de volumen
+C 0x94B5 el sentido del vibrato
+C 0x94B8 la cuenta del vibrato
+C 0x94BB banderas y cuenta del fundido del canal
+C 0x94BF banderas y cuenta del fundido del canal
+C 0x94C3 la cuenta de la envolvente de volumen
+C 0x94C6 envolvente: los pasos hechos
+C 0x94C9 banderas de la envolvente de volumen
+C 0x94CD el volumen de la nota
+C 0x94D0 banderas: vibrato, ligado, lista, desafinado
+C 0x94D7 el volumen del canal
+C 0x94DE el volumen que se escribe
+C 0x94E1 banderas y cuenta del fundido del canal
+C 0x94E5 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x94EA banderas y cuenta del fundido del canal
+C 0x94F0 banderas y cuenta del fundido del canal
+C 0x94F4 banderas y cuenta del fundido del canal
+C 0x94F8 banderas de la envolvente de volumen
+C 0x94FD banderas de la envolvente de volumen
+C 0x9503 banderas de la envolvente de volumen
+C 0x9509 banderas de la envolvente de volumen
+C 0x950D banderas de la envolvente de volumen
+C 0x9512 banderas: fundido, pausa, silencio
+C 0x951D banderas de la envolvente de volumen
+C 0x9521 banderas de la envolvente de volumen
+C 0x9526 banderas de la envolvente de volumen
+C 0x952A banderas de la envolvente de volumen
+C 0x952E banderas de la envolvente de volumen
+C 0x9532 el volumen al soltar
+C 0x9535 el volumen que se escribe
+C 0x9538 banderas de la envolvente de volumen
+C 0x953F banderas: vibrato, ligado, lista, desafinado
+C 0x9546 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x954D banderas: vibrato, ligado, lista, desafinado
+C 0x9554 banderas de la envolvente de volumen
+C 0x955B banderas y cuenta del fundido del canal
+C 0x9562 banderas: fundido, pausa, silencio
+C 0x9568 el modo de nota (normal, ligada, lista)
+C 0x956E banderas y cuenta del fundido del canal
+C 0x9573 banderas y cuenta del fundido del canal
+C 0x9578 banderas y cuenta del fundido del canal
+C 0x957B el volumen que se escribe
+C 0x957F el volumen que se escribe
+C 0x9583 el volumen que se escribe
+C 0x9587 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x958C el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9593 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x959A el periodo de la nota
+C 0x959D el periodo de la nota (alto)
+C 0x95A0 la cuenta del deslizamiento
+C 0x95A5 el paso del deslizamiento
+C 0x95B3 el periodo que se escribe
+C 0x95B6 el periodo que se escribe (alto)
+C 0x95B9 el paso del deslizamiento
+C 0x95CA el periodo que se escribe
+C 0x95CD el periodo que se escribe (alto)
+C 0x95D0 la cuenta del deslizamiento
+C 0x95D3 la cuenta del deslizamiento
+C 0x95DB el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x95E2 el periodo de la nota
+C 0x95E5 el periodo de la nota (alto)
+C 0x95E8 la cuenta del deslizamiento
+C 0x95ED el paso del deslizamiento
+C 0x95F8 el periodo que se escribe
+C 0x95FB el periodo que se escribe (alto)
+C 0x95FE el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9603 el periodo que se escribe
+C 0x9606 el periodo que se escribe (alto)
+C 0x960B el paso del deslizamiento
+C 0x960F el periodo que se escribe
+C 0x9612 el periodo que se escribe (alto)
+C 0x9615 la cuenta del deslizamiento
+C 0x9618 la cuenta del deslizamiento
+C 0x961D el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9621 el periodo de la nota
+C 0x9624 el periodo de la nota (alto)
+C 0x9627 el periodo que se escribe
+C 0x962A el periodo que se escribe (alto)
+C 0x962D la cuenta del deslizamiento (inicial)
+C 0x9630 la cuenta del deslizamiento
+C 0x9634 la espera de la lista
+C 0x9638 donde sigue la lista
+C 0x963B donde sigue la lista (alto)
+C 0x9644 el modo de nota (normal, ligada, lista)
+C 0x964C banderas: vibrato, ligado, lista, desafinado
+C 0x9651 el volumen que se escribe
+C 0x9654 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9659 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x965D el periodo de la nota
+C 0x9660 el periodo de la nota (alto)
+C 0x9663 banderas: vibrato, ligado, lista, desafinado
+C 0x966A el desafinado
+C 0x9673 el periodo que se escribe
+C 0x9676 el periodo que se escribe (alto)
+C 0x967A la cuenta del vibrato
+C 0x967D la cuenta del vibrato
+C 0x9680 banderas: vibrato, ligado, lista, desafinado
+C 0x968D el retraso del vibrato
+C 0x9691 la cuenta del vibrato
+C 0x9695 banderas: vibrato, ligado, lista, desafinado
+C 0x969C cada cuantos cuadros el vibrato
+C 0x96A0 el periodo que se escribe
+C 0x96A3 el periodo que se escribe (alto)
+C 0x96A6 cuanto vibra
+C 0x96A9 el sentido del vibrato
+C 0x96AD el sentido del vibrato
+C 0x96C4 el periodo que se escribe
+C 0x96C7 el periodo que se escribe (alto)
+C 0x96CA la cuenta del vibrato
+C 0x96CF el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x96D7 el volumen que se escribe
+C 0x96DB el volumen que se escribe
+C 0x96DE la cuenta de la envolvente de volumen
+C 0x96E1 la cuenta de la envolvente de volumen
+C 0x96E4 envolvente: cuando se suelta
+C 0x96E7 la espera hasta la nota siguiente
+C 0x96ED banderas de la envolvente de volumen
+C 0x96F4 banderas de la envolvente de volumen
+C 0x96FB banderas de la envolvente de volumen
+C 0x9705 el volumen de la nota
+C 0x9709 banderas de la envolvente de volumen
+C 0x970D el volumen de la nota
+C 0x9710 la cuenta de la envolvente de volumen
+C 0x971A el volumen minimo
+C 0x9723 el volumen minimo
+C 0x9728 envolvente: subida
+C 0x972C la cuenta de la envolvente de volumen
+C 0x9730 banderas de la envolvente de volumen
+C 0x9735 banderas de la envolvente de volumen
+C 0x973D envolvente: bajada
+C 0x9746 el volumen minimo
+C 0x974C envolvente: los pasos hechos
+C 0x974F envolvente: los pasos hechos
+C 0x9752 envolvente: cuantos pasos
+C 0x9755 la cuenta de la envolvente de volumen
+C 0x975A banderas de la envolvente de volumen
+C 0x975F el volumen minimo
+C 0x9764 envolvente: bajada
+C 0x976D el volumen minimo
+C 0x9773 el volumen minimo
+C 0x9778 envolvente: cuantos pasos
+C 0x977C banderas de la envolvente de volumen
+C 0x9781 envolvente: cuando se suelta
+C 0x9784 la espera hasta la nota siguiente
+C 0x978F el volumen minimo
+C 0x9796 el volumen minimo
+C 0x979B banderas de la envolvente de volumen
+C 0x97A0 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x97A8 el volumen que se escribe
+C 0x97AC el volumen que se escribe
+C 0x97AF la cuenta de la envolvente de volumen
+C 0x97B2 la cuenta de la envolvente de volumen
+C 0x97B5 banderas de la envolvente de volumen
+C 0x97BB banderas de la envolvente de volumen
+C 0x97C5 banderas y cuenta del fundido del canal
+C 0x97CA banderas de la envolvente de volumen
+C 0x97D1 envolvente: cuantos pasos
+C 0x97D5 banderas y cuenta del fundido del canal
+C 0x97D9 la fraccion del volumen
+C 0x97DE banderas y cuenta del fundido del canal
+C 0x97E3 el paso de la fraccion
+C 0x97E8 el volumen minimo
+C 0x97ED el volumen minimo
+C 0x97F0 envolvente: los pasos hechos
+C 0x97FC la fraccion del volumen
+C 0x9805 el volumen minimo
+C 0x980B la fraccion del volumen
+C 0x981B el volumen minimo
+C 0x9820 banderas y cuenta del fundido del canal
+C 0x9825 envolvente: bajada
+C 0x9829 banderas de la envolvente de volumen
+C 0x982D banderas y cuenta del fundido del canal
+C 0x9831 la cuenta de la envolvente de volumen
+C 0x9836 el volumen minimo
+C 0x983D la fraccion del volumen
+C 0x9840 el volumen minimo
+C 0x9846 envolvente: cuando se suelta
+C 0x984A banderas y cuenta del fundido del canal
+C 0x984E la fraccion del volumen
+C 0x9853 banderas y cuenta del fundido del canal
+C 0x9858 banderas y cuenta del fundido del canal
+C 0x985E envolvente: los pasos hechos
+C 0x9868 la fraccion del volumen
+C 0x987D banderas y cuenta del fundido del canal
+C 0x9883 envolvente: los pasos hechos
+C 0x9889 envolvente: bajada
+C 0x988D banderas de la envolvente de volumen
+C 0x9891 banderas y cuenta del fundido del canal
+C 0x9895 la cuenta de la envolvente de volumen
+C 0x989A la fraccion del volumen
+C 0x98A2 la octava (copia)
+C 0x98A9 el puntero de la partitura
+C 0x98AC el puntero de la partitura (alto)
+C 0x98B0 la cuenta del fundido
+C 0x98B3 el fundido: cada cuantos cuadros
+C 0x98C6 banderas: fundido, pausa, silencio
+C 0x98CC la cuenta del fundido
+C 0x98D5 el registro del canal 1
+C 0x98D9 banderas: fundido, pausa, silencio
+C 0x98F9 canal 1: el volumen que se escribe
+C 0x98FC canal 1: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9902 los modos guardados en la pausa
+C 0x9908 canal 1: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x990C canal 2: el volumen que se escribe
+C 0x990F canal 2: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x991A los modos guardados en la pausa
+C 0x991E los modos guardados en la pausa
+C 0x9924 canal 2: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9928 canal 3: el volumen que se escribe
+C 0x992B canal 3: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9931 que canal suena por el B y por el C
+C 0x9937 canal 3: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x993D el registro del canal 1
+C 0x994B banderas: fundido, pausa, silencio
+C 0x9952 banderas: fundido, pausa, silencio
+C 0x9983 lo que va de fundido
+C 0x9991 la cuenta del fundido
+C 0x999E banderas: fundido, pausa, silencio
+C 0x99A3 la cuenta del fundido
+C 0x99D1 banderas del ruido y de la envolvente del PSG
+C 0x99D4 el canal que se toca (un bit)
+C 0x99E9 que canal suena por el B y por el C
+C 0x99EC el canal que se toca (un bit)
+C 0x9A07 el registro del canal 3
+C 0x9A0F el registro del canal 2
+C 0x9A81 el canal que se toca (un bit)
+C 0x9A86 banderas del ruido y de la envolvente del PSG
+C 0x9A90 banderas del ruido y de la envolvente del PSG
+C 0x9A9A banderas del ruido y de la envolvente del PSG
+C 0x9AA6 el canal que se toca (un bit)
+C 0x9AAF el periodo del ruido del canal 4
+C 0x9AB2 banderas del ruido y de la envolvente del PSG
+C 0x9AB9 banderas del ruido y de la envolvente del PSG
+C 0x9ABD el periodo del ruido de los otros
+C 0x9AC0 banderas del ruido y de la envolvente del PSG
+C 0x9AC7 banderas del ruido y de la envolvente del PSG
+C 0x9AD2 la forma de la envolvente (R#13)
+C 0x9AD5 banderas del ruido y de la envolvente del PSG
+C 0x9AE2 el periodo de la envolvente, alto (R#12)
+C 0x9AE5 banderas del ruido y de la envolvente del PSG
+C 0x9AF2 el periodo de la envolvente, bajo (R#11)
+C 0x9AF5 banderas del ruido y de la envolvente del PSG
+C 0x9B02 banderas del ruido y de la envolvente del PSG
+C 0x9E13 que canal suena por el B y por el C
+C 0x9E18 canal 3: su prioridad
+C 0x9E1C canal 4: su prioridad
+C 0x9E27 canal 2: su prioridad
+C 0x9E2B canal 5: su prioridad
+C 0x9E45 canal 1: el periodo que se escribe
+C 0x9E4B que canal suena por el B y por el C
+C 0x9E5C canal 2: el volumen que se escribe
+C 0x9E5F canal 2: el periodo que se escribe
+C 0x9E68 canal 5: el periodo que se escribe
+C 0x9E6E que canal suena por el B y por el C
+C 0x9E7F canal 3: el volumen que se escribe
+C 0x9E82 canal 3: el periodo que se escribe
+C 0x9E89 canal 4: el periodo que se escribe
+C 0x9EAE banderas del ruido y de la envolvente del PSG
+C 0x9EBA el periodo del ruido del canal 4
+C 0x9ECE el periodo del ruido de los otros
+C 0x9ED8 banderas del ruido y de la envolvente del PSG
+C 0x9EE0 el periodo de la envolvente, bajo (R#11)
+C 0x9EEE el periodo de la envolvente, alto (R#12)
+C 0x9EFC la forma de la envolvente (R#13)
+C 0x9F06 canal 1: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9F11 que canal suena por el B y por el C
+C 0x9F16 canal 2: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9F1C canal 5: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9F27 que canal suena por el B y por el C
+C 0x9F2C canal 3: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9F32 canal 4: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9F40 el mezclador del PSG (R#7)
+C 0x9F5C la cuenta de cuadros del motor
+C 0x9F60 las revoluciones
+C 0x9F74 la cuenta del motor a bajas vueltas
+C 0x9F7C la cuenta del motor
+C 0x9F8B la cuenta del motor
+C 0x9F91 el motor: tramo de revoluciones
+C 0x9F94 las revoluciones (copia)
+C 0x9FAA el motor: periodo base
+C 0x9FC2 el motor: periodo base
+C 0x9FC9 el motor: tramo de revoluciones
+C 0x9FD7 el motor: tramo de revoluciones
+C 0x9FF5 el motor: periodo base
+C 0xA020 el motor: periodo 1
+C 0xA026 el motor: periodo 1
+C 0xA02B el motor: periodo 2
+C 0xA02E el motor: periodo 1
+C 0xA035 el motor: periodo 3
+C 0xA038 el motor: periodo 1
+C 0xA03D el motor: periodo 4
+C 0xA041 la carrera en marcha?
+C 0xA052 banderas del ruido y de la envolvente del PSG
+C 0xA057 canal 1: su prioridad
+C 0xA05A canal 1: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0xA05E la cuenta del motor
+C 0xA067 el motor: periodo 3
+C 0xA06B canal 1: el periodo que se escribe
+C 0xA06F canal 1: el periodo que se escribe (alto)
+C 0xA073 el motor: periodo 4
+C 0xA077 canal 1: el periodo que se escribe
+C 0xA07B canal 1: el periodo que se escribe (alto)
+C 0xA07F el motor: tramo de revoluciones
+C 0xA08C la cuenta del motor
+C 0xA097 canal 1: el volumen que se escribe
+C 0xA09D canal 1: el volumen que se escribe
+C 0xA0A3 canal 1: el volumen que se escribe
+C 0xA0A7 el registro del canal 1
+C 0xA0AB su prioridad
+C 0xA0AF el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0xA0B4 la carrera en marcha?
+C 0xA0BD canal 2: su prioridad
+C 0xA0C0 canal 2: el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0xA0C9 la cuenta del motor
+C 0xA0D2 el motor: periodo 1
+C 0xA0D6 canal 2: el periodo que se escribe
+C 0xA0DA canal 2: el periodo que se escribe (alto)
+C 0xA0DE el motor: periodo 2
+C 0xA0E2 canal 2: el periodo que se escribe
+C 0xA0E6 canal 2: el periodo que se escribe (alto)
+C 0xA0EA el motor: tramo de revoluciones
+C 0xA0F7 la cuenta del motor
+C 0xA102 canal 2: el volumen que se escribe
+C 0xA108 canal 2: el volumen que se escribe
+C 0xA10E canal 2: el volumen que se escribe
+C 0xA112 el registro del canal 2
+C 0xA116 su prioridad
+C 0xA11A el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0xA11F la carrera en marcha?
+C 0xA127 el registro del canal 3
+C 0xA12B su prioridad
+C 0xA12F el modo PSG (tono/ruido), la envolvente y el deslizamiento
+L 0x9000 entrada_inicia  0x9000: prepara el sonido (0x9026)
+L 0x9003 entrada_pide  0x9003: pide el sonido A (0x9017)
+L 0x9006 entrada_cuadro  0x9006, una vez por cuadro: atiende la cola (0x9057), la espera 0xC0A6 y toca (0x9208)
+L 0x9009 cuadro_sigue  la espera y a tocar
+L 0x900F baja_c0a6  0xC0A6 - 1 si no es 0
+L 0x9017 pide  A = el sonido; el 1 pone ademas 0xC0A6 = 2; a la cola (0x903E)
+L 0x9026 inicia  variables a 0 (0xBD00-0xBFFF) y R#7 = 0xBF (los tonos apagados)
+L 0x903E a_la_cola  mete A en el primer hueco de la cola de 8 (0xC091-0xC098); llena, se pierde
+L 0x9052 en_cola  aqui
+L 0x9057 atiende_cola  cada peticion de la cola se borra y se arranca (0x906F)
+L 0x9065 arranca_cola  la quita de la cola y la arranca
+L 0x906F arranca  el sonido C: 0x80 fundido (0x9155), 0x81 pausa (0x9198); los demas: su cabecera (tabla 0xA85D, 12 bytes a 0xBE06): un bit por canal en 0xBE06, la prioridad en 0xBE07 y un puntero por canal; el canal 5 libre deja su parte al 4 (0x90FE)
+L 0x90AB arr_canal2  canal 2
+L 0x90BF arr_canal3  canal 3
+L 0x90D3 arr_canal4  canal 4
+L 0x90DB arr_canal4b  toma el canal 4
+L 0x90E7 arr_canal5  canal 5: si el 4 esta libre, la parte va al 4
+L 0x90FE al_canal4  el canal 4 en lugar del 5
+L 0x9105 toma_canal  si la prioridad A no es menor que la del canal (HL): +1 prioridad, +0 el sonido, +2/+3 su puntero (de IX) y 48 bytes de la plantilla 0x9125 desde +4
+D 0x9125 0x9155 plantilla_canal  los 48 bytes con que empieza el registro de un canal (desde +4)
+L 0x9155 cod_80  0x80: el fundido de salida (0xBE04 bit 3; bit 1 decide si sigue la pausa) y los modos de los canales 1-3 recuperados de 0xBE20
+L 0x9160 cod_80b  bits de 0xBE04 y los modos
+L 0x9198 cod_81  0x81: pausa (0xBE04 bit 1, sin bit 6)
+D 0x91A0 0x9208 resto_91a0  104 bytes de codigo sin referencia: dos rutinas que guardan y recuperan los modos de los canales 1-3 (nibbles de +0xD) segun 0xBE04; parecen otra version de la pausa
+L 0x9208 toca  cada cuadro: R#7, la pausa (0x928D), el fundido (0x98B0, 0x9991), el PSG (0x9E13), el motor (0x9F5C) y los 5 canales (0xBE18 = su bit); un canal libre de los 1-3 deja sonar el motor
+L 0x926F canal  un canal: si suena, 0x92CA; libre: el 1 y el 2 tocan el motor (0xA041, 0xA0B4), el 3 se calla (0xA11F)
+L 0x9287 canal2_motor  el motor en el canal 2
+L 0x928A canal3_libre  el canal 3 libre
+L 0x928D en_pausa  en pausa: R#7 = 0xBF (todo callado) y la envolvente fuera
+D 0x9295 0x92B2 resto_9295  29 bytes de codigo saltados por el jp de 0x9292: callaba los canales 1-3 (0x92BD) y marcaba 0xBE04 bit 4
+L 0x92B2 pausa_psg  la envolvente fuera y el PSG escrito
+D 0x92BD 0x92CA resto_92bd  13 bytes de codigo que solo llama lo saltado: volumen 0 y modo sin tono ni ruido
+L 0x92CA canal_paso  cuando se acaba la espera (+4) lee codigos (0xD0 o mas, 0x9A17), 0xFF (fin, 0x99A9) y una nota (0x92E8); si no, entre notas (0x953F)
+L 0x92D6 lee_partitura  el byte siguiente
+L 0x92E8 nota  segun +9: normal (0x92FF), ligada (0x937A) o una lista (0x93F4)
+L 0x92FF nota_normal  la nota (byte alto) y su largo (byte bajo x +0x14); 12 o mas es silencio (0x9365); el periodo de la tabla 0x936E por la octava (+0x16); el volumen con el fundido (0x997C) y a sonar (0x947C)
+L 0x930A largo_por  largo x la unidad
+L 0x930D pon_espera  +4
+L 0x9336 por_octava  el periodo / 2 por octava
+L 0x9339 pon_periodo  +0x10/+0x11
+L 0x9365 silencio  sin tono ni ruido
+D 0x936E 0x937A tabla_periodos  los periodos del PSG de las 12 notas (octava mas grave)
+L 0x937A nota_ligada  una frecuencia dada en el dato en lugar de una nota, o solo el volumen
+L 0x93AC solo_frec  solo la frecuencia
+L 0x93B2 solo_vol  el volumen del byte alto
+L 0x93C2 vol_bajo  el volumen del byte bajo
+L 0x93C6 pon_vol  +2 (o 0x12 con envolvente); a +0x12
+L 0x93CF pon_vol2  + 2
+L 0x93D4 vol_fundido_l  con fundido, el volumen baja (0x997C)
+L 0x93E5 sigue  el puntero y la espera (+0x13)
+L 0x93F4 nota_lista  una lista de notas (tabla 0x942B, todas a 0xA134) que se toca dentro de la nota
+L 0x940A lista_toca  una nota de la lista; guarda donde sigue (+0x17/+0x18) y la espera (+0x19)
+L 0x942B tabla_listas  HL = 0xA134 (las seis ramas dan lo mismo)
+L 0x9440 lista_a  HL = 0xA134
+L 0x944D lista_b  HL = 0xA134
+L 0x9451 lista_c  HL = 0xA134
+L 0x9455 lista2  HL = 0xA134
+L 0x9460 lista2a  HL = 0xA134
+L 0x9464 lista2b  HL = 0xA134
+L 0x9468 lista3  HL = 0xA134
+L 0x9474 lista3a  HL = 0xA134
+L 0x9478 lista3b  HL = 0xA134
+L 0x947C a_sonar  el periodo (0x965D), la envolvente de volumen desde el principio y el volumen (+0xC); con la nota soltada antes (+0x2B), el volumen de soltar (+0x25)
+L 0x948E a_sonar2  con fundido de entrada
+L 0x94A8 a_sonar3  la envolvente desde el principio
+L 0x94DE a_sonar4  el volumen
+L 0x94FD a_sonar5  segun la envolvente
+L 0x950D a_sonar6  en subida?
+L 0x9521 a_sonar7  sin subir
+L 0x9526 a_sonar8  soltada: el volumen de soltar
+L 0x9532 vol_soltar  +0xC = +0x25
+L 0x953D cero  A = 0
+L 0x953F entre_notas  sin nota nueva: la lista (0x9634), el deslizamiento (0x9587), el vibrato (0x967A), la envolvente de volumen (0x96CF, 0x97A0) y, con fundido, el volumen baja uno cada 11 cuadros
+L 0x9587 desliza  el deslizamiento del periodo (+0x27 cada paso, +0x28 pasos), hacia arriba o hacia abajo
+L 0x95A3 desliza_suma  sube
+L 0x95AE desliza_paso  un paso
+L 0x95B3 desliza_baja  baja
+L 0x95C9 desliza_baja2  el alto - 1
+L 0x95CA desliza_pon  +0xA/+0xB
+L 0x95DB desliza_otro  el otro sentido
+L 0x95EB desliza_resta  resta
+L 0x95F6 desliza_paso2  un paso
+L 0x95F8 desliza_fin  el periodo y bit 5
+L 0x9603 desliza_sube  sube
+L 0x961D desliza_vuelve  acabado: el periodo de la nota y la cuenta otra vez
+L 0x9634 lista_sigue  la nota siguiente de la lista cuando acaba su espera; 0xFF fin
+L 0x964C lista_fin  fin de la lista: volumen 0
+L 0x965D pon_frec  +0xA/+0xB = el periodo (+0x10/+0x11) + el desafinado (+0x26) si lo hay
+L 0x9673 pon_frec2  +0xA/+0xB
+L 0x967A vibrato  cada +0x1B cuadros (tras +0x1A de retraso) el periodo sube o baja +0x1C, alternando
+L 0x969C vibrato2  la cuenta
+L 0x96A0 vibrato3  arriba o abajo
+L 0x96BE vibrato_baja  baja
+L 0x96C4 vibrato_pon  +0xA/+0xB
+L 0x96CF envolvente  la envolvente de volumen (0x96DB), salvo con la envolvente del PSG
+L 0x96DB env_paso  un paso: sube hasta el volumen de la nota (+0x12), baja hasta el minimo (+0x2A) y se suelta segun +0x24
+L 0x9702 env_sube  sube
+L 0x9715 env_baja  baja
+L 0x9723 env_minimo  el minimo
+L 0x9727 env_baja2  hasta +0x21
+L 0x9735 env_sostiene  sostenida
+L 0x975F env_minimo2  el minimo
+L 0x9764 env_baja3  baja por pasos
+L 0x9773 env_minimo3  el minimo
+L 0x9776 env_baja4  hasta +0x23
+L 0x9781 env_suelta  soltada
+L 0x978A env_suelta2  baja
+L 0x9796 env_minimo4  el minimo
+L 0x9799 env_pon  E
+L 0x979B env_soltada  +0xF bit 5
+L 0x97A0 envolvente2  la otra envolvente (fraccionaria, +0x2E), salvo con la del PSG
+L 0x97AC env2_paso  un paso
+L 0x97C5 env2_baja  baja con fraccion
+L 0x97ED env2_minimo  el minimo
+L 0x97F0 env2_guarda  +0x20
+L 0x97F8 env2_resta  resta
+L 0x9814 env2_vol  el volumen entero
+L 0x9820 env2_tope  al minimo
+L 0x9824 env2_fin  acabado?
+L 0x9836 env2_minimo2  el minimo
+L 0x9846 env2_sube  sube con fraccion
+L 0x9863 env2_sube2  en los 4 bits altos
+L 0x9867 env2_suma  suma
+L 0x9876 env2_vol2  el volumen entero
+L 0x987C env2_pon  E
+L 0x9888 env2_fin2  acabado?
+L 0x988D env2_acaba  acabado
+L 0x989A env2_maximo  15
+L 0x98A2 env2_marca  +0x30 bit 3
+L 0x98A8 avanza  el puntero (+2/+3) = HL + 1
+L 0x98B0 fundido  cada 0xBE12 cuadros un paso (0xBE15); a los 0xBE13 pasos, acabado y los canales callados
+L 0x98F8 fundido_calla  los canales 1-3 callados y sus modos guardados en 0xBE20
+L 0x9956 calla2  el registro del canal IX a 0
+L 0x997C vol_fundido  E = el volumen - lo que va de fundido (0xBE15), sin bajar de 0; con la envolvente del PSG, 0
+L 0x998E vol_cero  E = 0
+L 0x9991 fundido_entra  el otro fundido (0xBE04 bit 5): cada 16 cuadros, 0xBE15 - 1; a 0, acabado
+L 0x99A9 calla  fin del canal IX: su registro a 0 y fuera el ruido y la envolvente; 0xBE21 segun el canal
+L 0x99E6 calla_ruido  el ruido fuera
+L 0x99E9 calla_bc  que canal suena por el B o el C (0xBE21)
+L 0x9A04 calla_bc4  el canal 3
+L 0x9A07 calla_bc8  el canal 4: si el 3 suena
+L 0x9A0F calla_bc10  el canal 5: si el 2 suena
+L 0x9A17 codigo  un codigo de la partitura: 0xD0-0xDF por la tabla 0x9CAF, 0xE0-0xFE por la tabla 0x9A2C
+D 0x9A2C 0x9A6A tabla_codigos  31 rutinas de los codigos 0xE0-0xFE
+L 0x9A6A cod_e0  0xE0 y 0xE2: el modo del PSG (+0xD, 2 bits) y la espera (+0x13)
+L 0x9A6B modo_psg  el modo y la espera
+L 0x9A80 cod_e1  0xE1 y 0xE3: igual, y el ruido en marcha (0xBE1B: bit 0 en el canal 4, bit 2 en los demas)
+L 0x9A81 cod_e1b  el ruido
+L 0x9A96 ruido_otro  para los demas
+L 0x9AA0 cod_e4  0xE4: el periodo del ruido (5 bits): 0xBE19 en el canal 4, 0xBE1A en los demas
+L 0x9AA1 cod_e4b  el periodo
+L 0x9ABD ruido_otro2  0xBE1A
+L 0x9ACB cod_e5  0xE5: la envolvente del PSG: forma (0xBE1C), periodo alto (0xBE1E) y bajo (0xBE1D)
+L 0x9ACC cod_e5b  la forma
+L 0x9ADF cod_e6  0xE6: el periodo alto y el bajo de la envolvente
+L 0x9AE0 cod_e6b  el alto
+L 0x9AEF cod_e7  0xE7: el periodo bajo de la envolvente, y con envolvente
+L 0x9AF0 cod_e7b  el bajo
+L 0x9B01 cod_e8  0xE8: sin envolvente
+L 0x9B02 cod_e8b  fuera
+L 0x9B12 cod_e9  0xE9: la unidad de tiempo (+0x14)
+L 0x9B13 cod_e9b  +0x14
+L 0x9B19 cod_ea  0xEA: el volumen (+0x15, 4 bits bajos) y el fundido del canal (+0x2D, 4 bits altos)
+L 0x9B1A cod_eab  el dato
+L 0x9B2D cod_ea_sin  sin fundido del canal
+L 0x9B31 cod_ea_vol  el volumen
+L 0x9B38 cod_eb  0xEB: la envolvente de volumen: subida (+0x21), bajada (+0x22), pasos (+0x23) y cuando se suelta (+0x24)
+L 0x9B39 cod_ebb  los datos
+L 0x9B52 cod_eb_baja  la subida
+L 0x9B60 cod_eb_sube  la bajada
+L 0x9B6F cod_eb_pasos  pasos y soltar
+L 0x9B8B cod_ec  0xEC: sin envolvente de volumen
+L 0x9B8C cod_ecb  fuera
+L 0x9B95 cod_ed  0xED: al soltar: la bajada (+0x2C) y el volumen (+0x25)
+L 0x9BAF cod_ed_sin  solo el volumen
+L 0x9BB8 cod_ee  0xEE: desafinado (+0x26)
+L 0x9BC3 cod_ef  0xEF: sin desafinar
+L 0x9BC9 cod_f0  0xF0: sin vibrato
+L 0x9BD3 cod_f1  0xF1: vibrato: cuanto (+0x1C) y cada cuantos cuadros (+0x1B)
+L 0x9BD4 cod_f1b  los datos
+L 0x9BEE cod_f2  0xF2: el retraso del vibrato (+0x1A)
+L 0x9BEF cod_f2b  el dato
+L 0x9BFD cod_f3  0xF3: sin retraso
+L 0x9BFE cod_f3b  fuera
+L 0x9C03 cod_f4  0xF4: nota ligada: solo frecuencia
+L 0x9C04 cod_f4b  +0xE bit 6
+L 0x9C09 cod_f5  0xF5: nota ligada: solo volumen
+L 0x9C0F cod_f6  0xF6: notas normales
+L 0x9C19 cod_f7  0xF7 y 0xF8: la prioridad del canal (+1)
+L 0x9C20 cod_f9  0xF9: llamada: salta y guarda la vuelta en +7/+8
+L 0x9C2B cod_fa  0xFA: vuelve de la llamada
+L 0x9C2C cod_fab  la vuelta
+L 0x9C33 cod_fb  0xFB: repite n veces (cuenta +5)
+L 0x9C34 cod_fbb  la cuenta + 1
+L 0x9C40 salta_a  HL = la direccion del dato - 1
+L 0x9C47 repe_fin  hechas: sigue
+L 0x9C48 repe_fin2  la cuenta a 0
+L 0x9C4E cod_fc  0xFC: otra repeticion (cuenta +6)
+L 0x9C5E repe2_fin  hechas
+L 0x9C65 cod_fd  0xFD: salta
+L 0x9C69 cod_fe  0xFE: el modo de nota (+9); el modo 1 guarda +0xE/+0xF en +0x31/+0x32 y los pone a 0; al salir, los recupera
+L 0x9C6A cod_feb  el dato
+L 0x9C8F modo_vuelve  al salir del modo 1, como estaban
+L 0x9C9F codigo_d  0xD0-0xDF: tabla 0x9CAF
+D 0x9CAF 0x9CCF tabla_codigos_d  16 rutinas de los codigos 0xD0-0xDF
+L 0x9CCF cod_d0  0xD0-0xD5: la octava (+0x16 y +0x30) de los 4 bits bajos del codigo
+L 0x9CDA cod_d6  0xD6: deslizamiento hacia arriba: paso (+0x27) y pasos (+0x28/+0x29)
+L 0x9CF5 cod_d7  0xD7: deslizamiento hacia abajo
+L 0x9D0C cod_d8  0xD8: sin deslizamiento
+L 0x9D16 cod_d9  0xD9, 0xDA y 0xDE: nada
+L 0x9D18 cod_db  0xDB: el volumen minimo (+0x2A)
+L 0x9D1F cod_dc  0xDC: sin minimo
+L 0x9D25 cod_dd  0xDD: la envolvente fraccionaria: como 0xEB y ademas el paso de cada tramo en dieciseisavos (+0x23/+0x24)
+L 0x9D3F cod_dd_sube  la subida
+L 0x9D4D cod_dd_baja  la bajada
+L 0x9D79 cod_dd_div  division por restas
+L 0x9D85 cod_dd_frac  la fraccion
+L 0x9D96 cod_dd_div2  division por restas
+L 0x9DA2 cod_dd_pon  +0x23
+L 0x9DA9 cod_dd_pon2  junto
+L 0x9DC3 cod_dd_div3  division por restas
+L 0x9DCF cod_dd_frac2  la fraccion
+L 0x9DE0 cod_dd_div4  division por restas
+L 0x9DEC cod_dd_pon3  +0x24
+L 0x9DF3 cod_dd_pon4  junto
+L 0x9E08 cod_df  0xDF: volumen fijo (+0xE bit 7): +0x15 = el codigo - 5
+L 0x9E13 psg  cada cuadro, el PSG: que canal suena por el B (el 2 o el 5) y por el C (el 3 o el 4), el que va mas fuerte (0xBE21); tonos y volumenes, ruido, envolvente y mezclador
+L 0x9E25 psg_b  el canal B
+L 0x9E34 psg_escribe  todo
+L 0x9E41 psg_canales  periodo (R#0-5) y volumen (R#8-10): canal A el 1; B el 2 o el 5; C el 3 o el 4
+L 0x9E5F psg_b2  el 2 por el B
+L 0x9E68 psg_b5  el 5 por el B
+L 0x9E6E psg_c  el canal C
+L 0x9E82 psg_c3  el 3 por el C
+L 0x9E89 psg_c4  el 4 por el C
+L 0x9E90 psg_canal  periodo bajo, alto y volumen (no si la envolvente ya esta escrita)
+L 0x9EAE psg_ruido  el periodo del ruido (R#6) del canal 4 (0xBE19) o de otro (0xBE1A)
+L 0x9EC4 psg_ruido2  el de los demas
+L 0x9ED8 psg_envolvente  la envolvente marcada en 0xBE1B: R#11, R#12 y R#13
+L 0x9F06 psg_mezcla  R#7: tono y ruido de cada canal del PSG segun el modo (+0xD) del canal que suena por el
+L 0x9F1F psg_mezcla_b  el B
+L 0x9F35 psg_mezcla_c  el C
+L 0x9F3F pon_r7  R#7 = A (y en 0xBE17)
+L 0x9F49 tabla_a  HL = HL + (A and 3)
+D 0x9F50 0x9F5C bits_r7  los bits de R#7 por modo (nada, tono, ruido, los dos) de cada canal
+L 0x9F5C motor  EL RUIDO DEL MOTOR en el PSG: con las revoluciones (0xC11A) bajas cada 2 cuadros; los periodos de 4 armonicos (0x9F90, 0xA020) desde 0xC031
+L 0x9F74 motor_bajas  cada 2 cuadros
+L 0x9F7C motor_paso  cada 2 cuadros (0xBE23) se calcula
+L 0x9F8B motor_cuenta  0xBE23 + 1
+L 0x9F90 motor_periodo  HL = 0x3C0 - revoluciones / 16, por tramos (0xBE31: 0, 1 o 2), sin bajar de 0x110
+L 0x9FA4 motor_periodo2  el alto
+L 0x9FBD motor_alto  tramo 1
+L 0x9FCD motor_medio  tramo 2?
+L 0x9FD5 motor_medio2  tramo 2
+L 0x9FE9 motor_minimo  0x110
+L 0x9FED motor_mezcla  HL = (DE - HL) / 2 + 0xBE27
+L 0x9FFB div16  HL = HL / 16
+L 0xA00A div16b  los bits de H
+L 0xA011 div16c  los bits de H
+L 0xA018 div2  HL / 2 (la ultima vuelta)
+L 0xA01F div16_fin  ya
+L 0xA020 motor_armonicos  0xBE29 = el periodo; 0xBE2B = x 1 + /16; 0xBE2D = x 2; 0xBE2F = x 3
+L 0xA023 motor_armonicos2  los cuatro
+L 0xA041 motor_canal1  el canal 1 libre en carrera: el motor (periodos alternos 3 y 4 de 0xBE2D/0xBE2F, volumen 11); sin carrera, callado
+L 0xA051 motor_c1_prep  la envolvente fuera, prioridad 2, solo tono
+L 0xA05E motor_c1_per  el periodo
+L 0xA073 motor_c1_per2  el otro
+L 0xA07F motor_c1_vol  volumen 11
+L 0xA09B motor_c1_vol2  11
+L 0xA0A1 motor_c1_vol3  11
+L 0xA0A7 motor_c1_calla  sin carrera: callado
+L 0xA0B4 motor_canal2  el canal 2 libre en carrera: el motor (periodos 1 y 2, volumen 9 o 10); sin carrera, callado
+L 0xA0C9 motor_c2_per  el periodo
+L 0xA0DE motor_c2_per2  el otro
+L 0xA0EA motor_c2_vol  el volumen
+L 0xA106 motor_c2_vol2  10
+L 0xA10C motor_c2_vol3  9
+L 0xA112 motor_c2_calla  callado
+L 0xA11F canal3_calla  el canal 3 libre: sin carrera, callado (en carrera, nada)
+L 0xA127 canal3_calla2  callado
+D 0xA134 0xA85D partituras  las listas de notas y las partituras de los canales
+D 0xA85D 0xAA00 cabeceras  la tabla de los sonidos (0xA85D) y sus cabeceras
+C 0x9014 ya en 0
+C 0x9017 el 1?
+C 0x901C espera de 2 cuadros
+C 0x9048 libre?
+C 0x9052 aqui
+C 0x905E una pedida?
+C 0x9107 menor: no
+C 0x9112 el puntero
+C 0x911C la plantilla
+C 0x9A17 0xD0-0xDF?
+C 0x9A1C 0xE0-0xFE: el indice
+C 0x9A1F la tabla
+C 0x9A2B a su rutina
+C 0x9C39 hechas?
+C 0x9C40 la direccion
+C 0x9C44 a HL
+C 0x9C45 - 1: el bucle suma 1
+C 0x9C9F el indice
+C 0x9CA2 la tabla
+C 0x9CA5 x 2
+C 0x9CAD HL = la rutina
+C 0x9CAE a ella
+C 0x9E90 el periodo bajo
+C 0x9E91 R#0, 2 o 4
+C 0x9E95 el periodo alto
+C 0x9E97 el periodo alto
+C 0x9E98 R#1, 3 o 5
+C 0x9E9C el volumen
+C 0x9E9E R#8, 9 o 10
+C 0x9EA1 el modo
+C 0x9EA2 envolvente ya escrita?
+C 0x9EA5 se escribe
+C 0x9EA8 con envolvente...
+C 0x9EAB ...marcada como escrita
+C 0x9EC4 ya escrito el del 3?
+C 0x9EC7 el de otro?
+C 0x9ECA atendido
+C 0x9ED2 R#6
+C 0x9F09 su modo
+C 0x9F0A sus bits de R#7
+C 0x9F10 B
+C 0x9F1F su modo
+C 0x9F20 sus bits
+C 0x9F26 C
+C 0x9F35 su modo
+C 0x9F36 sus bits
+C 0x9F3C los tres juntos
+C 0x9FFB los 5 bits bajos fuera
+C 0x9957 el sonido que toca (0 = libre)
+C 0x995A su prioridad
+C 0x995D la cuenta de la repeticion (0xFB)
+C 0x9960 la cuenta de la otra repeticion (0xFC)
+C 0x9963 el periodo que se escribe
+C 0x9966 el periodo que se escribe (alto)
+C 0x9969 el volumen que se escribe
+C 0x996C el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x996F banderas: vibrato, ligado, lista, desafinado
+C 0x9972 banderas de la envolvente de volumen
+C 0x9975 la cuenta del deslizamiento (inicial)
+C 0x9978 banderas y cuenta del fundido del canal
+C 0x997C el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x99AA el sonido que toca (0 = libre)
+C 0x99AD su prioridad
+C 0x99B0 la cuenta de la repeticion (0xFB)
+C 0x99B3 la cuenta de la otra repeticion (0xFC)
+C 0x99B6 el periodo que se escribe
+C 0x99B9 el periodo que se escribe (alto)
+C 0x99BC el volumen que se escribe
+C 0x99BF el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x99C2 banderas: vibrato, ligado, lista, desafinado
+C 0x99C5 banderas de la envolvente de volumen
+C 0x99C8 la cuenta del deslizamiento (inicial)
+C 0x99CB banderas y cuenta del fundido del canal
+C 0x9A6B banderas: vibrato, ligado, lista, desafinado
+C 0x9A72 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9A78 la espera de la nota de la lista
+C 0x9ACD el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9AFC el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9B09 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9B0E el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9B15 la unidad de tiempo
+C 0x9B24 el fundido del canal
+C 0x9B27 banderas y cuenta del fundido del canal
+C 0x9B2D banderas y cuenta del fundido del canal
+C 0x9B34 el volumen del canal
+C 0x9B3A banderas de la envolvente de volumen
+C 0x9B3F banderas de la envolvente de volumen
+C 0x9B4E banderas de la envolvente de volumen
+C 0x9B55 banderas de la envolvente de volumen
+C 0x9B5C banderas de la envolvente de volumen
+C 0x9B60 envolvente: subida
+C 0x9B6B banderas de la envolvente de volumen
+C 0x9B72 envolvente: bajada
+C 0x9B7D envolvente: cuantos pasos
+C 0x9B83 envolvente: cuando se suelta
+C 0x9B86 banderas de la envolvente de volumen
+C 0x9B8C banderas de la envolvente de volumen
+C 0x9B91 banderas de la envolvente de volumen
+C 0x9BA1 la bajada al soltar
+C 0x9BA7 el volumen al soltar
+C 0x9BAA banderas y cuenta del fundido del canal
+C 0x9BAF banderas y cuenta del fundido del canal
+C 0x9BB4 el volumen al soltar
+C 0x9BBB el desafinado
+C 0x9BBE banderas: vibrato, ligado, lista, desafinado
+C 0x9BC4 banderas: vibrato, ligado, lista, desafinado
+C 0x9BCA banderas: vibrato, ligado, lista, desafinado
+C 0x9BCF banderas: vibrato, ligado, lista, desafinado
+C 0x9BD5 banderas: vibrato, ligado, lista, desafinado
+C 0x9BDA banderas: vibrato, ligado, lista, desafinado
+C 0x9BE0 cuanto vibra
+C 0x9BEA cada cuantos cuadros el vibrato
+C 0x9BF1 el retraso del vibrato
+C 0x9BF4 banderas: vibrato, ligado, lista, desafinado
+C 0x9BF9 banderas: vibrato, ligado, lista, desafinado
+C 0x9BFE banderas: vibrato, ligado, lista, desafinado
+C 0x9C04 banderas: vibrato, ligado, lista, desafinado
+C 0x9C0A banderas: vibrato, ligado, lista, desafinado
+C 0x9C10 banderas: vibrato, ligado, lista, desafinado
+C 0x9C15 banderas: vibrato, ligado, lista, desafinado
+C 0x9C1C su prioridad
+C 0x9C24 la vuelta de la llamada (0xF9)
+C 0x9C27 la vuelta de la llamada (alto)
+C 0x9C2C la vuelta de la llamada (0xF9)
+C 0x9C2F la vuelta de la llamada (alto)
+C 0x9C35 la cuenta de la repeticion (0xFB)
+C 0x9C3D la cuenta de la repeticion (0xFB)
+C 0x9C49 la cuenta de la repeticion (0xFB)
+C 0x9C50 la cuenta de la otra repeticion (0xFC)
+C 0x9C58 la cuenta de la otra repeticion (0xFC)
+C 0x9C60 la cuenta de la otra repeticion (0xFC)
+C 0x9C6B el modo de nota (normal, ligada, lista)
+C 0x9C6F el modo de nota (normal, ligada, lista)
+C 0x9C7B banderas: vibrato, ligado, lista, desafinado
+C 0x9C7E las banderas guardadas (+0xE)
+C 0x9C81 banderas de la envolvente de volumen
+C 0x9C84 las banderas guardadas (+0xF)
+C 0x9C88 banderas: vibrato, ligado, lista, desafinado
+C 0x9C8B banderas de la envolvente de volumen
+C 0x9C92 las banderas guardadas (+0xE)
+C 0x9C95 banderas: vibrato, ligado, lista, desafinado
+C 0x9C98 las banderas guardadas (+0xF)
+C 0x9C9B banderas de la envolvente de volumen
+C 0x9CD3 la octava
+C 0x9CD6 la octava (copia)
+C 0x9CDB el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9CE0 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9CE3 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9CE9 el paso del deslizamiento
+C 0x9CEE la cuenta del deslizamiento
+C 0x9CF1 la cuenta del deslizamiento (inicial)
+C 0x9CF6 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9CFB el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9D00 el paso del deslizamiento
+C 0x9D05 la cuenta del deslizamiento
+C 0x9D08 la cuenta del deslizamiento (inicial)
+C 0x9D0D el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9D12 el modo PSG (tono/ruido), la envolvente y el deslizamiento
+C 0x9D1B el volumen minimo
+C 0x9D21 el volumen minimo
+C 0x9D27 banderas de la envolvente de volumen
+C 0x9D2C banderas de la envolvente de volumen
+C 0x9D3B banderas de la envolvente de volumen
+C 0x9D42 banderas de la envolvente de volumen
+C 0x9D49 banderas de la envolvente de volumen
+C 0x9D4D envolvente: subida
+C 0x9D53 envolvente: bajada
+C 0x9D5E envolvente: cuantos pasos
+C 0x9D64 envolvente: cuando se suelta
+C 0x9D68 envolvente: cuantos pasos
+C 0x9D6C el paso de la fraccion
+C 0x9D73 envolvente: bajada
+C 0x9D76 envolvente: cuantos pasos
+C 0x9D7D envolvente: cuantos pasos
+C 0x9D86 envolvente: cuantos pasos
+C 0x9D90 envolvente: cuantos pasos
+C 0x9D93 envolvente: bajada
+C 0x9D9A envolvente: cuantos pasos
+C 0x9DA9 envolvente: cuantos pasos
+C 0x9DB3 envolvente: cuantos pasos
+C 0x9DB6 envolvente: cuantos pasos
+C 0x9DBD envolvente: bajada
+C 0x9DC0 envolvente: cuando se suelta
+C 0x9DC7 envolvente: cuando se suelta
+C 0x9DD0 envolvente: cuando se suelta
+C 0x9DDA envolvente: cuando se suelta
+C 0x9DDD envolvente: bajada
+C 0x9DE4 envolvente: cuando se suelta
+C 0x9DF3 envolvente: cuando se suelta
+C 0x9DFD envolvente: cuando se suelta
+C 0x9E00 envolvente: cuando se suelta
+C 0x9E03 banderas de la envolvente de volumen
+C 0x9E09 banderas: vibrato, ligado, lista, desafinado
+C 0x9E0F el volumen del canal
+C 0x9070 0x80?
+C 0x9075 0x81?
+C 0x9081 el sonido x 2
+C 0x9087 su cabecera
+C 0x908E 12 bytes
+C 0x9091 a 0xBE06
+C 0x909A canal 1?
+C 0x90A0 la prioridad
+C 0x90A4 se toma si puede
+C 0x90A7 el puntero siguiente
+C 0x90AE canal 2?
+C 0x90C2 canal 3?
+C 0x90D6 canal 4?
+C 0x90EA canal 5?
+C 0x90F2 el 4 libre?
+C 0x90FE el bit del 4...
+C 0x9100 ...y no el del 5
+C 0x920B R#7
+C 0x9211 en pausa?
+C 0x9219 fundido de salida?
+C 0x9221 fundido de entrada?
+C 0x9229 callado del todo?
+C 0x922C el PSG
+C 0x922F el motor
+C 0x9232 canal 1
+C 0x923E canal 2
+C 0x924A canal 3
+C 0x9256 canal 4
+C 0x9262 canal 5
+C 0x98B6 cada cuantos cuadros
+C 0x98B9 cuantos pasos
+C 0x98BB un cuadro mas
+C 0x98BD toca paso?
+C 0x98BF la cuenta a 0
+C 0x98C2 un paso mas
+C 0x98C4 acabado?
+C 0x98C9 fin del fundido
+C 0x98CB las cuentas a 0
+C 0x98D2 de canal en canal
+C 0x98DC con silencio?
+C 0x98E0 canal 1
+C 0x98E5 canal 2
+C 0x98EA canal 3
+C 0x98EF canal 4
+C 0x98F4 canal 5
+C 0x98F8 volumen 0
+C 0x98FF el modo...
+C 0x9900 ...sus 4 bits bajos guardados
+C 0x9906 sin tono ni ruido
+C 0x990B volumen 0
+C 0x9913 los bits bajos...
+C 0x9915 ...arriba
+C 0x991D junto a los del 1
+C 0x9922 sin tono ni ruido
+C 0x9927 volumen 0
+C 0x992F los bits bajos
+C 0x9935 sin tono ni ruido
+C 0x993A al canal 4
+C 0x9943 el 4 a 0
+C 0x9948 el 5 a 0
+C 0x994E sin fundido...
+C 0x9950 ...y callado
+C 0x9065 fuera de la cola
+C 0x9069 arranca
+C 0x92D7 fin?
+C 0x92DC un codigo?
+C 0x92E1 el codigo
+C 0x92E4 el siguiente
+C 0x93F8 la nota de la lista
+C 0x93FB su indice
+C 0x93FC la tabla
+C 0x9400 x 2
+C 0x9404 su lista
+C 0x9408 HL = la lista
+C 0x9409 la primera nota
+C 0x9FA4 el alto...
+C 0x9FA5 ...menos el alto
+C 0x9FA6 negativo: el minimo
+C 0x9FAD tramo?
+C 0x9FB0 menos de 0x200
+C 0x9FB3 menos de 0x300: nada
+C 0x9FB9 0x38E o mas?
+C 0x9300 el largo
+C 0x9310 la nota
+C 0x9317 avanza
+C 0x931F silencio?
+C 0x9324 la tabla de periodos
+C 0x932B el periodo...
+C 0x9336 / 2 por octava
+C 0x9347 el volumen baja
+C 0x9350 ...sin los bits bajos
+C 0x9358 en pausa o callado?
+C 0x9361 a sonar
+C 0x937D el modo
+C 0x937F nada: sigue
+C 0x9382 solo volumen?
+C 0x9387 el dato
+C 0x9396 los 4 bits altos...
+C 0x9399 ...y los bajos
+C 0x939C el periodo bajo
+C 0x93A3 el volumen
+C 0x9EDB el bajo por escribir?
+C 0x9EDE atendido
+C 0x9EE4 R#11
+C 0x9EE9 el alto?
+C 0x9EEC atendido
+C 0x9EF2 R#12
+C 0x9EF7 la forma?
+C 0x9EFA atendida
+C 0x9F00 R#13
+C 0x9994 un cuadro mas
+C 0x9996 16?
+C 0x9999 la cuenta a 0
+C 0x999C el fundido baja uno
+C 0x999D acabado?
+C 0x99A1 fin del fundido de entrada
+C 0x9B96 el dato
+C 0x9B98 los 4 bits altos
+C 0x9B9E sin bajada?
+C 0x9BA4 los bajos
+C 0x9BB3 el dato entero
+C 0x9B97 el dato
+C 0x9F14 el 5 por el B?
+C 0x9F2A el 4 por el C?
+C 0x9F3D los tres juntos

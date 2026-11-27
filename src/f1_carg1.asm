@@ -121,7 +121,7 @@ despacha:		; salta a la entrada A de la tabla de palabras que va justo detras de
 	ld l,a			;8086   ; ...en HL
 	jp (hl)			;8087   ; a la entrada, sin volver aqui
 prepara_video:		; pone en marcha la musica, el borde a 15 y sigue en borra_pantallas
-	call 09000h		;8088   ; -> son1 L_9000 | la puesta en marcha del modulo de musica
+	call 09000h		;8088   ; -> son1 entrada_inicia | la puesta en marcha del modulo de musica
 	ld a,00fh		;808b   ; color del borde = 15...
 	ld (0f3ebh),a		;808d
 	call chgclr		;8090   ; ...CHGCLR
@@ -1175,7 +1175,7 @@ cada_cuadro:		; lo de cada cuadro: la musica, el mando y el estado del cargador 
 	and a			;875b
 	ret nz			;875c   ; si, fuera
 	ld (hl),001h		;875d   ; dentro
-	call 09006h		;875f   ; -> son1 L_9006 | la musica de cada cuadro
+	call 09006h		;875f   ; -> son1 entrada_cuadro | la musica de cada cuadro
 	xor a			;8762   ; fuera
 	ld (0c006h),a		;8763
 	ld hl,0c005h		;8766   ; el mando y el estado, si no estan ya en marcha
@@ -1370,7 +1370,7 @@ estado_2:		; vuelve al estado 0
 	jr al_estado_0		;8885   ; al estado 0
 estado_prepara:		; para la musica, borra las pantallas y pasa al estado 4
 	ld a,001h		;8887   ; orden 1 a la musica
-	call 09003h		;8889   ; -> son1 L_9003
+	call 09003h		;8889   ; -> son1 entrada_pide
 	call limpia		;888c   ; SCREEN 5, borra las dos paginas
 	jr estado_sig		;888f   ; estado siguiente
 estado_intro:		; la introduccion y la demostracion; cuando 0xC010 queda a 0, otra vez el estado 0
@@ -1748,7 +1748,7 @@ DATA_resto_esc:
 
 demo_lee:		; para la musica, lee la demostracion y el bloque extra 5 y pasa a correrla
 	ld a,001h		;8b01   ; orden 1 a la musica
-	call 09003h		;8b03   ; -> son1 L_9003
+	call 09003h		;8b03   ; -> son1 entrada_pide
 	call lee_demo		;8b06   ; lee la demostracion
 	ld a,005h		;8b09   ; el bloque 5 (sector 942)
 	call lee_extra		;8b0b

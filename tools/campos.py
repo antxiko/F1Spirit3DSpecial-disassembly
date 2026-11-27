@@ -85,6 +85,8 @@ def main():
         y = re.match(r"ld ix,0*([0-9a-f]+)h", ins)
         if y:
             ix_ok = int(y.group(1), 16) in bases
+        elif ins.startswith(("pop ix", "ex (sp),ix", "add ix,", "inc ix", "dec ix")):
+            ix_ok = False                   # IX vuelve a ser lo que fuera: no se sabe
         if r.group(3).strip():
             continue
         nota = None

@@ -56,7 +56,7 @@ cada programa se carga en 0x0200 (y en 0x4000 si va en dos piezas), encima del a
 El cargador elige la música solo: busca MSX-MUSIC en las ranuras (los textos *APRL* y *OPLL* de su ROM) y lee
 son2fm si lo encuentra, y son2 si no.
 
-En total, 76.749 bytes de código y 68.147 de datos dentro de los módulos; 4.944 rutinas y 38.690 instrucciones, con 10.563 comentarios (27,3 %).
+En total, 77.156 bytes de código y 67.740 de datos dentro de los módulos; 4.988 rutinas y 38.919 instrucciones, con 11.334 comentarios (29,1 %).
 
 ## La pantalla partida
 

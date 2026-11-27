@@ -1,0 +1,95 @@
+# El controlador de sonido sin FM (son2): 5 canales logicos de 0x34 bytes desde 0xBD00 sobre los 3 del PSG;
+# el 4 suena por el canal C y el 5 por el B cuando van mas fuertes (0x9E13). Campos leidos en son2 0x9105,
+# 0x92CA y los codigos 0x9A6A-0x9E08.
+rango 0xBD00 0x34 5 canal
+0xBD00  el registro del canal 1
+0xBD34  el registro del canal 2
+0xBD68  el registro del canal 3
+0xBD9C  el registro del canal 4
+0xBDD0  el registro del canal 5
+ix+0x00 el sonido que toca (0 = libre)
+ix+0x01 su prioridad
+ix+0x02 el puntero de la partitura
+ix+0x03 el puntero de la partitura (alto)
+ix+0x04 la espera hasta la nota siguiente
+ix+0x05 la cuenta de la repeticion (0xFB)
+ix+0x06 la cuenta de la otra repeticion (0xFC)
+ix+0x07 la vuelta de la llamada (0xF9)
+ix+0x08 la vuelta de la llamada (alto)
+ix+0x09 el modo de nota (normal, ligada, lista)
+ix+0x0a el periodo que se escribe
+ix+0x0b el periodo que se escribe (alto)
+ix+0x0c el volumen que se escribe
+ix+0x0d el modo PSG (tono/ruido), la envolvente y el deslizamiento
+ix+0x0e banderas: vibrato, ligado, lista, desafinado
+ix+0x0f banderas de la envolvente de volumen
+ix+0x10 el periodo de la nota
+ix+0x11 el periodo de la nota (alto)
+ix+0x12 el volumen de la nota
+ix+0x13 la espera de la nota de la lista
+ix+0x14 la unidad de tiempo
+ix+0x15 el volumen del canal
+ix+0x16 la octava
+ix+0x17 donde sigue la lista
+ix+0x18 donde sigue la lista (alto)
+ix+0x19 la espera de la lista
+ix+0x1a el retraso del vibrato
+ix+0x1b cada cuantos cuadros el vibrato
+ix+0x1c cuanto vibra
+ix+0x1d el sentido del vibrato
+ix+0x1e la cuenta del vibrato
+ix+0x1f la cuenta de la envolvente de volumen
+ix+0x20 envolvente: los pasos hechos
+ix+0x21 envolvente: subida
+ix+0x22 envolvente: bajada
+ix+0x23 envolvente: cuantos pasos
+ix+0x24 envolvente: cuando se suelta
+ix+0x25 el volumen al soltar
+ix+0x26 el desafinado
+ix+0x27 el paso del deslizamiento
+ix+0x28 la cuenta del deslizamiento
+ix+0x29 la cuenta del deslizamiento (inicial)
+ix+0x2a el volumen minimo
+ix+0x2b banderas y cuenta del fundido del canal
+ix+0x2c la bajada al soltar
+ix+0x2d el fundido del canal
+ix+0x2e la fraccion del volumen
+ix+0x2f el paso de la fraccion
+ix+0x30 la octava (copia)
+ix+0x31 las banderas guardadas (+0xE)
+ix+0x32 las banderas guardadas (+0xF)
+0xBE04  banderas: fundido, pausa, silencio
+0xBE05  el sonido que se arranca
+0xBE06  su cabecera: los canales
+0xBE07  su cabecera: la prioridad
+0xBE08  su cabecera: los punteros de los canales
+0xBE12  el fundido: cada cuantos cuadros
+0xBE13  el fundido: cuantos pasos
+0xBE14  la cuenta del fundido
+0xBE15  lo que va de fundido
+0xBE17  el mezclador del PSG (R#7)
+0xBE18  el canal que se toca (un bit)
+0xBE19  el periodo del ruido del canal 4
+0xBE1A  el periodo del ruido de los otros
+0xBE1B  banderas del ruido y de la envolvente del PSG
+0xBE1C  la forma de la envolvente (R#13)
+0xBE1D  el periodo de la envolvente, bajo (R#11)
+0xBE1E  el periodo de la envolvente, alto (R#12)
+0xBE20  los modos guardados en la pausa
+0xBE21  que canal suena por el B y por el C
+0xBE23  la cuenta del motor
+0xBE24  la cuenta del motor a bajas vueltas
+0xBE25  la cuenta de cuadros del motor
+0xBE27  el motor: periodo base
+0xBE29  el motor: periodo 1
+0xBE2B  el motor: periodo 2
+0xBE2D  el motor: periodo 3
+0xBE2F  el motor: periodo 4
+0xBE31  el motor: tramo de revoluciones
+0xC042  la carrera en marcha?
+0xC091  la cola de sonidos pedidos
+0xC0A6  la espera tras el sonido 1
+0xC11A  las revoluciones
+0xC031  las revoluciones (copia)
+0xA134  las listas de notas
+0xA85D  la tabla de los sonidos

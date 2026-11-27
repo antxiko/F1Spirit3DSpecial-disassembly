@@ -429,7 +429,7 @@ toma_canal:		; si la prioridad A no es menor que la del canal (HL): +1 prioridad
 	ld a,(ix+000h)		;9305   ; el puntero
 	ld (de),a			;9308
 	inc de			;9309
-	ld a,(ix+001h)		;930a   ; su prioridad
+	ld a,(ix+001h)		;930a
 	ld (de),a			;930d
 	inc de			;930e
 	ld hl,09318h		;930f   ; la plantilla

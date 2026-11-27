@@ -183,18 +183,11 @@ C 0x9294 su cabecera: los canales 9-10
 C 0x929C el registro del canal 10 (ritmo)
 C 0x92A7 canal 10: su prioridad
 C 0x92B4 el sonido que se arranca
-C 0x92C0 su prioridad
 C 0x9308 las banderas del fundido
 C 0x930F el fundido: paso
 C 0x931A el fundido: paso
 C 0x9322 las banderas del fundido
 C 0x9329 la cuenta del fundido
-C 0x9335 el retraso del vibrato
-C 0x9339 cada cuantos cuadros el vibrato
-C 0x933D cuanto vibra
-C 0x9341 el sentido del vibrato
-C 0x9345 la cuenta del vibrato
-C 0x9349 el desafinado
 C 0x935E el canal que se toca
 C 0x9361 el registro del canal 1 (PSG)
 C 0x936A el canal que se toca
@@ -359,22 +352,7 @@ C 0x9841 el registro del canal 4 (FM)
 C 0x984B el registro del canal 1 (PSG)
 C 0x9852 el registro del canal 5 (FM)
 C 0x987D el canal que se toca
-C 0x9889 el modo PSG (tono/ruido) y la envolvente
-C 0x989E el sonido que toca (0 = libre)
-C 0x98A1 su prioridad
-C 0x98A4 la cuenta de la repeticion (0xFB)
-C 0x98A7 la cuenta de la otra repeticion (0xFC)
-C 0x98AA la octava (PSG) o el bloque (FM)
-C 0x98AD la frecuencia que se escribe
-C 0x98B0 la frecuencia que se escribe (alto)
-C 0x98B3 el volumen que se escribe
-C 0x98B6 el modo PSG (tono/ruido) y la envolvente
-C 0x98B9 banderas: vibrato, ligado, lista, desafinado
-C 0x98BC banderas: nota nueva, suelta, instrumento, sustain, tambores
 C 0x98CB banderas del ruido y de la envolvente del PSG
-C 0x9931 banderas: vibrato, ligado, lista, desafinado
-C 0x9938 el modo PSG (tono/ruido) y la envolvente
-C 0x993E la espera de la nota de la lista
 C 0x9947 el canal que se toca
 C 0x994C banderas del ruido y de la envolvente del PSG
 C 0x9955 banderas del ruido y de la envolvente del PSG
@@ -386,7 +364,6 @@ C 0x997B banderas del ruido y de la envolvente del PSG
 C 0x997F el periodo del ruido de los otros
 C 0x9982 banderas del ruido y de la envolvente del PSG
 C 0x9989 banderas del ruido y de la envolvente del PSG
-C 0x998F el modo PSG (tono/ruido) y la envolvente
 C 0x9994 la forma de la envolvente (R#13)
 C 0x9997 banderas del ruido y de la envolvente del PSG
 C 0x99A0 el periodo de la envolvente, alto (R#12)
@@ -394,63 +371,10 @@ C 0x99A3 banderas del ruido y de la envolvente del PSG
 C 0x99AC el periodo de la envolvente, bajo (R#11)
 C 0x99AF banderas del ruido y de la envolvente del PSG
 C 0x99BC banderas del ruido y de la envolvente del PSG
-C 0x99C1 el modo PSG (tono/ruido) y la envolvente
-C 0x99C6 el modo PSG (tono/ruido) y la envolvente
 C 0x99CD las frecuencias de los tambores
-C 0x99D7 las frecuencias de los tambores (puntero)
-C 0x99DC las frecuencias de los tambores (alto)
-C 0x99DF banderas: nota nueva, suelta, instrumento, sustain, tambores
-C 0x99E7 cuanto suena la nota antes de soltarla
-C 0x99EE la unidad de tiempo
 C 0x99F4 el canal que se toca
-C 0x99FF el volumen del canal
-C 0x9A02 banderas: nota nueva, suelta, instrumento, sustain, tambores
-C 0x9A08 banderas: nota nueva, suelta, instrumento, sustain, tambores
-C 0x9A0E banderas: nota nueva, suelta, instrumento, sustain, tambores
 C 0x9A16 el bit 4 del golpe siguiente (0xED)
-C 0x9A1D el desafinado
-C 0x9A20 banderas: vibrato, ligado, lista, desafinado
-C 0x9A26 banderas: vibrato, ligado, lista, desafinado
-C 0x9A2C banderas: vibrato, ligado, lista, desafinado
-C 0x9A31 banderas: vibrato, ligado, lista, desafinado
-C 0x9A37 banderas: vibrato, ligado, lista, desafinado
-C 0x9A3C banderas: vibrato, ligado, lista, desafinado
-C 0x9A42 cuanto vibra
-C 0x9A4C cada cuantos cuadros el vibrato
-C 0x9A53 el retraso del vibrato
-C 0x9A56 banderas: vibrato, ligado, lista, desafinado
-C 0x9A5B banderas: vibrato, ligado, lista, desafinado
-C 0x9A60 banderas: vibrato, ligado, lista, desafinado
-C 0x9A66 banderas: vibrato, ligado, lista, desafinado
-C 0x9A6C banderas: vibrato, ligado, lista, desafinado
-C 0x9A72 banderas: vibrato, ligado, lista, desafinado
-C 0x9A77 banderas: vibrato, ligado, lista, desafinado
-C 0x9A82 el instrumento del OPLL
 C 0x9A89 los instrumentos propios
-C 0x9A93 el instrumento propio (puntero)
-C 0x9A98 el instrumento propio (alto)
-C 0x9A9B banderas: nota nueva, suelta, instrumento, sustain, tambores
-C 0x9AA4 la vuelta de la llamada (0xF9)
-C 0x9AA7 la vuelta de la llamada (alto)
-C 0x9AAC la vuelta de la llamada (0xF9)
-C 0x9AAF la vuelta de la llamada (alto)
-C 0x9ABC la cuenta de la repeticion (0xFB)
-C 0x9AC8 la cuenta de la repeticion (0xFB)
-C 0x9ACF la cuenta de la otra repeticion (0xFC)
-C 0x9AD6 la cuenta de la otra repeticion (0xFC)
-C 0x9ADD la cuenta de la otra repeticion (0xFC)
-C 0x9AE7 el modo de nota (normal, ligada, lista)
-C 0x9AF0 el modo de nota (normal, ligada, lista)
-C 0x9AFC banderas: vibrato, ligado, lista, desafinado
-C 0x9AFF las banderas guardadas (+0xE)
-C 0x9B02 banderas: nota nueva, suelta, instrumento, sustain, tambores
-C 0x9B05 las banderas guardadas (+0xF)
-C 0x9B09 banderas: vibrato, ligado, lista, desafinado
-C 0x9B0C banderas: nota nueva, suelta, instrumento, sustain, tambores
-C 0x9B13 las banderas guardadas (+0xE)
-C 0x9B16 banderas: vibrato, ligado, lista, desafinado
-C 0x9B19 las banderas guardadas (+0xF)
-C 0x9B1C banderas: nota nueva, suelta, instrumento, sustain, tambores
 C 0x9BBE el canal que se toca
 C 0x9BCA el canal que se toca
 C 0x9BD6 el canal que se toca
@@ -459,7 +383,6 @@ C 0x9BEE el canal que se toca
 C 0x9BFA el canal que se toca
 C 0x9C06 el canal que se toca
 C 0x9C12 el canal que se toca
-C 0x9C20 la octava (PSG) o el bloque (FM)
 C 0x9C27 el dato del codigo 0xD8
 C 0x9C2E el dato del codigo 0xD9
 C 0x9C35 el dato del codigo 0xDA
@@ -1210,3 +1133,79 @@ C 0x999B la forma por escribir
 C 0x99A7 el alto por escribir
 C 0x99B3 el bajo por escribir
 C 0x998E el dato
+C 0x9335 el retraso del vibrato
+C 0x9339 cada cuantos cuadros el vibrato
+C 0x933D cuanto vibra
+C 0x9341 el sentido del vibrato
+C 0x9345 la cuenta del vibrato
+C 0x9349 el desafinado
+C 0x9889 el modo PSG (tono/ruido) y la envolvente
+C 0x989E el sonido que toca (0 = libre)
+C 0x98A1 su prioridad
+C 0x98A4 la cuenta de la repeticion (0xFB)
+C 0x98A7 la cuenta de la otra repeticion (0xFC)
+C 0x98AA la octava (PSG) o el bloque (FM)
+C 0x98AD la frecuencia que se escribe
+C 0x98B0 la frecuencia que se escribe (alto)
+C 0x98B3 el volumen que se escribe
+C 0x98B6 el modo PSG (tono/ruido) y la envolvente
+C 0x98B9 banderas: vibrato, ligado, lista, desafinado
+C 0x98BC banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9931 banderas: vibrato, ligado, lista, desafinado
+C 0x9938 el modo PSG (tono/ruido) y la envolvente
+C 0x993E la espera de la nota de la lista
+C 0x998F el modo PSG (tono/ruido) y la envolvente
+C 0x99C1 el modo PSG (tono/ruido) y la envolvente
+C 0x99C6 el modo PSG (tono/ruido) y la envolvente
+C 0x99D7 las frecuencias de los tambores (puntero)
+C 0x99DC las frecuencias de los tambores (alto)
+C 0x99DF banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x99E7 cuanto suena la nota antes de soltarla
+C 0x99EE la unidad de tiempo
+C 0x99FF el volumen del canal
+C 0x9A02 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9A08 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9A0E banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9A1D el desafinado
+C 0x9A20 banderas: vibrato, ligado, lista, desafinado
+C 0x9A26 banderas: vibrato, ligado, lista, desafinado
+C 0x9A2C banderas: vibrato, ligado, lista, desafinado
+C 0x9A31 banderas: vibrato, ligado, lista, desafinado
+C 0x9A37 banderas: vibrato, ligado, lista, desafinado
+C 0x9A3C banderas: vibrato, ligado, lista, desafinado
+C 0x9A42 cuanto vibra
+C 0x9A4C cada cuantos cuadros el vibrato
+C 0x9A53 el retraso del vibrato
+C 0x9A56 banderas: vibrato, ligado, lista, desafinado
+C 0x9A5B banderas: vibrato, ligado, lista, desafinado
+C 0x9A60 banderas: vibrato, ligado, lista, desafinado
+C 0x9A66 banderas: vibrato, ligado, lista, desafinado
+C 0x9A6C banderas: vibrato, ligado, lista, desafinado
+C 0x9A72 banderas: vibrato, ligado, lista, desafinado
+C 0x9A77 banderas: vibrato, ligado, lista, desafinado
+C 0x9A82 el instrumento del OPLL
+C 0x9A93 el instrumento propio (puntero)
+C 0x9A98 el instrumento propio (alto)
+C 0x9A9B banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9AA4 la vuelta de la llamada (0xF9)
+C 0x9AA7 la vuelta de la llamada (alto)
+C 0x9AAC la vuelta de la llamada (0xF9)
+C 0x9AAF la vuelta de la llamada (alto)
+C 0x9ABC la cuenta de la repeticion (0xFB)
+C 0x9AC8 la cuenta de la repeticion (0xFB)
+C 0x9ACF la cuenta de la otra repeticion (0xFC)
+C 0x9AD6 la cuenta de la otra repeticion (0xFC)
+C 0x9ADD la cuenta de la otra repeticion (0xFC)
+C 0x9AE7 el modo de nota (normal, ligada, lista)
+C 0x9AF0 el modo de nota (normal, ligada, lista)
+C 0x9AFC banderas: vibrato, ligado, lista, desafinado
+C 0x9AFF las banderas guardadas (+0xE)
+C 0x9B02 banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9B05 las banderas guardadas (+0xF)
+C 0x9B09 banderas: vibrato, ligado, lista, desafinado
+C 0x9B0C banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9B13 las banderas guardadas (+0xE)
+C 0x9B16 banderas: vibrato, ligado, lista, desafinado
+C 0x9B19 las banderas guardadas (+0xF)
+C 0x9B1C banderas: nota nueva, suelta, instrumento, sustain, tambores
+C 0x9C20 la octava (PSG) o el bloque (FM)

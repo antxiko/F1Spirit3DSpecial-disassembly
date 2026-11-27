@@ -50,7 +50,7 @@ paso_sig:		; 0xC00F + 1
 	ret			;0232
 paso_musica:		; la cancion 3 y al paso siguiente
 	ld a,003h		;0233   ; orden 3 a la musica
-	call 09003h		;0235   ; -> son1 L_9003
+	call 09003h		;0235   ; -> son1 entrada_pide
 	jr paso_sig		;0238
 paso_texto:		; pasa a la pantalla del texto y pone la cuenta (0xC004 = 0: 256 x 2 cuadros)
 	call pon_texto		;023a   ; la pantalla del texto

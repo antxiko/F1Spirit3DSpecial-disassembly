@@ -134,7 +134,7 @@ L_4388:
 	jr c,L_43A6		;43a2
 	ld a,015h		;43a4   ; ...o 0x15 a 18 o mas
 L_43A6:
-	call 09003h		;43a6   ; -> son1 L_9003 | el golpe
+	call 09003h		;43a6   ; -> son1 entrada_pide | el golpe
 	ld a,h			;43a9   ; de frente (dx entre -4 y 4)?
 	add a,004h		;43aa
 	cp 009h		;43ac
@@ -305,7 +305,7 @@ L_44A2:
 	ld a,001h		;44b4
 	ld (0c412h),a		;44b6   ; 0xC412 = 1: trompo
 	ld a,01dh		;44b9   ; el chirrido
-	jp 09003h		;44bb   ; -> son1 L_9003
+	jp 09003h		;44bb   ; -> son1 entrada_pide
 negativo2:		; HL = -HL
 	ld a,l			;44be   ; complemento a 1...
 	cpl			;44bf   ; complemento...
@@ -402,7 +402,7 @@ averia_sube:		; + 1 hasta 3
 	ld (hl),a			;4552   ; + 1
 L_4553:
 	ld a,016h		;4553
-	jp 09003h		;4555   ; -> son1 L_9003
+	jp 09003h		;4555   ; -> son1 entrada_pide
 L_4558:
 	ld hl,0c13dh		;4558
 	jr averia_sube		;455b
@@ -1055,7 +1055,7 @@ L_4903:
 	ld a,009h		;4960
 	call 08940h		;4962   ; -> carg1 lee_extra
 	ld a,006h		;4965
-	call 09003h		;4967   ; -> son1 L_9003
+	call 09003h		;4967   ; -> son1 entrada_pide
 L_496A:
 	ld hl,0c027h		;496a
 	inc (hl)			;496d
@@ -1097,7 +1097,7 @@ L_49B6:
 	ret			;49bd
 L_49BE:
 	ld a,001h		;49be
-	call 09003h		;49c0   ; -> son1 L_9003
+	call 09003h		;49c0   ; -> son1 entrada_pide
 	xor a			;49c3
 	ld (0c028h),a		;49c4
 	ret			;49c7
@@ -1749,7 +1749,7 @@ L_5063:
 	jr c,L_5077		;5073
 	ld a,01bh		;5075   ; ...o 0x1B
 L_5077:
-	jp 09003h		;5077   ; -> son1 L_9003
+	jp 09003h		;5077   ; -> son1 entrada_pide
 L_507A:
 	ld a,(0c351h)		;507a
 	and a			;507d
@@ -1764,7 +1764,7 @@ L_507A:
 	ret nz			;508f
 	inc (hl)			;5090
 	ld a,017h		;5091
-	jp 09003h		;5093   ; -> son1 L_9003
+	jp 09003h		;5093   ; -> son1 entrada_pide
 L_5096:
 	ld hl,0c439h		;5096
 	ld a,(hl)			;5099
@@ -1772,7 +1772,7 @@ L_5096:
 	ret z			;509b
 	ld (hl),000h		;509c
 	ld a,018h		;509e
-	jp 09003h		;50a0   ; -> son1 L_9003
+	jp 09003h		;50a0   ; -> son1 entrada_pide
 L_50A3:
 	ld hl,(0c11ah)		;50a3   ; las revoluciones
 	ld de,036b0h		;50a6
@@ -2186,7 +2186,7 @@ chirrido_freno:		; a 2 o mas de velocidad, 3 de cada 4 cuadros el efecto 0x13
 	and 003h		;537b
 	ret z			;537d   ; uno de cada 4 no
 	ld a,013h		;537e   ; el efecto 0x13
-	jp 09003h		;5380   ; -> son1 L_9003
+	jp 09003h		;5380   ; -> son1 entrada_pide
 
 ; ----------------------------------------------------------------------
 ; DATOS sin identificar  0x5383..0x538b  (8 bytes)
@@ -3051,7 +3051,7 @@ patina:		; las revoluciones a la mitad, el chirrido y el exponente - 3
 	rr l		;598b
 	ld (0c11ah),hl		;598d
 	ld a,013h		;5990   ; el chirrido
-	call 09003h		;5992   ; -> son1 L_9003
+	call 09003h		;5992   ; -> son1 entrada_pide
 	dec b			;5995
 	dec b			;5996
 	dec b			;5997
@@ -5523,7 +5523,7 @@ L_72E3:
 	call L_7300		;72e3
 	call 0811fh		;72e6   ; -> carg1 apaga_pantalla
 	ld a,001h		;72e9
-	call 09003h		;72eb   ; -> son1 L_9003
+	call 09003h		;72eb   ; -> son1 entrada_pide
 	ld a,(0c047h)		;72ee
 	and a			;72f1
 	jr nz,L_72FB		;72f2
@@ -5939,7 +5939,7 @@ DATA_76C5:
 
 L_76D1:
 	ld a,085h		;76d1
-	call 09003h		;76d3   ; -> son1 L_9003
+	call 09003h		;76d3   ; -> son1 entrada_pide
 	jr L_7727		;76d6
 L_76D8:
 	call 0811fh		;76d8   ; -> carg1 apaga_pantalla
@@ -5947,7 +5947,7 @@ L_76D8:
 	call L_77C5		;76de
 	call 08112h		;76e1   ; -> carg1 enciende_pantalla
 	ld a,086h		;76e4
-	call 09003h		;76e6   ; -> son1 L_9003
+	call 09003h		;76e6   ; -> son1 entrada_pide
 	ld a,07ch		;76e9
 	ld (0ca28h),a		;76eb
 	ld a,0a4h		;76ee
@@ -6006,7 +6006,7 @@ DATA_773F:
 
 L_774B:
 	ld a,085h		;774b
-	call 09003h		;774d   ; -> son1 L_9003
+	call 09003h		;774d   ; -> son1 entrada_pide
 	jr $-41		;7750
 L_7752:
 	call 0811fh		;7752   ; -> carg1 apaga_pantalla
@@ -6014,7 +6014,7 @@ L_7752:
 	call L_77E7		;7758
 	call 08112h		;775b   ; -> carg1 enciende_pantalla
 	ld a,086h		;775e
-	call 09003h		;7760   ; -> son1 L_9003
+	call 09003h		;7760   ; -> son1 entrada_pide
 	jr $-60		;7763
 L_7765:
 	call L_7337		;7765
@@ -6046,7 +6046,7 @@ DATA_7783:
 
 L_778F:
 	ld a,085h		;778f
-	call 09003h		;7791   ; -> son1 L_9003
+	call 09003h		;7791   ; -> son1 entrada_pide
 	jr $-109		;7794
 L_7796:
 	call 0811fh		;7796   ; -> carg1 apaga_pantalla
@@ -6054,7 +6054,7 @@ L_7796:
 	call L_7800		;779c
 	call 08112h		;779f   ; -> carg1 enciende_pantalla
 	ld a,086h		;77a2
-	call 09003h		;77a4   ; -> son1 L_9003
+	call 09003h		;77a4   ; -> son1 entrada_pide
 	jp L_7727		;77a7
 L_77AA:
 	call L_7337		;77aa

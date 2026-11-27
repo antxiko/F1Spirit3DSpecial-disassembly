@@ -126,7 +126,7 @@ L_02B7:
 	inc a			;02c3
 	ld (0c042h),a		;02c4
 	ld a,080h		;02c7
-	call 09003h		;02c9   ; -> son1 L_9003
+	call 09003h		;02c9   ; -> son1 entrada_pide
 	xor a			;02cc
 	ret			;02cd
 L_02CE:
@@ -138,7 +138,7 @@ L_02CE:
 	ld (0c042h),a		;02da
 	inc (hl)			;02dd
 	ld a,002h		;02de
-	call 09003h		;02e0   ; -> son1 L_9003
+	call 09003h		;02e0   ; -> son1 entrada_pide
 	scf			;02e3
 	ret			;02e4
 L_02E5:
@@ -149,8 +149,8 @@ L_02E5:
 	ld (0c042h),a		;02ef
 	ld (0c039h),a		;02f2   ; el circuito
 	ld a,001h		;02f5
-	call 09003h		;02f7   ; -> son1 L_9003
-	call 09000h		;02fa   ; -> son1 L_9000
+	call 09003h		;02f7   ; -> son1 entrada_pide
+	call 09000h		;02fa   ; -> son1 entrada_inicia
 	jp 0863bh		;02fd   ; -> carg1 modo_normal
 
 ; ----------------------------------------------------------------------
@@ -2566,7 +2566,7 @@ L_1299:
 	cp 080h		;12a2   ; por debajo de 0x80?
 	jr c,L_12AD		;12a4
 	ld a,019h		;12a6   ; efecto 0x19 de la musica
-	call 09003h		;12a8   ; -> son1 L_9003
+	call 09003h		;12a8   ; -> son1 entrada_pide
 	jr L_12B5		;12ab
 L_12AD:
 	jr pon_visible		;12ad
@@ -5675,7 +5675,7 @@ L_311C:
 	ret nz			;3123
 	call L_3195		;3124   ; los colores
 	ld a,01eh		;3127   ; el pitido
-	call 09003h		;3129   ; -> son1 L_9003
+	call 09003h		;3129   ; -> son1 entrada_pide
 	jr L_3117		;312c
 L_312E:
 	call semaforo_sprites		;312e
@@ -5684,7 +5684,7 @@ L_312E:
 	ret nz			;3135
 	call L_319C		;3136   ; los colores
 	ld a,01eh		;3139   ; el pitido
-	call 09003h		;313b   ; -> son1 L_9003
+	call 09003h		;313b   ; -> son1 entrada_pide
 	jr L_3117		;313e
 semaforo_3:		; 60 cuadros; los colores de 0x3256, el efecto 0x1F y la carrera en marcha (0xC02C = 1, 0xC19A = 1)
 	call semaforo_sprites		;3140
@@ -5693,7 +5693,7 @@ semaforo_3:		; 60 cuadros; los colores de 0x3256, el efecto 0x1F y la carrera en
 	ret nz			;3147
 	call L_31A3		;3148   ; los colores
 	ld a,01fh		;314b   ; el pitido de salida
-	call 09003h		;314d   ; -> son1 L_9003
+	call 09003h		;314d   ; -> son1 entrada_pide
 	ld a,001h		;3150   ; 0xC02C = 1: en marcha
 	ld (0c02ch),a		;3152
 	ld (0c19ah),a		;3155
@@ -5704,7 +5704,7 @@ L_315A:
 	dec (hl)			;3160
 	ret nz			;3161
 	ld a,008h		;3162
-	call 09003h		;3164   ; -> son1 L_9003
+	call 09003h		;3164   ; -> son1 entrada_pide
 	ld hl,0c7d8h		;3167
 	ld a,0e0h		;316a
 	ld b,006h		;316c

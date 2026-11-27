@@ -314,7 +314,7 @@ L_0467:
 	jr $-36		;0467
 L_0469:
 	ld a,001h		;0469
-	call 09003h		;046b   ; -> son1 L_9003
+	call 09003h		;046b   ; -> son1 entrada_pide
 	call 0811fh		;046e   ; -> carg1 apaga_pantalla
 	ld a,001h		;0471
 	ld (0c07eh),a		;0473
@@ -337,7 +337,7 @@ DATA_0481:
 
 L_0489:
 	ld a,085h		;0489
-	call 09003h		;048b   ; -> son1 L_9003
+	call 09003h		;048b   ; -> son1 entrada_pide
 	xor a			;048e
 	ld (0c310h),a		;048f
 	jr $+115		;0492
@@ -352,7 +352,7 @@ L_0494:
 	call 08112h		;04a6   ; -> carg1 enciende_pantalla
 L_04A9:
 	ld a,086h		;04a9
-	call 09003h		;04ab   ; -> son1 L_9003
+	call 09003h		;04ab   ; -> son1 entrada_pide
 	ld hl,00582h		;04ae
 	ld (0c313h),hl		;04b1
 	ld hl,0c04eh		;04b4
@@ -424,11 +424,11 @@ L_050A:
 	ld (hl),a			;051d
 	call L_05A1		;051e
 	ld a,010h		;0521
-	call 09003h		;0523   ; -> son1 L_9003
+	call 09003h		;0523   ; -> son1 entrada_pide
 	ret			;0526
 L_0527:
 	ld a,011h		;0527
-	call 09003h		;0529   ; -> son1 L_9003
+	call 09003h		;0529   ; -> son1 entrada_pide
 	ld a,03ch		;052c
 	ld (0c308h),a		;052e
 	jr L_0505		;0531
@@ -786,11 +786,11 @@ L_09A6:
 	ld (hl),a			;09ab
 	call L_09EE		;09ac
 	ld a,010h		;09af
-	call 09003h		;09b1   ; -> son1 L_9003
+	call 09003h		;09b1   ; -> son1 entrada_pide
 	ret			;09b4
 L_09B5:
 	ld a,011h		;09b5
-	call 09003h		;09b7   ; -> son1 L_9003
+	call 09003h		;09b7   ; -> son1 entrada_pide
 	ld a,03ch		;09ba
 	ld (0c308h),a		;09bc
 	call L_09DA		;09bf
@@ -904,18 +904,18 @@ L_0A72:
 	ld (hl),a			;0a89
 	call L_0ACB		;0a8a
 	ld a,010h		;0a8d
-	call 09003h		;0a8f   ; -> son1 L_9003
+	call 09003h		;0a8f   ; -> son1 entrada_pide
 	ret			;0a92
 L_0A93:
 	ld a,(0c317h)		;0a93
 	cp 01dh		;0a96
 	jp z,L_0A6D		;0a98
 	ld a,012h		;0a9b
-	call 09003h		;0a9d   ; -> son1 L_9003
+	call 09003h		;0a9d   ; -> son1 entrada_pide
 	jp L_0B05		;0aa0
 L_0AA3:
 	ld a,011h		;0aa3
-	call 09003h		;0aa5   ; -> son1 L_9003
+	call 09003h		;0aa5   ; -> son1 entrada_pide
 	ld a,03ch		;0aa8
 	ld (0c308h),a		;0aaa
 	ld hl,(0c31ah)		;0aad
@@ -1002,7 +1002,7 @@ L_0B36:
 	ret			;0b38
 L_0B39:
 	ld a,012h		;0b39
-	call 09003h		;0b3b   ; -> son1 L_9003
+	call 09003h		;0b3b   ; -> son1 entrada_pide
 	ld de,0a888h		;0b3e
 	ld a,(0c318h)		;0b41
 	and a			;0b44
@@ -1053,7 +1053,7 @@ L_0C0D:
 	xor a			;0c13
 	ld (0c310h),a		;0c14
 	ld a,085h		;0c17
-	call 09003h		;0c19   ; -> son1 L_9003
+	call 09003h		;0c19   ; -> son1 entrada_pide
 	jr $+95		;0c1c
 L_0C1E:
 	call 0811fh		;0c1e   ; -> carg1 apaga_pantalla
@@ -1061,7 +1061,7 @@ L_0C1E:
 	call L_0C35		;0c24
 	call 08112h		;0c27   ; -> carg1 enciende_pantalla
 	ld a,086h		;0c2a
-	call 09003h		;0c2c   ; -> son1 L_9003
+	call 09003h		;0c2c   ; -> son1 entrada_pide
 	ld a,001h		;0c2f
 	ld (0c310h),a		;0c31
 	ret			;0c34
@@ -1089,7 +1089,7 @@ L_0C50:
 	xor a			;0c50
 	ld (0c310h),a		;0c51
 	ld a,085h		;0c54
-	call 09003h		;0c56   ; -> son1 L_9003
+	call 09003h		;0c56   ; -> son1 entrada_pide
 	jr L_0C7B		;0c59
 L_0C5B:
 	call L_12B3		;0c5b
@@ -1102,7 +1102,7 @@ L_0C5B:
 	call L_1332		;0c70
 	call L_0D91		;0c73
 	ld a,086h		;0c76
-	call 09003h		;0c78   ; -> son1 L_9003
+	call 09003h		;0c78   ; -> son1 entrada_pide
 L_0C7B:
 	ld hl,0c301h		;0c7b
 	inc (hl)			;0c7e
@@ -1121,11 +1121,11 @@ L_0C80:
 	call L_0CEF		;0c95
 	call L_0D91		;0c98
 	ld a,010h		;0c9b
-	call 09003h		;0c9d   ; -> son1 L_9003
+	call 09003h		;0c9d   ; -> son1 entrada_pide
 	ret			;0ca0
 L_0CA1:
 	ld a,011h		;0ca1
-	call 09003h		;0ca3   ; -> son1 L_9003
+	call 09003h		;0ca3   ; -> son1 entrada_pide
 	ld a,03ch		;0ca6
 	ld (0c308h),a		;0ca8
 	jr L_0C7B		;0cab
@@ -2192,7 +2192,7 @@ L_1C20:
 	xor a			;1c20
 	ld (0c310h),a		;1c21
 	ld a,085h		;1c24
-	call 09003h		;1c26   ; -> son1 L_9003
+	call 09003h		;1c26   ; -> son1 entrada_pide
 	jr L_1C4C		;1c29
 L_1C2B:
 	call 0811fh		;1c2b   ; -> carg1 apaga_pantalla
@@ -2206,7 +2206,7 @@ L_1C2B:
 	call L_1CD6		;1c41
 	call 08112h		;1c44   ; -> carg1 enciende_pantalla
 	ld a,086h		;1c47
-	call 09003h		;1c49   ; -> son1 L_9003
+	call 09003h		;1c49   ; -> son1 entrada_pide
 L_1C4C:
 	ld hl,0c301h		;1c4c
 	inc (hl)			;1c4f
@@ -2235,7 +2235,7 @@ L_1C64:
 	ret z			;1c75
 	ld (hl),a			;1c76
 	ld a,010h		;1c77
-	call 09003h		;1c79   ; -> son1 L_9003
+	call 09003h		;1c79   ; -> son1 entrada_pide
 	call L_1F0D		;1c7c
 	ret			;1c7f
 L_1C80:
@@ -2243,7 +2243,7 @@ L_1C80:
 	cp 002h		;1c83
 	jr z,L_1CCD		;1c85
 	ld a,012h		;1c87
-	call 09003h		;1c89   ; -> son1 L_9003
+	call 09003h		;1c89   ; -> son1 entrada_pide
 	ld a,(0c340h)		;1c8c
 	and a			;1c8f
 	jr z,L_1C9E		;1c90
@@ -2264,7 +2264,7 @@ L_1C9E:
 	ret			;1ca9
 L_1CAA:
 	ld a,011h		;1caa
-	call 09003h		;1cac   ; -> son1 L_9003
+	call 09003h		;1cac   ; -> son1 entrada_pide
 	ld a,03ch		;1caf
 	ld (0c308h),a		;1cb1
 	jp L_1C4C		;1cb4
@@ -2446,7 +2446,7 @@ L_1FA4:
 	ld a,001h		;1fa7
 	ld (0faf6h),a		;1fa9
 	ld a,085h		;1fac
-	call 09003h		;1fae   ; -> son1 L_9003
+	call 09003h		;1fae   ; -> son1 entrada_pide
 	jr L_1FDC		;1fb1
 L_1FB3:
 	call 0811fh		;1fb3   ; -> carg1 apaga_pantalla
@@ -2462,7 +2462,7 @@ L_1FB3:
 	call L_21A5		;1fd1
 	call 08112h		;1fd4   ; -> carg1 enciende_pantalla
 	ld a,086h		;1fd7
-	call 09003h		;1fd9   ; -> son1 L_9003
+	call 09003h		;1fd9   ; -> son1 entrada_pide
 L_1FDC:
 	ld hl,0c301h		;1fdc
 	inc (hl)			;1fdf
@@ -2493,7 +2493,7 @@ L_1FFF:
 	call L_21DD		;200b
 	call L_22F6		;200e
 	ld a,010h		;2011
-	call 09003h		;2013   ; -> son1 L_9003
+	call 09003h		;2013   ; -> son1 entrada_pide
 	call L_22AC		;2016
 	ld a,004h		;2019
 	ld (0c301h),a		;201b
@@ -2555,7 +2555,7 @@ L_2085:
 	cp 006h		;2088
 	jr z,L_20B1		;208a
 	ld a,012h		;208c
-	call 09003h		;208e   ; -> son1 L_9003
+	call 09003h		;208e   ; -> son1 entrada_pide
 	ld a,005h		;2091
 	ld (0c301h),a		;2093
 	xor a			;2096
@@ -2575,7 +2575,7 @@ L_20AC:
 	ret			;20b0
 L_20B1:
 	ld a,011h		;20b1
-	call 09003h		;20b3   ; -> son1 L_9003
+	call 09003h		;20b3   ; -> son1 entrada_pide
 	call L_22AC		;20b6
 	call L_2153		;20b9
 	ld a,007h		;20bc
@@ -3061,11 +3061,11 @@ L_2596:
 	call L_2143		;25a9
 	call L_2848		;25ac
 	ld a,010h		;25af
-	call 09003h		;25b1   ; -> son1 L_9003
+	call 09003h		;25b1   ; -> son1 entrada_pide
 	ret			;25b4
 L_25B5:
 	ld a,012h		;25b5
-	call 09003h		;25b7   ; -> son1 L_9003
+	call 09003h		;25b7   ; -> son1 entrada_pide
 	call L_3511		;25ba
 	jr L_2584		;25bd
 L_25BF:
@@ -3118,7 +3118,7 @@ L_25FF:
 	jr z,L_261D		;2610
 	ld (hl),a			;2612
 	ld a,010h		;2613
-	call 09003h		;2615   ; -> son1 L_9003
+	call 09003h		;2615   ; -> son1 entrada_pide
 	ld a,004h		;2618
 	ld (0c353h),a		;261a
 L_261D:
@@ -3130,13 +3130,13 @@ L_261D:
 	jr z,L_2632		;262a
 	ld (hl),a			;262c
 	ld a,010h		;262d
-	call 09003h		;262f   ; -> son1 L_9003
+	call 09003h		;262f   ; -> son1 entrada_pide
 L_2632:
 	call L_286A		;2632
 	ret			;2635
 L_2636:
 	ld a,012h		;2636
-	call 09003h		;2638   ; -> son1 L_9003
+	call 09003h		;2638   ; -> son1 entrada_pide
 	call L_3511		;263b
 	call L_28B1		;263e
 	jr $+97		;2641
@@ -3187,13 +3187,13 @@ L_267A:
 	ld (hl),a			;268c
 	push af			;268d
 	ld a,010h		;268e
-	call 09003h		;2690   ; -> son1 L_9003
+	call 09003h		;2690   ; -> son1 entrada_pide
 	pop af			;2693
 	jp c,L_28E3		;2694
 	jp L_2900		;2697
 L_269A:
 	ld a,012h		;269a
-	call 09003h		;269c   ; -> son1 L_9003
+	call 09003h		;269c   ; -> son1 entrada_pide
 	call L_3511		;269f
 L_26A2:
 	ld hl,0c302h		;26a2
@@ -3246,11 +3246,11 @@ L_26DD:
 	ld (hl),a			;26ef
 	call L_28BF		;26f0
 	ld a,010h		;26f3
-	call 09003h		;26f5   ; -> son1 L_9003
+	call 09003h		;26f5   ; -> son1 entrada_pide
 	ret			;26f8
 L_26F9:
 	ld a,012h		;26f9
-	call 09003h		;26fb   ; -> son1 L_9003
+	call 09003h		;26fb   ; -> son1 entrada_pide
 	call L_3511		;26fe
 	jr $-95		;2701
 L_2703:
@@ -3299,7 +3299,7 @@ L_2739:
 	jr z,L_2752		;274a
 	ld (hl),a			;274c
 	ld a,010h		;274d
-	call 09003h		;274f   ; -> son1 L_9003
+	call 09003h		;274f   ; -> son1 entrada_pide
 L_2752:
 	ld a,(0c358h)		;2752
 	call L_3656		;2755
@@ -3308,13 +3308,13 @@ L_2752:
 	jr z,L_2764		;275c
 	ld (hl),a			;275e
 	ld a,010h		;275f
-	call 09003h		;2761   ; -> son1 L_9003
+	call 09003h		;2761   ; -> son1 entrada_pide
 L_2764:
 	call L_2941		;2764
 	ret			;2767
 L_2768:
 	ld a,012h		;2768
-	call 09003h		;276a   ; -> son1 L_9003
+	call 09003h		;276a   ; -> son1 entrada_pide
 	call L_3511		;276d
 	jr $+57		;2770
 L_2772:
@@ -3368,11 +3368,11 @@ L_27AE:
 	ld (hl),a			;27c0
 	call L_2964		;27c1
 	ld a,010h		;27c4
-	call 09003h		;27c6   ; -> son1 L_9003
+	call 09003h		;27c6   ; -> son1 entrada_pide
 	ret			;27c9
 L_27CA:
 	ld a,012h		;27ca
-	call 09003h		;27cc   ; -> son1 L_9003
+	call 09003h		;27cc   ; -> son1 entrada_pide
 	call L_3511		;27cf
 	call L_29F5		;27d2
 	jr L_27A9		;27d5
@@ -3425,11 +3425,11 @@ L_2810:
 	call L_2A35		;2823
 	call L_2A20		;2826
 	ld a,010h		;2829
-	call 09003h		;282b   ; -> son1 L_9003
+	call 09003h		;282b   ; -> son1 entrada_pide
 	ret			;282e
 L_282F:
 	ld a,012h		;282f
-	call 09003h		;2831   ; -> son1 L_9003
+	call 09003h		;2831   ; -> son1 entrada_pide
 	call L_3511		;2834
 	jp L_27A9		;2837
 L_283A:

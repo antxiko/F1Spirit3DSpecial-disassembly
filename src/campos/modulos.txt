@@ -3,3 +3,8 @@ son2fm: musica_fm
 son1: musica_fm
 #ixsi son2fm 0xA264
 #ixsi son1 0xA2CF
+son2: musica_psg
+# rutinas a las que se llega con IX en un canal, detras de un pop/add ix en el listado
+#ixsi son2fm 0x9335 0x9873 0x989D
+#ixsi son1 0x937C 0x989A 0x98CE
+#ixsi son2 0x9155 0x926F 0x92CA 0x9956 0x997C 0x99A9
